@@ -4,9 +4,9 @@ Circuit design at **ENSAM Casablanca**.
 
 ## Labs
 
-| Lab                           | Topics                                   |
-| ----------------------------- | ---------------------------------------- |
-| [Mechatronics](Mechatronics/) | Arduino sketches and Proteus simulations |
+| Lab                           | Topics                                                                                                     |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| [Mechatronics](Mechatronics/) | Arduino sketches and Proteus simulations, including the [TELEBOT challenge](Mechatronics/Nov22-Challenge/) |
 
 ---
 
