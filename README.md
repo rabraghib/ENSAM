@@ -4,9 +4,9 @@ Labs and course notes from my preparatory years (API) at **ENSAM Casablanca**.
 
 ## Coursework
 
-| Year            | Semesters | Highlights          |
-| --------------- | --------- | ------------------- |
-| [API-1](API-1/) | S1 & S2   | Arduino and Proteus |
+| Year            | Semesters | Highlights                 |
+| --------------- | --------- | -------------------------- |
+| [API-1](API-1/) | S1 & S2   | Arduino, Proteus and CATIA |
 
 ---
 

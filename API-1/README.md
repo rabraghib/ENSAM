@@ -1,12 +1,13 @@
 # First Preparatory Year (API-1)
 
-Circuit design at **ENSAM Casablanca**.
+Circuit design and 3D modeling at **ENSAM Casablanca**.
 
 ## Labs
 
 | Lab                           | Topics                                                                                                     |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | [Mechatronics](Mechatronics/) | Arduino sketches and Proteus simulations, including the [TELEBOT challenge](Mechatronics/Nov22-Challenge/) |
+| [CATIA](CATIA/)               | 3D part modeling exercises                                                                                 |
 
 ---
 
