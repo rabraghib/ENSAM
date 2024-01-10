@@ -4,9 +4,9 @@ Electronics at **ENSAM Casablanca**.
 
 ## Labs
 
-| Lab                 | Topics           |
-| ------------------- | ---------------- |
-| [Proteus](Proteus/) | Digital decoders |
+| Lab                 | Topics                               |
+| ------------------- | ------------------------------------ |
+| [Proteus](Proteus/) | Analog circuits and digital decoders |
 
 ---
 
