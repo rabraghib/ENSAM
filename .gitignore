@@ -7,7 +7,11 @@
 .DS_Store
 Thumbs.db
 
-# Logs
+# Generated environments and build output
+.venv/
+venv/
+__pycache__/
+*.pyc
 *.log
 
 # Archives

@@ -1,12 +1,13 @@
 # Second Preparatory Year (API-2)
 
-Electronics at **ENSAM Casablanca**.
+Numerical methods and electronics at **ENSAM Casablanca**.
 
 ## Labs
 
-| Lab                 | Topics                               |
-| ------------------- | ------------------------------------ |
-| [Proteus](Proteus/) | Analog circuits and digital decoders |
+| Lab                                       | Topics                               |
+| ----------------------------------------- | ------------------------------------ |
+| [Numerical Analysis](Numerical-Analysis/) | Integration                          |
+| [Proteus](Proteus/)                       | Analog circuits and digital decoders |
 
 ---
 
