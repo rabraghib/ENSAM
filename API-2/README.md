@@ -6,7 +6,7 @@ Numerical methods and electronics at **ENSAM Casablanca**.
 
 | Lab                                       | Topics                               |
 | ----------------------------------------- | ------------------------------------ |
-| [Numerical Analysis](Numerical-Analysis/) | Integration                          |
+| [Numerical Analysis](Numerical-Analysis/) | Interpolation and integration        |
 | [Proteus](Proteus/)                       | Analog circuits and digital decoders |
 
 ---
