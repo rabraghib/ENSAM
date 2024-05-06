@@ -7,7 +7,7 @@ Programming, numerical methods and electronics at **ENSAM Casablanca**.
 | Lab                                       | Topics                               |
 | ----------------------------------------- | ------------------------------------ |
 | [C](C/)                                   | Programming exercises                |
-| [Python](Python/)                         | Python scripts                       |
+| [Python](Python/)                         | Lab notebooks and scripts            |
 | [Numerical Analysis](Numerical-Analysis/) | Interpolation and integration        |
 | [Proteus](Proteus/)                       | Analog circuits and digital decoders |
 
