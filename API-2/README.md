@@ -10,6 +10,7 @@ Programming, numerical methods and electronics at **ENSAM Casablanca**.
 | [Python](Python/)                         | Lab notebooks and scripts                   |
 | [Numerical Analysis](Numerical-Analysis/) | Root finding, interpolation and integration |
 | [Proteus](Proteus/)                       | Analog circuits and digital decoders        |
+| [Infographie](Infographie/)               | Photo editing in Adobe Photoshop            |
 
 ---
 
