@@ -1,6 +1,6 @@
 # ENSAM Casablanca
 
-Labs and course notes from my preparatory years (API) at **ENSAM Casablanca**.
+Labs, projects and course notes from my preparatory years (API) and engineering studies in **Intelligence Artificielle et Génie Informatique (IAGI)** at **ENSAM Casablanca**.
 
 ## Coursework
 
@@ -8,6 +8,7 @@ Labs and course notes from my preparatory years (API) at **ENSAM Casablanca**.
 | --------------- | --------- | ---------------------------------------- |
 | [API-1](API-1/) | S1 & S2   | Arduino, Proteus and CATIA               |
 | [API-2](API-2/) | S3 & S4   | C, Python, MATLAB and numerical analysis |
+| [CI-1](CI-1/)   | S5 & S6   | Advanced Python                          |
 
 ---
 
