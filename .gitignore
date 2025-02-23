@@ -12,7 +12,9 @@ Thumbs.db
 venv/
 __pycache__/
 *.pyc
+*.class
 .ipynb_checkpoints/
+build/
 *.log
 
 # Archives
