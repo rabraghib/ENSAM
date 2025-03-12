@@ -8,7 +8,10 @@ Labs and projects for semesters 5 and 6 of the **IAGI** program at **ENSAM Casab
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | Programming     | [Algorithms](Algorithms/), [Data Structures](Data-Structures/), [Python](Python/), [Advanced Python](Advanced-Python/) and [Java](Java/) |
 | Optimization    | [Operations Research](Operations-Research/)                                                                                              |
-| Web Development | [Dynamic Web](Dynamic-Web/)                                                                                                              |
+| Web Development | [Dynamic Web](Dynamic-Web/) and [Django](Django/)                                                                                        |
+
+> [!NOTE]
+> The [Django shop](Django/) uses a local development key. Create a fresh database before running it.
 
 ---
 
