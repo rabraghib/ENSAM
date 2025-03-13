@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TP 04 / Exercice 00</title>
+    <style>
+      #calque {
+        width: 50px;
+        height: 50px;
+        background-color: transparent;
+      }
+      #autre {
+        margin-top: 10px;
+      }
+      .claque-2 {
+        width: 50px;
+        height: 50px;
+        display: inline-block;
+        margin-right: 10px;
+      }
+      #bg-claque {
+        width: 200px;
+        height: 100px;
+        background-color: transparent;
+        display: grid;
+        place-items: center;
+      }
+      #B,
+      #C,
+      #TA {
+        width: 200px;
+        height: 50px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <fieldset>
+      <legend>Ville</legend>
+      <select id="ville"></select>
+      <div id="calque"></div>
+      <div id="autre" style="display: none">
+        <input type="text" id="villeAutre" placeholder="Nom de la ville" />
+        <input type="color" id="couleur" />
+        <span id="rgb"></span>
+        <button id="ajouter">Ajouter</button>
+      </div>
+    </fieldset>
+    <script>
+      const villes = [
+        { nom: 'Agadir', couleur: 'orange' },
+        { nom: 'Casablanca', couleur: 'red' },
+        { nom: 'Rabat', couleur: 'blue' },
+        { nom: 'Tanger', couleur: 'green' },
+        { nom: 'Marrakech', couleur: 'yellow' },
+      ];
+      const select = document.getElementById('ville');
+      const calque = document.getElementById('calque');
+      const autre = document.getElementById('autre');
+      const villeAutre = document.getElementById('villeAutre');
+      const couleur = document.getElementById('couleur');
+      const rgb = document.getElementById('rgb');
+      const ajouter = document.getElementById('ajouter');
+
+      buildOptions();
+
+      function buildOptions() {
+        select.innerHTML = '';
+        villes.forEach(function (ville) {
+          const option = document.createElement('option');
+          option.innerText = ville.nom;
+          select.appendChild(option);
+        });
+        select.innerHTML += '<option>Autre</option>';
+        onSelectValueChange();
+      }
+
+      select.onchange = onSelectValueChange;
+
+      function onSelectValueChange() {
+        const ville = villes.find(function (v) {
+          return v.nom === select.value;
+        });
+        if (ville) {
+          calque.style.backgroundColor = ville.couleur;
+          autre.style.display = 'none';
+        } else {
+          autre.style.display = 'block';
+        }
+      }
+
+      couleur.onchange = function () {
+        rgb.innerText = couleur.value;
+        calque.style.backgroundColor = couleur.value;
+      };
+
+      ajouter.onclick = function () {
+        villes.push({ nom: villeAutre.value, couleur: couleur.value });
+        select.value = villeAutre.value;
+        buildOptions();
+        select.value = villeAutre.value;
+        onSelectValueChange();
+      };
+    </script>
+    <br />
+
+    <fieldset>
+      <legend>Claques</legend>
+      <div class="claque-2" style="background-color: aqua"></div>
+      <div class="claque-2" style="background-color: blue"></div>
+      <div class="claque-2" style="background-color: green"></div>
+      <div class="claque-2" style="background-color: red"></div>
+      <div class="claque-2" style="background-color: yellow"></div>
+      <br />
+      <br />
+      <div id="bg-claque">A</div>
+    </fieldset>
+    <script>
+      const clques = document.querySelectorAll('.claque-2');
+      const bgClaque = document.getElementById('bg-claque');
+      clques.forEach((claque) => {
+        claque.onmouseover = function () {
+          bgClaque.style.backgroundColor = claque.style.backgroundColor;
+        };
+        claque.onmouseleave = function () {
+          bgClaque.style.backgroundColor = 'transparent';
+        };
+      });
+    </script>
+
+    <br />
+
+    <fieldset>
+      <legend>Gestion Texte</legend>
+      <textarea id="TA"></textarea>
+      <button id="copy">Copier</button>
+      <button id="cut">Couper</button>
+      <button id="clear">Vider (double click)</button>
+      <div id="B" style="background-color: yellow"></div>
+      <div id="C" style="background-color: red"></div>
+    </fieldset>
+    <script>
+      const TA = document.getElementById('TA');
+      const copy = document.getElementById('copy');
+      const cut = document.getElementById('cut');
+      const clear = document.getElementById('clear');
+      const B = document.getElementById('B');
+      const C = document.getElementById('C');
+
+      copy.onclick = handleCopy;
+      cut.onclick = handleCut;
+      clear.ondblclick = handleClear;
+
+      function handleCopy() {
+        const text = TA.value.trim().replace(/\s+/g, ' ');
+        const words = text.split(' ').length;
+        B.innerText = text + ' ce texte contient ' + words + ' mots';
+        B.style.color = 'blue';
+      }
+
+      function handleCut() {
+        const text = TA.value.trim().replace(/\s+/g, ' ');
+        const words = text.split(' ').length;
+        C.innerText = text + ' ce texte contient ' + words + ' mots';
+        C.style.color = 'white';
+      }
+
+      function handleClear() {
+        if (confirm('Voulez-vous vraiment vider le champ?')) {
+          TA.value = '';
+        }
+      }
+    </script>
+  </body>
+</html>

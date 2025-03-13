@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TP 04 / Exercice 02</title>
+  </head>
+  <body>
+    <p>Temps de consultation de la page: <span id="time">0 sec</span></p>
+
+    <br />
+
+    <p id="msg"></p>
+
+    <br />
+
+    <button id="close">Fermer la page</button>
+    <script>
+      var time = 0;
+      var interval = setInterval(function () {
+        time++;
+        document.getElementById('time').innerText = formatTime(time);
+        if (time > 15) {
+          document.getElementById('msg').innerText =
+            'Le temps de consultation dépasse 15 secondes';
+        }
+        if (time > 30) {
+          document.body.style.backgroundColor = 'red';
+          document.body.style.color = 'white';
+        }
+        if (time >= 45) {
+          document.getElementById('msg').innerText =
+            'La page va se fermer dans 20 secondes';
+        }
+        if (time >= 67) {
+          document.getElementById('msg').innerText = 'La page va se fermer';
+          clearInterval(interval);
+          window.close();
+        }
+      }, 1000);
+      document.getElementById('close').onclick = function () {
+        clearInterval(interval);
+        window.close();
+      };
+
+      function formatTime(time) {
+        if (time > 59) {
+          return Math.floor(time / 60) + ' min ' + (time % 60) + ' sec';
+        }
+        return time + ' sec';
+      }
+    </script>
+  </body>
+</html>

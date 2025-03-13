@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TP 04 / Exercice 01</title>
+  </head>
+  <body>
+    <p>
+      La largeur de la fenêtre utilisée est:
+      <span id="width"></span>
+    </p>
+    <p>
+      La hauteur de la fenêtre utilisée est:
+      <span id="height"></span>
+    </p>
+
+    <script>
+      function updateSize() {
+        document.getElementById('width').innerText = window.innerWidth;
+        document.getElementById('height').innerText = window.innerHeight;
+        if (window.innerWidth < 500) {
+          window.resizeTo(500, window.innerHeight);
+        }
+      }
+
+      window.addEventListener('resize', updateSize);
+      updateSize();
+    </script>
+  </body>
+</html>
