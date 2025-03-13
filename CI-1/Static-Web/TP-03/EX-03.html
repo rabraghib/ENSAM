@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Exercice 03</title>
+  </head>
+  <body>
+    <label>
+      Adresse:
+      <input type="text" id="adr" value="https://www.ensam-casa.ma" />
+    </label>
+    <label>
+      Largeur:
+      <input type="number" id="winWidth" step="50" />
+    </label>
+    <label>
+      Hauteur:
+      <input type="number" id="winHeight" step="50" />
+    </label>
+    <br />
+    <br />
+    <button id="openWin">Ouvrir la fenêtre</button>
+    <button id="closeWin">Fermer la fenêtre</button>
+    <script>
+      var win = null;
+      document.getElementById('openWin').onclick = function () {
+        var url = document.getElementById('adr').value;
+        var w = document.getElementById('winWidth').value || 600;
+        var h = document.getElementById('winHeight').value || 400;
+        var specs = 'width=' + w + ',height=' + h;
+        if (win == null || win.closed) {
+          win = window.open(url, '_blank', specs);
+        } else {
+          win.location.href = url;
+          win.focus();
+          // win.resizeTo(+w, +h); // Not working
+        }
+      };
+      document.getElementById('closeWin').onclick = function () {
+        if (win == null || win.closed) {
+          alert("La fenêtre n'est pas ouverte");
+        } else {
+          if (confirm('Voulez-vous fermer la fenêtre ?')) {
+            win.close();
+          }
+        }
+      };
+    </script>
+  </body>
+</html>

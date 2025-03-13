@@ -1,0 +1,16 @@
+div {
+  position: absolute;
+  width: 40%;
+  opacity: 0.5;
+  top: 0;
+  left: 0;
+  color: white;
+}
+
+p {
+  background-color: yellow;
+}
+
+div p {
+  background-color: blue;
+}

@@ -1,0 +1,34 @@
+h1 {
+  color: #58acfa;
+  text-align: center;
+}
+
+table {
+  border: 2px solid blue;
+  width: 100%;
+}
+
+table * {
+  border-color: black;
+}
+
+table th {
+  text-align: center;
+  font-weight: bold;
+  color: white;
+  background-color: black;
+}
+
+table td {
+  background-color: #cdfdce;
+  text-align: justify;
+}
+
+table td:empty {
+  background-color: yellow;
+}
+
+caption {
+  color: #060;
+  text-align: left;
+}

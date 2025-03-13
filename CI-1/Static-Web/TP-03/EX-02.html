@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Exercice 02</title>
+  </head>
+  <body>
+    <div id="calque">Calque</div>
+    <br />
+    <br />
+    <div>
+      <label>
+        Couleur:
+        <input type="color" id="color" value="#cccccc" />
+      </label>
+      <br />
+      <label>
+        Position:
+        <input type="radio" name="pos" value="relative" checked />Relative
+        <input type="radio" name="pos" value="absolute" />Absolute
+      </label>
+      <br />
+      <label>
+        Top:
+        <input type="text" id="top" placeholder="ex: 100px ou 5%" />
+      </label>
+      <br />
+      <label>
+        Left:
+        <input type="text" id="left" placeholder="ex: 250px ou 2%" />
+      </label>
+      <br />
+      <label>
+        Largeur:
+        <input type="number" id="width" value="200" />
+      </label>
+      <br />
+      <label>
+        Hauteur:
+        <input type="number" id="height" value="100" />
+      </label>
+      <br />
+      <label>
+        Texte:
+        <textarea id="text">Calque</textarea>
+      </label>
+      <br />
+      <label>
+        Transparence (0-100):
+        <input type="number" id="opacity" value="100" min="0" max="100" />
+      </label>
+      <br />
+      <br />
+      <button id="apply">Appliquer</button>
+      <button id="reset">Réinitialiser</button>
+    </div>
+    <script>
+      appliquer();
+      document.getElementById('apply').onclick = appliquer;
+      document.getElementById('reset').onclick = function () {
+        document.getElementById('color').value = '#cccccc';
+        document.querySelector(
+          'input[name="pos"][value="relative"]'
+        ).checked = true;
+        document.getElementById('top').value = '';
+        document.getElementById('left').value = '';
+        document.getElementById('width').value = '200';
+        document.getElementById('height').value = '100';
+        document.getElementById('text').value = 'Calque';
+        document.getElementById('opacity').value = '100';
+        appliquer();
+      };
+      function appliquer() {
+        var c = document.getElementById('calque');
+        c.style.backgroundColor = document.getElementById('color').value;
+        var pos = document.querySelector('input[name="pos"]:checked').value;
+        c.style.position = pos;
+        if (pos === 'absolute') {
+          var t = document.getElementById('top').value;
+          var l = document.getElementById('left').value;
+          if (t) c.style.top = t;
+          else c.style.top = '0px';
+          if (l) c.style.left = l;
+          else c.style.left = '0px';
+        } else {
+          c.style.top = '';
+          c.style.left = '';
+        }
+        c.style.width = document.getElementById('width').value + 'px';
+        c.style.height = document.getElementById('height').value + 'px';
+        c.innerHTML = document.getElementById('text').value;
+        c.style.opacity = document.getElementById('opacity').value / 100;
+      }
+    </script>
+  </body>
+</html>

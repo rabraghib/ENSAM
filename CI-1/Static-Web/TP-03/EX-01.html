@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Exercice 01</title>
+  </head>
+  <body>
+    <form id="form1">
+      <label> Nom: <input type="text" id="nom" required /> </label>
+      <br />
+      <label> Prénom: <input type="text" id="prenom" required /> </label>
+      <br />
+      <label>
+        Date de naissance: <input type="date" id="dob" required />
+      </label>
+      <br />
+      <label>
+        Hauteur:
+        <select id="hauteur">
+          <option value="cm">Centimètre</option>
+          <option value="in">Inch</option>
+        </select>
+      </label>
+      <br />
+      <label>
+        Mot de passe:
+        <input type="password" id="pwd" required />
+      </label>
+      <br />
+      <label>
+        Confirmer mot de passe:
+        <input type="password" id="pwd2" required />
+      </label>
+      <br />
+      <input type="button" value="Valider" id="validate" />
+    </form>
+    <script>
+      document.getElementById('validate').onclick = function () {
+        var dob = new Date(document.getElementById('dob').value);
+        var today = new Date();
+        var age = today.getFullYear() - dob.getFullYear();
+        var m = today.getMonth() - dob.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+          age--;
+        }
+        if (age < 14) {
+          alert('Vous devez avoir plus de 14 ans');
+          return;
+        }
+        if (
+          document.getElementById('pwd').value !==
+          document.getElementById('pwd2').value
+        ) {
+          alert('Les mots de passe ne correspondent pas');
+          return;
+        }
+        alert('Validation réussie');
+      };
+    </script>
+  </body>
+</html>

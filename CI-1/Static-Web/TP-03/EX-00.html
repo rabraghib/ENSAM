@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Exercice 00</title>
+  </head>
+  <body>
+    <p id="para">
+      Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reprehenderit,
+      ducimus!
+    </p>
+    <button id="btn1">Changer couleur</button>
+    <button id="btn2">Nombre de paragraphes</button>
+    <p class="ex">Paragraphe 1</p>
+    <p class="ex">Paragraphe 2</p>
+    <button id="btn3">Modifier texte</button>
+    <div id="divTest">Ancien texte</div>
+    <script>
+      function changeColor() {
+        var e = document.getElementById('para');
+        e.style.color = 'blue';
+      }
+      document.getElementById('btn1').onclick = changeColor;
+      document.getElementById('btn2').onclick = function () {
+        var p = document.getElementsByTagName('p');
+        alert('Nombre de paragraphes: ' + p.length);
+      };
+      document.getElementById('btn3').addEventListener('click', function () {
+        var d = document.querySelector('#divTest');
+        d.innerHTML = 'Texte modifié';
+      });
+    </script>
+  </body>
+</html>

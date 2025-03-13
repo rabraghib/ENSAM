@@ -1,0 +1,83 @@
+body {
+  padding: 0;
+  margin: 0;
+}
+
+.box {
+  width: 200px;
+  height: 150px;
+  border: 1px solid green;
+  text-align: center;
+}
+
+.box-1 {
+  background-color: #5b5aff;
+}
+.box-2 {
+  background-color: #5aad5b;
+}
+.box-3 {
+  background-color: #caff77;
+}
+.box-4 {
+  background-color: #ffeed8;
+}
+
+.relative {
+  padding: 20px;
+}
+.relative .box {
+  position: relative;
+}
+
+.absolute {
+  padding: 20px;
+  height: 340px;
+  position: relative;
+}
+.absolute .box {
+  position: absolute;
+}
+.absolute .box-1 {
+  top: 0;
+  left: 0;
+}
+.absolute .box-2 {
+  top: 0;
+  left: 200px;
+}
+.absolute .box-3 {
+  top: 150px;
+  left: 0px;
+}
+.absolute .box-4 {
+  top: 150px;
+  left: 200px;
+}
+
+.absolute-2 {
+  padding: 20px;
+  height: 500px;
+  position: relative;
+}
+
+.absolute-2 .box {
+  position: absolute;
+  opacity: 0.7;
+}
+.absolute-2 .box-1 {
+  top: 0;
+  left: 0;
+}
+.absolute-2 .box-2 {
+  top: 80px;
+  left: 120px;
+}
+.absolute-2 .box-3 {
+  top: 180px;
+  left: 0px;
+}
+.absolute-2 .box-4 {
+  top: 260px;
+  left: 120px;
+}
