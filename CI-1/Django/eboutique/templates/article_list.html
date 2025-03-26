@@ -1,0 +1,13 @@
+<h1> List articles </h1>
+<ol>
+    {% for article in articles %}
+        <li>
+            <a href="/article_detail/{{ article.id }}">
+                <b>{{ article.titre }}</b>
+            </a>
+        </li>
+    {% endfor %}
+</ol>
+
+<br>
+<a href="/addArticle">Ajouter article</a>
