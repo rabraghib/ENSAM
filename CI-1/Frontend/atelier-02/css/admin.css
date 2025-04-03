@@ -1,0 +1,84 @@
+@import './_shared.css';
+
+section {
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+.stats {
+  display: grid;
+  gap: 20px;
+  margin-top: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.stats .stats-card {
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #fff;
+  text-align: center;
+  box-shadow: 0 0 10px #cbd5e1;
+}
+
+.stats .stats-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.stats .stats-card p {
+  font-size: 2.5rem;
+  color: #0ea5e9;
+}
+
+.reservations-list {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.reservation-card {
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+}
+
+.reservation-card h3 {
+  color: #020617;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.clients-list {
+  gap: 20px;
+  display: grid;
+  background-color: #f8fafc;
+  padding: 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.client-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.client-card h3 {
+  color: black;
+  font-size: 1rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.client-card p {
+  color: #64748b;
+  font-size: 1rem;
+}
