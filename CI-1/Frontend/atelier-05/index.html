@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accueil | Atelier 05</title>
+    <link href="./dist/output.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body class="bg-slate-100 space-y-4">
+    <header class="sticky top-0 z-50 border-b border-slate-300 bg-white">
+      <div class="container mx-auto flex h-16 items-center p-4 gap-6">
+        <a
+          href="./"
+          class="font-semibold transition-colors hover:text-indigo-500"
+        >
+          <span>Accueil</span>
+        </a>
+        <a
+          href="./tasks.html"
+          class="font-semibold transition-colors hover:text-indigo-500"
+        >
+          Tâches
+        </a>
+        <div class="flex-1"></div>
+        <img
+          src="https://picsum.photos/200"
+          class="size-8 bg-slate-200 rounded-full"
+        />
+      </div>
+    </header>
+
+    <section class="container mx-auto p-4">
+      <div class="grid sm:grid-cols-2 mb-4 gap-4">
+        <div class="status-card">
+          <h3>27</h3>
+          <p>Projets en cours</p>
+        </div>
+        <div class="status-card">
+          <h3>134</h3>
+          <p>Tâches</p>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="status-card bg-green-50">
+          <h3 class="text-green-500">55</h3>
+          <p>Complétées</p>
+        </div>
+        <div class="status-card bg-amber-50">
+          <h3 class="text-amber-500">63</h3>
+          <p>En attente</p>
+        </div>
+        <div class="status-card bg-red-50">
+          <h3 class="text-red-500">16</h3>
+          <p>En retard</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container mx-auto p-4 grid md:grid-cols-2 gap-4">
+      <div class="bg-white p-4 rounded-lg shadow">
+        <h2 class="text-xl font-semibold mb-4">% Progression des projets</h2>
+        <div class="h-44 md:h-64">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+      <div class="bg-white p-4 rounded-lg shadow">
+        <h2 class="text-xl font-semibold mb-4">Répartition des tâches</h2>
+        <div class="h-44 md:h-64">
+          <canvas id="pieChart"></canvas>
+        </div>
+      </div>
+      <div class="bg-white col-span-full p-4 rounded-lg shadow">
+        <h2 class="text-xl font-semibold mb-4">Projets terminés</h2>
+        <div class="h-44 md:h-64">
+          <canvas id="lineChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="container mx-auto p-4">
+      <div class="flex justify-between mb-4">
+        <h1 class="text-2xl font-semibold">List des projets</h1>
+        <div class="filter-field">
+          <select>
+            <option>Tous</option>
+            <option>En cours</option>
+            <option>Terminé</option>
+            <option>En retard</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto bg-white rounded-lg shadow">
+        <table class="project-table">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Date Debut</th>
+              <th>Date Fin</th>
+              <th>Avancement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Project 1</td>
+              <td>2023-01-01</td>
+              <td>2023-06-01</td>
+              <td class="progress">
+                <span>50%</span>
+                <div class="progress-bar"><div style="width: 50%"></div></div>
+              </td>
+            </tr>
+            <tr>
+              <td>Project 2</td>
+              <td>2023-02-15</td>
+              <td>2023-07-30</td>
+              <td class="progress">
+                <span>75%</span>
+                <div class="progress-bar"><div style="width: 75%"></div></div>
+              </td>
+            </tr>
+            <tr>
+              <td>Project 3</td>
+              <td>2023-03-10</td>
+              <td>2023-09-15</td>
+              <td class="progress">
+                <span>30%</span>
+                <div class="progress-bar"><div style="width: 30%"></div></div>
+              </td>
+            </tr>
+            <tr>
+              <td>Project 4</td>
+              <td>2023-04-05</td>
+              <td>2023-08-20</td>
+              <td class="progress">
+                <span>90%</span>
+                <div class="progress-bar"><div style="width: 90%"></div></div>
+              </td>
+            </tr>
+            <tr>
+              <td>Project 5</td>
+              <td>2023-05-20</td>
+              <td>2024-01-10</td>
+              <td class="progress">
+                <span>10%</span>
+                <div class="progress-bar"><div style="width: 10%"></div></div>
+              </td>
+            </tr>
+            <tr>
+              <td>Project 6</td>
+              <td>2023-06-15</td>
+              <td>2023-12-25</td>
+              <td class="progress">
+                <span>60%</span>
+                <div class="progress-bar"><div style="width: 60%"></div></div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <br />
+    <br />
+
+    <script>
+      const barCtx = document.getElementById('barChart');
+      const pieCtx = document.getElementById('pieChart');
+      const lineCtx = document.getElementById('lineChart');
+      new Chart(barCtx, {
+        type: 'bar',
+        data: {
+          labels: [
+            'Project 1',
+            'Project 2',
+            'Project 3',
+            'Project 4',
+            'Project 5',
+            'Project 6',
+          ],
+          datasets: [
+            {
+              data: [50, 75, 30, 90, 10, 60],
+              backgroundColor: '#6366f1',
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              max: 100,
+              beginAtZero: true,
+            },
+          },
+        },
+      });
+      new Chart(pieCtx, {
+        type: 'pie',
+        data: {
+          labels: ['Complétées', 'En attente', 'En retard'],
+          datasets: [
+            {
+              data: [55, 63, 16],
+              backgroundColor: ['#22c55e', '#f59e0b', '#ef4444'],
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+        },
+      });
+      new Chart(lineCtx, {
+        type: 'line',
+        data: {
+          labels: [
+            'Jan',
+            'Fév',
+            'Mar',
+            'Avr',
+            'Mai',
+            'Juin',
+            'Juil',
+            'Aoû',
+            'Sep',
+            'Oct',
+            'Nov',
+            'Déc',
+          ],
+          datasets: [
+            {
+              fill: false,
+              data: [12, 29, 25, 35, 22, 15, 45, 29, 35, 35, 32, 44],
+              borderColor: '#6366f1',
+              backgroundColor: '#6366f1',
+              tension: 0.1,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
