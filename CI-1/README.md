@@ -11,6 +11,12 @@ Labs and projects for semesters 5 and 6 of the **IAGI** program at **ENSAM Casab
 | Web Development          | [Static Web](Static-Web/), [Dynamic Web](Dynamic-Web/), [Frontend](Frontend/) and [Django](Django/)                                      |
 | Automatismes Industriels | [Siemens STEP 7](Automatismes-Industriels/)                                                                                              |
 
+## Projects
+
+| Project                                           | Description                            |
+| ------------------------------------------------- | -------------------------------------- |
+| [Attendly](https://github.com/rabraghib/attendly) | Event management with Django and React |
+
 > [!NOTE]
 > The [Django shop](Django/) uses a local development key. Create a fresh database before running it.
 
