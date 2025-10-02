@@ -9,12 +9,13 @@ Labs, projects and course notes from my preparatory years (API) and engineering 
 | [API-1](API-1/) | S1 & S2   | Arduino, Proteus and CATIA                            |
 | [API-2](API-2/) | S3 & S4   | C, Python, MATLAB and numerical analysis              |
 | [CI-1](CI-1/)   | S5 & S6   | Algorithms, data structures, Java and web development |
+| [CI-2](CI-2/)   | S7 & S8   | JEE                                                   |
 
 ## Projects
 
-| Year                   | Projects |
-| ---------------------- | -------- |
-| [CI-1](CI-1/#projects) | Attendly |
+| Year                   | Projects                                 |
+| ---------------------- | ---------------------------------------- |
+| [CI-1](CI-1/#projects) | Clinic Management, Attendly and Automata |
 
 ---
 

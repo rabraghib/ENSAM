@@ -1,7 +1,11 @@
-# Local settings and private credentials
+# Local settings, private credentials and signing files
 .env
 .env.*
 !.env.example
+*.p12
+*.pem
+*.key
+*.crt
 .idea/
 .vscode/
 .DS_Store
@@ -15,6 +19,7 @@ __pycache__/
 *.pyc
 *.class
 .ipynb_checkpoints/
+target/
 build/
 dist/
 *.log

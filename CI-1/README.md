@@ -13,9 +13,12 @@ Labs and projects for semesters 5 and 6 of the **IAGI** program at **ENSAM Casab
 
 ## Projects
 
-| Project                                           | Description                            |
-| ------------------------------------------------- | -------------------------------------- |
-| [Attendly](https://github.com/rabraghib/attendly) | Event management with Django and React |
+| Project                                                                       | Description                            |
+| ----------------------------------------------------------------------------- | -------------------------------------- |
+| [Clinic Management](https://github.com/rabraghib/S6-Java-Clinic)              | Object-oriented programming in Java    |
+| [Attendly](https://github.com/rabraghib/attendly)                             | Event management with Django and React |
+| [Car Rental Management System](https://github.com/Mitsumandot/CarLocationPHP) | S6 Dynamic Web project in PHP          |
+| [Automata](https://github.com/mal0101/automata_project)                       | Team project                           |
 
 > [!NOTE]
 > The [Django shop](Django/) uses a local development key. Create a fresh database before running it.
