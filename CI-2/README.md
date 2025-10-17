@@ -7,6 +7,7 @@ Labs and projects for semesters 7 and 8 of the **IAGI** program at **ENSAM Casab
 | Area                 | Subjects                                            |
 | -------------------- | --------------------------------------------------- |
 | Software Engineering | [JEE](JEE/) and [Design Patterns](Design-Patterns/) |
+| Graphics             | [WebGL](WebGL/)                                     |
 
 ---
 
