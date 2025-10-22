@@ -1,0 +1,415 @@
+---
+title: "ACP-Etude de cas"
+output: 
+  learnr::tutorial:
+    progressive: true
+    allow_skip: true
+runtime: shiny_prerendered
+description: >
+  ACP.
+---
+
+```{r setup, include=FALSE}
+library(learnr)
+library(tidyverse)
+library(nycflights13)
+library(Lahman)
+library(FactoMineR)
+library(factoextra)
+library(Hmisc)
+library(corrplot)
+tutorial_options(exercise.timelimit = 60)
+knitr::opts_chunk$set(error = TRUE)
+```
+
+## **Lecture des données**
+
+Ici nous allons utiliser quatre packages du programme `R`, à savoir:\
+`FactoMiner` pour l'analyse\
+`factoextra` pour la visualisation\
+`Hmisc` pour l'étude des corrélations\
+`corrplot` pour visualiser les corrélation
+
+Charger ces packages à l'aide de la fonction `library(package)`
+
+```{r Load-packages, exercise=TRUE, exercise.eval=TRUE}
+
+```
+
+```{r Load-packages-hint}
+library(FactoMineR)  
+library(factoextra)  
+library(Hmisc)  
+library(corrplot)
+```
+
+Nous utiliserons le jeu de données de démonstration `decathlon2` du package `factoextra`. Ce jeu de données provient de résultats réels d'athlètes ayant participé à un décathlon, une épreuve d'athlétisme composée de dix disciplines.
+
+-   Chaque ligne représente un athlète ayant participé à un décathlon.
+-   Les premières colonnes contiennent les performances des athlètes pour chaque discipline du décathlon (par exemple, saut en longueur, lancer de poids, 100m, etc.).
+-   Une colonne avec les points totaux obtenus par les athlètes dans la compétition.
+-   Une colonne Competition indiquant le type de la compétition à laquelle les athlètes ont participé
+
+Pour avoir un aperçu sur les données, utilisez les fonction suivantes:\
+`str()` pour afficher le nombre de lignes et de colonnes, ainsi qu'un listing de toutes les variables et de leurs types\
+`head()` pour afficher les 6 premières lignes\
+`tail` pour afficher les 6 dernières lignes
+
+```{r print-decath, exercise=TRUE, exercise.eval=FALSE}
+
+```
+
+```{r print-decath-hint}
+str(decathlon2)
+head(decathlon2)
+tail(decathlon2)
+```
+
+Maintenant que vous avez une idée générale sur le jeu données, calculez les statistiques descriptives des variables à l'aide de la fonction `summary()`
+
+```{r summary-decathlon2, exercise=TRUE, exercise.eval=TRUE}
+
+```
+
+```{r summary-decathlon2-hint}
+summary(decathlon2)
+```
+
+Pour **opérez une sélection** dans un dataframe, vous pouvez sélectionner selon un indice ou un vecteur d'indice, sur les lignes, les colonnes ou les deux en même temps.\
+`decathlon2[c(1,2,5), ]` permet de sélectionner les lignes 1, 2 et 5 sur toutes toutes les colonnes/variables\
+`decathlon2[, c(3,5,7)]` permet de sélectionner toutes les lignes sur les colonnes 3, 5 et 7\
+`decathlon2[c(1,2,5), c(3,5,7)]` permet de sélectionner les lignes 1, 2 et 5 sur les colonnes 3, 5 et 7
+
+Faire des expérimentations pour voir les résultats
+
+```{r selection, exercise=TRUE, exercise.eval=FALSE}
+
+```
+
+## **Etude des corrélations**
+
+Calculer la matrice de corrélation relative au jeu de données en utilisant la fonction `cor`\
+Rappelez vous que le coéfficient de corrélation ne se calcule que pour les variables quantitatives
+
+```{r cor-decathlon2, exercise=TRUE, exercise.eval=TRUE}
+
+```
+
+```{r cor-decathlon2-hint-1}
+cor(decathlon2[..., ...])
+```
+
+```{r cor-decathlon2-hint-2}
+cor(decathlon2[, 1:12])
+```
+
+Dans le tableau ci-dessus, les coefficients de corrélation sont calculés pour chaque paire de variables, mais le grand nombre de variables rend la lecture difficile. Il devient donc nécessaire d'utiliser un moyen de visualisation pour mieux représenter ces corrélations.\
+\### **Visualiation des correlations**
+
+Il y a plusieurs packages disponibles pour visualiser les matrices de corrélation dans $R$. L’un des plus répandus est le package `corrplot`
+
+Pour visualiser la matrice de corrélation, procéder comme suivant :\
+1. Charger la package `corrplot` (Il faut bien évidemment l'installer s'il ne l'est pas).\
+2. Claculer la matrice de corrélation et nommer la (par exemple corr.decathlon)\
+3. appliquer la fonction `corrplot` sur l'objet `corr.decathlon`
+
+```{r corrplot-decathlon2, exercise=TRUE, exercise.eval=TRUE}
+
+```
+
+```{r corrplot-decathlon2-hint-1}
+library(corrplot)  
+corr.decathlon <- cor(decathlon2[, 1:12])
+```
+
+```{r corrplot-decathlon2-hint-2}
+library(corrplot)  
+corr.decathlon <- cor(decathlon2[, 1:12])
+corrplot(corr.decathlon)
+```
+
+Comme vous pouvez constater, les corrélations positives sont affichées sur une échelle bleue tandis que les corrélations négatives sont affichées sur une échelle rouge. La taille du cercle est proportionnelle à l'intensité de la corrélation.
+
+La visualisation permet d'identifier rapidement les principaux liens entre les variables, puis une analyse plus profonde peut être entamée sur la base des tests de corrélation.
+
+### **Test de significativité de la corrélation (p-value)**
+
+Le résultat de la fonction `cor()` est une table de coefficients de corrélation entre chaque variable et les autres. Mais, cette fonction n'affiche pas la significativité de la corrélation (p-value).
+
+La fonction `rcorr()` du package `Hmisc` peut être utilisée pour calculer le niveau de significativité des corrélations `(Tapez ?rcorr pour accéder à la définition de la fonction)`.
+
+Comme vous l'auriez constaté à partir de la définition, la fonction `rcorr()` s'applique sur une matrice numérique et non pas sur un jeu de données comme a fonction `cor()`, d'ou l'importance de la fonction `as.matrix()` qui permet de convertir un jeu de données en matrice numérique.
+
+Appliquer ces fonctions pour visualiser les p-values.
+
+```{r rcorr-decathlon2, exercise=TRUE, exercise.eval=TRUE}
+
+```
+
+```{r rcorr-decathlon2-hint-1}
+rcorr(decathlon2[, 1:12])
+```
+
+```{r rcorr-decathlon2-hint-2}
+corr.decathlon <- rcorr(as.matrix(decathlon2[, 1:12]))
+corrplot(corr.decathlon$P)
+```
+
+La fonction `rcorr()` renvoie une liste avec les éléments suivants :\
+-la matrice de corrélation\
+-la matrice du nombre d’observations utilisé dans l’analyse de chaque paire de variables\
+-les p-values correspondant aux niveaux de significativité des corrélations\
+Vous pouvez avoir plus de détail sur les éléments de l'objet renvoyé par la fonction `rcorr()` par la fonction `str()`
+
+## **Calcul des composantes principales**
+
+La fonction `PCA()` du package `FactorMiner` permet de calculer les conposantes principale :\
+Tapez `?PCA` dans la console pour avoir plus de détail sur la fonction, puis appliquez la sur le jeude données `decathlon2`.
+
+```{r PCA_decathlon2, exercise=TRUE, exercise.eval=TRUE}
+
+```
+
+```{r PCA_decathlon2-hint}
+decath.acp <- PCA(decathlon2[,-13], scale.unit = TRUE, graph = FALSE)
+decath.acp
+```
+
+### **Les valeurs propres/la variabilité retenue**
+
+Les valeurs propres mesurent les parts de l'inertie globale retenues par chaque composante principale. Ainsi, on s'attend à ce que la valeur propre de la première composante principale soit la plus élevée, et que celles des composantes suivantes soient de plus en plus inférieures à leurs précédentes.
+
+Autrement dit, les premieres composantes principales indiquent les directions relatives aux variations maximales des données.
+
+Nous examinons les valeurs propres pour déterminer le nombre de composantes principales à retenir. Les valeurs propres et les proportions des variations (ou bien de l’information) conservés par les composantes principales peuvent être extraites en utilisant la fonction `get_eigenvalue()`
+
+```{r prepare-PCA_decathlon2}
+decath.acp <- PCA(decathlon2[,-13], scale.unit = TRUE, graph = FALSE)
+```
+
+```{r get_eigenvalue-decath_acp, exercise=TRUE, exercise.eval=TRUE, exercise.setup="prepare-PCA_decathlon2"}
+
+```
+
+```{r get_eigenvalue-decath_acp-hint}
+get_eigenvalue(decath.acp)
+```
+
+La somme des valeurs propres donne un total de 12 (le nombre de variables).\
+La proportion de variation expliquée par chaque valeur propre est donnée dans la seconde colonne. Par exemple, pour la première composante `Dim.1`, la valeur propre `5.16` divisé par 12 est égal à `0,43` Ainsi, environ `43,04\%` de la variation est expliquée par cette première valeur propre.\
+Le pourcentage cumulatif s’obtient en additionnant les proportions successives de variation expliquées.\
+Par conséquent, environ `57.59\%` de la variation est expliquée par les deux premières composantes principales.
+
+Les valeurs propres peuvent être utilisées pour déterminer le nombre de composants principales à retenir :\
+-Une valeur propre `>1` indique que la composante principale corréspondante représente plus de variance que la variable d’origine (Les variables du jeu de données en question) dans les données normalisées. C'est un seuil couramment utilisé pour lequel les composantes principales sont conservés.\
+-Vous pouvez également limiter le nombre de composants en fonction de la variabilité retenue. Par exemple, si vous êtes satisfait avec `70%` de la variance totale expliquée, conservez le nombre de composants necessaires pour y parvenir.
+
+-Une autre méthode pour déterminer le nombre de composants principaux est de se servir de la fonction `fviz_eig()` pour retracer les valeurs propres de la plus grande à la plus petite (Tapez `?fviz_eig` pour voir les paramètres de la fonction).
+
+Le nombre de composantes à retenir est déterminé au point au-delà duquel les valeurs propres restantes sont toutes relativement petites et de taille comparable.
+
+```{r Plot_eigenvalue-decath_acp, exercise=TRUE, exercise.eval=TRUE, exercise.setup="prepare-PCA_decathlon2"}
+
+
+```
+
+```{r Plot_eigenvalue-decath_acp-hint}
+
+fviz_eig(decath.acp, addlabels = TRUE, ylim = c(0, 50))
+```
+
+## **représentations graphiques des variables**
+
+La fonction `get_pca_var()` permet d'extraire les résultats relatives aux variables d'origines depuis l'objet retourné par la fonction `PCA`.\
+Appliquer ladite fonction sur l'objet `decath.acp`\
+Nommer l'output `cmp_var`\
+Afficher les élément de l'objet `cmp_var` par la fonction `str()`
+
+```{r get_pca_var-decath, exercise=TRUE, exercise.eval=TRUE, exercise.setup="prepare-PCA_decathlon2"}
+
+```
+
+```{r get_pca_var-decath-hint-1}
+cmp_var <- get_pca_var(decath.acp)
+```
+
+```{r get_pca_var-decath-hint-2}
+cmp_var <- get_pca_var(decath.acp)
+str(cmp_var)
+```
+
+Les élément de l'objet `cmp_var` servent à la représentation des variables :
+
+*`cmp_var$coord` : représente les coordonnées des variables dans l'espace des composantes principales.\
+*`cmp_var$cor` : Corrélations des variables au composantes principales.\
+*`cmp_var$cos2` : représente la qualité de représentation des variables par les composantes (*$=coord^2$)\
+`cmp_var$contrib` : représente la contribution en pourcentage de la variable dans la formation de la composante principale. ($=\frac{cos2_{var}}{\sum_{vars}{cos2}}100$).
+
+Afficher ces éléments depuis la console ci-dessus.
+
+## **Le cercle de corrélation**
+
+Dans le cercle de corrélation, les axes sont les composantes principales, les coordonnées d'une variables sont les corrélations entre cette variable et les composantes principales.\
+**La représentation des variables diffère du graphique des observations; Les observations sont généralement représentées par leur les projections, mais les variables sont représentées par leurs corrélations**
+
+*Taper `cmp_var$coord` pour afficher les coordonnées des variables sur les composantes\
+*Pour tracer le cercle de corrélation entre les variables et les composantes appliquer la fonction `fviz_pca_var` sur l'objet `decath.acp` en spécifiant les composantes principales dans le parametre `axes = c(1, 2)`
+
+```{r CP_decathlon2}
+decath.acp <- PCA(decathlon2[,-13], scale.unit = TRUE, graph = FALSE)
+cmp_var    <- get_pca_var(decath.acp)
+```
+
+```{r Plot_pca_coord-decath, exercise=TRUE, exercise.eval=TRUE, exercise.setup="CP_decathlon2"}
+
+```
+
+```{r Plot_pca_coord-decath-hint-1}
+cmp_var$coord
+```
+
+```{r Plot_pca_coord-decath-hint-2}
+fviz_pca_var(decath.acp, axes = c(1, 2))
+```
+
+Le graphique ci-dessus montre les relations entre toutes les variables. Il peut être interprété comme suit :\
+-Les variables `positivement` corrélées sont regroupées.\
+-Les variables `négativement` corrélées sont positionnées sur les côtés opposés du graphique (quadrants opposés).\
+-Les distances entre les variables et l’origine du cercle mesure `la qualité de représentation` des variables sur les composantes principales. Plus la variable est éloignée de l'origine, mieux est la représentation.
+
+## **La qualité de représentation des variables sur les composantes**
+
+La qualité de représentation des variables sur les composantes principales est enregistré dans la matrice `cmp_var$cos2`. Taper la dans la console ci-dessous pour afficher les valeurs.
+
+Pour chaque variable, la somme des `cos2` sur les 12 composantes principales est égale à `1`
+
+Une valeur de `cos2` élevée indique une bonne représentation de la variable sur la composante principale. Dans ce cas, la variable est positionnée proche de la circonférence du cercle de corrélation.
+
+Un `cos2` bas indique que la variable n’est pas bien représentée par la composante principale.
+
+Vous pouvez visualiser l'ensemble des valeurs de `cos2`sur les composantes principales en utilisant le fonction `corrplot` sur `cmp_var$cos2`
+
+```{r Plot_pca_cos2-decath, exercise=TRUE, exercise.eval=TRUE, exercise.setup="CP_decathlon2"}
+
+```
+
+```{r Plot_pca_cos2-decath-hint-1}
+cmp_var$cos2
+```
+
+```{r Plot_pca_cos2-decath-hint-2}
+cmp_var$cos2
+corrplot(cmp_var$cos2, is.corr = FALSE)
+```
+
+Dans la pratique, il est possible dans le cercle des corrélations de colorer les variables en fonction de leurs valeurs `cos2` en utilisant l’argument `col.var=cos2`
+
+```{r Plot_pca_cor_cos2-decath, exercise=TRUE, exercise.eval=TRUE, exercise.setup="CP_decathlon2"}
+fviz_pca_var(decath.acp, col.var = "cos2", gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"), repel = TRUE # Avoid text overlapping)
+```
+
+## **Contributions des variables aux composantes principales**
+
+Les contributions des variables à la variabilité d'une composante principale donnée sont exprimées en pourcentage.
+
+Plus la valeur de la contribution est élevée, plus la variable contribue à la composante.
+
+Les variables corrélées aux premières composantes principales sont les plus importantes pour expliquer la variabilité de l'ensemble de données.
+
+Les variables qui ne sont corrélées à aucune des premières composantes principales ou corrélées aux dernières composantes sont des variables à faible contribution et peuvent être supprimées pour simplifier l'analyse globale.
+
+La contribution des variables peut être extraite depuis `cmp_var$contrib`.
+
+Utilisez la fonction `corrplot()`[package corrplot] pour mettre en exergue les variables les plus contributives pour chaque dimension :
+
+```{r Plot_pca_contrib-decath, exercise=TRUE, exercise.eval=TRUE, exercise.setup="CP_decathlon2"}
+
+```
+
+```{r Plot_pca_contrib-decath-hint-1}
+corrplot(cmp_var$contrib, is.corr=FALSE) 
+```
+
+La fonction `fviz_contrib()`[package factoextra] peut aussi être utilisée pour dessiner un diagramme à barres de contributions variables.\
+Si vos données contiennent de nombreuses variables, vous pouvez décider d'afficher uniquement les variables les plus contributives.\
+Le code R ci-dessous montre les 10 variables les plus contributives aux composantes principales:
+
+```{r Plot_pca_contrib_fviz-decath, exercise=TRUE, exercise.eval=TRUE, exercise.setup="CP_decathlon2"}
+
+```
+
+```{r Plot_pca_contrib_fviz-decath-hint-1}
+# Contributions des variables à la 1ère composante
+fviz_contrib(decath.acp, choice = "var", axes = 1, top = 10)
+# Contributions des variables à la 2ème composante
+fviz_contrib(decath.acp, choice = "var", axes = 2, top = 10)
+# Contributions des variables au 1er plan
+fviz_contrib(decath.acp, choice = "var", axes = 1:2, top = 10)
+```
+
+## **Description des dimensions**
+
+La fonction `dimdesc()` du package `FactoMineR` peut être utilisée pour la description des dimensions, elle permet d'identifier **les variables les plus significativement associées** à une composante principale donnée . Elle peut être utilisée comme suit :
+
+$$dimdesc(decath.acp, axes = c(...), proba = ...)$$ Avec `axes` représente les composantes principales à décrire et `proba` est le seuil de confiance adopté ($=0.05$ par défaut).
+
+Appliquer `dimdesc()` pour décrire les deux premières composantes de `cmp_var`\
+accéder au descriptions des deux premières composantes en tapant `cmp.desc$Dim.1` et `cmp.desc$Dim.2` dans la console.
+
+```{r desc_pca_cos2-decath, exercise=TRUE, exercise.eval=TRUE, exercise.setup="CP_decathlon2"}
+
+cmp.desc <- dimdesc(decath.acp, axes = c(1,2), proba = 0.05)
+```
+
+```{r desc_pca_cos2-decath-hint}
+cmp.desc <- dimdesc(decath.acp, axes = c(1,2), proba = 0.05)  
+cmp.desc$Dim.1  
+cmp.desc$Dim.2
+```
+
+## **représentations graphiques des individus**
+
+Les résultats relatifs aux individus peuvent être extraits depuis l'objet `decath.acp` en utilisant la fonction `get_pca_ind()` du package `factoextra`
+
+Appliquer `get_pca_ind()` sur `decath.acp`, nommer le résultat `indiv.desc` et afficher ses éléments.
+
+```{r indiv_desc-decath, exercise=TRUE, exercise.eval=TRUE, exercise.setup="CP_decathlon2"}
+
+```
+
+```{r indiv_desc-decath-hint}
+indiv.desc <- get_pca_ind(decath.acp)
+str(indiv.desc)
+```
+
+De la même façon que `get_pca_var()`, la fonction `get_pca_ind()` retourne une liste de matrices contenant tous les résultats pour les individus.
+
+### **Qualité de représentation et contribution**
+
+Le graphique des individus dans l'espace des composantes peut être tracer par la fonction `fviz_pca_ind`\
+Il'est aussi possible de colorier les individus en fonction de la qualité de représentation (`cos2`).
+
+```{r Plot_indiv-Cos2-decath, exercise=TRUE, exercise.eval=TRUE, exercise.setup="CP_decathlon2"}
+Plot.indiv_quality<-fviz_pca_ind(decath.acp, col.ind = "cos2", gradient.cols =c("red", "yellow", "green"), repel = TRUE)  
+Plot.indiv_quality
+
+```
+
+`repel = TRUE` est pour éviter le chevauchement\
+Les individus similaires sont regroupés dans le graphique.\
+Vous pouvez améliorer le graphique en mettant les points des individus en fonction du `cos2`
+
+Vous pouvez aussi utiliser la fonction `fviz_contrib` pour visualiser les contributions des individus dans la formation des composantes principale.
+
+```{r Plot_indiv-contrib-decath, exercise=TRUE, exercise.eval=TRUE, exercise.setup="CP_decathlon2"}
+Plot.indiv_contrib<-fviz_contrib(decath.acp, choice = "ind", axes = 1:2)
+Plot.indiv_contrib
+```
+
+## **Travail à faire**
+
+`USArrest` [package datasets] est un ensemble de données qui contient des statistiques sur les arrestations par 100 000 résidents pour agression, meurtres et viols. Le jeu de données donne aussi le pourcentage de la population résidante dans les zones urbaines dans chacun des 50 États américains en 1973.
+
+Analyser ce jeu de données par l'ACP en donnant des interprétations relatives à la structure de dépendance des variables, à la qualité de représentation et à la description des composantes retenues.
+
+Essayer de reproduire les mêmes étapes du TP Decathlon en donnant des interprétations.
