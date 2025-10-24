@@ -4,12 +4,12 @@ Labs and projects for semesters 7 and 8 of the **IAGI** program at **ENSAM Casab
 
 ## Coursework
 
-| Area                 | Subjects                                            |
-| -------------------- | --------------------------------------------------- |
-| Software Engineering | [JEE](JEE/) and [Design Patterns](Design-Patterns/) |
-| Data Science         | [Data Analysis](Data-Analysis/)                     |
-| AI                   | [Foundations](AI/)                                  |
-| Graphics             | [WebGL](WebGL/)                                     |
+| Area                 | Subjects                                                                                  |
+| -------------------- | ----------------------------------------------------------------------------------------- |
+| Software Engineering | [JEE](JEE/) ([video service](JEE/Video-Service/)) and [Design Patterns](Design-Patterns/) |
+| Data Science         | [Data Analysis](Data-Analysis/)                                                           |
+| AI                   | [Foundations](AI/)                                                                        |
+| Graphics             | [WebGL](WebGL/)                                                                           |
 
 ---
 

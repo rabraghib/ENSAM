@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<link rel="stylesheet" type="text/css" href="webjars/bootstrap/5.3.3/css/bootstrap.min.css"/>
+<script defer src="webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+<body class="p-4 container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white p-4">
+            <h4 class="mb-0">Add New Video</h4>
+        </div>
+
+        <div class="card-body">
+            <form th:action="@{/add-video}" method="post">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name: </label>
+                    <input class="form-control" id="name" name="name">
+                </div>
+
+                <div class="mb-3">
+                    <label for="creator" class="form-label">Creator</label>
+                    <select class="form-select" id="creator" name="creator" required>
+                        <option value="" disabled selected>Select a Creator</option>
+                        <option th:each="creator:${creators}" th:value="${creator.id}" th:text="${creator.name}"></option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="url" class="form-label">URL: </label>
+                    <input class="form-control" id="url" name="url">
+                </div>
+
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description: </label>
+                    <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                </div>
+
+
+                <div class="d-flex justify-content-end gap-3 pt-4">
+                    <a th:href="@{videos}" class="btn btn-secondary mr-2">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>

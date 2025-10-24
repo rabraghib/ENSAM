@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<link rel="stylesheet" type="text/css" href="webjars/bootstrap/5.3.3/css/bootstrap.min.css"/>
+<script defer src="webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+<div class="d-flex align-items-center justify-content-center min-vh-100 px-2">
+    <div class="text-center">
+        <h1 class="fs-1 fw-bold">Error</h1>
+        <p class="fs-3 mt-4 mb-5" th:text="${error}"></p>
+        <a href="/" class="btn btn-primary fw-semibold rounded-pill px-4 py-2 custom-btn">
+            Go Home
+        </a>
+    </div>
+</div>
