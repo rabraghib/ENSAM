@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>TP 03 WebGL: Texture</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        padding: 60px;
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f1f5f9;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+      }
+      #glCanvas {
+        display: block;
+        border: 1px solid #333;
+        background-color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>TP 03 WebGL: Textures</h2>
+    <canvas id="glCanvas" width="800" height="500"></canvas>
+
+    <script defer>
+      const canvas = document.getElementById('glCanvas');
+      const gl = getWebGl(canvas);
+
+      // Variables globales pour les buffers et les textures
+      let roofPosBuf, basePosBuf, roofTexCoordBuf, baseTexCoordBuf;
+      let doorPosBuf, doorTexCoordBuf;
+      let win1PosBuf, win1TexCoordBuf, win2PosBuf, win2TexCoordBuf;
+      let tree1PosBuf, tree1TexCoordBuf;
+      let tree2PosBuf, tree2TexCoordBuf;
+      let roadPosBuf, roadTexCoordBuf, gardenPosBuf, gardenTexCoordBuf;
+
+      let textureBase,
+        textureRoof,
+        textureWin,
+        textureDoor,
+        textureRoad,
+        textureGrass,
+        textureTree1,
+        textureTree2;
+      let aPos, aTexCoord, program;
+
+      gl.clearColor(0.95, 0.95, 0.95, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+
+      /* ---- Shaders (Modifiés pour la texture) ---- */
+      const vsSource = `
+        attribute vec3 a_position;
+        attribute vec2 a_texCoord;
+        varying vec2 v_texCoord;
+        void main() {
+          gl_Position = vec4(a_position, 1.0);
+          v_texCoord = a_texCoord;
+        }
+      `;
+      const fsSource = `
+        precision mediump float;
+        varying vec2 v_texCoord;
+        uniform sampler2D u_sampler;
+        void main() {
+          gl_FragColor = texture2D(u_sampler, v_texCoord);
+        }
+      `;
+
+      /* ---- Programme principal ---- */
+      program = createProgram(gl, vsSource, fsSource);
+      gl.useProgram(program);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+
+      // Emplacements des attributs
+      aPos = gl.getAttribLocation(program, 'a_position');
+      aTexCoord = gl.getAttribLocation(program, 'a_texCoord');
+
+      /* ---- Partie 1: Toit (Triangle) ---- */
+      // prettier-ignore
+      const roofPositions = new Float32Array([
+        0.0, 0.95, 0.0, // sommet
+        -0.7, 0.4, 0.0, // coin gauche
+        0.7, 0.4, 0.0, // coin droit
+      ]);
+
+      // Coordonnées de texture pour le toit
+      // prettier-ignore
+      const roofTexCoords = new Float32Array([
+        2.5, 3.0,  // UV pour sommet (5 * 0.5, 3 * 1.0)
+        0.0, 0.0,  // UV pour coin gauche
+        5.0, 0.0   // UV pour coin droit (5 * 1.0)
+      ]);
+
+      roofPosBuf = initBuffer(gl, roofPositions);
+      roofTexCoordBuf = initBuffer(gl, roofTexCoords);
+
+      /* ---- Partie 2: Base (Carré = 2 Triangles) ---- */
+      // prettier-ignore
+      const basePositions = new Float32Array([
+        -0.7, 0.4, 0.0, // haut gauche
+        -0.7, -0.5, 0.0, // bas gauche
+        0.7, -0.5, 0.0, // bas droit
+        -0.7, 0.4, 0.0, // haut gauche
+        0.7, -0.5, 0.0, // bas droit
+        0.7, 0.4, 0.0, // haut droit
+      ]);
+
+      // Coordonnées de texture pour la base (avec répétition)
+      // prettier-ignore
+      const baseTexCoords = new Float32Array([
+        // 1er triangle
+        0.0, 2.0, // haut gauche
+        0.0, 0.0, // bas gauche
+        3.0, 0.0, // bas droit
+        // 2ème triangle
+        0.0, 2.0, // haut gauche
+        3.0, 0.0, // bas droit
+        3.0, 2.0  // haut droit
+      ]);
+
+      basePosBuf = initBuffer(gl, basePositions);
+      baseTexCoordBuf = initBuffer(gl, baseTexCoords);
+
+      /*** Start: OTHER-ELEMENTS  ***/
+
+      // --- Jardin (Plein écran en bas) ---
+      // prettier-ignore
+      const gardenPositions = new Float32Array([
+        -1.0, -0.5, 0.0,
+        -1.0, -1.0, 0.0,
+        1.0, -1.0, 0.0,
+        -1.0, -0.5, 0.0,
+        1.0, -1.0, 0.0,
+        1.0, -0.5, 0.0,
+      ]);
+      // prettier-ignore
+      const gardenTexCoords = new Float32Array([ // Répète 10x10
+        0.0, 1.0,
+        0.0, 0.0,
+        4.0, 0.0,
+        0.0, 1.0,
+        4.0, 0.0,
+        4.0, 1.0,
+        0.0, 1.0,
+        0.0, 0.0,
+        4.0, 0.0,
+      ]);
+      gardenPosBuf = initBuffer(gl, gardenPositions);
+      gardenTexCoordBuf = initBuffer(gl, gardenTexCoords);
+
+      // --- Route ---
+      // prettier-ignore
+      const roadPositions = new Float32Array([
+        -0.15, -0.5,
+        0.0, -0.15,
+        -1.0, 0.0,
+        0.15, -1.0,
+        0.0, -0.15,
+        -0.5, 0.0,
+        0.15, -1.0,
+        0.0, 0.15,
+        -0.5, 0.0,
+      ]);
+      // prettier-ignore
+      const roadTexCoords = new Float32Array([ // Répète 1x5
+        0.0, 4.0,
+        0.0, 0.0,
+        1.0, 0.0,
+        0.0, 4.0,
+        1.0, 0.0,
+        1.0, 4.0,
+      ]);
+      roadPosBuf = initBuffer(gl, roadPositions);
+      roadTexCoordBuf = initBuffer(gl, roadTexCoords);
+
+      // --- Arbre (un seul quad) ---
+      // prettier-ignore
+      const tree1Positions = new Float32Array([
+        -0.9, -0.3, 0.0,
+        -0.9, -0.7, 0.0,
+        -0.8, -0.7, 0.0,
+        -0.9, -0.3, 0.0,
+        -0.8, -0.7, 0.0,
+        -0.8, -0.3, 0.0,
+      ]);
+      // prettier-ignore
+      const tree1TexCoords = new Float32Array([
+        0.0, 1.0,
+        0.0, 0.0,
+        1.0, 0.0,
+        0.0, 1.0,
+        1.0, 0.0,
+        1.0, 1.0,
+      ]);
+      tree1PosBuf = initBuffer(gl, tree1Positions);
+      tree1TexCoordBuf = initBuffer(gl, tree1TexCoords);
+      // prettier-ignore
+      const tree2Positions = new Float32Array([
+        -0.85, 0.1, 0.0,
+        -1.0, -0.3, 0.0,
+        -0.7, -0.3, 0.0,
+      ]);
+      // prettier-ignore
+      const tree2TexCoords = new Float32Array([
+        1.5, 3.0,
+        0.0, 0.0,
+        3.0, 0.0,
+      ]);
+      tree2PosBuf = initBuffer(gl, tree2Positions);
+      tree2TexCoordBuf = initBuffer(gl, tree2TexCoords);
+
+      // --- Porte ---
+      // prettier-ignore
+      const doorPositions = new Float32Array([
+        -0.15, 0.0, 0.0, -0.15, -0.5, 0.0, 0.15, -0.5, 0.0,
+        -0.15, 0.0, 0.0, 0.15, -0.5, 0.0, 0.15, 0.0, 0.0,
+      ]);
+      // prettier-ignore
+      const doorTexCoords = new Float32Array([
+        0.0, 1.0,
+        0.0, 0.0,
+        1.0, 0.0,
+        0.0, 1.0,
+        1.0, 0.0,
+        1.0, 1.0,
+      ]);
+      doorPosBuf = initBuffer(gl, doorPositions);
+      doorTexCoordBuf = initBuffer(gl, doorTexCoords);
+
+      // --- Fenêtre 1 (gauche) ---
+      // prettier-ignore
+      const win1Positions = new Float32Array([
+        -0.55, 0.2, 0.0,
+        -0.55, -0.1, 0.0,
+        -0.25, -0.1, 0.0,
+        -0.55, 0.2, 0.0,
+        -0.25, -0.1, 0.0,
+        -0.25, 0.2, 0.0,
+      ]);
+      // prettier-ignore
+      const win1TexCoords = new Float32Array([
+        0.0, 1.0,
+        0.0, 0.0,
+        1.0, 0.0,
+        0.0, 1.0,
+        1.0, 0.0,
+        1.0, 1.0,
+      ]);
+      win1PosBuf = initBuffer(gl, win1Positions);
+      win1TexCoordBuf = initBuffer(gl, win1TexCoords);
+
+      // --- Fenêtre 2 (droite) ---
+      // prettier-ignore
+      const win2Positions = new Float32Array([
+        0.25, 0.2, 0.0,
+        0.25, -0.1, 0.0,
+        0.55, -0.1, 0.0,
+        0.25, 0.2, 0.0,
+        0.55, -0.1, 0.0,
+        0.55, 0.2, 0.0,
+      ]);
+      // prettier-ignore
+      const win2TexCoords = new Float32Array([
+        0.0, 1.0,
+        0.0, 0.0,
+        1.0, 0.0,
+        0.0, 1.0,
+        1.0, 0.0,
+        1.0, 1.0,
+      ]);
+      win2PosBuf = initBuffer(gl, win2Positions);
+      win2TexCoordBuf = initBuffer(gl, win2TexCoords);
+
+      /*** End: OTHER-ELEMENTS ***/
+
+      function onTextureLoad() {
+        gl.clear(gl.COLOR_BUFFER_BIT);
+
+        drawTexture(gardenPosBuf, gardenTexCoordBuf, textureGrass, 6);
+        drawTexture(roadPosBuf, roadTexCoordBuf, textureRoad, 6);
+        drawTexture(tree1PosBuf, tree1TexCoordBuf, textureTree1, 6);
+        drawTexture(tree2PosBuf, tree2TexCoordBuf, textureTree2, 6);
+        drawTexture(basePosBuf, baseTexCoordBuf, textureBase, 6);
+        drawTexture(roofPosBuf, roofTexCoordBuf, textureRoof, 3);
+        drawTexture(doorPosBuf, doorTexCoordBuf, textureDoor, 6);
+        drawTexture(win2PosBuf, win2TexCoordBuf, textureWin, 6);
+        drawTexture(win1PosBuf, win1TexCoordBuf, textureWin, 6);
+      }
+
+      textureBase = loadImageTexture(
+        gl,
+        '../assets/brique-2.png',
+        onTextureLoad
+      );
+      textureRoof = loadImageTexture(gl, '../assets/toit.png', onTextureLoad);
+      textureWin = loadImageTexture(gl, '../assets/win.png', onTextureLoad);
+      textureDoor = loadImageTexture(gl, '../assets/door.png', onTextureLoad);
+      textureRoad = loadImageTexture(gl, '../assets/road.png', onTextureLoad);
+      textureGrass = loadImageTexture(gl, '../assets/grass.png', onTextureLoad);
+      textureTree1 = loadImageTexture(gl, '../assets/tree.png', onTextureLoad);
+      textureTree2 = loadImageTexture(
+        gl,
+        '../assets/tree-2.png',
+        onTextureLoad
+      );
+
+      /* ---- Fonctions utilitaires ---- */
+      function getWebGl(canvas) {
+        const gl = canvas.getContext('webgl');
+        if (!gl) {
+          alert('WebGL non supporté');
+          throw new Error('WebGL non supporté');
+        }
+        return gl;
+      }
+
+      function drawTexture(bufferPos, bufferTexCoord, texture, vertexCount) {
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.uniform1i(gl.getUniformLocation(program, 'u_sampler'), 0);
+
+        bindAttributeBuffer(gl, bufferPos, aPos, 3);
+        bindAttributeBuffer(gl, bufferTexCoord, aTexCoord, 2);
+        gl.drawArrays(gl.TRIANGLES, 0, vertexCount);
+      }
+
+      function createShader(gl, type, src) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, src);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          console.error(gl.getShaderInfoLog(shader));
+          gl.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      }
+
+      function createProgram(gl, vsSrc, fsSrc) {
+        const vs = createShader(gl, gl.VERTEX_SHADER, vsSrc);
+        const fs = createShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          console.error(gl.getProgramInfoLog(prog));
+          gl.deleteProgram(prog);
+          return null;
+        }
+        return prog;
+      }
+
+      function initBuffer(gl, data) {
+        const buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+        return buffer;
+      }
+
+      function bindAttributeBuffer(gl, buffer, attributeLocation, size) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.vertexAttribPointer(attributeLocation, size, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(attributeLocation);
+      }
+
+      function isPowerOf2(v) {
+        return (v & (v - 1)) === 0;
+      }
+
+      function loadImageTexture(gl, url, callback) {
+        const texture = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        // Placeholder magenta 1x1 pixel
+        gl.texImage2D(
+          gl.TEXTURE_2D,
+          0,
+          gl.RGBA,
+          1,
+          1,
+          0,
+          gl.RGBA,
+          gl.UNSIGNED_BYTE,
+          new Uint8Array([255, 0, 255, 255])
+        );
+
+        const image = new Image();
+        image.onload = () => {
+          gl.bindTexture(gl.TEXTURE_2D, texture);
+          gl.texImage2D(
+            gl.TEXTURE_2D,
+            0,
+            gl.RGBA,
+            gl.RGBA,
+            gl.UNSIGNED_BYTE,
+            image
+          );
+
+          if (isPowerOf2(image.width) && isPowerOf2(image.height)) {
+            gl.generateMipmap(gl.TEXTURE_2D);
+            gl.texParameteri(
+              gl.TEXTURE_2D,
+              gl.TEXTURE_MIN_FILTER,
+              gl.LINEAR_MIPMAP_LINEAR
+            );
+          } else {
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          }
+
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+          // Appeler la fonction de callback (onTextureLoad)
+          callback();
+        };
+        // Gérer les erreurs de chargement
+        image.onerror = () => {
+          console.error('Erreur de chargement de l_image: ' + url);
+          callback(); // Appeler le callback même en cas d_erreur pour ne pas bloquer le compteur
+        };
+        image.src = url;
+        return texture;
+      }
+    </script>
+  </body>
+</html>

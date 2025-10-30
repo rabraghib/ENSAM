@@ -147,7 +147,9 @@
       // --- Feuilles d'arbre (Triangle) ---
       // prettier-ignore
       const leavesPositions = new Float32Array([
-        -0.85, 0.1, 0.0, -1.0, -0.3, 0.0, -0.7, -0.3, 0.0,
+        -0.85, 0.1, 0.0,
+        -1.0, -0.3, 0.0,
+        -0.7, -0.3, 0.0,
       ]);
       const leavesColors = createSolidColorArray(C_LEAVES, 3);
       leavesPosBuf = initBuffer(gl, leavesPositions);
@@ -184,8 +186,12 @@
       // --- Fenêtre 2 (droite) ---
       // prettier-ignore
       const win2Positions = new Float32Array([
-        0.25, 0.2, 0.0, 0.25, -0.1, 0.0, 0.55, -0.1, 0.0,
-        0.25, 0.2, 0.0, 0.55, -0.1, 0.0, 0.55, 0.2, 0.0,
+        0.25, 0.2, 0.0,
+        0.25, -0.1, 0.0,
+        0.55, -0.1, 0.0,
+        0.25, 0.2, 0.0,
+        0.55, -0.1, 0.0,
+        0.55, 0.2, 0.0,
       ]);
       const win2Colors = createSolidColorArray(C_WINDOW, 6);
       win2PosBuf = initBuffer(gl, win2Positions);

@@ -78,4 +78,4 @@ Your task is to apply these texturing techniques to complete the full 2D project
 
 ## Final Result (Goal)
 
-![TP-03 Final](./starter.png)
+![TP-03 Final](./final.png)
