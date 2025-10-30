@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>TP WebGL - Triangle Fan (maison statique)</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 20px;
+      }
+      canvas {
+        border: 1px solid #333;
+        display: block;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>TP WebGL : Primitive TRIANGLE_FAN (maison statique)</h2>
+    <p>
+      Ce code affiche une maison (base + toit) en utilisant la primitive
+      <strong>TRIANGLE_FAN</strong>, sans animation.
+    </p>
+    <canvas id="glcanvas" width="800" height="500"></canvas>
+
+    <script>
+      /* ---- Fonctions utilitaires ---- */
+      function createShader(gl, type, src) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, src);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          console.error(gl.getShaderInfoLog(shader));
+          gl.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      }
+
+      function createProgram(gl, vsSrc, fsSrc) {
+        const vs = createShader(gl, gl.VERTEX_SHADER, vsSrc);
+        const fs = createShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          console.error(gl.getProgramInfoLog(prog));
+          gl.deleteProgram(prog);
+          return null;
+        }
+        return prog;
+      }
+
+      /* ---- Shaders ---- */
+      const vsSource = `
+        attribute vec3 a_position;
+        attribute vec3 a_color;
+        varying vec3 v_color;
+        void main() {
+          gl_Position = vec4(a_position, 1.0);
+          v_color = a_color;
+        }
+      `;
+
+      const fsSource = `
+        precision mediump float;
+        varying vec3 v_color;
+        void main() {
+          gl_FragColor = vec4(v_color, 1.0);
+        }
+      `;
+
+      /* ---- Initialisation WebGL ---- */
+      const canvas = document.getElementById('glcanvas');
+      const gl = canvas.getContext('webgl');
+      if (!gl) {
+        alert('WebGL non supporté');
+        throw new Error('WebGL non supporté');
+      }
+
+      /* ---- Programme ---- */
+      const program = createProgram(gl, vsSource, fsSource);
+      gl.useProgram(program);
+
+      /* ---- Données de la maison ---- */
+
+      // prettier-ignore
+      const positions = new Float32Array([
+        // Base + toit sous forme de fan autour du centre
+        0.0,  0.95, 0.0,  // sommet du toit (centre du fan)
+        -0.7,  0.4,  0.0,  // coin gauche haut
+        -0.7, -0.5,  0.0,  // bas gauche
+        0.7, -0.5,  0.0,  // bas droit
+        0.7,  0.4,  0.0,  // haut droit
+        -0.7,  0.4,  0.0   // refermer le fan (revenir au coin gauche haut)
+      ]);
+
+      // prettier-ignore
+      const colors = new Float32Array([
+        1.0, 0.3, 0.2,   // toit rouge/orangé
+        0.2, 0.6, 1.0,   // murs bleus
+        0.2, 0.6, 1.0,
+        0.2, 0.6, 1.0,
+        0.2, 0.6, 1.0,
+        0.2, 0.6, 1.0
+      ]);
+
+      /* ---- Buffers ---- */
+      const posBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+
+      const colBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, colBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, colors, gl.STATIC_DRAW);
+
+      /* ---- Liaisons attributs ---- */
+      const aPos = gl.getAttribLocation(program, 'a_position');
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+      gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(aPos);
+
+      const aColor = gl.getAttribLocation(program, 'a_color');
+      gl.bindBuffer(gl.ARRAY_BUFFER, colBuf);
+      gl.vertexAttribPointer(aColor, 3, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(aColor);
+
+      /* ---- Rendu ---- */
+      gl.clearColor(0.95, 0.95, 0.95, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+
+      gl.drawArrays(gl.TRIANGLE_FAN, 0, positions.length / 3);
+
+      /* ---- Porte ---- */
+      // prettier-ignore
+      const doorPositions = new Float32Array([
+        -0.15, -0.5, 0.0, // bas gauche
+        -0.15, -0.1, 0.0, // haut gauche
+        0.15, -0.5, 0.0, // bas droite
+        0.15, -0.1, 0.0, // haut droite
+      ]);
+
+      const doorColors = new Float32Array([
+        0.55, 0.27, 0.07, 0.55, 0.27, 0.07, 0.55, 0.27, 0.07, 0.55, 0.27, 0.07,
+      ]);
+
+      const doorPosBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, doorPosBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, doorPositions, gl.STATIC_DRAW);
+      gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(aPos);
+
+      const doorColBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, doorColBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, doorColors, gl.STATIC_DRAW);
+      gl.vertexAttribPointer(aColor, 3, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(aColor);
+
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, doorPositions.length / 3);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Triangle WebGL</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #333;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="glcanvas"></canvas>
+    <script>
+      const gl = document.getElementById('glcanvas').getContext('webgl');
+      if (!gl) {
+        alert('WebGL non supporté');
+        throw Error();
+      }
+
+      const outer = new Float32Array([
+        0.0, 0.6, 0.0, -0.6, -0.6, 0.0, 0.6, -0.6, 0.0,
+      ]);
+
+      const inner = new Float32Array([
+        0.0, 0.3, 0.0, -0.3, -0.3, 0.0, 0.3, -0.3, 0.0,
+      ]);
+
+      const third = new Float32Array([
+        0.0, 0.4, 0.1, -0.4, -0.5, 0.1, 0.2, -0.5, 0.0,
+      ]);
+
+      const fsOuter = `
+        void main(void) {
+          gl_FragColor = vec4(1.0, 0.5, 0.1, 0.4);
+        }
+      `;
+
+      const fsInner = `
+        void main(void) {
+          gl_FragColor = vec4(0.1, 0.4, 1.0, 0.2);
+        }
+      `;
+
+      const fsThird = `
+        void main(void) {
+          gl_FragColor = vec4(0.2, 0.6, 0.2, 0.2);
+        }
+      `;
+
+      function compileShader(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      }
+
+      function drawTriangle(vertices, fragSrc, vsSrc) {
+        const vs = compileShader(gl.VERTEX_SHADER, vsSrc);
+        const fs = compileShader(gl.FRAGMENT_SHADER, fragSrc);
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+        const pos = gl.getAttribLocation(prog, 'pos');
+        gl.vertexAttribPointer(pos, 3, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(pos);
+
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+
+      gl.viewport(
+        0,
+        0,
+        (gl.canvas.width = innerWidth),
+        (gl.canvas.height = innerHeight)
+      );
+      gl.clearColor(0.15, 0.15, 0.15, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+
+      drawTriangle(
+        outer,
+        fsOuter,
+        `
+        attribute vec3 pos;
+        void main(void) {
+          gl_Position = vec4(pos, 1.0);
+        }
+      `
+      );
+      drawTriangle(
+        third,
+        fsThird,
+        `
+        attribute vec3 pos;
+        void main(void) {
+          gl_Position = vec4(pos, 2.0);
+        }
+      `
+      );
+      drawTriangle(
+        inner,
+        fsInner,
+        `
+        attribute vec3 pos;
+        void main(void) {
+          gl_Position = vec4(pos, 3.0);
+        }
+      `
+      );
+    </script>
+  </body>
+</html>

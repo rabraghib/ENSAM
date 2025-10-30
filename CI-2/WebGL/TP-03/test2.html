@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>WebGL Minimaliste - VBO & Texture</title>
+    <style>
+      body {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+      }
+      canvas {
+        border: 1px solid #513015;
+      }
+    </style>
+  </head>
+  <body onload="main()">
+    <canvas id="glcanvas" width="800" height="500"></canvas>
+    <script>
+      // --- 1. SHADERS (GPU) ---
+      const vsSource = `
+        attribute vec3 a_position;
+        attribute vec2 a_texCoord; 
+        varying vec2 v_texCoord;
+        void main() {
+            gl_Position = vec4(a_position, 1.0);
+            v_texCoord = a_texCoord; 
+        }
+        `;
+      const fsSource = `
+        precision mediump float;
+        varying vec2 v_texCoord;
+        uniform sampler2D u_sampler; 
+        void main() {
+            gl_FragColor = texture2D(u_sampler, v_texCoord);
+        }
+        `;
+
+      // Variables de contexte global
+      let gl, program, positions, customTexture;
+
+      // --- 2. FONCTIONS DE BASE ---
+      function S(gl, type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
+          throw new Error('Shader failed.');
+        return s;
+      }
+      function P(gl, vs, fs) {
+        const p = gl.createProgram();
+        gl.attachShader(p, S(gl, gl.VERTEX_SHADER, vs));
+        gl.attachShader(p, S(gl, gl.FRAGMENT_SHADER, fs));
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS))
+          throw new Error('Program failed.');
+        return p;
+      }
+      function isPowerOf2(v) {
+        return (v & (v - 1)) === 0;
+      }
+
+      // --- 3. CHARGEMENT ASYNCHRONE DE TEXTURE ---
+      function loadImageTexture(url) {
+        const texture = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texImage2D(
+          gl.TEXTURE_2D,
+          0,
+          gl.RGBA,
+          1,
+          1,
+          0,
+          gl.RGBA,
+          gl.UNSIGNED_BYTE,
+          new Uint8Array([255, 0, 255, 255])
+        );
+
+        const image = new Image();
+        image.onload = () => {
+          gl.bindTexture(gl.TEXTURE_2D, texture);
+          gl.texImage2D(
+            gl.TEXTURE_2D,
+            0,
+            gl.RGBA,
+            gl.RGBA,
+            gl.UNSIGNED_BYTE,
+            image
+          );
+
+          if (isPowerOf2(image.width) && isPowerOf2(image.height)) {
+            gl.generateMipmap(gl.TEXTURE_2D);
+            gl.texParameteri(
+              gl.TEXTURE_2D,
+              gl.TEXTURE_MIN_FILTER,
+              gl.LINEAR_MIPMAP_LINEAR
+            );
+          } else {
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          }
+
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+          drawScene();
+        };
+        image.src = url;
+        return texture;
+      }
+
+      // --- 4. CONFIGURATION ET RENDU ---
+      function drawScene() {
+        gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
+        gl.clearColor(0.95, 0.95, 0.95, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, customTexture);
+        gl.uniform1i(gl.getUniformLocation(program, 'u_sampler'), 0);
+
+        gl.drawArrays(gl.TRIANGLES, 0, positions.length / 3);
+      }
+
+      function main() {
+        gl = document.getElementById('glcanvas').getContext('webgl');
+        if (!gl) return;
+
+        program = P(gl, vsSource, fsSource);
+        gl.useProgram(program);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+
+        // Définition de la Géométrie (Positions + UVs)
+        positions = new Float32Array([
+          // BASE (2 triangles) - Répétition UVs (0-3.0 / 0-2.0)
+          -0.7, 0.4, 0.0, -0.7, -0.5, 0.0, 0.7, -0.5, 0.0, -0.7, 0.4, 0.0, 0.7,
+          -0.5, 0.0, 0.7, 0.4, 0.0,
+          // TOIT (1 triangle) - UVs standards (0-1.0)
+          0.0, 0.95, 0.0, -0.7, 0.4, 0.0, 0.7, 0.4, 0.0,
+        ]);
+        const texCoords = new Float32Array([
+          // BASE
+          0.0, 2.0, 0.0, 0.0, 3.0, 0.0, 0.0, 2.0, 3.0, 0.0, 3.0, 2.0,
+          // TOIT
+          0.5, 1.0, 0.0, 0.0, 1.0, 0.0,
+        ]);
+
+        // VBOs : Position
+        const posBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+        gl.vertexAttribPointer(
+          gl.getAttribLocation(program, 'a_position'),
+          3,
+          gl.FLOAT,
+          false,
+          0,
+          0
+        );
+        gl.enableVertexAttribArray(gl.getAttribLocation(program, 'a_position'));
+
+        // VBOs : UVs
+        const texCoordBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, texCoordBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, texCoords, gl.STATIC_DRAW);
+        gl.vertexAttribPointer(
+          gl.getAttribLocation(program, 'a_texCoord'),
+          2,
+          gl.FLOAT,
+          false,
+          0,
+          0
+        );
+        gl.enableVertexAttribArray(gl.getAttribLocation(program, 'a_texCoord'));
+
+        // Lancement du chargement de la texture (briqueoff.png)
+        customTexture = loadImageTexture('briqueoff.png');
+
+        drawScene();
+      }
+    </script>
+  </body>
+</html>
