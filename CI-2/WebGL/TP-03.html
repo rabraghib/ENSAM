@@ -31,8 +31,91 @@
     <script defer>
       const canvas = document.getElementById('glCanvas');
       const gl = getWebGl(canvas);
-    </script>
-    <script>
+
+      gl.clearColor(1.0, 1.0, 1.0, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+
+      /* ---- Shaders ---- */
+      const vsSource = `
+        attribute vec3 a_position;
+        attribute vec3 a_color;
+        varying vec3 v_color;
+        void main() {
+          gl_Position = vec4(a_position, 1.0);
+          v_color = a_color;
+        }
+      `;
+      const fsSource = `
+        precision mediump float;
+        varying vec3 v_color;
+        void main() {
+          gl_FragColor = vec4(v_color, 1.0);
+        }
+      `;
+
+      /* ---- Programme principal ---- */
+      const program = createProgram(gl, vsSource, fsSource);
+      gl.useProgram(program);
+
+      // Emplacements des attributs
+      const aPos = gl.getAttribLocation(program, 'a_position');
+      const aColor = gl.getAttribLocation(program, 'a_color');
+
+      /* ---- Partie 1: Toit (Triangle) ---- */
+      // prettier-ignore
+      const roofPositions = new Float32Array([
+        0.0, 0.95, 0.0, // sommet
+        -0.7, 0.4, 0.0, // coin gauche
+        0.7, 0.4, 0.0, // coin droit
+      ]);
+      // prettier-ignore
+      const roofColors = new Float32Array([ // rouge
+        0.9176, 0.2627, 0.2078,
+        0.9176, 0.2627, 0.2078,
+        0.9176, 0.2627, 0.2078,
+      ]);
+
+      const roofPosBuf = initBuffer(gl, roofPositions);
+      const roofColBuf = initBuffer(gl, roofColors);
+
+      // Dessiner le toit
+      bindAttributeBuffer(gl, roofPosBuf, aPos, 3);
+      bindAttributeBuffer(gl, roofColBuf, aColor, 3);
+      gl.drawArrays(gl.TRIANGLES, 0, 3); // 3 vertices
+
+      /* ---- Partie 2: Base (Carré = 2 Triangles) ---- */
+      // prettier-ignore
+      const basePositions = new Float32Array([
+        -0.7, 0.4, 0.0, // haut gauche
+        -0.7, -0.5, 0.0, // bas gauche
+        0.7, -0.5, 0.0, // bas droit
+        -0.7, 0.4, 0.0, // haut gauche
+        0.7, -0.5, 0.0, // bas droit
+        0.7, 0.4, 0.0, // haut droit
+      ]);
+      // prettier-ignore
+      const baseColors = new Float32Array([
+        // 1er triangle: Green
+        0.2039, 0.6549, 0.3216,
+        0.2039, 0.6549, 0.3216,
+        0.2039, 0.6549, 0.3216,
+        // 2ème triangle
+        0.2588, 0.5216, 0.9569,
+        0.2588, 0.5216, 0.9569,
+        0.2588, 0.5216, 0.9569,
+      ]);
+
+      const basePosBuf = initBuffer(gl, basePositions);
+      const baseColBuf = initBuffer(gl, baseColors);
+
+      // Dessiner la base
+      bindAttributeBuffer(gl, basePosBuf, aPos, 3);
+      bindAttributeBuffer(gl, baseColBuf, aColor, 3);
+      gl.drawArrays(gl.TRIANGLES, 0, 6); // 6 vertices
+
+      /* ---- Partie 3: Texture ---- */
+
+      /* ---- Fonctions utilitaires ---- */
       function getWebGl(canvas) {
         const gl = canvas.getContext('webgl');
         if (!gl) {
@@ -40,6 +123,46 @@
           throw new Error('WebGL non supporté');
         }
         return gl;
+      }
+
+      function createShader(gl, type, src) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, src);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          console.error(gl.getShaderInfoLog(shader));
+          gl.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      }
+
+      function createProgram(gl, vsSrc, fsSrc) {
+        const vs = createShader(gl, gl.VERTEX_SHADER, vsSrc);
+        const fs = createShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          console.error(gl.getProgramInfoLog(prog));
+          gl.deleteProgram(prog);
+          return null;
+        }
+        return prog;
+      }
+
+      function initBuffer(gl, data) {
+        const buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+        return buffer;
+      }
+
+      function bindAttributeBuffer(gl, buffer, attributeLocation, size) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.vertexAttribPointer(attributeLocation, size, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(attributeLocation);
       }
     </script>
   </body>
