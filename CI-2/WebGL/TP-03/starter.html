@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>TP 03 WebGL: Texture</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        padding: 60px;
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f1f5f9;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+      }
+      #glCanvas {
+        display: block;
+        border: 1px solid #333;
+        background-color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>TP 03 WebGL: Textures</h2>
+    <canvas id="glCanvas" width="800" height="500"></canvas>
+
+    <script defer>
+      const canvas = document.getElementById('glCanvas');
+      const gl = getWebGl(canvas);
+
+      // Variables globales pour les buffers
+      let roofPosBuf, basePosBuf, roofColBuf, baseColBuf;
+      let doorPosBuf, doorColBuf;
+      let win1PosBuf, win1ColBuf, win2PosBuf, win2ColBuf;
+      let trunkPosBuf, trunkColBuf, leavesPosBuf, leavesColBuf;
+      let roadPosBuf, roadColBuf, gardenPosBuf, gardenColBuf;
+
+      let aPos, aColor, program;
+
+      gl.clearColor(0.95, 0.95, 0.95, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+
+      /* ---- Shaders (Modifiés pour la couleur) ---- */
+      const vsSource = `
+        attribute vec3 a_position;
+        attribute vec3 a_color;
+        varying vec3 v_color;
+        void main() {
+          gl_Position = vec4(a_position, 1.0);
+          v_color = a_color;
+        }
+      `;
+      const fsSource = `
+        precision mediump float;
+        varying vec3 v_color;
+        void main() {
+          gl_FragColor = vec4(v_color, 1.0);
+        }
+      `;
+
+      /* ---- Programme principal ---- */
+      program = createProgram(gl, vsSource, fsSource);
+      gl.useProgram(program);
+
+      // Emplacements des attributs
+      aPos = gl.getAttribLocation(program, 'a_position');
+      aColor = gl.getAttribLocation(program, 'a_color');
+
+      /* ---- Définition des Couleurs ---- */
+      const C_ROOF = [0.8, 0.2, 0.1]; // Rouge
+      const C_BASE = [0.2, 0.4, 0.8]; // Bleu
+      const C_GARDEN = [0.3, 0.7, 0.3]; // Vert
+      const C_ROAD = [0.3, 0.3, 0.3]; // Gris foncé
+      const C_TRUNK = [0.5, 0.3, 0.1]; // Marron
+      const C_LEAVES = [0.1, 0.5, 0.1]; // Vert foncé
+      const C_DOOR = [0.6, 0.4, 0.1]; // Marron clair
+      const C_WINDOW = [0.7, 0.8, 1.0]; // Bleu clair
+
+      /* ---- Partie 1: Toit (Triangle) ---- */
+      // prettier-ignore
+      const roofPositions = new Float32Array([
+        0.0, 0.95, 0.0, -0.7, 0.4, 0.0, 0.7, 0.4, 0.0,
+      ]);
+      const roofColors = createSolidColorArray(C_ROOF, 3);
+      roofPosBuf = initBuffer(gl, roofPositions);
+      roofColBuf = initBuffer(gl, roofColors);
+
+      /* ---- Partie 2: Base (Carré) ---- */
+      // prettier-ignore
+      const basePositions = new Float32Array([
+        -0.7, 0.4, 0.0, -0.7, -0.5, 0.0, 0.7, -0.5, 0.0,
+        -0.7, 0.4, 0.0, 0.7, -0.5, 0.0, 0.7, 0.4, 0.0,
+      ]);
+      const baseColors = createSolidColorArray(C_BASE, 6);
+      basePosBuf = initBuffer(gl, basePositions);
+      baseColBuf = initBuffer(gl, baseColors);
+
+      /* ---- NOUVEAUX ÉLÉMENTS ---- */
+
+      // --- Jardin ---
+      // prettier-ignore
+      const gardenPositions = new Float32Array([
+        -1.0, -0.5, 0.0,
+        -1.0, -1.0, 0.0,
+        1.0, -1.0, 0.0,
+        -1.0, -0.5, 0.0,
+        1.0, -1.0, 0.0,
+        1.0, -0.5, 0.0,
+      ]);
+      const gardenColors = createSolidColorArray(C_GARDEN, 6);
+      gardenPosBuf = initBuffer(gl, gardenPositions);
+      gardenColBuf = initBuffer(gl, gardenColors);
+
+      // --- Route ---
+      // prettier-ignore
+      const roadPositions = new Float32Array([
+        -0.15, -0.5, 0.0,
+        -0.15, -1.0, 0.0,
+        0.15, -1.0, 0.0,
+        -0.15, -0.5, 0.0,
+        0.15, -1.0, 0.0,
+        0.15, -0.5, 0.0,
+      ]);
+      const roadColors = createSolidColorArray(C_ROAD, 6);
+      roadPosBuf = initBuffer(gl, roadPositions);
+      roadColBuf = initBuffer(gl, roadColors);
+
+      // --- Tronc d'arbre ---
+      // prettier-ignore
+      const trunkPositions = new Float32Array([
+        -0.9, -0.3, 0.0,
+        -0.9, -0.7, 0.0,
+        -0.8, -0.7, 0.0,
+        -0.9, -0.3, 0.0,
+        -0.8, -0.7, 0.0,
+        -0.8, -0.3, 0.0,
+      ]);
+      const trunkColors = createSolidColorArray(C_TRUNK, 6);
+      trunkPosBuf = initBuffer(gl, trunkPositions);
+      trunkColBuf = initBuffer(gl, trunkColors);
+
+      // --- Feuilles d'arbre (Triangle) ---
+      // prettier-ignore
+      const leavesPositions = new Float32Array([
+        -0.85, 0.1, 0.0, -1.0, -0.3, 0.0, -0.7, -0.3, 0.0,
+      ]);
+      const leavesColors = createSolidColorArray(C_LEAVES, 3);
+      leavesPosBuf = initBuffer(gl, leavesPositions);
+      leavesColBuf = initBuffer(gl, leavesColors);
+
+      // --- Porte ---
+      // prettier-ignore
+      const doorPositions = new Float32Array([
+        -0.15, 0.0, 0.0,
+        -0.15, -0.5, 0.0,
+        0.15, -0.5, 0.0,
+        -0.15, 0.0, 0.0,
+        0.15, -0.5, 0.0,
+        0.15, 0.0, 0.0,
+      ]);
+      const doorColors = createSolidColorArray(C_DOOR, 6);
+      doorPosBuf = initBuffer(gl, doorPositions);
+      doorColBuf = initBuffer(gl, doorColors);
+
+      // --- Fenêtre 1 (gauche) ---
+      // prettier-ignore
+      const win1Positions = new Float32Array([
+        -0.55, 0.2, 0.0,
+        -0.55, -0.1, 0.0,
+        -0.25, -0.1, 0.0,
+        -0.55, 0.2, 0.0,
+        -0.25, -0.1, 0.0,
+        -0.25, 0.2, 0.0,
+      ]);
+      win1PosBuf = initBuffer(gl, win1Positions);
+      const win1Colors = createSolidColorArray(C_WINDOW, 6);
+      win1ColBuf = initBuffer(gl, win1Colors);
+
+      // --- Fenêtre 2 (droite) ---
+      // prettier-ignore
+      const win2Positions = new Float32Array([
+        0.25, 0.2, 0.0, 0.25, -0.1, 0.0, 0.55, -0.1, 0.0,
+        0.25, 0.2, 0.0, 0.55, -0.1, 0.0, 0.55, 0.2, 0.0,
+      ]);
+      const win2Colors = createSolidColorArray(C_WINDOW, 6);
+      win2PosBuf = initBuffer(gl, win2Positions);
+      win2ColBuf = initBuffer(gl, win2Colors);
+
+      /* ---- Fonction de Rendu Générique ---- */
+      function drawShape(posBuf, colBuf, vertexCount) {
+        bindAttributeBuffer(gl, posBuf, aPos, 3);
+        bindAttributeBuffer(gl, colBuf, aColor, 3);
+        gl.drawArrays(gl.TRIANGLES, 0, vertexCount);
+      }
+
+      /* ---- Rendu Principal ---- */
+      function drawScene() {
+        gl.clear(gl.COLOR_BUFFER_BIT);
+
+        // Ordre de rendu (du fond vers l'avant)
+        drawShape(gardenPosBuf, gardenColBuf, 6);
+        drawShape(roadPosBuf, roadColBuf, 6);
+        drawShape(trunkPosBuf, trunkColBuf, 6);
+        drawShape(leavesPosBuf, leavesColBuf, 3);
+        drawShape(basePosBuf, baseColBuf, 6);
+        drawShape(roofPosBuf, roofColBuf, 3);
+        drawShape(doorPosBuf, doorColBuf, 6);
+        drawShape(win1PosBuf, win1ColBuf, 6);
+        drawShape(win2PosBuf, win2ColBuf, 6);
+      }
+
+      // Dessiner la scène immédiatement
+      drawScene();
+
+      /* ---- Fonctions utilitaires ---- */
+      function getWebGl(canvas) {
+        const gl = canvas.getContext('webgl');
+        if (!gl) {
+          alert('WebGL non supporté');
+          throw new Error('WebGL non supporté');
+        }
+        return gl;
+      }
+
+      function createShader(gl, type, src) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, src);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          console.error(gl.getShaderInfoLog(shader));
+          gl.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      }
+
+      function createProgram(gl, vsSrc, fsSrc) {
+        const vs = createShader(gl, gl.VERTEX_SHADER, vsSrc);
+        const fs = createShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          console.error(gl.getProgramInfoLog(prog));
+          gl.deleteProgram(prog);
+          return null;
+        }
+        return prog;
+      }
+
+      function initBuffer(gl, data) {
+        const buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+        return buffer;
+      }
+
+      function bindAttributeBuffer(gl, buffer, attributeLocation, size) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.vertexAttribPointer(attributeLocation, size, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(attributeLocation);
+      }
+
+      // NOUVEL UTILITAIRE: Crée un tableau de couleurs unies
+      function createSolidColorArray(rgb, vertexCount) {
+        const colors = [];
+        for (let i = 0; i < vertexCount; i++) {
+          colors.push(...rgb);
+        }
+        return new Float32Array(colors);
+      }
+    </script>
+  </body>
+</html>
