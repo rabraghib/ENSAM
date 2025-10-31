@@ -35,7 +35,7 @@
 
       // Variables globales pour les buffers et les textures
       let roofPosBuf, basePosBuf, roofTexCoordBuf, baseTexCoordBuf;
-      let textureBase, textureRoof;
+      let textureBase, textureRoof, textureWin;
       let aPos, aTexCoord, program;
 
       gl.clearColor(0.95, 0.95, 0.95, 1.0);
@@ -116,16 +116,39 @@
       baseTexCoordBuf = initBuffer(gl, baseTexCoords);
 
       /*** Start: OTHER-ELEMENTS  ***/
+
+      /// Wind 1
+
+      const win1Positions = new Float32Array([
+        -0.55, 0.2, 0.0, -0.55, -0.1, 0.0, -0.25, -0.1, 0.0, -0.55, 0.2, 0.0,
+        -0.25, -0.1, 0.0, -0.25, 0.2, 0.0,
+      ]);
+      // prettier-ignore
+      const win1TexCoords = new Float32Array([
+        // 1er triangle
+        0.0, 1.0, // haut gauche
+        0.0, 0.0, // bas gauche
+        1.0, 0.0, // bas droit
+        // 2ème triangle
+        0.0, 1.0, // haut gauche
+        1.0, 0.0, // bas droit
+        1.0, 1.0  // haut droit
+      ]);
+      let win1PosBuf = initBuffer(gl, win1Positions);
+      let win1TexCoordBuf = initBuffer(gl, win1TexCoords);
+
       /*** End: OTHER-ELEMENTS ***/
 
       function onTextureLoad() {
         gl.clear(gl.COLOR_BUFFER_BIT);
         drawTexture(basePosBuf, baseTexCoordBuf, textureBase, 6);
         drawTexture(roofPosBuf, roofTexCoordBuf, textureRoof, 3);
+        drawTexture(win1PosBuf, win1TexCoordBuf, textureWin, 6);
       }
 
-      textureBase = loadImageTexture(gl, 'assets/brique-2.png', onTextureLoad);
+      textureBase = loadImageTexture(gl, 'assets/brique.png', onTextureLoad);
       textureRoof = loadImageTexture(gl, 'assets/toit.png', onTextureLoad);
+      textureWin = loadImageTexture(gl, 'assets/win.png', onTextureLoad);
 
       /* ---- Fonctions utilitaires ---- */
       function getWebGl(canvas) {
