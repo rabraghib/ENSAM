@@ -16,6 +16,7 @@ Labs, projects and course notes from my preparatory years (API) and engineering 
 | Year                   | Projects                                 |
 | ---------------------- | ---------------------------------------- |
 | [CI-1](CI-1/#projects) | Clinic Management, Attendly and Automata |
+| [CI-2](CI-2/#projects) | Hospital Management                      |
 
 ---
 

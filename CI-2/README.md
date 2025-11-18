@@ -11,6 +11,12 @@ Labs and projects for semesters 7 and 8 of the **IAGI** program at **ENSAM Casab
 | AI                   | [Foundations](AI/)                                                                        |
 | Graphics             | [WebGL](WebGL/) and [Augmented Reality](AR/)                                              |
 
+## Projects
+
+| Project                                                             | Description      |
+| ------------------------------------------------------------------- | ---------------- |
+| [Hospital Management](https://github.com/rabraghib/S7-JEE-Hospital) | JEE team project |
+
 ---
 
 <p align="center">Made with ❤️ by <a href="https://rabraghib.com/">Rabyâ RAGHIB</a></p>
