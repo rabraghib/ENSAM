@@ -27,6 +27,8 @@ dist/
 # Local data and archives
 *.sqlite*
 *.db
+*.dmp
+*.bson
 *.zip
 *.rar
 *.7z
