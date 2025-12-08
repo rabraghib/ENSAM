@@ -125,6 +125,10 @@ C:\ORACLE\APP\RABRAGHIB\FAST_RECOVERY_AREA\DBA\ONLINELOG\O1_MF_1_NG5WJLQZ_.LOG
 
 ## 5. Créer un répertoire nommé log sur la partition C:\ou D:\
 
+```sh
+C:\Users\rabraghib> mkdir D:/GitHub/Study/S7/DBA/log
+```
+
 ## 6. Ajoutez un groupe de journalisation nommé 4 avec un seul membre log41.log dans le répertoire log et vérifiez le résultat ?
 
 ```sh
@@ -262,6 +266,8 @@ ORA-00362: member is required to form a valid logfile in group 4
 ORA-01517: log member: 'D:\GitHub\Study\S7\DBA\log\log41.log'
 ```
 
+**Explication:** L'opération échoue car `log41.log` est le **seul membre** du groupe 4. Oracle exige qu'un groupe de journalisation contienne au moins un membre valide; il est donc impossible de supprimer le dernier fichier restant d'un groupe.
+
 ## 9. Supprimer le membre log42.log? et vérifiez le résultat ?
 
 ```sh
@@ -328,7 +334,12 @@ LOG_MODE
 NOARCHIVELOG
 ```
 
+**Explication:** Aucune archive historique. Les fichiers Redo Log sont écrasés de manière circulaire une fois pleins, sans être sauvegardés.
+
 ## 11. Citez la différence entre le mode Archivelog et noArchivelog?
+
+- **NOARCHIVELOG:** Les fichiers Redo Log en ligne sont écrasés par les nouvelles données dès qu'ils sont pleins et que le checkpoint est terminé. Il n'y a pas d'historique des transactions passées au-delà des logs actifs. En cas de crash disque, on ne peut restaurer que la dernière sauvegarde complète (perte de données entre la sauvegarde et le crash).
+- **ARCHIVELOG:** Avant qu'un fichier Redo Log en ligne ne soit écrasé, une copie (archive) est automatiquement créée. Ces archives permettent de rejouer toutes les transactions passées. Cela permet une récupération complète jusqu'à l'instant de la panne (Point-in-Time Recovery).
 
 ## 12. Comment rendre une base de données en mode ARCHIVLELOG? (étape par étape)
 

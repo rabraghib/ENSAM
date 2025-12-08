@@ -1,5 +1,17 @@
 # Atelier 01 - Gestion d’instance
 
+## 1. Affichez le service de l'instance de votre base de données, et notez son nom.
+
+Exécuter `services.msc` dans Windows.
+
+**Nom du service:** OracleServiceDBA ('dba' est le nom d'instance).
+
+## 2. Assurer que le service de votre instance est démarré.
+
+Vérifier dans la console des services que le statut est "En cours d'exécution".
+
+Sinon, clic droit > Démarrer.
+
 ## 3. Lancez la console SQLPLUS en tant qu'administrateur, et se connecter en tant que sys.
 
 ```sh
@@ -145,6 +157,12 @@ Database dismounted.
 ORACLE instance shut down.
 ```
 
+**Étapes d'arrêt:**
+
+1.  **Database closed:** Fermeture des fichiers de données et redo logs.
+2.  **Database dismounted:** Dissociation de la base de l'instance (fermeture fichier de contrôle).
+3.  **Instance shut down:** Libération de la SGA et arrêt des processus d'arrière-plan.
+
 ## 11. Maintenant, démarrez l'instance dans le mode nomount, et notez la taille allouée à votre instance.
 
 ```sh
@@ -158,7 +176,9 @@ Database Buffers         7381975040 bytes
 Redo Buffers               20738048 bytes
 ```
 
-## 12. Tapez la requête ci-dessous (concernant l'instance) ? Notez votre observation.
+**Taille allouée (Total SGA):** 8959033256 bytes (environ 8.34 Go).
+
+## 12. Tapez la requête ci-dessous (concernant l'instance)? Notez votre observation.
 
 ```sh
 SQL> SELECT instance_name, startup_time, status from v$instance;
@@ -167,6 +187,10 @@ INSTANCE_NAME    STARTUP_T STATUS
 ---------------- --------- ------------
 dba              06-OCT-25 STARTED
 ```
+
+**Observation:** L'état est **STARTED**.
+
+L'instance est démarrée (mémoire allouée + processus lancés), mais la base de données n'est pas encore montée (fichiers de contrôle non lus).
 
 ## 13. Basculez la base de données dans le mode mount puis dans le mode open? vérifiez le statut de chaque état avec la requête ci-dessus? Notez votre observation.
 
@@ -189,6 +213,11 @@ SQL>  alter database open;
 
 Database altered.
 ```
+
+**Observation:**
+
+- **MOUNTED:** Le fichier de contrôle est ouvert/lu. L'instance connaît la structure de la base.
+- **OPEN:** Les fichiers de données sont ouverts. La base est active et accessible en lecture/écriture (`READ WRITE`).
 
 ## 14. Tapez les deux commandes suivantes (concernant la SGA) et comparez les résultats.
 
@@ -368,9 +397,11 @@ SQL> spool off
 
 ## 18. Afficher le fichier Tp4.txt, que constatez-vous?
 
+**Constat:** Le fichier `tp4.txt` contient l'historique séquentiel exact de toutes les commandes SQL saisies et de leurs résultats d'exécution (logs) entre l'activation du spool et sa fermeture.
+
 Fichier complet Tp4.txt:
 
-```
+```sh
 SQL> desc v$instance
  Name                                      Null?    Type
  ----------------------------------------- -------- ----------------------------

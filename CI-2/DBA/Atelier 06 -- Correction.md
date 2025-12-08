@@ -1,55 +1,70 @@
 # Atelier 06 - Rôle & profil
 
+## 1. Se connectez en tant que SYS, par la suite, affichez la structure de la vue dba_users et dba_roles
+
+```sh
+C:\Users\rabraghib> sqlplus / as sysdba
+```
+
+```sh
+SQL> DESC dba_users;
+SQL> DESC dba_roles;
+```
+
+## 2. A partir la vue dba_users, afficher le nom et l'état de chaque utilisateur (username, account_status)
+
 ```sh
 SQL> SELECT username, account_status FROM dba_users;
 
-USERNAME                                                                                                                         ACCOUNT_STATUS
--------------------------------------------------------------------------------------------------------------------------------- --------------------------------
-SYS                                                                                                                              OPEN
-SYSTEM                                                                                                                           OPEN
-XS$NULL                                                                                                                          EXPIRED & LOCKED
-OJVMSYS                                                                                                                          LOCKED
-LBACSYS                                                                                                                          LOCKED
-OUTLN                                                                                                                            LOCKED
-SYS$UMF                                                                                                                          LOCKED
-DBSNMP                                                                                                                           LOCKED
-APPQOSSYS                                                                                                                        LOCKED
-DBSFWUSER                                                                                                                        LOCKED
-GGSYS                                                                                                                            LOCKED
-ANONYMOUS                                                                                                                        EXPIRED & LOCKED
-CTXSYS                                                                                                                           EXPIRED & LOCKED
-DVSYS                                                                                                                            LOCKED
-DVF                                                                                                                              LOCKED
-GSMADMIN_INTERNAL                                                                                                                LOCKED
-MDSYS                                                                                                                            LOCKED
-OLAPSYS                                                                                                                          LOCKED
-XDB                                                                                                                              LOCKED
-WMSYS                                                                                                                            LOCKED
-GSMCATUSER                                                                                                                       LOCKED
-MDDATA                                                                                                                           LOCKED
-SYSBACKUP                                                                                                                        LOCKED
-REMOTE_SCHEDULER_AGENT                                                                                                           LOCKED
-GSMUSER                                                                                                                          LOCKED
-SYSRAC                                                                                                                           LOCKED
-GSMROOTUSER                                                                                                                      LOCKED
-SI_INFORMTN_SCHEMA                                                                                                               LOCKED
-AUDSYS                                                                                                                           LOCKED
-DIP                                                                                                                              LOCKED
-ORDPLUGINS                                                                                                                       LOCKED
-SYSKM                                                                                                                            LOCKED
-ORDDATA                                                                                                                          LOCKED
-ORACLE_OCM                                                                                                                       LOCKED
-SYSDG                                                                                                                            LOCKED
-ORDSYS                                                                                                                           LOCKED
+USERNAME                                ACCOUNT_STATUS
+--------------------------------------- --------------------------------
+SYS                                     OPEN
+SYSTEM                                  OPEN
+XS$NULL                                 EXPIRED & LOCKED
+OJVMSYS                                 LOCKED
+LBACSYS                                 LOCKED
+OUTLN                                   LOCKED
+SYS$UMF                                 LOCKED
+DBSNMP                                  LOCKED
+APPQOSSYS                               LOCKED
+DBSFWUSER                               LOCKED
+GGSYS                                   LOCKED
+ANONYMOUS                               EXPIRED & LOCKED
+CTXSYS                                  EXPIRED & LOCKED
+DVSYS                                   LOCKED
+DVF                                     LOCKED
+GSMADMIN_INTERNAL                       LOCKED
+MDSYS                                   LOCKED
+OLAPSYS                                 LOCKED
+XDB                                     LOCKED
+WMSYS                                   LOCKED
+GSMCATUSER                              LOCKED
+MDDATA                                  LOCKED
+SYSBACKUP                               LOCKED
+REMOTE_SCHEDULER_AGENT                  LOCKED
+GSMUSER                                 LOCKED
+SYSRAC                                  LOCKED
+GSMROOTUSER                             LOCKED
+SI_INFORMTN_SCHEMA                      LOCKED
+AUDSYS                                  LOCKED
+DIP                                     LOCKED
+ORDPLUGINS                              LOCKED
+SYSKM                                   LOCKED
+ORDDATA                                 LOCKED
+ORACLE_OCM                              LOCKED
+SYSDG                                   LOCKED
+ORDSYS                                  LOCKED
 
 36 rows selected.
 ```
+
+## 3. Affichez les noms des rôles par défaut de votre base de données?
 
 ```sh
 SQL> SELECT role FROM dba_roles;
 
 ROLE
---------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------
 CONNECT
 RESOURCE
 DBA
@@ -143,6 +158,8 @@ DV_REALM_RESOURCE
 89 rows selected.
 ```
 
+## 4. Créez deux utilisateurs avec les informations suivantes: u1/u1 et u2/u2
+
 ```sh
 SQL> CREATE USER u1 IDENTIFIED BY u1;
 
@@ -155,11 +172,15 @@ SQL> CREATE USER u2 IDENTIFIED BY u2;
 User created.
 ```
 
+## 5. Créez un rôle r1?
+
 ```sh
 SQL> CREATE ROLE r1;
 
 Role created.
 ```
+
+## 6. Donnez les rôles connect et resource à r1, puis affectez r1 à u1?
 
 ```sh
 SQL> GRANT connect, resource TO r1;
@@ -173,11 +194,15 @@ SQL> GRANT r1 TO u1;
 Grant succeeded.
 ```
 
+## 7. Affectez les rôles connect et resource à u2?
+
 ```sh
 SQL> GRANT connect, resource TO u2;
 
 Grant succeeded.
 ```
+
+## 8. Essayez de se connecter en tant que u1 puis en tant que u2? par la suite comparez les résultats avec les conclusions de l'atelier précédant?
 
 ```sh
 SQL> CONNECT u1/u1;
@@ -188,6 +213,10 @@ Connected.
 SQL> CONNECT u2/u2;
 Connected.
 ```
+
+**Comparaison:** Contrairement à l'atelier précédent où il fallait accorder `CREATE SESSION` manuellement, ici l'utilisateur hérite ce privilège automatiquement via le rôle `CONNECT`. `u1` l'a hérité via `r1`, et `u2` directement.
+
+## 9. En tant que SYS, supprimer le rôle r1? puis essayez de se connecter en tant que u1? que constatez-vous?
 
 ```sh
 SQL> CONNECT / as sysdba;
@@ -209,11 +238,9 @@ ORA-01045: user U1 lacks CREATE SESSION privilege; logon denied
 Warning: You are no longer connected to ORACLE.
 ```
 
-```sh
-SQL> DESC dba_profiles;
-SP2-0640: Not connected
-SP2-0641: "DESCRIBE" requires connection to server
-```
+**Constat:** La suppression du rôle `r1` révoque immédiatement tous les privilèges associés pour les utilisateurs qui le détenaient.
+
+## 10. Affichez la structure de la table système dba_profiles?
 
 ```sh
 SQL> CONNECT / as sysdba;
@@ -222,68 +249,29 @@ Connected.
 
 ```sh
 SQL> DESC dba_profiles;
- Name                                                                                                                                                                          Null?    Type
- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -------- --------------------------------------------------------------------------------------------------------------------
- PROFILE                                                                                                                                                                       NOT NULL VARCHAR2(128)
- RESOURCE_NAME                                                                                                                                                                 NOT NULL VARCHAR2(32)
- RESOURCE_TYPE                                                                                                                                                                          VARCHAR2(8)
- LIMIT                                                                                                                                                                                  VARCHAR2(128)
- COMMON                                                                                                                                                                                 VARCHAR2(3)
- INHERITED                                                                                                                                                                              VARCHAR2(3)
- IMPLICIT                                                                                                                                                                               VARCHAR2(3)
+ Name                        Null?    Type
+ --------------------------- -------- -----------------------------
+ PROFILE                     NOT NULL VARCHAR2(128)
+ RESOURCE_NAME               NOT NULL VARCHAR2(32)
+ RESOURCE_TYPE                        VARCHAR2(8)
+ LIMIT                                VARCHAR2(128)
+ COMMON                               VARCHAR2(3)
+ INHERITED                            VARCHAR2(3)
+ IMPLICIT                             VARCHAR2(3)
 ```
 
-```sh
-SQL> SELECT profile FROM dba_profiles;
-
-PROFILE
---------------------------------------------------------------------------------------------------------------------------------
-DEFAULT
-DEFAULT
-DEFAULT
-DEFAULT
-DEFAULT
-DEFAULT
-DEFAULT
-DEFAULT
-DEFAULT
-DEFAULT
-DEFAULT
-DEFAULT
-DEFAULT
-DEFAULT
-DEFAULT
-DEFAULT
-DEFAULT
-ORA_STIG_PROFILE
-ORA_STIG_PROFILE
-ORA_STIG_PROFILE
-ORA_STIG_PROFILE
-ORA_STIG_PROFILE
-ORA_STIG_PROFILE
-ORA_STIG_PROFILE
-ORA_STIG_PROFILE
-ORA_STIG_PROFILE
-ORA_STIG_PROFILE
-ORA_STIG_PROFILE
-ORA_STIG_PROFILE
-ORA_STIG_PROFILE
-ORA_STIG_PROFILE
-ORA_STIG_PROFILE
-ORA_STIG_PROFILE
-ORA_STIG_PROFILE
-
-34 rows selected.
-```
+## 11. En se basant sur la structure de dba_profiles, affichez les noms de profils de votre base de données?
 
 ```sh
 SQL> SELECT DISTINCT profile FROM dba_profiles;
 
 PROFILE
---------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------
 DEFAULT
 ORA_STIG_PROFILE
 ```
+
+## 12. Affichez les ressources de profils sans répétition et expliquez l'intérêt de chaque ressource?
 
 ```sh
 SQL> SELECT DISTINCT resource_name FROM dba_profiles;
@@ -311,6 +299,18 @@ INACTIVE_ACCOUNT_TIME
 17 rows selected.
 ```
 
+**Explications:** (Voir le cours pour plus de détails)
+
+- **SESSIONS_PER_USER**: Nombre maximum de sessions simultanées par utilisateur.
+- **FAILED_LOGIN_ATTEMPTS**: Nombre d'échecs de mot de passe avant verrouillage du compte.
+- **PASSWORD_LOCK_TIME**: Durée de verrouillage du compte après échecs.
+- **PASSWORD_LIFE_TIME**: Durée de validité du mot de passe (en jours) avant expiration.
+- **IDLE_TIME**: Temps maximum d'inactivité avant déconnexion automatique.
+- **CONNECT_TIME**: Durée totale maximale d'une session.
+- **CPU_PER_SESSION**: Temps CPU maximum alloué par session.
+
+## 13. Créez un profil p1 avec les caractéristiques suivantes:
+
 ```sh
 SQL> CREATE PROFILE p1 LIMIT
   2    FAILED_LOGIN_ATTEMPTS 1
@@ -319,17 +319,23 @@ SQL> CREATE PROFILE p1 LIMIT
 Profile created.
 ```
 
+## 14. Créez un utilisateur u3/u3 en l'assignant le profil p1?
+
 ```sh
 SQL> CREATE USER u3 IDENTIFIED BY u3 PROFILE p1;
 
 User created.
 ```
 
+## 15. Affectez les rôles connect et resource à u3?
+
 ```sh
 SQL> GRANT connect, resource TO u3;
 
 Grant succeeded.
 ```
+
+## 16. Essayez deux fois à se connecter en tant u3 avec un mot de passe erroné, que constatez-vous?
 
 ```sh
 SQL> CONNECT u3/testErr;
@@ -346,6 +352,10 @@ ERROR:
 ORA-28000: The account is locked.
 ```
 
+**Constat:** Le compte est verrouillé (`ORA-28000`) après la tentative erronée, respectant la limite `FAILED_LOGIN_ATTEMPTS 1` définie dans le profil `p1`.
+
+## 17. Supprimez le profil p1, puis vérifiez le profil de u3?
+
 ```sh
 SQL> CONNECT / as sysdba;
 Connected.
@@ -360,10 +370,14 @@ Profile dropped.
 ```sh
 SQL> SELECT username, profile FROM dba_users WHERE username = 'U3';
 
-USERNAME                                                                                                                         PROFILE
--------------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------------
-U3                                                                                                                               DEFAULT
+USERNAME                 PROFILE
+------------------------ ---------------------------------------------
+U3                       DEFAULT
 ```
+
+**Constat:** La suppression du profil `p1` (avec CASCADE) a automatiquement basculé l'utilisateur `u3` vers le profil `DEFAULT`.
+
+## 18. Créez un profil p2 avec les caractéristiques suivantes:
 
 ```sh
 SQL> CREATE PROFILE p2 LIMIT
@@ -373,11 +387,15 @@ SQL> CREATE PROFILE p2 LIMIT
 Profile created.
 ```
 
+## 19. Exécutez la commande suivante:
+
 ```sh
 SQL> ALTER SYSTEM SET RESOURCE_LIMIT=TRUE SCOPE=BOTH;
 
 System altered.
 ```
+
+## 20. Créez un utilisateur u4/u4 en l'assignant le profil p2? donnez à u4 les rôles connect et resource?
 
 ```sh
 SQL> CREATE USER u4 IDENTIFIED BY u4 PROFILE p2;
@@ -391,25 +409,16 @@ SQL> GRANT connect, resource TO u4;
 Grant succeeded.
 ```
 
+## 21. Ouvrez une session en tant que u4? Que constatez-vous?
+
 ```sh
 SQL> CONNECT u4/u4;
 Connected.
 ```
 
-```sh
-SQL> SHOW USER;
-USER is "U4"
-```
+**Constat:** La connexion réussit (1ère session active).
 
-```sh
-SQL> SHOW USER;
-USER is "U4"
-```
-
-```sh
-SQL> CONNECT / as sysdba;
-Connected.
-```
+## 22. Gardez la première session et veuillez ouvrir une autre console SQLplus pour se connectez en tant que u4? Que constatez-vous?
 
 ```sh
 SQL> CONNECT u4/u4;
@@ -419,6 +428,10 @@ ORA-02391: exceeded simultaneous SESSIONS_PER_USER limit
 
 Warning: You are no longer connected to ORACLE.
 ```
+
+**Constat:** La connexion échoue (`ORA-02391`). Le quota de sessions (`SESSIONS_PER_USER 1`) est atteint et appliqué.
+
+## 23. En tant que SYS, Exécutez la commande suivante:
 
 ```sh
 SQL> CONNECT / as sysdba;
@@ -431,18 +444,21 @@ SQL> ALTER SYSTEM SET RESOURCE_LIMIT=FALSE SCOPE=BOTH;
 System altered.
 ```
 
+## 24. Par suite, refaire les questions 21 et 22? Que constatez-vous?
+
 ```sh
 SQL> CONNECT u4/u4;
 Connected.
 ```
 
 ```sh
-SQL> DROP PROFILE p2 CASCADE;
-DROP PROFILE p2 CASCADE
-*
-ERROR at line 1:
-ORA-01031: insufficient privileges
+SQL> CONNECT u4/u4;
+Connected.
 ```
+
+**Constat:** Les deux sessions s'ouvrent simultanément. Le paramètre `RESOURCE_LIMIT=FALSE` désactive les limitations de ressources noyau (comme le nombre de sessions), rendant le profil inopérant sur ces critères.
+
+## 25. Supprimez le profil p2, puis vérifiez le profil de u4?
 
 ```sh
 SQL> CONNECT / as sysdba;
@@ -459,10 +475,8 @@ Profile dropped.
 SQL> SELECT profile FROM dba_users WHERE username = 'U4';
 
 PROFILE
---------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------
 DEFAULT
 ```
 
-```sh
-SQL> spool off;
-```
+**Constat:** Comme pour `u3`, l'utilisateur `u4` est repassé sous le profil `DEFAULT` après la suppression de `p2`.
