@@ -2,6 +2,14 @@
 
 ## 1. Se connectez en tant que sys, par la suite créer un fichier spool tpDataFile.txt
 
+```sh
+C:\Users\rabraghib> sqlplus / as sysdba
+```
+
+```sh
+SQL> spool tpDataFile.txt
+```
+
 ## 2. Afficher les structures des vues système dba_tablespaces et V$tablespace
 
 ```sh
@@ -74,6 +82,10 @@ USERS                          ONLINE    PERMANENT
 ```
 
 ## 4. Créer un répertoire oradata dans la partition C:\ ou D:\
+
+```sh
+C:\Users\rabraghib> mkdir D:/GitHub/Study/S7/DBA/log
+```
 
 ## 5. Créez des tablespaces permanents avec les paramètres ci-dessous et vérifiez le résultat ?
 
