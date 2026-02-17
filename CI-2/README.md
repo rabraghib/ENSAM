@@ -8,7 +8,7 @@ Labs and projects for semesters 7 and 8 of the **IAGI** program at **ENSAM Casab
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Software Engineering | [JEE](JEE/) ([video service](JEE/Video-Service/)), [Design Patterns](Design-Patterns/) and [Database Administration](DBA/) |
 | Data Science         | [Data Analysis](Data-Analysis/)                                                                                            |
-| AI                   | [Foundations](AI/) and [Stochastic Processes](Stochastique/)                                                               |
+| AI                   | [Foundations](AI/), [Machine Learning](Machine-Learning/) and [Stochastic Processes](Stochastique/)                        |
 | Graphics             | [WebGL](WebGL/) and [Augmented Reality](AR/)                                                                               |
 
 ## Projects
