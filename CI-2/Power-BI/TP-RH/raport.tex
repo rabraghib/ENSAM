@@ -2,45 +2,110 @@
 \usepackage[utf8]{inputenc}
 \usepackage[french]{babel}
 \usepackage{geometry}
+\usepackage{graphicx}
+
 \geometry{a4paper, margin=1in}
 
-\title{Rapport de TP : Analyse de données avec Power BI}
-\author{} 
-\date{}
+\title{Rapport de TP: \\ Business Intelligence (Analyse RH)}
+\author{RAGHIB RABYA \& HANI HIBA \\ CI-2 IAGI - ENSAM Casablanca}
+\date{30 Mars 2026}
 
 \begin{document}
 	
 	\maketitle
 	
 	\section{Introduction}
-	% Brève description du projet et du jeu de données Excel utilisé.
+	Ce projet vise à extraire de la valeur à partir de l'analyse de données RH afin d'améliorer les performances décisionnelles de l'entreprise. Le flux de travail suit les étapes de préparation, d'exploration et de restitution de l'information.
 	
-	\section{Phase 1 : Analyse et Conception Décisionnelle}
+	\section{Analyse et Conception Décisionnelle}
+	
 	\subsection{Problématiques Métiers}
-	% Liste des questions stratégiques auxquelles le dashboard doit répondre.
+	L'analyse se concentre sur trois axes stratégiques pour répondre aux besoins de réactivité face à la gestion du personnel:
+	
+	\begin{itemize}
+		\item \textbf{Analyse du Turnover :} Quels départements ou postes présentent le taux de départ le plus élevé ?  Le profil des employés (âge, sexe) influence-t-il la rétention ?
+		\item \textbf{Équité Salariale :} Existe-t-il des disparités de salaire inexpliquées par genre ou par grade ? Comment la masse salariale est-elle répartie par département ? 
+		\item \textbf{Efficacité des Formations :} Le budget alloué est-il respecté par rapport aux coûts réels ?  Quels programmes de formation consomment le plus de ressources ?
+	\end{itemize}
 	
 	\subsection{Table Décisionnelle}
-	% Définition des Dimensions (Critères) et des Faits (Mesures à analyser).
+	Conformément à la méthodologie BI, nous définissons ici les critères d'analyse (dimensions) et les éléments à analyser (mesures).
 	
-	\section{Phase 2 : Préparation des Données (ETL)}
+	\begin{center}
+		\small
+		\begin{tabular}{|l|c|c|c|c|c|c|}
+			\hline
+			\textbf{Sujets d'analyse (Faits)} & \textbf{Temps} & \textbf{Dept.} & \textbf{Poste} & \textbf{Genre} & \textbf{Âge} & \textbf{Formation} \\ 
+			\hline
+			Mouvements \& Rétention & X & X & X & X & X & \\ 
+			\hline
+			Rémunération \& Masse salariale & X & X & X & X & X & \\ 
+			\hline
+			Formations (Coûts/Heures) & X & X & & X & & X \\ 
+			\hline
+		\end{tabular}
+	\end{center}
+	
+	\section{Préparation des Données (ETL)}
 	\subsection{Nettoyage et Transformation}
-	% Étapes réalisées sous Power Query (filtrage, typage, suppression des doublons).
+	Le processus ETL a été réalisé via Power Query pour garantir l'intégrité du modèle :
+	\begin{itemize}
+	    \item \textbf{Typage :} Conversion des colonnes de coûts et salaires en nombres décimaux et des dates en format date standard.
+	    \item \textbf{Nettoyage :} Suppression des lignes vides détectées dans la table AgeGroup et correction des coquilles textuelles.
+	    \item \textbf{Valeurs manquantes :} Gestion des cellules vides dans TermDate pour distinguer les employés actifs des départs.
+	\end{itemize}
 	
 	\subsection{Dictionnaire de Données}
-	% Description des colonnes finales après traitement.
+	Le modèle s'appuie sur des colonnes clés telles que \texttt{DeptID} et \texttt{EmpID} pour les liaisons, ainsi que \texttt{EmpSalary} et \texttt{Training Cost} comme indicateurs de performance.
 	
-	\section{Phase 3 : Modélisation du Data Warehouse}
-	\subsection{Schéma de Données (Star Schema)}
-	% Justification de l'organisation des tables (Faits vs Dimensions).
+	\section{Modélisation des Données}
+	Le projet utilise un schéma en étoile pour faciliter l'analyse multidimensionnelle.
 	
-	\section{Phase 4 : Création du Dashboard Power BI}
-	\subsection{Calcul des Indicateurs (DAX)}
-	% Formules utilisées pour les mesures calculées.
+	\begin{figure}[htb]
+		\centering
+		% Première image à gauche
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{data.png}
+		\end{minipage}
+		\hfill % Espace horizontal entre les deux minipages
+		% Deuxième image à droite
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{star.png}
+			\caption{Schéma en étoile du modèle RH}
+		\end{minipage}
+	\end{figure}
 	
-	\subsection{Conception des Visuels}
-	% Choix des graphiques et organisation de l'interface.
+	\textbf{Interprétation :} Le modèle relie les faits (Salaires, Formations) aux dimensions (Employees, Dept, Position). Cette architecture permet de croiser les indicateurs de performance avec n'importe quel attribut du personnel.
+	
+	\section{Tableau de Bord et Visualisations}
+	
+	\subsection{Analyse du Turnover}
+	\begin{figure}[htb]
+	    \centering
+	    \includegraphics[width=0.9\textwidth]{Q1.png}
+	    \caption{Visualisation du Turnover par Département et Profil}
+	\end{figure}
+	\textbf{Interprétation :} Les visuels identifient les départements à fort taux de départ. La matrice révèle que les profils de moins de 30 ans présentent la plus faible rétention, signalant un enjeu sur l'engagement des jeunes recrues.
+	
+	\subsection{Analyse de l'Équité Salariale}
+	\begin{figure}[htb]
+	    \centering
+	    \includegraphics[width=0.9\textwidth]{Q2.png}
+	    \caption{Répartition des salaires par genre et département}
+	\end{figure}
+	\textbf{Interprétation :} L'analyse par niveau d'étude montre une cohérence globale des salaires entre genres. Le Treemap souligne que le département Production représente la part la plus importante de la masse salariale totale.
+	
+	\subsection{Suivi des Formations}
+	\begin{figure}[htb]
+	    \centering
+	    \includegraphics[width=0.9\textwidth]{Q3.png}
+	    \caption{Comparaison Budget vs Coût Réel des formations}
+	\end{figure}
+	\textbf{Interprétation :} Ce graphique permet de vérifier le respect des enveloppes budgétaires. On observe que les formations techniques, bien que plus coûteuses, respectent mieux les prévisions que les formations transversales.
 	
 	\section{Conclusion}
-	% Résumé de l'apport décisionnel du dashboard.
+	Ce tableau de bord Power BI transforme les données RH en leviers d'action. Il permet désormais à la direction de surveiller l'équité salariale, de cibler les actions de rétention et d'optimiser les investissements en formation de manière proactive.
 	
 \end{document}
