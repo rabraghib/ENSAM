@@ -7,7 +7,7 @@ Labs and projects for semesters 7 and 8 of the **IAGI** program at **ENSAM Casab
 | Area                 | Subjects                                                                                                                                 |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | Software Engineering | [JEE](JEE/) ([video service](JEE/Video-Service/)), [Design Patterns](Design-Patterns/) and [Database Administration](DBA/)               |
-| Data Science         | [Data Analysis](Data-Analysis/) and [Text Mining](Text-Mining/)                                                                          |
+| Data Science         | [Data Analysis](Data-Analysis/), [Power BI](Power-BI/) and [Text Mining](Text-Mining/)                                                   |
 | AI                   | [Foundations](AI/), [Machine Learning](Machine-Learning/), [Stochastic Processes](Stochastique/) and [Deep Reinforcement Learning](DRL/) |
 | Graphics             | [WebGL](WebGL/) and [Augmented Reality](AR/)                                                                                             |
 | Mobile & IoT         | [Flutter report](Mobile/Atelier-01/)                                                                                                     |
@@ -19,6 +19,9 @@ Labs and projects for semesters 7 and 8 of the **IAGI** program at **ENSAM Casab
 | [Hospital Management](https://github.com/rabraghib/S7-JEE-Hospital) and [Donation Management](https://github.com/rabraghib/S7-JEE-Donation) | JEE team and exam projects |
 | [Mobile Development & IoT](https://github.com/rabraghib/S8-Mobile-IoT)                                                                      | Android and Flutter        |
 | [VoiceFL](https://github.com/TheGitSlender/Voice_FL)                                                                                        | Team project               |
+
+> [!NOTE]
+> To refresh the [Power BI sales model](Power-BI/Sales/), select the [workbook](Power-BI/Sales/bd-vente.xlsx) in Data source settings or copy it to `C:\Data\bd-vente.xlsx`.
 
 ---
 

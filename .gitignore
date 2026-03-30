@@ -37,6 +37,7 @@ dist/
 *.db
 *.dmp
 *.bson
+*.pbix
 *.zip
 *.rar
 *.7z
