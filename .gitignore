@@ -32,11 +32,13 @@ dist/
 *.log
 *.synctex.gz
 
-# Local data and archives
+# Local data and model weights
 *.sqlite*
 *.db
 *.dmp
 *.bson
+*.onnx
+*.pt
 *.pbix
 *.zip
 *.rar
