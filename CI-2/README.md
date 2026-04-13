@@ -14,11 +14,11 @@ Labs and projects for semesters 7 and 8 of the **IAGI** program at **ENSAM Casab
 
 ## Projects
 
-| Project                                                                                                                                     | Description                |
-| ------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| [Hospital Management](https://github.com/rabraghib/S7-JEE-Hospital) and [Donation Management](https://github.com/rabraghib/S7-JEE-Donation) | JEE team and exam projects |
-| [Mobile Development & IoT](https://github.com/rabraghib/S8-Mobile-IoT)                                                                      | Android and Flutter        |
-| [VoiceFL](https://github.com/TheGitSlender/Voice_FL)                                                                                        | Team project               |
+| Project                                                                                                                                     | Description                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [Hospital Management](https://github.com/rabraghib/S7-JEE-Hospital) and [Donation Management](https://github.com/rabraghib/S7-JEE-Donation) | JEE team and exam projects                                                         |
+| [Mobile Development & IoT](https://github.com/rabraghib/S8-Mobile-IoT)                                                                      | Android, Flutter and [Node-RED workshops](https://github.com/iKawtar/IOT_Projects) |
+| [VoiceFL](https://github.com/TheGitSlender/Voice_FL)                                                                                        | Team project                                                                       |
 
 > [!NOTE]
 > To refresh the [Power BI sales model](Power-BI/Sales/), select the [workbook](Power-BI/Sales/bd-vente.xlsx) in Data source settings or copy it to `C:\Data\bd-vente.xlsx`.

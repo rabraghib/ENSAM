@@ -1,0 +1,1490 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Machine Learning Quiz (130 Questions)</title>
+    <style>
+      :root {
+        --primary: #2563eb;
+        --bg: #f8fafc;
+        --card-bg: #ffffff;
+        --text: #1e293b;
+        --correct: #22c55e;
+        --incorrect: #ef4444;
+        --hover: #e2e8f0;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+      }
+      .container {
+        max-width: 800px;
+        width: 100%;
+        background: var(--card-bg);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        text-align: center;
+        color: var(--primary);
+      }
+      button {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      button:hover {
+        background: #1d4ed8;
+      }
+      button:disabled {
+        background: #94a3b8;
+        cursor: not-allowed;
+      }
+
+      .quiz-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #64748b;
+        border-bottom: 2px solid var(--bg);
+        padding-bottom: 10px;
+      }
+      .navigation-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      select#question-selector {
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        font-size: 1rem;
+        font-weight: bold;
+        color: var(--primary);
+        cursor: pointer;
+        max-width: 200px;
+      }
+      .question-text {
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+        line-height: 1.5;
+      }
+      .options-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .option-btn {
+        background: var(--card-bg);
+        color: var(--text);
+        border: 2px solid #cbd5e1;
+        text-align: left;
+        padding: 15px;
+        font-size: 1rem;
+        border-radius: 8px;
+        transition: all 0.2s;
+        cursor: pointer;
+      }
+      .option-btn:not(:disabled):hover {
+        border-color: var(--primary);
+        background: var(--hover);
+      }
+      .option-btn.selected {
+        border-color: var(--primary);
+        background: #eff6ff;
+      }
+      .option-btn.correct {
+        border-color: var(--correct);
+        background: #f0fdf4;
+      }
+      .option-btn.incorrect {
+        border-color: var(--incorrect);
+        background: #fef2f2;
+      }
+
+      .feedback-box {
+        margin-top: 25px;
+        padding: 20px;
+        border-radius: 8px;
+        background: #f8fafc;
+        border-left: 5px solid var(--primary);
+        display: none;
+        line-height: 1.6;
+      }
+      .controls {
+        margin-top: 25px;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .controls-right {
+        display: flex;
+        gap: 10px;
+        margin-left: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <textarea id="raw-qcm" style="display: none">
+**Q1 (QCU)** - Selon Arthur Samuel, le Machine Learning est :
+a) Un ensemble de programmes qui suivent des règles explicitement programmées
+b) L'étude, la conception et le développement d'algorithmes permettant aux ordinateurs d'apprendre sans être explicitement programmés
+c) Une branche de la robotique exclusivement
+d) Un langage de programmation dédié à l'intelligence artificielle
+
+**Q2 (QCU)** - Dans la programmation classique, quel est le schéma de traitement ?
+a) Données + Résultats → Programme
+b) Données + Programme → Résultats
+c) Programme + Résultats → Données
+d) Résultats → Données + Programme
+
+**Q3 (QCU)** - Dans le Machine Learning, quel est le schéma de traitement ?
+a) Données + Programme → Résultats
+b) Programme → Données + Résultats
+c) Données + Résultats → Programme
+d) Résultats + Programme → Données
+
+**Q4 (QCM)** - Parmi les applications suivantes, lesquelles sont des exemples d'applications réelles du Machine Learning ?
+a) Prédiction des prix immobiliers
+b) Création manuelle d'une feuille de calcul Excel
+c) Diagnostic médical automatisé
+d) Recommandation de produits en ligne
+e) Conduite autonome
+f) Rédaction manuelle d'un rapport de gestion
+
+**Q5 (QCU)** - En avril 2020, des chercheurs de quel institut ont utilisé l'apprentissage automatique pour découvrir de nouveaux antibiotiques ?
+a) Stanford University
+b) Harvard University
+c) MIT (Massachusetts Institute of Technology)
+d) Caltech
+
+**Q6 (QCM)** - Quelles sont les 3 conditions nécessaires pour appliquer le Machine Learning ?
+a) Existence d'un modèle à apprendre (corrélation entre variables)
+b) Disponibilité d'une formule analytique exacte
+c) Modélisation mathématique impossible (pas de solution analytique)
+d) Existence de données représentatives
+e) Accès à un supercalculateur
+
+**Q7 (QCU)** - Le Machine Learning est une branche de :
+a) La physique computationnelle
+b) La biologie
+c) L'intelligence artificielle
+d) Les bases de données
+
+**Q8 (QCU)** - Pour un système de recommandation comme Amazon, la technique utilisée se base sur :
+a) L'historique d'achat et le tracking web uniquement
+b) Les préférences saisies manuellement par l'utilisateur
+c) L'historique d'achats et les recherches en ligne pour recommander des produits pertinents
+d) La popularité globale des produits
+
+**Q9 (QCU)** - Quel site web est cité dans le cours pour trouver des datasets de Machine Learning ?
+a) github.com/datasets
+b) archive.ics.uci.edu/ml
+c) tensorflow.org/datasets
+d) data.gov
+
+**Q10 (QCU)** - Dans l'apprentissage supervisé, les données d'entraînement sont :
+a) Non annotées
+b) Annotées avec leurs classes cibles
+c) Partiellement annotées uniquement
+d) Générées aléatoirement
+
+**Q11 (QCU)** - Dans l'apprentissage non supervisé, l'algorithme :
+a) Utilise des données étiquetées pour apprendre les classes
+b) Trouve seul les similarités dans les données et regroupe les items similaires
+c) Reçoit des récompenses positives ou négatives
+d) Utilise un mélange de données étiquetées et non étiquetées
+
+**Q12 (QCU)** - L'apprentissage semi-supervisé utilise :
+a) Uniquement des données étiquetées
+b) Uniquement des données non étiquetées
+c) Un mélange de données étiquetées et non étiquetées
+d) Des données générées synthétiquement
+
+**Q13 (QCU)** - Lequel de ces avantages est propre à l'apprentissage semi-supervisé ?
+a) Il n'a pas besoin de données
+b) L'utilisation de données non étiquetées en combinaison avec des données étiquetées améliore significativement la qualité de l'apprentissage
+c) Il est plus rapide que tous les autres types d'apprentissage
+d) Il ne nécessite aucune donnée étiquetée
+
+**Q14 (QCU)** - Dans l'apprentissage par renforcement, l'agent cherche à :
+a) Minimiser une pénalité unique
+b) Mémoriser toutes les situations possibles
+c) Maximiser la somme des récompenses au cours du temps
+d) Trouver les données les plus proches
+
+**Q15 (QCU)** - La fonction qui associe l'état courant à l'action optimale dans l'apprentissage par renforcement est appelée :
+a) Fonction de coût
+b) Fonction de prédiction
+c) Stratégie ou politique
+d) Fonction sigmoid
+
+**Q16 (QCM)** - Parmi les affirmations suivantes, lesquelles sont vraies concernant l'apprentissage supervisé ?
+a) Chaque donnée d'entrée est associée à une classe cible (sortie)
+b) Les données ne sont pas annotées
+c) Une fois entraîné, le modèle peut prédire la cible sur de nouvelles données non annotées
+d) Il est utilisé pour des tâches de classification et de régression
+e) L'algorithme crée ses propres catégories sans supervision
+
+**Q17 (QCU)** - L'apprentissage par renforcement est utilisé pour :
+a) La reconnaissance d'images uniquement
+b) Des tâches comme la conduite autonome, où un agent apprend des comportements complexes
+c) Le regroupement de données non étiquetées
+d) La prédiction de valeurs numériques continues
+
+**Q18 (QCU)** - Quelle est la première étape du processus de Machine Learning ?
+a) Le choix du modèle
+b) L'évaluation
+c) L'acquisition de données
+d) Le déploiement
+
+**Q19 (QCU)** - La préparation et le nettoyage des données consistent notamment à :
+a) Choisir le meilleur algorithme
+b) Supprimer les attributs inutiles, traiter les données manquantes et transformer les données pour les rendre utilisables
+c) Déployer le modèle en production
+d) Calculer les métriques de performance
+
+**Q20 (QCU)** - Combien d'étapes compte le processus complet d'apprentissage automatique selon le cours ?
+a) 4
+b) 5
+c) 6
+d) 7
+
+**Q21 (QCU)** - L'évaluation d'un modèle de Machine Learning consiste à :
+a) L'entraîner sur le maximum de données possible
+b) Le tester sur un deuxième ensemble de données pour vérifier l'absence de sur-apprentissage
+c) Ajuster uniquement le taux d'apprentissage
+d) Déployer immédiatement le modèle en production
+
+**Q22 (QCU)** - Le réglage des paramètres (étape 6) a pour objectif :
+a) D'acquérir plus de données
+b) De nettoyer les données
+c) D'ajuster les hyperparamètres pour de meilleures performances
+d) De redémarrer l'entraînement depuis le début
+
+**Q23 (QCU)** - La classification binaire correspond à :
+a) Une classification avec de nombreuses étiquettes
+b) Une classification avec exactement deux étiquettes possibles, Y ∈ {0, 1}
+c) Une régression sur des valeurs entre 0 et 1
+d) Un regroupement non supervisé en deux clusters
+
+**Q24 (QCM)** - Parmi les exemples suivants, lesquels sont des problèmes de classification binaire ?
+a) Tumeur maligne (1) ou bénigne (0)
+b) Classifier un chiffre parmi 0, 1, 2, …, 9
+c) Transaction frauduleuse ou non
+d) Prédire le prix d'une maison
+e) SMS spam ou ham
+
+**Q25 (QCU)** - Dans la reconnaissance de chiffres manuscrits, chaque image est en niveaux de gris. Un pixel avec une valeur proche de 0 représente :
+a) Du blanc
+b) Du gris
+c) Du noir
+d) Une couleur vive
+
+**Q26 (QCU)** - Sur combien de bits est codé chaque pixel dans les images en niveaux de gris utilisées dans le cours ?
+a) 4 bits
+b) 8 bits
+c) 16 bits
+d) 32 bits
+
+**Q27 (QCU)** - Dans l'application de reconnaissance de chiffres, quelle est la conséquence d'ajouter 500 pixels erronés (bruit) ?
+a) La reconnaissance reste réussie
+b) La reconnaissance échoue à cause du bruit trop fort
+c) La précision augmente légèrement
+d) Le modèle s'adapte automatiquement au bruit
+
+**Q28 (QCU)** - La frontière de décision (Decision Boundary) est :
+a) Une ligne séparant les deux groupes dans la classification
+b) La valeur maximale d'une variable prédictive
+c) Le nombre maximum d'itérations dans la descente de gradient
+d) Un paramètre de la fonction sigmoïde
+
+**Q29 (QCU)** - Dans la régression linéaire univariée, la fonction de prédiction est :
+a) H(x) = slope² + intercept
+b) H(x) = intercept + slope × x
+c) H(x) = slope / (1 + e⁻ˣ)
+d) H(x) = intercept × x²
+
+**Q30 (QCU)** - Dans la régression linéaire, le terme "intercept" représente :
+a) La pente de la droite
+b) Le coefficient de corrélation
+c) Le point d'intersection avec l'axe des ordonnées
+d) Le taux d'apprentissage
+
+**Q31 (QCU)** - Dans le cours, le coefficient de corrélation calculé vaut environ 0.872. Cela signifie :
+a) Corrélation faible négative
+b) Aucune corrélation
+c) Corrélation forte positive
+d) Corrélation parfaite (exactement 1)
+
+**Q32 (QCU)** - Quelle fonction Python de scipy permet de calculer une régression linéaire ?
+a) `scipy.linreg()`
+b) `scipy.linear_model()`
+c) `stats.linregress(X, Y)`
+d) `scipy.regress(X, Y)`
+
+**Q33 (QCU)** - Dans l'exemple du cours, la prédiction pour x = 22.5 donne environ :
+a) 25.0
+b) 22.5
+c) 23.09
+d) 18.5
+
+**Q34 (QCU)** - La descente de gradient a pour objectif de :
+a) Maximiser la fonction de coût J(θ)
+b) Minimiser la fonction de coût J(θ)
+c) Trouver le maximum de la fonction d'activation
+d) Calculer le coefficient de corrélation
+
+**Q35 (QCU)** - Le taux d'apprentissage (learning rate) est désigné par le symbole :
+a) m
+b) θ
+c) α (alpha)
+d) J
+
+**Q36 (QCU)** - Dans la formule de mise à jour des paramètres, la règle est :
+a) θ = θ + α × ∇J(θ)
+b) θ = θ - α × ∇J(θ)
+c) θ = θ × α + ∇J(θ)
+d) θ = ∇J(θ) - α × θ
+
+**Q37 (QCU)** - La fonction de coût (erreur) dans la régression linéaire est :
+a) J(θ) = (1/m) × Σ|f(X,θ) - y|
+b) J(θ) = (1/2m) × Σ(f(X,θ) - y)²
+c) J(θ) = Σ log(f(X,θ))
+d) J(θ) = (1/m) × max(f(X,θ) - y)
+
+**Q38 (QCU)** - Le paramètre "m" dans la descente de gradient représente :
+a) Le taux d'apprentissage
+b) Le nombre de paramètres θ
+c) La taille de l'ensemble d'apprentissage
+d) Le nombre de classes
+
+**Q39 (QCU)** - Combien de fonctions clefs faut-il implémenter pour la descente de gradient dans le cours ?
+a) 2
+b) 3
+c) 4
+d) 5
+
+**Q40 (QCU)** - Que se passe-t-il si le taux d'apprentissage (learning rate) est trop grand ?
+a) La convergence est très lente
+b) L'algorithme diverge
+c) Le modèle mémorise les données d'entraînement
+d) La fonction de coût reste constante
+
+**Q41 (QCU)** - Dans le code de descente de gradient, à chaque itération, on enregistre :
+a) La valeur de θ uniquement
+b) Le gradient uniquement
+c) L'erreur (la valeur de la fonction de coût) pour observer la convergence
+d) La prédiction sur de nouvelles données
+
+**Q42 (QCU)** - La régression polynomiale est utilisée lorsque :
+a) La relation entre X et Y est parfaitement linéaire
+b) La relation entre X et Y est non linéaire et ne peut pas être modélisée par une droite
+c) Il y a trop peu de données
+d) Les données sont parfaitement normalisées
+
+**Q43 (QCU)** - La formule générale d'un polynôme de degré n est :
+a) Y = a₀ + a₁·x
+b) Y = aₙ·xⁿ + aₙ₋₁·xⁿ⁻¹ + … + a₁·x¹ + a₀·x⁰
+c) Y = a₀ × xⁿ
+d) Y = 1 / (1 + e⁻ˣ)
+
+**Q44 (QCU)** - L'utilisation d'un polynôme de degré très élevé (ex. degré 10) entraîne :
+a) Un meilleur résultat sur de nouvelles données
+b) Une réduction de la complexité du modèle
+c) Un risque élevé de sur-apprentissage (overfitting)
+d) Une convergence plus rapide de la descente de gradient
+
+**Q45 (QCU)** - Le sur-apprentissage (overfitting) signifie que le modèle :
+a) Colle parfaitement aux données d'entraînement mais généralise mal
+b) Performe mieux sur les nouvelles données que sur les données d'entraînement
+c) Apprend trop lentement
+d) A trop peu de paramètres pour modéliser les données
+
+**Q46 (QCU)** - La fonction sigmoïde produit des valeurs comprises entre :
+a) -1 et 1
+b) 0 et 1
+c) -∞ et +∞
+d) 0 et 100
+
+**Q47 (QCU)** - La formule de la fonction sigmoïde est :
+a) σ(x) = x / (1 + x)
+b) σ(x) = 1 / (1 + eˣ)
+c) σ(x) = 1 / (1 + e⁻ˣ)
+d) σ(x) = eˣ / (1 + eˣ²)
+
+**Q48 (QCM)** - La régression logistique est utilisée pour :
+a) Trouver la probabilité d'un événement
+b) Résoudre des problèmes de classification
+c) Uniquement des problèmes de régression avec des valeurs continues
+d) Déterminer si un SMS est spam ou non
+e) Diagnostiquer si une tumeur est maligne ou bénigne
+
+**Q49 (QCU)** - Dans la régression logistique, le terme θ₀ (theta zéro) est appelé :
+a) Pente
+b) Biais (bias)
+c) Taux d'apprentissage
+d) Gradient
+
+**Q50 (QCU)** - Quelle est la règle de décision dans la régression logistique ?
+a) Si S(X) = 0 → classe 1, sinon classe 0
+b) Si S(X) > 0 → classe 1, si S(X) < 0 → classe 0
+c) Si S(X) > 0.5 → classe 1, sinon classe 0
+d) Si σ(X) = 1 → classe 1, si σ(X) = 0 → classe 0
+
+**Q51 (QCU)** - La fonction de coût utilisée dans la régression logistique est :
+a) L'erreur quadratique moyenne (MSE)
+b) La Log-Loss (entropie croisée)
+c) L'entropie de Shannon
+d) L'indice de GINI
+
+**Q52 (QCU)** - La régression logistique nécessite-t-elle une relation linéaire entre les variables dépendantes et indépendantes ?
+a) Oui, obligatoirement
+b) Non, elle ne nécessite pas de relation linéaire
+c) Oui, mais uniquement en 2D
+d) Seulement pour les problèmes de classification binaire
+
+**Q53 (QCU)** - Dans l'application sur la détection de spams, quel score approximatif sur les données de test est obtenu avec la régression logistique ?
+a) 0.75
+b) 0.85
+c) 0.9839
+d) 0.999
+
+**Q54 (QCU)** - La fonction score S(X) dans la régression logistique est interprétée comme :
+a) La classe prédite directement
+b) La probabilité que X appartienne à la classe "1" après passage dans la sigmoïde
+c) L'erreur de prédiction
+d) Le nombre de voisins proches
+
+**Q55 (QCU)** - Bag of Words (sac-de-mots) est une technique de :
+a) Classification d'images
+b) Représentation des données textuelles par le compte d'occurrences des termes
+c) Réduction de la dimensionnalité
+d) Regroupement de clusters
+
+**Q56 (QCU)** - `CountVectorizer(binary=True)` produit :
+a) Un vecteur de compte d'occurrences
+b) Une matrice sparse binaire (1 si le terme est présent, 0 sinon)
+c) Un score TF-IDF
+d) Un vecteur normalisé entre 0 et 1
+
+**Q57 (QCU)** - TF-IDF signifie :
+a) Term Frequency - Inverse Document Frequency
+b) Total Features - Indexed Document Format
+c) Text Format - Inverse Data File
+d) Token Frequency - Information Data Feature
+
+**Q58 (QCU)** - Dans TF-IDF, TF mesure :
+a) L'importance générale du terme dans tout le corpus
+b) L'importance du terme dans le document courant (fréquence locale)
+c) Le nombre de documents dans le corpus
+d) La longueur du document
+
+**Q59 (QCU)** - Dans TF-IDF, IDF mesure :
+a) La fréquence du terme dans le document courant
+b) L'importance générale du terme dans l'ensemble des documents du corpus
+c) La probabilité que le terme apparaisse dans une phrase
+d) Le nombre d'occurrences du terme dans la phrase
+
+**Q60 (QCU)** - Un terme très fréquent dans tous les documents du corpus aura un IDF :
+a) Élevé
+b) Faible (il sera pénalisé)
+c) Égal à 1
+d) Indéfini
+
+**Q61 (QCU)** - La classe scikit-learn pour calculer le TF-IDF est :
+a) `CountVectorizer`
+b) `BagOfWords`
+c) `TfidfVectorizer`
+d) `TextTransformer`
+
+**Q62 (QCM)** - Parmi les représentations textuelles suivantes, lesquelles sont mentionnées dans le cours comme représentations "sparse" ?
+a) Bags-of-words
+b) Word2Vec
+c) TF-IDF
+d) GloVe
+
+**Q63 (QCU)** - Dans un arbre de décision, les nœuds terminaux (feuilles) représentent :
+a) Les conditions de partitionnement
+b) Les classes finales prédites
+c) Les attributs non utilisés
+d) Les erreurs de classification
+
+**Q64 (QCM)** - Quels sont les avantages des arbres de décision mentionnés dans le cours ?
+a) Simples à comprendre et à visualiser
+b) Coût d'utilisation logarithmique
+c) Capables de gérer des données catégorielles et numériques
+d) Toujours les plus performants
+e) Capables de traiter des problèmes multi-classes
+f) Modèle "boîte blanche" (résultat facile à conceptualiser)
+
+**Q65 (QCU)** - La formule de l'entropie de Shannon est :
+a) E(S) = Σ portion(c)²
+b) E(S) = 1 - Σ portion(c)²
+c) E(S) = -Σ [portion(c) × log₂(portion(c))]
+d) E(S) = Σ [portion(c) × log₂(portion(c))]
+
+**Q66 (QCU)** - Quelle est la valeur de l'entropie d'un ensemble complètement homogène (une seule classe) ?
+a) 1
+b) 0.5
+c) 0
+d) -1
+
+**Q67 (QCU)** - Quelle est la valeur de l'entropie d'un ensemble avec 50% de classe C1 et 50% de classe C2 ?
+a) 0
+b) 0.5
+c) 1.0
+d) 2.0
+
+**Q68 (QCU)** - La formule du gain d'information est :
+a) Gain(S, A) = Entropie(S) + Σ pᵢ × Entropie(Sᵢ)
+b) Gain(S, A) = Entropie(S) - Σ pᵢ × Entropie(Sᵢ)
+c) Gain(S, A) = Σ pᵢ × Entropie(Sᵢ) - Entropie(S)
+d) Gain(S, A) = 1 / Entropie(S)
+
+**Q69 (QCU)** - Pour l'algorithme ID3, on choisit l'attribut avec :
+a) Le plus petit gain d'information
+b) Le plus grand gain d'information
+c) L'entropie la plus élevée
+d) La mesure de désordre la plus grande
+
+**Q70 (QCU)** - Dans l'exemple du cours, Gain(S, A) = 1 et Gain(S, B) = 0. On choisit :
+a) L'attribut B car son gain est minimal
+b) L'attribut A car son gain est le plus grand
+c) Aucun des deux, on recommence le calcul
+d) L'attribut B car il crée moins de branches
+
+**Q71 (QCU)** - La formule de l'indice de GINI est :
+a) GINI(S) = -Σ [portion(c) × log₂(portion(c))]
+b) GINI(S) = 1 - Σ [portion(c)]²
+c) GINI(S) = Σ [portion(c)]² - 1
+d) GINI(S) = Σ [portion(c) × log(portion(c))]
+
+**Q72 (QCU)** - Quelle est la valeur de l'indice de GINI pour un ensemble à 50% de C1 et 50% de C2 ?
+a) 0
+b) 0.25
+c) 0.5
+d) 1
+
+**Q73 (QCU)** - Pour l'algorithme CART (indice GINI), on choisit l'attribut avec :
+a) La plus grande mesure de désordre
+b) La plus petite mesure de désordre
+c) Le plus grand gain d'information
+d) L'entropie maximale
+
+**Q74 (QCU)** - La mesure de désordre selon l'indice de GINI est calculée par :
+a) Mesure_Désordre(S, A) = Σ pᵢ × GINI(Sᵢ)
+b) Mesure_Désordre(S, A) = GINI(S) - Σ pᵢ × GINI(Sᵢ)
+c) Mesure_Désordre(S, A) = 1 - Σ pᵢ × GINI(Sᵢ)
+d) Mesure_Désordre(S, A) = Σ GINI(Sᵢ)
+
+**Q75 (QCU)** - L'algorithme ID3 construit l'arbre :
+a) Du bas vers le haut, avec retour en arrière
+b) De haut en bas, sans retour en arrière
+c) De façon aléatoire
+d) En utilisant l'indice de GINI
+
+**Q76 (QCU)** - Dans l'algorithme ID3, quand un nœud fils est homogène (une seule classe), il devient :
+a) Un nœud interne avec une nouvelle condition
+b) Une feuille de l'arbre avec la classe attribuée
+c) La racine de l'arbre
+d) Un nœud à supprimer
+
+**Q77 (QCU)** - Pour éviter le sur-apprentissage dans les arbres de décision, on peut :
+a) Augmenter la profondeur maximale `max_depth`
+b) Fixer une profondeur maximale (`max_depth`) et un nombre minimal d'exemples par feuille (`min_samples_leaf`)
+c) Augmenter le nombre d'itérations
+d) Utiliser plus de classes
+
+**Q78 (QCU)** - Pour la régression avec les arbres de décision, scikit-learn offre :
+a) `DecisionTreeClassifier`
+b) `DecisionTreeRegressor`
+c) `RandomForestRegressor`
+d) `LinearDecisionTree`
+
+**Q79 (QCU)** - Dans le contexte de l'algorithme ID3, que signifie "ID3" ?
+a) Identification Data 3
+b) Iterative Dichotomiser 3
+c) Intelligent Decision 3
+d) Indexed Data Division 3
+
+**Q80 (QCM)** - Quels algorithmes de construction d'arbres de décision sont mentionnés dans le cours ?
+a) ID3
+b) CART
+c) C4.5
+d) Random Forest
+e) OC1
+f) SPRINT
+
+**Q81 (QCU)** - Dans l'arbre de décision, `pᵢ` (utilisé dans le gain d'information) représente :
+a) La profondeur du sous-arbre
+b) La portion du sous-ensemble Sᵢ par rapport à l'ensemble S
+c) La probabilité d'erreur du modèle
+d) Le nombre de classes dans Sᵢ
+
+**Q82 (QCU)** - Pour les attributs continus dans les arbres de décision, on teste :
+a) Toutes les valeurs possibles comme seuils directement dans la formule d'entropie
+b) Des seuils de partition et on choisit celui qui donne le meilleur gain/GINI
+c) Uniquement la valeur moyenne de l'attribut
+d) L'attribut est ignoré car il est continu
+
+**Q83 (QCU)** - Les Vrais Positifs (VP) sont les échantillons qui :
+a) Sont négatifs et classés positifs
+b) Sont positifs et classés positifs
+c) Sont positifs et classés négatifs
+d) Sont négatifs et classés négatifs
+
+**Q84 (QCU)** - Les Faux Positifs (FP) sont les échantillons qui :
+a) Sont positifs et bien classés
+b) Sont négatifs mais classés positifs
+c) Sont positifs mais classés négatifs
+d) Sont négatifs et bien classés
+
+**Q85 (QCU)** - Les Faux Négatifs (FN) sont les échantillons qui :
+a) Sont positifs mais classés négatifs
+b) Sont négatifs mais classés positifs
+c) Sont positifs et correctement classés
+d) Sont négatifs et correctement classés
+
+**Q86 (QCU)** - Le nombre d'exemples bien classés dans la matrice de confusion correspond à :
+a) La somme de tous les éléments de la matrice
+b) La trace de la matrice (somme de la diagonale)
+c) Le maximum des éléments de la matrice
+d) La somme des faux positifs et faux négatifs
+
+**Q87 (QCU)** - Dans l'exemple de détection de spams du cours (200 SMS), les Vrais Positifs (Ham correctement classé Ham) sont au nombre de :
+a) 3
+b) 5
+c) 95
+d) 97
+
+**Q88 (QCU)** - Dans l'exemple de détection de spams du cours (200 SMS), les Faux Positifs (spam classé Ham) sont au nombre de :
+a) 3
+b) 5
+c) 95
+d) 97
+
+**Q89 (QCU)** - KNN peut être utilisé pour :
+a) Uniquement la classification
+b) Uniquement la régression
+c) La classification ET la régression
+d) Uniquement le clustering
+
+**Q90 (QCU)** - Dans le principe de KNN, pour classer un nouveau point, on :
+a) Entraîne un modèle paramétrique sur toutes les données
+b) Regarde les k données les plus proches et vote pour la classe majoritaire
+c) Calcule la probabilité via la fonction sigmoïde
+d) Construit un arbre de décision
+
+**Q91 (QCU)** - Dans l'exemple du cours avec 5-NN : 3 voisins rouges et 2 voisins bleus, la classe prédite est :
+a) Bleue
+b) Rouge
+c) Indéterminée (égalité)
+d) La classe moyenne entre rouge et bleu
+
+**Q92 (QCU)** - Pourquoi K doit-il être un nombre impair dans KNN ?
+a) Pour accélérer le calcul de distance
+b) Pour simplifier le vote majoritaire et éviter les égalités
+c) Par convention mathématique
+d) Pour garantir une convergence plus rapide
+
+**Q93 (QCU)** - Dans KNN, pour la régression, la prédiction est :
+a) La classe la plus fréquente parmi les k voisins
+b) La moyenne des k valeurs cibles des voisins
+c) La valeur maximale parmi les k voisins
+d) La valeur minimale parmi les k voisins
+
+**Q94 (QCU)** - Quel est le principal inconvénient de KNN en termes de performance ?
+a) L'entraînement est très long
+b) La prédiction est lente et coûteuse en mémoire car il faut stocker tous les exemples et recalculer les distances pour chaque prédiction
+c) Il ne fonctionne pas sur des données non linéaires
+d) Il nécessite des données étiquetées
+
+**Q95 (QCU)** - KNN est qualifié d'algorithme "d'apprentissage rapide" car :
+a) Il calcule les prédictions très rapidement
+b) La phase d'entraînement est rapide (pas de modèle à construire)
+c) Il converge en peu d'itérations
+d) Il utilise peu de mémoire
+
+**Q96 (QCU)** - Le paramètre K dans KNN est qualifié de :
+a) Paramètre d'entraînement
+b) Hyperparamètre (variable de contrôle)
+c) Coefficient de corrélation
+d) Biais du modèle
+
+**Q97 (QCU)** - Dans l'algorithme KNN, quelle est l'étape 7 ?
+a) Calculer la distance
+b) Trier les distances
+c) Si régression, retourner la moyenne des k étiquettes
+d) Charger les données
+
+**Q98 (QCM)** - Parmi les affirmations suivantes, lesquelles sont vraies concernant KNN ?
+a) KNN est une méthode d'apprentissage supervisé
+b) KNN ne nécessite pas de généralisation de modèle
+c) KNN est incompatible avec SelectFromModel car il ne développe pas de fonction paramétrée
+d) KNN est très efficace pour les données en très grande dimension
+e) KNN peut être utile pour les données non linéaires
+
+**Q99 (QCU)** - La sélection de caractéristiques (feature selection) est :
+a) Une technique pour augmenter le nombre de variables
+b) Un processus pour trouver un sous-ensemble de variables pertinentes afin de minimiser la perte d'information
+c) Une méthode d'augmentation des données
+d) Un algorithme de classification
+
+**Q100 (QCU)** - La feature selection est une méthode de :
+a) Augmentation de la dimensionnalité
+b) Réduction de la dimensionnalité
+c) Normalisation des données
+d) Clustering
+
+**Q101 (QCM)** - Quels sont les avantages de la sélection de caractéristiques ?
+a) Réduit le sur-ajustement
+b) Augmente le temps de formation
+c) Améliore la précision
+d) Réduit le temps de formation
+e) Ajoute plus de bruit dans les données
+
+**Q102 (QCU)** - La classe `SelectFromModel` de scikit-learn est :
+a) Compatible avec tous les algorithmes de ML sans exception
+b) Incompatible avec KNN car KNN ne développe pas de fonction paramétrée
+c) Uniquement compatible avec la régression linéaire
+d) Une méthode de validation croisée
+
+**Q103 (QCU)** - Selon le cours, quand doit-on effectuer la sélection des features ?
+a) Après le déploiement du modèle
+b) Après l'évaluation du modèle
+c) En premier, avant la modélisation
+d) Uniquement si les performances sont insatisfaisantes
+
+**Q104 (QCU)** - `SelectFromModel` est compatible avec les estimateurs qui ont l'attribut :
+a) `.predict()`
+b) `.fit()`
+c) `.coef_`
+d) `.score()`
+
+**Q105 (QCU)** - SVM signifie :
+a) Supervised Vectorial Method
+b) Support Vector Machine
+c) Sequential Variable Mapping
+d) Structured Variable Model
+
+**Q106 (QCU)** - SVM est également appelé :
+a) Séparateur à petite marge
+b) Séparateur à vaste marge
+c) Maximiseur de variance
+d) Classificateur bayésien
+
+**Q107 (QCU)** - L'objectif principal de l'algorithme SVM est :
+a) Minimiser le nombre de voisins
+b) Trouver l'hyperplan qui maximise la marge entre les classes
+c) Minimiser l'entropie des données
+d) Calculer la probabilité d'appartenance à une classe
+
+**Q108 (QCU)** - Les vecteurs de support sont :
+a) Les points les plus éloignés de la frontière de séparation
+b) Les points les plus proches de la frontière de séparation de chaque classe
+c) Tous les points du dataset
+d) Les points mal classés
+
+**Q109 (QCU)** - Dans SVM, la marge est :
+a) La distance entre les deux classes les plus éloignées
+b) La distance entre la frontière de séparation et les vecteurs de support
+c) Le nombre de vecteurs de support
+d) La norme du vecteur de paramètres
+
+**Q110 (QCU)** - Pour les données linéairement séparables, si f(x) > 0, on classe le point dans :
+a) La classe négative (-)
+b) La classe positive (+)
+c) La zone indéterminée
+d) La frontière
+
+**Q111 (QCU)** - Maximiser la marge dans SVM revient à :
+a) Maximiser la norme du vecteur de paramètres ||β||
+b) Minimiser la norme du vecteur de paramètres ||β||
+c) Maximiser la fonction de coût
+d) Augmenter le nombre d'itérations
+
+**Q112 (QCU)** - La marge maximale dans SVM vaut :
+a) 1 / ||β||
+b) 2 × ||β||
+c) 2 / ||β||
+d) ||β|| / 2
+
+**Q113 (QCU)** - Quand les données ne sont pas linéairement séparables en 2D, SVM peut :
+a) Ignorer les points mal classés
+b) Projeter les données dans un espace de dimension supérieure où elles deviennent séparables
+c) Utiliser uniquement la régression logistique
+d) Réduire la dimension des données
+
+**Q114 (QCU)** - Dans SVM, pour le cas non séparable vu dans le cours, la coordonnée z est :
+a) La somme des coordonnées x et y
+b) Le carré de la distance du point à l'origine
+c) La valeur absolue de x
+d) La distance euclidienne entre deux points
+
+**Q115 (QCU)** - Pour f(x) = β₀ + xᵀ·β, quelle est la valeur de f(x) sur la droite des vecteurs de support positifs ?
+a) f(x) = 0
+b) f(x) = -1
+c) f(x) = +1
+d) f(x) = +∞
+
+**Q116 (QCU)** - SVM peut résoudre :
+a) Uniquement des problèmes de classification linéaire
+b) Uniquement des problèmes de régression
+c) Des problèmes linéaires et non linéaires
+d) Uniquement des problèmes avec deux classes
+
+**Q117 (QCU)** - Quel algorithme utilise le vote majoritaire pour classer une nouvelle observation ?
+a) Régression logistique
+b) SVM
+c) KNN
+d) Descente de gradient
+
+**Q118 (QCU)** - Quel algorithme est qualifié de "modèle boîte blanche" (résultat facilement interprétable) ?
+a) SVM
+b) KNN
+c) Arbre de décision
+d) Régression logistique
+
+**Q119 (QCM)** - Quels algorithmes peuvent être utilisés à la fois pour la classification et la régression ?
+a) Arbre de décision
+b) KNN
+c) SVM
+d) Régression logistique uniquement
+e) Régression linéaire uniquement
+
+**Q120 (QCU)** - Quel est l'inconvénient majeur de KNN par rapport aux arbres de décision ?
+a) KNN ne peut pas gérer les données non linéaires
+b) KNN est plus lent en prédiction car il doit recalculer les distances pour chaque nouvelle entrée
+c) KNN ne peut pas gérer la classification multi-classes
+d) KNN nécessite plus de données d'entraînement
+
+**Q121 (QCU)** - Quel algorithme cherche à maximiser la marge entre les classes ?
+a) KNN
+b) Arbre de décision (ID3)
+c) SVM
+d) Régression linéaire
+
+**Q122 (QCU)** - Pour détecter les SMS spam, quelle représentation textuelle donne le meilleur résultat selon le cours ?
+a) Bag of Words sans binary
+b) TF-IDF
+c) Les deux donnent exactement le même résultat  ( BoW avec et sans binary)
+d) Word2Vec
+
+**Q123 (QCU)** - Quel algorithme utilise le critère d'entropie de Shannon pour choisir l'attribut de partitionnement ?
+a) CART
+b) KNN
+c) ID3
+d) SVM
+
+**Q124 (QCU)** - Quel algorithme utilise l'indice de GINI pour choisir l'attribut de partitionnement ?
+a) ID3
+b) CART
+c) KNN
+d) C4.5
+
+**Q125 (QCM)** - Parmi les affirmations suivantes, lesquelles distinguent l'apprentissage supervisé de l'apprentissage non supervisé ?
+a) L'apprentissage supervisé utilise des données étiquetées
+b) L'apprentissage non supervisé utilise des données étiquetées
+c) L'apprentissage non supervisé regroupe automatiquement les données selon leurs similarités
+d) L'apprentissage supervisé peut faire des prédictions sur de nouvelles données
+e) L'apprentissage non supervisé nécessite des labels pour chaque observation
+
+**Q126 (QCU)** - Dans scikit-learn, quelle est l'importation nécessaire pour utiliser la régression logistique ?
+a) `from sklearn.tree import LogisticRegression`
+b) `from sklearn.linear_model import LogisticRegression`
+c) `from sklearn.regression import LogisticRegression`
+d) `from sklearn.classification import LogisticRegression`
+
+**Q127 (QCU)** - Laquelle de ces formules calcule l'exactitude (accuracy) à partir de la matrice de confusion ?
+a) Accuracy = VP / (VP + FP)
+b) Accuracy = (VP + VN) / Total
+c) Accuracy = VN / (VN + FN)
+d) Accuracy = VP / Total
+
+**Q128 (QCU)** - Quel est le nom de la méthode dans scikit-learn permettant d'entraîner un modèle sur les données ?
+a) `.train()`
+b) `.learn()`
+c) `.fit()`
+d) `.optimize()`
+
+**Q129 (QCU)** - Quel est le problème principal qui peut survenir avec les arbres de décision très profonds ?
+a) Sous-apprentissage (underfitting)
+b) Sur-apprentissage (overfitting)
+c) Divergence de la descente de gradient
+d) Calcul du vecteur de support
+
+**Q130 (QCU)** - Selon le cours, quelle est la différence essentielle entre la régression et la classification ?
+a) La régression utilise des données étiquetées, la classification non
+b) En classification, les sorties (y) sont des étiquettes de classes discrètes ; en régression, ce sont des valeurs réelles continues
+c) La classification est toujours non supervisée
+d) La régression ne peut pas utiliser les arbres de décision
+</textarea
+    >
+
+    <textarea id="raw-ans" style="display: none">
+**Q1 (QCU) - Réponse : b)**
+_Justification :_ C'est la définition exacte donnée par Arthur Samuel dans le cours. Le Machine Learning permet aux ordinateurs d'apprendre à partir des données sans être explicitement programmés pour chaque tâche.
+**Q2 (QCU) - Réponse : b)**
+_Justification :_ En programmation classique, on dispose d'un programme (algorithme connu) et de données, et on obtient des résultats. Ex. : programme de gestion de stock.
+**Q3 (QCU) - Réponse : c)**
+_Justification :_ En Machine Learning, on dispose des données ET des résultats (exemples d'entrée/sortie), et l'algorithme trouve lui-même le programme/modèle.
+**Q4 (QCM) - Réponses : a), c), d), e)**
+_Justification :_ Ces 4 applications sont explicitement citées dans le cours. La création de feuilles Excel (b) et la rédaction manuelle de rapports (f) sont des tâches classiques, non liées au ML.
+**Q5 (QCU) - Réponse : c)**
+_Justification :_ Le cours mentionne explicitement : "Le 21 avril 2020, Des chercheurs du MIT (Massachusetts Institute of Technology) ont créé un algorithme capable de trouver automatiquement de nouveaux antibiotiques."
+**Q6 (QCM) - Réponses : a), c), d)**
+_Justification :_ Les 3 conditions sont : (1) existence d'une corrélation entre variables, (2) pas de solution analytique possible, (3) existence de données représentatives. La disponibilité d'une formule analytique (b) est précisément ce qui rend le ML inutile. Un supercalculateur (e) n'est pas une condition.
+**Q7 (QCU) - Réponse : c)**
+_Justification :_ Le cours précise : "Le Machine Learning ou Apprentissage automatique est une branche de l'intelligence artificielle."
+**Q8 (QCU) - Réponse : c)**
+_Justification :_ Le cours indique que le système de recommandation se base sur "les historiques d'achats, les recherches faites en ligne (Tracking Web) par un internaute pour lui recommander des produits qui pourront l'intéresser."
+**Q9 (QCU) - Réponse : b)**
+_Justification :_ Le cours cite deux sources : `https://archive.ics.uci.edu/ml/index.php` et `https://www.kaggle.com/datasets`. La réponse la plus précisément citée est le UCI.
+**Q10 (QCU) - Réponse : b)**
+_Justification :_ "Des données (entrées) annotées de leurs sorties pour entraîner le modèle, c'est-à-dire que à chaque entrée est associée à une classe cible (sortie)."
+**Q11 (QCU) - Réponse : b)**
+_Justification :_ "En apprentissage non supervisé, les données d'entrées ne sont pas annotées. L'algorithme s'applique à trouver les similarités et distinctions au sein de ces données, et à regrouper ensemble celles qui partagent des caractéristiques communes."
+**Q12 (QCU) - Réponse : c)**
+_Justification :_ "L'apprentissage semi-supervisé est une classe de techniques qui utilise un ensemble de données étiquetées et non étiquetées."
+**Q13 (QCU) - Réponse : b)**
+_Justification :_ Citation directe du cours : "Il a été démontré que l'utilisation de données non étiquetées, en combinaison avec des données étiquetées, permet d'améliorer significativement la qualité de l'apprentissage."
+**Q14 (QCU) - Réponse : c)**
+_Justification :_ "L'agent cherche, au travers d'expériences itérées, un comportement décisionnel optimal, en ce sens qu'il maximise la somme des récompenses au cours du temps."
+**Q15 (QCU) - Réponse : c)**
+_Justification :_ Le cours définit la stratégie/politique comme "une fonction associant à l'état courant l'action à exécuter" que l'agent cherche à optimiser.
+**Q16 (QCM) - Réponses : a), c), d)**
+_Justification :_ L'apprentissage supervisé requiert des données annotées (a), permet la prédiction sur nouvelles données (c), et sert pour classification et régression (d). Les données ne sont pas non annotées (b), et l'algorithme ne crée pas ses propres catégories (e) - c'est le non supervisé.
+**Q17 (QCU) - Réponse : b)**
+_Justification :_ "En apprenant le comportement de conduite des humains, les algorithmes de Deep Learning avec l'apprentissage par renforcement permettent d'apprendre des tâches complexes comme la conduite."
+**Q18 (QCU) - Réponse : c)**
+_Justification :_ L'étape 1 est "L'acquisition de données : l'algorithme se nourrissant des données en entrée, c'est une étape importante."
+**Q19 (QCU) - Réponse : b)**
+_Justification :_ Le cours précise que "certains attributs sont inutiles, d'autres doivent être modifiés afin d'être compris par l'algorithme, et certains éléments sont inutilisables car leurs données sont incomplètes."
+**Q20 (QCU) - Réponse : d)**
+_Justification :_ Le titre du chapitre est "Les 7 étapes de l'apprentissage automatique".
+**Q21 (QCU) - Réponse : b)**
+_Justification :_ "une fois l'algorithme entraîné sur un premier jeu de données, on l'évalue sur un deuxième ensemble de données afin de vérifier que le modèle ne fasse pas de surapprentissage."
+**Q22 (QCU) - Réponse : c)**
+_Justification :_ L'étape 6 est définie comme "Réglage des paramètres : Ajuster les paramètres pour de meilleures performances."
+**Q23 (QCU) - Réponse : b)**
+_Justification :_ "Quand on a deux choix d'étiquettes possibles, on parle de Binary Classification. L'étiquette Y aura deux valeurs possibles 0 ou 1."
+**Q24 (QCM) - Réponses : a), c), e)**
+_Justification :_ Ces trois exemples sont explicitement donnés dans le cours comme exemples de classification binaire. Classifier des chiffres (b) est multiclasses (10 classes). Prédire un prix (d) est une tâche de régression.
+**Q25 (QCU) - Réponse : c)**
+_Justification :_ "Valeur du pixel proche de 0 : noir | Valeur du pixel proche de 1 (255) : blanc"
+**Q26 (QCU) - Réponse : b)**
+_Justification :_ "Prenons des images en niveau de gris : chaque pixel est codé sur 8 bits. Pixel est représenté par un nombre compris entre 0 et 255."
+**Q27 (QCU) - Réponse : b)**
+_Justification :_ Le cours précise "Avec un Nombre_de_pixels_errones=500 on obtient une reconnaissance non réussie à cause du bruit très fort." Vs 100 pixels erronés → reconnaissance réussie.
+**Q28 (QCU) - Réponse : a)**
+_Justification :_ "Le but du jeu c'est qu'on trouve une ligne (Boundary Decision) séparant les deux groupes (les cercles et les carrés)."
+**Q29 (QCU) - Réponse : b)**
+_Justification :_ Citation directe du cours : "La fonction de prédiction pour une régression linéaire univariée est : H(x) = intercept + slope × x"
+**Q30 (QCU) - Réponse : c)**
+_Justification :_ "intercept représente le point d'intersection avec l'axe des ordonnées" (et slope est la pente).
+**Q31 (QCU) - Réponse : c)**
+_Justification :_ Une valeur de r ≈ 0.872 est proche de 1, ce qui indique une corrélation forte et positive entre les deux variables.
+**Q32 (QCU) - Réponse : c)**
+_Justification :_ Le code du cours utilise `from scipy import stats` puis `SL = stats.linregress(X, Y)`.
+**Q33 (QCU) - Réponse : c)**
+_Justification :_ Le cours montre : "predict(22.5) → 23.093309207513975" et "f(np.array([22.5,1]), theta_final) donne: array([23.09330913])"
+**Q34 (QCU) - Réponse : b)**
+_Justification :_ "Objectif : trouver θ qui minimise J(θ)"
+**Q35 (QCU) - Réponse : c)**
+_Justification :_ Le cours nomme α le "taux d'apprentissage : learning_rate".
+**Q36 (QCU) - Réponse : b)**
+_Justification :_ Dans le code du cours : `theta = theta - learning_rate * gradient(X, y, theta)`. La mise à jour se fait en soustrayant le gradient pondéré par le learning rate.
+**Q37 (QCU) - Réponse : b)**
+_Justification :_ La fonction `erreur_somme_des_distances` dans le code est `(1/(2*m)) * np.sum((f(X, theta)-y)**2)`.
+**Q38 (QCU) - Réponse : c)**
+_Justification :_ Dans toutes les formules du cours, "m : est la taille de l'ensemble d'apprentissage."
+**Q39 (QCU) - Réponse : c)**
+_Justification :_ "il faut implémenter les 4 fonctions clefs suivantes" : f (prédiction), erreur (coût), gradient, gradient_descent.
+**Q40 (QCU) - Réponse : b)**
+_Justification :_ Si le learning rate est trop grand, les mises à jour de θ sont trop importantes et la descente de gradient dépasse le minimum, causant une divergence.
+**Q41 (QCU) - Réponse : c)**
+_Justification :_ Le code contient `historique_des_erreurs[i] = erreur_somme_des_distances(X, y, theta)` - on stocke les erreurs à chaque itération puis on les trace.
+**Q42 (QCU) - Réponse : b)**
+_Justification :_ "La régression polynomiale permet de modéliser des relations complexes qui ne sont pas forcément linéaires."
+**Q43 (QCU) - Réponse : b)**
+_Justification :_ Citation directe du cours : "Y = an·xn + an–1·xn-1 + … + a1·x1 + a0·x0"
+**Q44 (QCU) - Réponse : c)**
+_Justification :_ Le cours montre que le polynôme de degré 10 colle parfaitement aux données d'entraînement mais généralisera mal - c'est la définition du sur-apprentissage.
+**Q45 (QCU) - Réponse : a)**
+_Justification :_ Le sur-apprentissage (overfitting) signifie que le modèle est trop complexe, mémorise le bruit du dataset d'entraînement, et échoue sur de nouvelles données.
+**Q46 (QCU) - Réponse : b)**
+_Justification :_ "la fonction sigmoid (Sigmoid Function) produit des valeurs comprises entre 0 et 1."
+**Q47 (QCU) - Réponse : c)**
+_Justification :_ La formule du cours est : `sigmoide(x) = 1 / (1 + e⁻ˣ)` (avec e exposant négatif x).
+**Q48 (QCM) - Réponses : a), b), d), e)**
+_Justification :_ Ces quatre points sont explicitement donnés dans le cours. La régression logistique n'est pas réservée à la régression de valeurs continues (c).
+**Q49 (QCU) - Réponse : b)**
+_Justification :_ "θ₀ est une constante nommée le bias (biais)"
+**Q50 (QCU) - Réponse : b)**
+_Justification :_ Le cours précise : "S(X(i)) > 0 : quand la classe (étiquette) vaut 1 | S(X(i)) < 0 : quand la classe (étiquette) vaut 0"
+**Q51 (QCU) - Réponse : b)**
+_Justification :_ La fonction de coût de la régression logistique est : `J(θ) = -(1/m) × Σ [y·log(h(x)) + (1-y)·log(1-h(x))]` - c'est la log-loss.
+**Q52 (QCU) - Réponse : b)**
+_Justification :_ "Ne nécessite pas de relation linéaire entre les variables dépendantes et indépendantes."
+**Q53 (QCU) - Réponse : c)**
+_Justification :_ Le cours indique : "score sur data test : 0.9838516746411483"
+**Q54 (QCU) - Réponse : b)**
+_Justification :_ "Le résultat obtenu par la fonction sigmoid(θ·X) est interprété comme la probabilité que l'observation X soit d'un label (étiquette) 1."
+**Q55 (QCU) - Réponse : b)**
+_Justification :_ Le Bag of Words est une représentation sparse des données textuelles qui compte les occurrences de chaque terme dans chaque document.
+**Q56 (QCU) - Réponse : b)**
+_Justification :_ Le cours précise : "Matrice sparse binaire : CountVectorizer(binary=True)" - avec binary=True, la valeur est 1 si le terme apparaît au moins une fois, 0 sinon.
+**Q57 (QCU) - Réponse : a)**
+_Justification :_ TF-IDF = "term frequency-inverse document frequency" - cité directement dans le cours.
+**Q58 (QCU) - Réponse : b)**
+_Justification :_ "La fréquence de terme, TF, dans un document donné montre l'importance de ce terme dans le document en question."
+**Q59 (QCU) - Réponse : b)**
+_Justification :_ "La fréquence inverse de document, IDF, est une mesure de l'importance générale du terme dans l'ensemble des documents."
+**Q60 (QCU) - Réponse : b)**
+_Justification :_ L'IDF pénalise les termes très fréquents dans tout le corpus (comme "le", "la", "et") car ils n'apportent pas d'information discriminante. Leur IDF sera faible → TF-IDF faible.
+**Q61 (QCU) - Réponse : c)**
+_Justification :_ Le cours montre l'utilisation de `TfidfVectorizer` de sklearn pour calculer le TF-IDF.
+**Q62 (QCM) - Réponses : a), c)**
+_Justification :_ "Il existe principalement deux méthodes qui permettent de transformer et d'extraire de l'information grâce à la tokenization. On parle de représentation sparse des données qui sont réalisés grâce à deux méthodes : bags-of-words & TF-IDF."
+**Q63 (QCU) - Réponse : b)**
+_Justification :_ Dans un arbre de décision, les feuilles sont les nœuds terminaux qui contiennent la classe finale attribuée aux exemples qui y arrivent.
+**Q64 (QCM) - Réponses : a), b), c), e), f)**
+_Justification :_ Ces 5 avantages sont explicitement listés dans le cours. "Toujours les plus performants" (d) est faux - ils peuvent avoir du sur-apprentissage.
+**Q65 (QCU) - Réponse : c)**
+_Justification :_ La formule du cours est : `Entropie(S) = -1 × Σ [portion(c) × log₂(portion(c))]`
+**Q66 (QCU) - Réponse : c)**
+_Justification :_ "Un échantillon complètement homogène a une entropie de 0." Si toutes les instances appartiennent à une même classe, portion(c) = 1 pour cette classe → log₂(1) = 0 → E = 0.
+**Q67 (QCU) - Réponse : c)**
+_Justification :_ Le cours calcule explicitement : `E(S) = -(0.5 × log₂(0.5) + 0.5 × log₂(0.5)) = 1.0`
+**Q68 (QCU) - Réponse : b)**
+_Justification :_ La formule du cours est : `Gain(S, Attribut) = Entropie(S) - Σ [pᵢ × Entropie(Sᵢ)]`
+**Q69 (QCU) - Réponse : b)**
+_Justification :_ "Il faut sélectionner l'attribut avec le plus grand gain d'information."
+**Q70 (QCU) - Réponse : b)**
+_Justification :_ "Gain(S,B) = 0 < Gain(S,A) = 1 donc on doit faire le partitionnement selon A qui donne le plus grand gain."
+**Q71 (QCU) - Réponse : b)**
+_Justification :_ La formule du cours est : `GINI(S) = 1 - Σ [portion(c)]²`
+**Q72 (QCU) - Réponse : c)**
+_Justification :_ Le cours calcule : `GINI(S) = 1 - ((0.5)² + (0.5)²) = 1 - (0.25 + 0.25) = 0.5`
+**Q73 (QCU) - Réponse : b)**
+_Justification :_ "On prend l'attribut qui donne la plus petite mesure de désordre." et "Mesure_de_desordre(S,B) > Mesure_de_desordre(S,A) donc on doit faire le partitionnement selon A qui donne la plus petite mesure de désordre."
+**Q74 (QCU) - Réponse : a)**
+_Justification :_ La formule du cours est : `Mesure_de_Désordre(S, Attribut) = Σ [pᵢ × GINI(Sᵢ)]`
+**Q75 (QCU) - Réponse : b)**
+_Justification :_ "Construit l'arbre de haut en bas, sans retour en arrière."
+**Q76 (QCU) - Réponse : b)**
+_Justification :_ "Si tous les exemples d'un nœud fils sont homogènes, affecter leur classe au nœud → Une feuille de l'arbre"
+**Q77 (QCU) - Réponse : b)**
+_Justification :_ "Choisir des bonnes valeurs pour les paramètres profondeur maximale (max_depth) et nombre minimal d'exemples par feuille (min_samples_leaf) permet d'éviter ce problème."
+**Q78 (QCU) - Réponse : b)**
+_Justification :_ "Pour la régression avec les arbres de décision, scikit-learn offre la classe DecisionTreeRegressor."
+**Q79 (QCU) - Réponse : b)**
+_Justification :_ Le cours précise : "ID3 : Iterative Dichotomiser 3"
+**Q80 (QCM) - Réponses : a), b), c), e), f)**
+_Justification :_ Les algorithmes listés dans le cours sont : ID3, CART, C4.5, OC1, SLIQ, SPRINT. "Random Forest" (d) est un algorithme d'ensemble non mentionné dans cette liste.
+**Q81 (QCU) - Réponse : b)**
+_Justification :_ "pᵢ est la portion du sous ensemble d'instances Sᵢ par rapport à l'ensemble d'instances S : pᵢ = Nombre de lignes de Sᵢ / Nombre de lignes de S"
+**Q82 (QCU) - Réponse : b)**
+_Justification :_ Pour les attributs continus, on teste différents seuils de partition (ex. `X0 ≤ 1.5`, `X2 ≤ 6.5`) et on choisit le seuil qui maximise le gain d'information ou minimise l'indice de GINI.
+**Q83 (QCU) - Réponse : b)**
+_Justification :_ VP = Vrais Positifs = échantillons positifs qui sont correctement classés comme positifs.
+**Q84 (QCU) - Réponse : b)**
+_Justification :_ FP = Faux Positifs = "le quatrième groupe contient les Fn échantillons – qui sont classés +" - en réalité, FP sont les négatifs classés positifs.
+**Q85 (QCU) - Réponse : a)**
+_Justification :_ FN = Faux Négatifs = "le deuxième contient les Fp échantillons + qui sont classés –" - les positifs incorrectement classés négatifs.
+**Q86 (QCU) - Réponse : b)**
+_Justification :_ "Le nombre d'exemples qui sont bien classés est égal à la trace de la matrice de confusion : trace(MC) = somme de la diagonale (MC)"
+**Q87 (QCU) - Réponse : c)**
+_Justification :_ Dans la matrice de confusion du cours pour les SMS : Ham correctement classé Ham (VP) = 95.
+**Q88 (QCU) - Réponse : a)**
+_Justification :_ Dans la matrice de confusion du cours : Spam classé Ham (FP) = 3.
+**Q89 (QCU) - Réponse : c)**
+_Justification :_ "C'est un algorithme qui peut servir autant pour la classification que la régression."
+**Q90 (QCU) - Réponse : b)**
+_Justification :_ "le principe de ce modèle consiste en effet à choisir les k données les plus proches du point étudié afin d'en prédire sa valeur (sa classe)."
+**Q91 (QCU) - Réponse : b)**
+_Justification :_ "si on utilise le 5-NN, on peut prédire que la nouvelle donnée appartient à la classe rouge puisqu'elle a 3 rouges et 2 bleus dans son entourage. Vote Majoritaire."
+**Q92 (QCU) - Réponse : b)**
+_Justification :_ "K doit être un nombre impair pour simplifier le vote majoritaire."
+**Q93 (QCU) - Réponse : b)**
+_Justification :_ "Si régression, retourner la moyenne des k étiquettes" (étape 7 de l'algorithme KNN).
+**Q94 (QCU) - Réponse : b)**
+_Justification :_ "Prédiction Lente et coûteuse en temps et en mémoire, car il faut stocker tous les exemples et il faut les revoir de nouveau pour chaque prédiction."
+**Q95 (QCU) - Réponse : b)**
+_Justification :_ Dans les avantages : "Apprentissage rapide" et "Ne nécessite pas une généralisation de modèle" - il n'y a pas de phase d'entraînement à proprement parler.
+**Q96 (QCU) - Réponse : b)**
+_Justification :_ "K est un hyperparamètre ou une variable de contrôle pour le modèle de prédiction."
+**Q97 (QCU) - Réponse : c)**
+_Justification :_ L'algorithme KNN liste 8 étapes. L'étape 7 est : "Si régression, retourner la moyenne des k étiquettes" (étape 8 = classification).
+**Q98 (QCM) - Réponses : a), b), c), e)**
+_Justification :_ KNN est supervisé (a), ne construit pas de modèle (b), est incompatible avec SelectFromModel car pas de .coef_ (c), et fonctionne pour les données non linéaires (e). KNN est mauvais pour les grandes dimensions (d est faux).
+**Q99 (QCU) - Réponse : b)**
+_Justification :_ "Il consiste, étant donné des données dans un espace de grande dimension, à trouver un sous-ensemble de variables pertinentes. C'est-à-dire que l'on cherche à minimiser la perte d'information venant de la suppression de toutes les autres variables."
+**Q100 (QCU) - Réponse : b)**
+_Justification :_ "C'est une méthode de réduction de la dimensionnalité."
+**Q101 (QCM) - Réponses : a), c), d)**
+_Justification :_ Les 3 avantages explicitement cités : "Réduit le sur-ajustement", "Améliore la précision", "Réduit le temps de formation". L'option b (augmente le temps) est le contraire, et e (ajoute du bruit) est faux.
+**Q102 (QCU) - Réponse : b)**
+_Justification :_ "SelectFromModel est incompatible avec l'estimateur KNN puisque il ne développe pas une fonction paramétrée."
+**Q103 (QCU) - Réponse : c)**
+_Justification :_ "La sélection des fonctionnalités et le nettoyage des données doivent être la première et la plus importante étape de la conception de votre modèle."
+**Q104 (QCU) - Réponse : c)**
+_Justification :_ "SelectFromModel est compatible avec les estimateurs qui développent une fonction paramétrée (le vecteur theta pour la regression logistique par exemple) qui possèdent l'attribut .coef_"
+**Q105 (QCU) - Réponse : b)**
+_Justification :_ SVM = Support Vector Machine - définition du cours.
+**Q106 (QCU) - Réponse : b)**
+_Justification :_ "Support Vector Machine (SVM) est un modèle linéaire pour les problèmes de classification et de régression. Les SVM sont appelées les séparateurs à vaste marge."
+**Q107 (QCU) - Réponse : b)**
+_Justification :_ "L'objectif est de maximiser la marge. L'hyperplan pour lequel la marge est maximale est l'hyperplan optimal."
+**Q108 (QCU) - Réponse : b)**
+_Justification :_ "nous trouvons les points les plus proches de la ligne à partir des deux classes. Ces points sont appelés vecteurs de support."
+**Q109 (QCU) - Réponse : b)**
+_Justification :_ "nous calculons la distance entre la ligne et les vecteurs de support. Cette distance s'appelle la marge."
+**Q110 (QCU) - Réponse : b)**
+_Justification :_ Le cours précise : "f(x) > 0, on classe « + »"
+**Q111 (QCU) - Réponse : b)**
+_Justification :_ "Maximiser la marge revient à minimiser la norme du vecteur de paramètres β"
+**Q112 (QCU) - Réponse : c)**
+_Justification :_ "La marge maximale est égale à 2/||β||"
+**Q113 (QCU) - Réponse : b)**
+_Justification :_ "Ces données peuvent être converties en données séparables linéairement dans une dimension supérieure."
+**Q114 (QCU) - Réponse : b)**
+_Justification :_ "La coordonnée z est le carré de la distance du point à l'origine."
+**Q115 (QCU) - Réponse : c)**
+_Justification :_ "f(x) = ±1 on est sur les droites délimitant des vecteurs de support" - spécifiquement +1 pour la droite des vecteurs de support positifs.
+**Q116 (QCU) - Réponse : c)**
+_Justification :_ "Il peut résoudre des problèmes linéaires et non linéaires et fonctionne bien pour de nombreux problèmes pratiques."
+**Q117 (QCU) - Réponse : c)**
+_Justification :_ KNN utilise le vote majoritaire parmi les k voisins les plus proches pour classer une nouvelle observation.
+**Q118 (QCU) - Réponse : c)**
+_Justification :_ "Modèle en boîte blanche : le résultat est facile à conceptualiser et à visualiser." - cité comme avantage des arbres de décision.
+**Q119 (QCM) - Réponses : a), b), c)**
+_Justification :_ Les arbres de décision (classification et régression), KNN (classification et régression), et SVM (classification et régression) sont tous mentionnés dans le cours comme pouvant faire les deux. La régression logistique (d) est principalement pour la classification, la régression linéaire (e) pour la régression uniquement.
+**Q120 (QCU) - Réponse : b)**
+_Justification :_ "Ils sont rapides et efficaces par rapport à KNN" (pour les arbres) et KNN est "Prédiction Lente et coûteuse en temps et en mémoire."
+**Q121 (QCU) - Réponse : c)**
+_Justification :_ L'objectif de SVM est de "maximiser la marge. L'hyperplan pour lequel la marge est maximale est l'hyperplan optimal."
+**Q122 (QCU) - Réponse : c)**
+_Justification :_ Le cours montre "score sur data train : 0.9976923076923077 | score sur data test : 0.9838516746411483" pour CountVectorizer avec ET sans binary=True - les résultats sont identiques dans les deux cas.
+**Q123 (QCU) - Réponse : c)**
+_Justification :_ "ID3 : Construit un arbre de décision de façon récursive en choisissant l'attribut qui maxime le gain d'information selon l'entropie de Shannon."
+**Q124 (QCU) - Réponse : b)**
+_Justification :_ L'algorithme CART utilise l'indice de GINI comme critère de partitionnement. Dans le cours, le calcul de GINI est illustré avec des exemples CART.
+**Q125 (QCM) - Réponses : a), c), d)**
+_Justification :_ L'apprentissage supervisé = données étiquetées (a) + prédictions sur nouvelles données (d). Le non supervisé = pas de labels, clustering automatique (c). B et e sont faux (inversés).
+**Q126 (QCU) - Réponse : b)**
+_Justification :_ Le cours montre : `from sklearn.linear_model import LogisticRegression` dans l'application de la régression logistique.
+**Q127 (QCU) - Réponse : b)**
+_Justification :_ L'exactitude est le rapport entre le nombre d'exemples bien classés (VP + VN = trace de la matrice) et le nombre total d'exemples.
+**Q128 (QCU) - Réponse : c)**
+_Justification :_ Dans tous les exemples scikit-learn du cours, la méthode `.fit(x, label)` (ou `.fit(X, y)`) est utilisée pour entraîner le modèle.
+**Q129 (QCU) - Réponse : b)**
+_Justification :_ "Sur-apprentissage : parfois les arbres générés sont trop complexes et généralisent mal."
+**Q130 (QCU) - Réponse : b)**
+_Justification :_ Pour les arbres de régression : "les y ne sont pas des étiquettes de classes mais des valeurs réelles." La classification prédit des catégories, la régression prédit des valeurs numériques.
+</textarea
+    >
+
+    <div class="container">
+      <h1>Machine Learning Quiz</h1>
+
+      <div id="quiz-screen">
+        <div class="quiz-header">
+          <div class="navigation-group">
+            <select id="question-selector"></select>
+            <span id="q-total"></span>
+          </div>
+          <span id="q-type">QCU</span>
+        </div>
+
+        <div id="question-text" class="question-text">Loading...</div>
+        <div id="options-container" class="options-grid"></div>
+
+        <div class="controls">
+          <button id="prev-btn" style="display: none; background: #64748b">
+            ⬅️ Previous
+          </button>
+          <div class="controls-right">
+            <button id="validate-btn" style="display: none">
+              Submit Answer
+            </button>
+            <button id="next-btn" style="display: none">Next Question ➔</button>
+            <button id="finish-btn" style="display: none; background: #10b981">
+              Finish Quiz
+            </button>
+          </div>
+        </div>
+
+        <div id="feedback" class="feedback-box">
+          <strong>Justification :</strong>
+          <p
+            id="justification-text"
+            style="white-space: pre-wrap; margin-top: 10px"
+          ></p>
+        </div>
+      </div>
+
+      <div id="end-screen" style="display: none; text-align: center">
+        <h2>Quiz Complete!</h2>
+        <p>
+          Final Score:
+          <span
+            id="final-score"
+            style="font-weight: bold; font-size: 1.8rem; color: var(--primary)"
+          ></span>
+        </p>
+        <button onclick="location.reload()" style="margin-top: 20px">
+          Restart
+        </button>
+      </div>
+    </div>
+
+    <script>
+      let questionsData = [];
+      let currentIndex = 0;
+      let correctAnswersSet = new Set();
+      let selectedOptions = new Set();
+      let isAnswered = false;
+
+      const questionSelector = document.getElementById("question-selector");
+
+      // Wait for the page to load, then parse the hidden textareas automatically
+      window.addEventListener("DOMContentLoaded", () => {
+        const rawQCM = document.getElementById("raw-qcm").value;
+        const rawANS = document.getElementById("raw-ans").value;
+
+        questionsData = parseRawData(rawQCM, rawANS);
+
+        if (questionsData.length > 0) {
+          initQuiz();
+        } else {
+          document.getElementById("question-text").innerText =
+            "Error parsing the quiz data.";
+        }
+      });
+
+      function parseRawData(qText, aText) {
+        const parsed = [];
+        const qBlocks = qText.split(/\*\*Q/g).slice(1);
+        const aBlocks = aText.split(/\*\*Q/g).slice(1);
+
+        for (let i = 0; i < qBlocks.length; i++) {
+          const qb = qBlocks[i];
+          const ab = aBlocks[i] || "";
+
+          // Parse ID, Type, Question Text
+          const qMatch = qb.match(
+            /^(\d+)\s*\((QCU|QCM)\)\*\*\s*-\s*(.*?)(?=\n\s*[a-z]\))/s,
+          );
+          if (!qMatch) continue;
+
+          const id = qMatch[1];
+          const type = qMatch[2];
+          const questionText = qMatch[3].trim();
+
+          // Parse Options
+          const options = [];
+          const optRegex = /([a-z])\)\s*(.*?)(?=\n\s*[a-z]\)|$)/gs;
+          let optMatch;
+          while ((optMatch = optRegex.exec(qb)) !== null) {
+            options.push({ id: optMatch[1], text: optMatch[2].trim() });
+          }
+
+          // Parse Correct Answers
+          const aHeader = ab.split("\n")[0];
+          const correctMatches = [...aHeader.matchAll(/([a-z])\)/g)];
+          const correctAnswers = correctMatches.map((m) => m[1]);
+
+          // Parse Justification
+          const justifIndex = ab.indexOf("_Justification :_");
+          let justification = "Aucune justification fournie.";
+          if (justifIndex !== -1) {
+            justification = ab
+              .substring(justifIndex + "_Justification :_".length)
+              .trim();
+          }
+
+          parsed.push({
+            id,
+            type,
+            questionText,
+            options,
+            correctAnswers,
+            justification,
+          });
+        }
+        return parsed;
+      }
+
+      function initQuiz() {
+        questionSelector.innerHTML = "";
+        questionsData.forEach((_, index) => {
+          const option = document.createElement("option");
+          option.value = index;
+          option.textContent = `Question ${index + 1}`;
+          questionSelector.appendChild(option);
+        });
+        document.getElementById("q-total").innerText =
+          `/ ${questionsData.length}`;
+        loadQuestion();
+      }
+
+      questionSelector.addEventListener("change", (e) => {
+        currentIndex = parseInt(e.target.value);
+        loadQuestion();
+      });
+
+      function loadQuestion() {
+        const q = questionsData[currentIndex];
+        isAnswered = false;
+        selectedOptions.clear();
+        questionSelector.value = currentIndex;
+
+        document.getElementById("q-type").innerText =
+          q.type === "QCU" ? "QCU (Single Choice)" : "QCM (Multiple Choice)";
+        document.getElementById("question-text").innerText = q.questionText;
+
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+
+        q.options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.innerText = `${opt.id}) ${opt.text}`;
+          btn.onclick = () => handleOptionSelect(opt.id, btn, q.type);
+          btn.dataset.id = opt.id;
+          optionsContainer.appendChild(btn);
+        });
+
+        document.getElementById("feedback").style.display = "none";
+
+        document.getElementById("prev-btn").style.display =
+          currentIndex > 0 ? "block" : "none";
+        document.getElementById("next-btn").style.display = "none";
+        document.getElementById("finish-btn").style.display = "none";
+
+        const valBtn = document.getElementById("validate-btn");
+        if (q.type === "QCM") {
+          valBtn.style.display = "block";
+          valBtn.disabled = true;
+          valBtn.onclick = () => evaluateAnswer();
+        } else {
+          valBtn.style.display = "none";
+        }
+      }
+
+      function handleOptionSelect(optId, btn, type) {
+        if (isAnswered) return;
+
+        if (type === "QCU") {
+          selectedOptions.add(optId);
+          btn.classList.add("selected");
+          evaluateAnswer();
+        } else {
+          if (selectedOptions.has(optId)) {
+            selectedOptions.delete(optId);
+            btn.classList.remove("selected");
+          } else {
+            selectedOptions.add(optId);
+            btn.classList.add("selected");
+          }
+          document.getElementById("validate-btn").disabled =
+            selectedOptions.size === 0;
+        }
+      }
+
+      function evaluateAnswer() {
+        if (isAnswered) return;
+        isAnswered = true;
+        document.getElementById("validate-btn").style.display = "none";
+
+        const q = questionsData[currentIndex];
+        const buttons = document.querySelectorAll(".option-btn");
+
+        let isCorrect = false;
+
+        if (q.type === "QCU") {
+          const selected = Array.from(selectedOptions)[0];
+          isCorrect = selected === q.correctAnswers[0];
+        } else {
+          const selectedArr = Array.from(selectedOptions).sort();
+          const correctArr = [...q.correctAnswers].sort();
+          isCorrect =
+            JSON.stringify(selectedArr) === JSON.stringify(correctArr);
+        }
+
+        if (isCorrect) {
+          correctAnswersSet.add(currentIndex);
+        } else {
+          correctAnswersSet.delete(currentIndex);
+        }
+
+        buttons.forEach((btn) => {
+          btn.disabled = true;
+          const optId = btn.dataset.id;
+          const isSelected = selectedOptions.has(optId);
+          const isActualCorrect = q.correctAnswers.includes(optId);
+
+          if (isActualCorrect) {
+            btn.classList.add("correct");
+          } else if (isSelected && !isActualCorrect) {
+            btn.classList.add("incorrect");
+          }
+        });
+
+        const feedback = document.getElementById("feedback");
+        const justifText = document.getElementById("justification-text");
+        feedback.style.display = "block";
+        feedback.style.borderLeftColor = isCorrect
+          ? "var(--correct)"
+          : "var(--incorrect)";
+
+        const header = isCorrect ? "✅ Correct!\n\n" : "❌ Incorrect.\n\n";
+        justifText.innerText = header + q.justification;
+
+        if (currentIndex < questionsData.length - 1) {
+          document.getElementById("next-btn").style.display = "block";
+        } else {
+          document.getElementById("finish-btn").style.display = "block";
+        }
+      }
+
+      document.getElementById("prev-btn").addEventListener("click", () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          loadQuestion();
+        }
+      });
+
+      document.getElementById("next-btn").addEventListener("click", () => {
+        if (currentIndex < questionsData.length - 1) {
+          currentIndex++;
+          loadQuestion();
+        }
+      });
+
+      document.getElementById("finish-btn").addEventListener("click", () => {
+        document.getElementById("quiz-screen").style.display = "none";
+        document.getElementById("end-screen").style.display = "block";
+        document.getElementById("final-score").innerText =
+          `${correctAnswersSet.size} / ${questionsData.length}`;
+      });
+    </script>
+  </body>
+</html>
