@@ -10,7 +10,7 @@ Labs and projects for semesters 7 and 8 of the **IAGI** program at **ENSAM Casab
 | Data Science         | [Data Analysis](Data-Analysis/), [Power BI](Power-BI/) and [Text Mining](Text-Mining/)                                                                                    |
 | AI                   | [Foundations](AI/), [Machine Learning](Machine-Learning/), [Deep Learning](Deep-Learning/), [Stochastic Processes](Stochastique/) and [Deep Reinforcement Learning](DRL/) |
 | Graphics             | [WebGL](WebGL/) and [Augmented Reality](AR/)                                                                                                                              |
-| Mobile & IoT         | [Flutter report](Mobile/Atelier-01/)                                                                                                                                      |
+| Mobile & IoT         | [Flutter report](Mobile/Atelier-01/) and [MediaPipe exercise](IoT/MediaPipe/)                                                                                             |
 
 ## Projects
 

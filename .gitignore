@@ -39,6 +39,7 @@ dist/
 *.bson
 *.onnx
 *.pt
+*.tflite
 *.pbix
 *.zip
 *.rar
