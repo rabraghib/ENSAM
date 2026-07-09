@@ -1,0 +1,32 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'modèle vente'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["2015 Sales","2016 Sales","2017 Sales","Customers","Locations","Products","Sales People","ventes","Query1","Query2","Query3","Calendar"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Customers
+ref table Locations
+ref table Products
+ref table 'Sales People'
+ref table ventes
+ref table Query1
+ref table Query2
+ref table Calendar
+ref table DateTableTemplate_d6fad30b-2766-4cbb-97fe-ded8c438c15b
+ref table LocalDateTable_2fb46879-9ee0-436d-9b95-afd711212e63
+ref table LocalDateTable_57862e21-6cfc-4fcf-85da-351e83131056
+
+ref cultureInfo fr-FR
+

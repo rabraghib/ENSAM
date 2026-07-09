@@ -1,0 +1,23 @@
+table Query1
+	lineageTag: 67ec2379-ecb3-402d-a1e8-ba5dcd7bb123
+
+	column Query1
+		dataType: string
+		lineageTag: 34f8fe3d-0ca2-4268-94f1-dbc3abf0b9c8
+		summarizeBy: none
+		sourceColumn: Query1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Query1 = m
+		mode: import
+		source =
+				let
+				    Source = "let fnDateTable = (StartDate as date, EndDate as date, FYStartMonth as number) as table =>#(#)(cr)#(#)(lf)  let#(#)(cr)#(#)(lf)    DayCount = Duration.Days(Duration.From(EndDate - StartDate)),#(#)(cr)#(#)(lf)    Source = List.Dates(StartDate,DayCount,#duration(1,0,0,0)),#(#)(cr)#(#)(lf)    TableFromList = Table.FromList(Source, Splitter.SplitByNothing()),   #(#)(cr)#(#)(lf)    ChangedType = Table.TransformColumnTypes(TableFromList,{{""""Column1"""", type date}}),#(#)(cr)#(#)(lf)    RenamedColumns = Table.RenameColumns(ChangedType,{{""""Column1"""", """"Date""""}}),#(#)(cr)#(#)(lf)    InsertYear = Table.AddColumn(RenamedColumns, """"Year"""", each Date.Year([Date]),type text),#(#)(cr)#(#)(lf)    InsertYearNumber = Table.AddColumn(RenamedColumns, """"YearNumber"""", each Date.Year([Date])),#(#)(cr)#(#)(lf)    InsertQuarter = Table.AddColumn(InsertYear, """"QuarterOfYear"""", each Date.QuarterOfYear([Date])),#(#)(cr)#(#)(lf)    InsertMonth = Table.AddColumn(InsertQuarter, """"MonthOfYear"""", each Date.Month([Date]), type text),#(#)(cr)#(#)(lf)    InsertDay = Table.AddColumn(InsertMonth, """"DayOfMonth"""", each Date.Day([Date])),#(#)(cr)#(#)(lf)    InsertDayInt = Table.AddColumn(InsertDay, """"DateInt"""", each [Year] * 10000 + [MonthOfYear] * 100 + [DayOfMonth]),#(#)(cr)#(#)(lf)    InsertMonthName = Table.AddColumn(InsertDayInt, """"MonthName"""", each Date.ToText([Date], """"MMMM""""), type text),#(#)(cr)#(#)(lf)    InsertCalendarMonth = Table.AddColumn(InsertMonthName, """"MonthInCalendar"""", each (try(Text.Range([MonthName],0,3)) otherwise [MonthName]) & """" """" & Number.ToText([Year])),#(#)(cr)#(#)(lf)    InsertCalendarQtr = Table.AddColumn(InsertCalendarMonth, """"QuarterInCalendar"""", each """"Q"""" & Number.ToText([QuarterOfYear]) & """" """" & Number.ToText([Year])),#(#)(cr)#(#)(lf)    InsertDayWeek = Table.AddColumn(InsertCalendarQtr, """"DayInWeek"""", each Date.DayOfWeek([Date])),#(#)(cr)#(#)(lf)    InsertDayName = Table.AddColumn(InsertDayWeek, """"DayOfWeekName"""", each Date.ToText([Date], """"dddd""""), type text),#(#)(cr)#(#)(lf)    InsertWeekEnding = Table.AddColumn(InsertDayName, """"WeekEnding"""", each Date.EndOfWeek([Date]), type date),#(#)(cr)#(#)(lf)    InsertWeekNumber= Table.AddColumn(InsertWeekEnding, """"Week Number"""", each Date.WeekOfYear([Date])),#(#)(cr)#(#)(lf)    InsertMonthnYear = Table.AddColumn(InsertWeekNumber,""""MonthnYear"""", each [Year] * 10000 + [MonthOfYear] * 100),#(#)(cr)#(#)(lf)    InsertQuarternYear = Table.AddColumn(InsertMonthnYear,""""QuarternYear"""", each [Year] * 10000 + [QuarterOfYear] * 100),#(#)(cr)#(#)(lf)    ChangedType1 = Table.TransformColumnTypes(InsertQuarternYear,{{""""QuarternYear"""", Int64.Type},{""""Week Number"""", Int64.Type},{""""Year"""", type text},{""""MonthnYear"""", Int64.Type}, {""""DateInt"""", Int64.Type}, {""""DayOfMonth"""", Int64.Type}, {""""MonthOfYear"""", Int64.Type}, {""""QuarterOfYear"""", Int64.Type}, {""""MonthInCalendar"""", type text}, {""""QuarterInCalendar"""", type text}, {""""DayInWeek"""", Int64.Type}}),#(#)(cr)#(#)(lf)    InsertShortYear = Table.AddColumn(ChangedType1, """"ShortYear"""", each Text.End(Text.From([Year]), 2), type text),#(#)(cr)#(#)(lf)    AddFY = Table.AddColumn(InsertShortYear, """"FY"""", each """"FY""""&(if [MonthOfYear]>=FYStartMonth then Text.From(Number.From([ShortYear])+1) else [ShortYear]))#(#)(cr)#(#)(lf)in#(#)(cr)#(#)(lf)    AddFY#(#)(cr)#(#)(lf)in#(#)(cr)#(#)(lf)    fnDateTable"
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

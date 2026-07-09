@@ -1,0 +1,30 @@
+relationship 0a6fdd24-033c-acc4-658c-13346a80b5be
+	fromColumn: ventes.'Product ID'
+	toColumn: Products.'Product ID'
+
+relationship a53c3728-b1fc-5d27-ce0e-0062786af066
+	fromColumn: ventes.'Customer ID'
+	toColumn: Customers.'Customer ID'
+
+relationship e982c4b2-0f26-405b-5c9e-30a2acfe22e5
+	fromColumn: ventes.'Location ID'
+	toColumn: Locations.'Location ID'
+
+relationship 1cd697fd-0881-5cc5-fdb1-3d3a8b03682a
+	fromColumn: ventes.'Sales Person ID'
+	toColumn: 'Sales People'.'Salesperson ID'
+
+relationship 5d354e1e-2b4b-4dda-bbd3-8f7f6775292e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_2fb46879-9ee0-436d-9b95-afd711212e63.Date
+
+relationship 24e22e6f-3120-4c22-84d7-eb0ade791aa7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.WeekEnding
+	toColumn: LocalDateTable_57862e21-6cfc-4fcf-85da-351e83131056.Date
+
+relationship 87d7c9e3-8df5-8e1c-3073-81e9867169aa
+	fromColumn: ventes.'Purchase Date'
+	toColumn: Calendar.Date
+

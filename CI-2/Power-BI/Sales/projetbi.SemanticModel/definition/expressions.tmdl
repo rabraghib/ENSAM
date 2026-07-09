@@ -1,0 +1,75 @@
+expression '2015 Sales' =
+		let
+		    Source = Excel.Workbook(File.Contents("C:\Data\bd-vente.xlsx"), null, true),
+		    #"2015 Sales_Sheet" = Source{[Item="2015 Sales",Kind="Sheet"]}[Data],
+		    #"En-têtes promus" = Table.PromoteHeaders(#"2015 Sales_Sheet", [PromoteAllScalars=true]),
+		    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Order ID", type text}, {"Product ID", type text}, {"Location ID", type text}, {"Sales Person ID", type text}, {"Customer ID", type text}, {"Purchase Date", Int64.Type}, {"Quantity", Int64.Type}, {"Price", Int64.Type}})
+		in
+		    #"Type modifié"
+	lineageTag: 2f935a0d-7c92-45df-abce-9fa954fa8244
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression '2016 Sales' =
+		let
+		    Source = Excel.Workbook(File.Contents("C:\Data\bd-vente.xlsx"), null, true),
+		    #"2016 Sales_Sheet" = Source{[Item="2016 Sales",Kind="Sheet"]}[Data],
+		    #"En-têtes promus" = Table.PromoteHeaders(#"2016 Sales_Sheet", [PromoteAllScalars=true]),
+		    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Order ID", type text}, {"Product ID", type text}, {"Location ID", type text}, {"Sales Person ID", type text}, {"Customer ID", type text}, {"Purchase Date", Int64.Type}, {"Quantity", Int64.Type}, {"Price", Int64.Type}})
+		in
+		    #"Type modifié"
+	lineageTag: 6eed67a6-50d2-4bc5-b356-594f9f6c56c0
+
+	annotation PBI_ResultType = Table
+
+expression '2017 Sales' =
+		let
+		    Source = Excel.Workbook(File.Contents("C:\Data\bd-vente.xlsx"), null, true),
+		    #"2017 Sales_Sheet" = Source{[Item="2017 Sales",Kind="Sheet"]}[Data],
+		    #"En-têtes promus" = Table.PromoteHeaders(#"2017 Sales_Sheet", [PromoteAllScalars=true]),
+		    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Order ID", type text}, {"Product ID", type text}, {"Location ID", type text}, {"Sales Person ID", type text}, {"Customer ID", type text}, {"Purchase Date", Int64.Type}, {"Quantity", Int64.Type}, {"Price", Int64.Type}})
+		in
+		    #"Type modifié"
+	lineageTag: 25de6f48-816a-400f-86c0-83ceb0060819
+
+	annotation PBI_ResultType = Table
+
+expression Query3 = ```
+		let fnDateTable = (StartDate as date, EndDate as date, FYStartMonth as number) as table =>
+		  let
+		    DayCount = Duration.Days(Duration.From(EndDate - StartDate)),
+		    Source = List.Dates(StartDate,DayCount,#duration(1,0,0,0)),
+		    TableFromList = Table.FromList(Source, Splitter.SplitByNothing()),   
+		    ChangedType = Table.TransformColumnTypes(TableFromList,{{"Column1", type date}}),
+		    RenamedColumns = Table.RenameColumns(ChangedType,{{"Column1", "Date"}}),
+		    InsertYear = Table.AddColumn(RenamedColumns, "Year", each Date.Year([Date]),type text),
+		    InsertYearNumber = Table.AddColumn(RenamedColumns, "YearNumber", each Date.Year([Date])),
+		    InsertQuarter = Table.AddColumn(InsertYear, "QuarterOfYear", each Date.QuarterOfYear([Date])),
+		    InsertMonth = Table.AddColumn(InsertQuarter, "MonthOfYear", each Date.Month([Date]), type text),
+		    InsertDay = Table.AddColumn(InsertMonth, "DayOfMonth", each Date.Day([Date])),
+		    InsertDayInt = Table.AddColumn(InsertDay, "DateInt", each [Year] * 10000 + [MonthOfYear] * 100 + [DayOfMonth]),
+		    InsertMonthName = Table.AddColumn(InsertDayInt, "MonthName", each Date.ToText([Date], "MMMM"), type text),
+		    InsertCalendarMonth = Table.AddColumn(InsertMonthName, "MonthInCalendar", each (try(Text.Range([MonthName],0,3)) otherwise [MonthName]) & " " & Number.ToText([Year])),
+		    InsertCalendarQtr = Table.AddColumn(InsertCalendarMonth, "QuarterInCalendar", each "Q" & Number.ToText([QuarterOfYear]) & " " & Number.ToText([Year])),
+		    InsertDayWeek = Table.AddColumn(InsertCalendarQtr, "DayInWeek", each Date.DayOfWeek([Date])),
+		    InsertDayName = Table.AddColumn(InsertDayWeek, "DayOfWeekName", each Date.ToText([Date], "dddd"), type text),
+		    InsertWeekEnding = Table.AddColumn(InsertDayName, "WeekEnding", each Date.EndOfWeek([Date]), type date),
+		    InsertWeekNumber= Table.AddColumn(InsertWeekEnding, "Week Number", each Date.WeekOfYear([Date])),
+		    InsertMonthnYear = Table.AddColumn(InsertWeekNumber,"MonthnYear", each [Year] * 10000 + [MonthOfYear] * 100),
+		    InsertQuarternYear = Table.AddColumn(InsertMonthnYear,"QuarternYear", each [Year] * 10000 + [QuarterOfYear] * 100),
+		    ChangedType1 = Table.TransformColumnTypes(InsertQuarternYear,{{"QuarternYear", Int64.Type},{"Week Number", Int64.Type},{"Year", type text},{"MonthnYear", Int64.Type}, {"DateInt", Int64.Type}, {"DayOfMonth", Int64.Type}, {"MonthOfYear", Int64.Type}, {"QuarterOfYear", Int64.Type}, {"MonthInCalendar", type text}, {"QuarterInCalendar", type text}, {"DayInWeek", Int64.Type}}),
+		    InsertShortYear = Table.AddColumn(ChangedType1, "ShortYear", each Text.End(Text.From([Year]), 2), type text),
+		    AddFY = Table.AddColumn(InsertShortYear, "FY", each "FY"&(if [MonthOfYear]>=FYStartMonth then Text.From(Number.From([ShortYear])+1) else [ShortYear]))
+		in
+		    AddFY
+		in
+		    fnDateTable
+		```
+	lineageTag: fcdaaf1d-b4ee-4eea-8e96-06b96ea53c4c
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+

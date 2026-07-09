@@ -1,0 +1,125 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 339.85061564711577,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1100.6891879935727,
+            "y": 33.813337055222206
+          },
+          "nodeIndex": "Customers",
+          "nodeLineageTag": "1a950d01-f6ed-4155-b27a-d241c0d8da4b",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 523.58663503061121,
+            "y": 388.97594863793347
+          },
+          "nodeIndex": "Locations",
+          "nodeLineageTag": "6c55dc1c-9094-499d-90f5-d63b70b0fed2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 518.6733398466389,
+            "y": 0
+          },
+          "nodeIndex": "Products",
+          "nodeLineageTag": "70e1a32f-dfea-4496-b5d4-c352c7d760ea",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1111.3172990919554,
+            "y": 428.42661828211118
+          },
+          "nodeIndex": "Sales People",
+          "nodeLineageTag": "1dfe977b-5b70-4239-b02e-a2ac4efd2b17",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 788.59562386884727,
+            "y": 161.2715585496976
+          },
+          "nodeIndex": "ventes",
+          "nodeLineageTag": "a76a3f96-bef1-4c07-a8d0-a658dcf79ab2",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1160.6439592453166,
+            "y": 292.48797431896674
+          },
+          "nodeIndex": "Query1",
+          "nodeLineageTag": "67ec2379-ecb3-402d-a1e8-ba5dcd7bb123",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1444.6439592453166,
+            "y": 292.48797431896674
+          },
+          "nodeIndex": "Query2",
+          "nodeLineageTag": "66f6d49a-1023-4fd6-8b85-3183db7ebcad",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 805.14004212869031,
+            "y": 683.098074615912
+          },
+          "nodeIndex": "Calendar",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 70.955543900969147,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

@@ -21,6 +21,7 @@ Labs and projects for semesters 7 and 8 of the **IAGI** program at **ENSAM Casab
 | [Mobile Development & IoT](https://github.com/rabraghib/S8-Mobile-IoT)                                                                      | Android, Flutter and [Node-RED workshops](https://github.com/iKawtar/IOT_Projects) |
 | [Text Mining](https://github.com/rabraghib/S8-Text-Mining)                                                                                  | Team project                                                                       |
 | [VoiceFL](https://github.com/TheGitSlender/Voice_FL)                                                                                        | Team project                                                                       |
+| [Symlog and Imagination-Based Training](https://github.com/rabraghib/adapted-symlog-imagined)                                               | Reinforcement learning research presented at AIMCE                                 |
 
 > [!NOTE]
 > To refresh the [Power BI sales model](Power-BI/Sales/), select the [workbook](Power-BI/Sales/bd-vente.xlsx) in Data source settings or copy it to `C:\Data\bd-vente.xlsx`.

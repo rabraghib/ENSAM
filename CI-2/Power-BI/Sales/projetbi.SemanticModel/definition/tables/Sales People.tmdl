@@ -1,0 +1,58 @@
+table 'Sales People'
+	lineageTag: 1dfe977b-5b70-4239-b02e-a2ac4efd2b17
+
+	column 'Salesperson ID'
+		dataType: string
+		lineageTag: 6bb6dc84-fc6b-4dfd-9440-5af548eeb637
+		summarizeBy: none
+		sourceColumn: Salesperson ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Salesperson Name'
+		dataType: string
+		lineageTag: 492e3a30-374d-434a-9ef8-532f68e0cb1d
+		summarizeBy: none
+		sourceColumn: Salesperson Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'First name'
+		dataType: string
+		lineageTag: 713bdcd5-59d9-4dfb-ad14-0a2354ae51e6
+		summarizeBy: none
+		sourceColumn: First name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last name'
+		dataType: string
+		lineageTag: 3dcfa251-6650-446d-b28d-1588cd239d8e
+		summarizeBy: none
+		sourceColumn: Last name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sales People' = m
+		mode: import
+		queryGroup: 'modèle vente'
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Data\bd-vente.xlsx"), null, true),
+				    #"Sales People_Sheet" = Source{[Item="Sales People",Kind="Sheet"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(#"Sales People_Sheet",{{"Column1", type text}, {"Column2", type text}}),
+				    #"En-têtes promus" = Table.PromoteHeaders(#"Type modifié", [PromoteAllScalars=true]),
+				    #"Type modifié1" = Table.TransformColumnTypes(#"En-têtes promus",{{"Salesperson ID", type text}, {"Salesperson Name", type text}}),
+				    #"Duplication de la colonne" = Table.DuplicateColumn(#"Type modifié1", "Salesperson Name", "Salesperson Name - Copier"),
+				    #"Fractionner la colonne par délimiteur" = Table.SplitColumn(#"Duplication de la colonne", "Salesperson Name - Copier", Splitter.SplitTextByDelimiter(" ", QuoteStyle.Csv), {"Salesperson Name - Copier.1", "Salesperson Name - Copier.2"}),
+				    #"Type modifié2" = Table.TransformColumnTypes(#"Fractionner la colonne par délimiteur",{{"Salesperson Name - Copier.1", type text}, {"Salesperson Name - Copier.2", type text}}),
+				    #"Colonnes renommées" = Table.RenameColumns(#"Type modifié2",{{"Salesperson Name - Copier.1", "First name"}, {"Salesperson Name - Copier.2", "Last name"}}),
+				    #"Espaces supprimés" = Table.TransformColumns(#"Colonnes renommées",{{"First name", Text.Trim, type text}, {"Last name", Text.Trim, type text}}),
+				    #"Lignes vides supprimées" = Table.SelectRows(#"Espaces supprimés", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+				in
+				    #"Lignes vides supprimées"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,177 @@
+table Calendar
+	lineageTag: 91b01154-1186-4962-a58a-b1684c0d876f
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8173dc88-c8f8-4d20-92b0-d02a901f13d8
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 5d354e1e-2b4b-4dda-bbd3-8f7f6775292e
+			defaultHierarchy: LocalDateTable_2fb46879-9ee0-436d-9b95-afd711212e63.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: string
+		lineageTag: 0cfc525f-5541-40b3-8946-779ce7e98745
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 13c148e8-e7a2-4d59-97f2-cc05addfa835
+		summarizeBy: sum
+		sourceColumn: QuarterOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: f9d407b1-600b-4ada-8a84-09b78f0e5f23
+		summarizeBy: sum
+		sourceColumn: MonthOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: dae5e267-4053-41c6-97fe-fc4007c43c09
+		summarizeBy: sum
+		sourceColumn: DayOfMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateInt
+		dataType: int64
+		formatString: 0
+		lineageTag: a1575ac8-526f-4ba3-8fcb-65aec7d471c1
+		summarizeBy: sum
+		sourceColumn: DateInt
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 620c809b-7f60-4763-ad69-d93928779fc9
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthInCalendar
+		dataType: string
+		lineageTag: 3e0f2072-a56c-4d25-8604-e81913a64568
+		summarizeBy: none
+		sourceColumn: MonthInCalendar
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterInCalendar
+		dataType: string
+		lineageTag: 13efb5c7-c21a-4715-9df8-ebb0759ddfca
+		summarizeBy: none
+		sourceColumn: QuarterInCalendar
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayInWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 330dbd78-bda0-4434-87cb-6f50f14c2e66
+		summarizeBy: sum
+		sourceColumn: DayInWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekName
+		dataType: string
+		lineageTag: f2147f84-1338-4919-8074-7e0b8cc7c218
+		summarizeBy: none
+		sourceColumn: DayOfWeekName
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekEnding
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4f7cf117-f0a6-4808-8ec7-f9460fdd7bd6
+		summarizeBy: none
+		sourceColumn: WeekEnding
+
+		variation Variation
+			isDefault
+			relationship: 24e22e6f-3120-4c22-84d7-eb0ade791aa7
+			defaultHierarchy: LocalDateTable_57862e21-6cfc-4fcf-85da-351e83131056.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Week Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 64d1eb1c-dcbe-44e3-966b-926c85e5d466
+		summarizeBy: sum
+		sourceColumn: Week Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthnYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 20d08823-c3e6-4758-8a6c-a8a0374e12d0
+		summarizeBy: sum
+		sourceColumn: MonthnYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarternYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d178c4a-afd6-43c7-bce7-5e01f0df2db9
+		summarizeBy: sum
+		sourceColumn: QuarternYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShortYear
+		dataType: string
+		lineageTag: 1b2be5fb-c2f5-46f7-b4ad-bf8d08146e65
+		summarizeBy: none
+		sourceColumn: ShortYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FY
+		dataType: string
+		lineageTag: 4151dc4e-89ef-41db-bb2a-b1b6fe4be6b2
+		summarizeBy: none
+		sourceColumn: FY
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = Query3(#date(2015, 1, 1), #date(2017, 12, 31), 4)
+				in
+				    Source
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

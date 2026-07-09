@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "6ad1c69427bb46e286a0",
+  "position": {
+    "x": 549.090909090909,
+    "y": 147.27272727272725,
+    "z": 2000,
+    "height": 189.99999999999997,
+    "width": 181.81818181818181,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ventes"
+                    }
+                  },
+                  "Property": "Sales Person ID"
+                }
+              },
+              "queryRef": "ventes.Sales Person ID",
+              "nativeQueryRef": "Sales Person ID"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ventes"
+                    }
+                  },
+                  "Property": "volume"
+                }
+              },
+              "queryRef": "ventes.volume",
+              "nativeQueryRef": "volume"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ventes"
+                  }
+                },
+                "Property": "volume"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

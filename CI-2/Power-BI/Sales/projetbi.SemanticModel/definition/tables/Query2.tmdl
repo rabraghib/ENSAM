@@ -1,0 +1,23 @@
+table Query2
+	lineageTag: 66f6d49a-1023-4fd6-8b85-3183db7ebcad
+
+	column Query2
+		dataType: string
+		lineageTag: 26d08177-e6db-42d4-b632-7cad18ff70f2
+		summarizeBy: none
+		sourceColumn: Query2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Query2 = m
+		mode: import
+		source =
+				let
+				    Source = ""
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

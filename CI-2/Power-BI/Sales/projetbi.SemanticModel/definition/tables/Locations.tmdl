@@ -1,0 +1,116 @@
+table Locations
+	lineageTag: 6c55dc1c-9094-499d-90f5-d63b70b0fed2
+
+	column 'Location ID'
+		dataType: string
+		lineageTag: 6c5e2bad-c560-422e-b662-48382e3c7e40
+		summarizeBy: none
+		sourceColumn: Location ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 91e6de23-a868-4aad-aa28-c95ed2d76781
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column County
+		dataType: string
+		lineageTag: 900161a1-e4ec-4015-a080-221acc5a8d76
+		summarizeBy: none
+		sourceColumn: County
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Code'
+		dataType: string
+		lineageTag: 494d04d4-a119-4f52-8199-4a1f4c20d013
+		summarizeBy: none
+		sourceColumn: State Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 31d8a1ad-9fa7-45f4-a15d-d91f282233d2
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		lineageTag: 000a0f08-65d4-47c8-9211-ba1e33864fd2
+		summarizeBy: none
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		lineageTag: 4a0a1c71-540c-4d3e-9b2d-d075cdaad151
+		summarizeBy: none
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Population
+		dataType: int64
+		formatString: 0
+		lineageTag: c9e886b7-3f44-4f84-bfb2-06a6cfb87a70
+		summarizeBy: none
+		sourceColumn: Population
+
+		annotation SummarizationSetBy = Automatic
+
+	column Households
+		dataType: int64
+		formatString: 0
+		lineageTag: dfba3c53-ccca-4766-a522-be8ffaa750cc
+		summarizeBy: none
+		sourceColumn: Households
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Median Income'
+		dataType: int64
+		formatString: 0
+		lineageTag: 887fba51-f44a-4617-a122-c99e6829c9b5
+		summarizeBy: none
+		sourceColumn: Median Income
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Water Area'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f968ad7-f7f8-4488-8844-6a870f21ec83
+		summarizeBy: none
+		sourceColumn: Water Area
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Locations = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Data\bd-vente.xlsx"), null, true),
+				    Locations_Sheet = Source{[Item="Locations",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Locations_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Location ID", type text}, {"Name", type text}, {"County", type text}, {"State Code", type text}, {"State", type text}, {"Type", type text}, {"Latitude", type number}, {"Longitude", type number}, {"Area Code", Int64.Type}, {"Population", Int64.Type}, {"Households", Int64.Type}, {"Median Income", Int64.Type}, {"Land Area", Int64.Type}, {"Water Area", Int64.Type}, {"Time Zone", type text}}),
+				    #"Colonnes supprimées" = Table.RemoveColumns(#"Type modifié",{"Type", "Area Code", "Land Area", "Time Zone"}),
+				    #"Lignes vides supprimées" = Table.SelectRows(#"Colonnes supprimées", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+				in
+				    #"Lignes vides supprimées"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

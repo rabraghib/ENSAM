@@ -1,0 +1,91 @@
+table ventes
+	lineageTag: a76a3f96-bef1-4c07-a8d0-a658dcf79ab2
+
+	measure volume = SUM(ventes[Quantity])
+		formatString: 0
+		lineageTag: f9c99bf3-cbdf-426b-a22c-0d9f69a0dc8c
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 0896a087-b8f7-4c40-811d-9c041665796c
+		summarizeBy: none
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: ca9d5a27-7ec0-45ff-9b9c-cbb74f60f0d7
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Location ID'
+		dataType: string
+		lineageTag: a967e66d-d603-4f90-bd5e-fad00b52b4a5
+		summarizeBy: none
+		sourceColumn: Location ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Person ID'
+		dataType: string
+		lineageTag: a46b1256-894c-4020-b780-154d13050665
+		summarizeBy: none
+		sourceColumn: Sales Person ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 3f441b39-9aac-40b5-9680-dc3e995da825
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase Date'
+		dataType: int64
+		formatString: 0
+		lineageTag: cb736ce3-04bc-44ed-a22c-3da3cdd5c23b
+		summarizeBy: none
+		sourceColumn: Purchase Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 73cbc58e-4b9e-4be0-ac3f-0271f1025318
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Price
+		dataType: int64
+		formatString: 0
+		lineageTag: edd316d2-e2c5-4c1b-a7d4-d3b388197f4c
+		summarizeBy: sum
+		sourceColumn: Price
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ventes = m
+		mode: import
+		queryGroup: 'modèle vente'
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Data\bd-vente.xlsx"), null, true),
+				    #"2015 Sales_Sheet" = Source{[Item="2015 Sales",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(#"2015 Sales_Sheet", [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Order ID", type text}, {"Product ID", type text}, {"Location ID", type text}, {"Sales Person ID", type text}, {"Customer ID", type text}, {"Purchase Date", Int64.Type}, {"Quantity", Int64.Type}, {"Price", Int64.Type}}),
+				    #"Requête ajoutée" = Table.Combine({#"Type modifié", #"2016 Sales", #"2017 Sales"})
+				in
+				    #"Requête ajoutée"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

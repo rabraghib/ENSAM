@@ -1,0 +1,81 @@
+table Products
+	lineageTag: 70e1a32f-dfea-4496-b5d4-c352c7d760ea
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 51d3fe1a-6a1d-4746-a3c2-e4a05acb73a2
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: 0cb153af-2589-4d77-b515-897ae65cc9b6
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost
+		dataType: int64
+		formatString: 0
+		lineageTag: 0999c696-4930-4ff8-ac7f-57ae01669904
+		summarizeBy: none
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Original Sale Price'
+		dataType: int64
+		formatString: 0
+		lineageTag: adc851c6-3b05-4ed0-be89-82b0d91a4be1
+		summarizeBy: none
+		sourceColumn: Original Sale Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount
+		dataType: int64
+		formatString: 0
+		lineageTag: f9e8e307-62f6-44c8-895e-526e5606e106
+		summarizeBy: none
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current Price'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3051d229-3b60-4384-b04b-43d6c01aea55
+		summarizeBy: none
+		sourceColumn: Current Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column Taxes
+		dataType: double
+		lineageTag: f01bbf78-7bd9-4a57-ae4c-95e0adbf454b
+		summarizeBy: none
+		sourceColumn: Taxes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Data\bd-vente.xlsx"), null, true),
+				    Products_Sheet = Source{[Item="Products",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Products_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Product ID", type text}, {"Product Name", type text}, {"Cost", Int64.Type}, {"Original Sale Price", Int64.Type}, {"Discount", Int64.Type}, {"Current Price", Int64.Type}, {"Taxes", type number}}),
+				    #"Lignes vides supprimées" = Table.SelectRows(#"Type modifié", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+				in
+				    #"Lignes vides supprimées"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
