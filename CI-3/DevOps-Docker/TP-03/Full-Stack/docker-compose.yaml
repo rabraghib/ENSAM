@@ -1,0 +1,43 @@
+services:
+  web:
+    build: ../../React-Demo
+    ports:
+      - "3000:5173"
+    depends_on:
+      - back
+    networks:
+      - app-network
+
+  back:
+    build: ../../Spring-Demo
+    ports:
+      - "8080:7000"
+    depends_on:
+      - db
+      - redis
+    networks:
+      - app-network
+
+  db:
+    image: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: app
+      MYSQL_USER: app
+      MYSQL_PASSWORD: app
+    volumes:
+      - db-data:/var/lib/mysql
+    networks:
+      - app-network
+
+  redis:
+    image: redis:latest
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  db-data:

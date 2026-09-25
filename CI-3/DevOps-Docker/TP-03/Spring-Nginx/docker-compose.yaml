@@ -1,0 +1,23 @@
+# version: "3"
+
+services:
+  web:
+    build:
+      context: ../../Spring-Demo
+      dockerfile: Dockerfile
+    volumes:
+      - uploaded-files:/uploaded
+
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx.Dockerfile
+    ports:
+      - "80:80"
+    volumes:
+      - uploaded-files:/uploaded
+    depends_on:
+      - web
+
+volumes:
+  uploaded-files:
