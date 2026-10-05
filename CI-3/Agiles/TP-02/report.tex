@@ -1,0 +1,328 @@
+% Rapport autonome : compiler ce fichier depuis son dossier avec pdfLaTeX.
+% Les captures originales sont conservées dans le sous-dossier images/.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\frenchsetup{SmallCapsFigTabCaptions=false}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=22mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={TP N°2 : Gestion du Product Backlog sous Jira Software},pdfauthor={Équipe MentorLoop},pdfsubject={Méthodes Agiles / Scrum}}
+\graphicspath{{images/}}
+\definecolor{ink}{RGB}{32,49,64}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.16}
+\setlist[itemize]{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=0pt}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MentorLoop}
+\fancyhead[R]{\small TP N°2 -- Jira Software}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setcounter{tocdepth}{1}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\ticket}[1]{\texttt{#1}}
+\newcommand{\capture}[4][0.95]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=#1\textwidth,keepaspectratio]{#2}
+    \caption{#3}\label{#4}
+  \end{figure}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{18mm}
+  {\large Module : Méthodes Agiles / Scrum\par}
+  \vspace{20mm}
+  {\LARGE\bfseries\color{ink} TP N°2\par}
+  \vspace{7mm}
+  {\LARGE\bfseries\color{ink} Gestion du Product Backlog\par}
+  \vspace{3mm}
+  {\LARGE\bfseries\color{ink} sous Jira Software\par}
+  \vspace{12mm}
+  \rule{0.72\textwidth}{0.5pt}\par
+  \vspace{9mm}
+  {\Huge\bfseries MentorLoop\par}
+  \vspace{4mm}
+  {\large Plateforme de mise en relation pour le mentorat\par}
+  \vspace{22mm}
+  {\large\bfseries Équipe\par}
+  \vspace{5mm}
+  {\large Rabyâ RAGHIB\par Hiba HANI\par Imane SAOUDI\par Othmane CHIGUER\par Mohamed AMANE\par}
+  \vfill
+  {\normalsize Enseignant : Pr. A. ZAKRANI\par}
+  \vspace{5mm}
+  {\small Rapport de travaux pratiques\par}
+  \vspace{12mm}
+\end{titlepage}
+
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\vspace{7mm}
+\listoffigures
+\clearpage
+\pagenumbering{arabic}
+
+\section{Introduction}
+Ce TP porte sur la gestion du Product Backlog de \textbf{MentorLoop} dans Jira Software : formalisation des besoins en User Stories, organisation en Epics, raffinement, estimation et priorisation, puis constitution et suivi d'un premier Sprint dans le cadre Scrum.
+
+Nous présentons le déroulement du TP, depuis la constitution du backlog jusqu'au bilan du Sprint. Les captures retracent les étapes intermédiaires réalisées dans Jira ; les identifiants, estimations et priorités reproduits proviennent de la note \texttt{TP-02.md} et de ces captures.
+
+\section{Présentation du projet}
+MentorLoop met en relation des étudiants avec des étudiants expérimentés, des anciens diplômés ou des professionnels. L'utilisateur recherche un mentor selon ses compétences, son domaine, ses objectifs et ses disponibilités, puis organise et suit son accompagnement.
+
+\begin{tabularx}{\textwidth}{@{}p{33mm}Y@{}}
+\toprule
+\textbf{Acteur} & \textbf{Besoins principaux} \\
+\midrule
+Étudiant / mentoré & Créer un profil, rechercher un mentor, demander un mentorat, planifier des sessions, communiquer et suivre ses objectifs. \\
+Mentor & Présenter ses compétences et disponibilités, accepter ou refuser les demandes, gérer les sessions et accompagner la progression. \\
+Administrateur & Gérer les utilisateurs, modérer les profils et contenus, traiter les signalements. \\
+\bottomrule
+\end{tabularx}
+
+Notre groupe comprend cinq membres, indiqués sur la page de garde. La capture suivante montre l'équipe MentorLoop dans Jira à une étape intermédiaire, avec quatre membres alors enregistrés.
+\capture[0.85]{tp-02-01-mentorloop-team.png}{Équipe MentorLoop enregistrée dans Jira}{fig:equipe}
+
+\clearpage
+\section{Organisation Scrum : responsabilités et artefacts}
+Nous avons structuré le travail autour des responsabilités de la Scrum Team et des trois artefacts Scrum. Les acteurs de l'application (étudiant, mentor, administrateur) sont distincts de ces responsabilités dans l'équipe.
+
+\begin{table}[H]
+\centering
+\caption{Responsabilités dans le fonctionnement de l'équipe}
+\begin{tabularx}{\textwidth}{@{}p{30mm}Y@{}}
+\toprule
+\textbf{Responsabilité} & \textbf{Contribution au travail du TP} \\
+\midrule
+Product Owner & Maximiser la valeur du produit ; assurer la gestion efficace du Product Backlog, rendre les besoins compréhensibles et ordonner les éléments selon leur valeur. \\
+Developers & Estimer les besoins, sélectionner le travail réalisable, créer et adapter le Sprint Backlog, réaliser un Increment utilisable conforme à la Definition of Done. \\
+Scrum Master & Favoriser la compréhension et l'application de Scrum, faciliter les événements lorsque nécessaire et aider l'équipe à lever les obstacles ; les Developers organisent eux-mêmes leur travail. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Artefacts Scrum et engagements associés}
+\begin{tabularx}{\textwidth}{@{}p{30mm}p{33mm}Y@{}}
+\toprule
+\textbf{Artefact} & \textbf{Engagement} & \textbf{Application au projet} \\
+\midrule
+Product Backlog & Product Goal & Les besoins de MentorLoop, organisés en Epics et User Stories, constituent la liste évolutive du travail du produit. \\
+Sprint Backlog & Sprint Goal & L'objectif du Sprint 1, les six stories sélectionnées et le plan de réalisation des Developers, dont les sous-tâches de \ticket{ML-9}. \\
+Increment & Definition of Done & Le résultat utilisable du travail terminé, intégré au produit et respectant le standard de qualité partagé. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le Product Goal donne la direction du produit ; le Sprint Goal fixe l'objectif du Sprint. La Definition of Done précise le niveau de qualité nécessaire pour qu'un travail fasse partie de l'Increment. Les critères d'acceptation de \ticket{ML-9} précisent, eux, le comportement attendu de cette story.
+
+Le \textbf{Sprint} contient les quatre autres événements officiels : \textbf{Sprint Planning}, \textbf{Daily Scrum}, \textbf{Sprint Review} et \textbf{Sprint Retrospective}. Le rapport suit cette progression. Le raffinement reste une activité continue ; Story Points, MoSCoW, Planning Poker et sous-tâches sont des pratiques complémentaires, non des éléments obligatoires de Scrum.
+
+\clearpage
+\section{Mise en place du Product Backlog}
+Nous avons enregistré dans Jira les douze User Stories définies pour MentorLoop. Dans la première vue du backlog, elles sont au statut \texttt{To Do} et leur estimation n'est pas encore renseignée.
+\capture[0.85]{tp-02-02-product-backlog-user-stories.png}{Backlog initial des douze User Stories dans Jira}{fig:backlog-initial}
+
+Les besoins sont organisés autour de quatre Epics. La vue hiérarchique montre notamment \ticket{ML-7}, \ticket{ML-8} et \ticket{ML-13} sous \ticket{ML-18}. Le Product Owner est responsable de la gestion efficace et de l'ordonnancement du Product Backlog.
+
+{\small
+\begin{tabularx}{\textwidth}{@{}p{22mm}Y@{}}
+\toprule
+\textbf{Epic} & \textbf{Intitulé dans Jira} \\
+\midrule
+\ticket{ML-17} & Gestion des profils \\
+\ticket{ML-18} & Découverte \& Relation \\
+\ticket{ML-19} & Suivi du mentorat \\
+\ticket{ML-20} & Administration \\
+\bottomrule
+\end{tabularx}
+\par}
+\capture[0.90]{tp-02-03-epics-and-user-stories.png}{Organisation des Epics et rattachement des User Stories}{fig:epics}
+
+\clearpage
+\section{Raffinement du Product Backlog}
+Le raffinement est une activité continue qui prépare les éléments susceptibles d'être sélectionnés prochainement : clarification du besoin, critères d'acceptation et estimation. Il ne constitue pas un événement officiel de Scrum.
+
+\subsection{Critères d'acceptation de \ticket{ML-9}}
+La User Story \ticket{ML-9} porte sur la création du profil étudiant. Sa description contient les critères suivants :
+\begin{itemize}
+  \item L'étudiant peut créer un compte et se connecter.
+  \item Profil créé avec objectifs, compétences et centres d'intérêt.
+  \item Les champs obligatoires sont validés.
+  \item Les informations peuvent être modifiées et enregistrées.
+\end{itemize}
+La fiche montre également le parent \ticket{ML-17}, \textit{Gestion des profils}, et une estimation de \textbf{8 Story Points}. À ce stade de la capture, aucun Sprint n'est renseigné dans cette fiche.
+\capture[0.90]{tp-02-04-student-profile-acceptance-criteria.png}{Critères d'acceptation, parent et estimation de \ticket{ML-9}}{fig:criteres}
+
+Ces critères précisent le résultat attendu pour cette User Story. Ils complètent la \textit{Definition of Done}, standard de qualité partagé pour l'Increment, sans s'y substituer.
+
+\clearpage
+\subsection{Planning Poker}
+L'application \textit{Planning Poker} d'Appfire est identifiée dans les captures. La vue de vote ouverte dans l'espace MentorLoop montre son utilisation pour l'estimation de \ticket{ML-9}.
+\capture[0.36]{tp-02-05-planning-poker-app.png}{Application Planning Poker utilisée pour l'estimation}{fig:app-poker}
+
+La session affiche \textbf{cinq votes} : quatre à \textbf{5} et un à \textbf{8}, avec une moyenne de \textbf{5,60}. Cette étape du vote met en évidence une divergence d'estimation, à discuter avant de retenir une valeur pour la story.
+\capture{tp-02-06-planning-poker-votes.png}{Votes de Planning Poker pour la User Story \ticket{ML-9}}{fig:votes}
+
+L'estimation enregistrée de \ticket{ML-9}, visible dans sa fiche et dans le backlog, est \textbf{8 points}. La moyenne affichée par l'application n'est donc pas reprise comme estimation de la story.
+
+\clearpage
+\subsection{Estimations enregistrées}
+Le backlog raffiné affiche une estimation pour chacune des douze User Stories, ainsi qu'un total de \textbf{64 Story Points}. Ces points servent à comparer la taille relative des besoins ; ils ne représentent pas des heures de travail.
+\capture{tp-02-07-backlog-story-point-estimates.png}{Product Backlog estimé : douze User Stories et 64 points}{fig:estimations}
+
+\section{Priorisation}
+\subsection{Priorité Jira et MoSCoW}
+La colonne \textit{Priority} de la vue hiérarchique affiche \texttt{Medium} pour les lignes visibles (figure~\ref{fig:epics}). Les sous-tâches de \ticket{ML-9} présentent également cette valeur (figure~\ref{fig:sous-taches}). Nous avons complété cette information par le champ MoSCoW pour exprimer la priorité fonctionnelle.
+
+Le champ \textit{MoSCoW} complète cette information par quatre catégories : \textit{Must Have} (indispensable), \textit{Should Have} (important), \textit{Could Have} (optionnel) et \textit{Won't Have} (hors du périmètre considéré). Cette classification aide à prioriser les besoins ; elle ne remplace pas leur ordonnancement dans le Product Backlog.
+
+\clearpage
+\subsection{Configuration et application dans Jira}
+Dans \textit{Space settings / Work types / Story}, le champ \textit{MoSCoW} comporte les quatre options. Son application à \ticket{ML-9}, avec la valeur \textit{Must Have}, est visible dans la fiche de la story (figure~\ref{fig:sous-taches}).
+\capture[0.85]{tp-02-08-moscow-field-configuration.png}{Configuration des quatre options du champ MoSCoW}{fig:moscow}
+
+\begin{table}[H]
+\centering
+\small
+\caption{User Stories, estimations et priorité MoSCoW observable}
+\label{tab:backlog}
+\begin{tabularx}{\textwidth}{@{}p{16mm}Y>{\centering\arraybackslash}p{14mm}p{28mm}@{}}
+\toprule
+\textbf{Ticket} & \textbf{Besoin résumé} & \textbf{Points} & \textbf{MoSCoW} \\
+\midrule
+\ticket{ML-3} & Définir des objectifs de progression & 5 & Non visible \\
+\ticket{ML-4} & Échanger des messages & 8 & Non visible \\
+\ticket{ML-5} & Évaluer une session & 3 & Non visible \\
+\ticket{ML-6} & Gérer les utilisateurs et signalements & 8 & Non visible \\
+\ticket{ML-7} & Envoyer une demande de mentorat & 3 & Non visible \\
+\ticket{ML-8} & Accepter ou refuser une demande & 3 & Non visible \\
+\ticket{ML-9} & Créer un profil étudiant & 8 & Must Have \\
+\ticket{ML-10} & Planifier une session & 8 & Non visible \\
+\ticket{ML-11} & Gérer les disponibilités du mentor & 5 & Non visible \\
+\ticket{ML-13} & Rechercher des mentors & 5 & Non visible \\
+\ticket{ML-14} & Consulter le profil d'un mentor & 3 & Non visible \\
+\ticket{ML-15} & Créer un profil mentor & 5 & Non visible \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Total du Product Backlog}} & \textbf{64} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\textit{Non visible} signifie que la valeur n'est pas lisible dans les captures fournies ; cela ne signifie pas que le champ n'a pas été renseigné dans Jira.
+
+\clearpage
+\section{Décomposition d'une User Story}
+Seule \ticket{ML-9} a été décomposée en sous-tâches pour la démonstration. La fiche montre son rattachement à l'Epic \ticket{ML-17}, son classement \textit{Must Have} et six sous-tâches, initialement \texttt{To Do} et \texttt{Unassigned}.
+\capture{tp-02-09-student-profile-subtasks.png}{Sous-tâches de \ticket{ML-9} et application de la priorité Must Have}{fig:sous-taches}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Sous-tâches de \ticket{ML-9} : intitulés présents dans Jira}
+\begin{tabularx}{\textwidth}{@{}p{18mm}Y@{}}
+\toprule
+\textbf{Ticket} & \textbf{Intitulé exact} \\
+\midrule
+\ticket{ML-21} & Concevoir l'interface de création du profil étudiant \\
+\ticket{ML-22} & Créer le modèle de données du profil étudiant \\
+\ticket{ML-23} & Implémenter l'API de création/modification du profil \\
+\ticket{ML-24} & Ajouter la gestion des compétences, objectifs et centres d'intérêt \\
+\ticket{ML-25} & Ajouter les validations des champs \\
+\ticket{ML-26} & Tester la création et la modification du profil \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Ces sous-tâches détaillent le plan de réalisation de la story : interface, données, API, gestion des informations, validation et tests. Ce plan relève des Developers et fait partie du Sprint Backlog lorsque la story est sélectionnée pour le Sprint.
+
+\clearpage
+\section{Sprint Planning}
+Le Product Owner présente la valeur, l'ordre des besoins et les clarifications nécessaires. Les Developers sélectionnent le travail réalisable et définissent le plan de mise en œuvre ; ils créent et gèrent le Sprint Backlog. Le Scrum Master facilite l'événement et aide à son bon déroulement, sans attribuer les tâches aux Developers. Le Sprint Goal est défini collectivement par la Scrum Team.
+
+\subsection{Contenu et objectif du Sprint 1}
+Après le raffinement, nous avons constitué le Sprint 1 autour de \textbf{six stories} : \ticket{ML-9}, \ticket{ML-15}, \ticket{ML-13}, \ticket{ML-14}, \ticket{ML-7} et \ticket{ML-8}. La capture confirme cette sélection, dont l'estimation cumulée est de \textbf{27 Story Points}.
+
+\begin{table}[H]
+\centering
+\caption{User Stories sélectionnées pour ML Sprint 1}
+\begin{tabularx}{\textwidth}{@{}p{18mm}Y>{\centering\arraybackslash}p{18mm}@{}}
+\toprule
+\textbf{Ticket} & \textbf{Besoin résumé} & \textbf{Points} \\
+\midrule
+\ticket{ML-9} & Créer un profil étudiant & 8 \\
+\ticket{ML-15} & Créer un profil mentor & 5 \\
+\ticket{ML-13} & Rechercher des mentors & 5 \\
+\ticket{ML-14} & Consulter le profil d'un mentor & 3 \\
+\ticket{ML-7} & Envoyer une demande de mentorat & 3 \\
+\ticket{ML-8} & Accepter ou refuser une demande & 3 \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Total sélectionné}} & \textbf{27} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+L'objectif affiché est : \og Permettre à un étudiant de trouver un mentor adapté et d'établir une première relation de mentorat.\fg{} Le Sprint est nommé \textit{ML Sprint 1} et affiche la période \textit{5 Oct -- 26 Oct}, sans année visible.
+\capture{tp-02-10-sprint-1-progress.png}{ML Sprint 1 : objectif, User Stories et états affichés}{fig:sprint}
+
+La capture a été prise pendant le Sprint : elle présente à la fois la sélection et des états d'avancement intermédiaires. Les six sous-tâches de \ticket{ML-9} détaillent le plan de réalisation défini par les Developers pour cette story.
+
+\clearpage
+\section{Déroulement du Sprint}
+Pendant le Sprint, nous avons suivi le travail dans les colonnes Jira \texttt{To Do}, \texttt{In Progress}, \texttt{In Review} et \texttt{Done}. Le tableau rend visibles les états des tickets ; le passage à \texttt{Done} doit correspondre à un travail respectant la Definition of Done.
+\capture{tp-02-11-sprint-board.png}{Tableau du Sprint et répartition des User Stories par statut}{fig:tableau}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Comparaison des deux vues d'avancement fournies}
+\begin{tabularx}{\textwidth}{@{}p{20mm}YY@{}}
+\toprule
+\textbf{Ticket} & \textbf{Tableau du Sprint (fig.~\ref{fig:tableau})} & \textbf{Vue du Sprint (fig.~\ref{fig:sprint})} \\
+\midrule
+\ticket{ML-15} & To Do & In Review \\
+\ticket{ML-14} & In Progress & In Progress \\
+\ticket{ML-9} & In Review & In Review \\
+\ticket{ML-13} & In Review & In Review \\
+\ticket{ML-7} & In Review & In Review \\
+\ticket{ML-8} & Done & Done \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Les vues diffèrent pour \ticket{ML-15} ; aucune chronologie précise n'est déduite de cette différence. Sur le tableau, \ticket{ML-9} affiche également \textit{Subtasks 2/6}, tandis que la fiche de décomposition montrait initialement \textit{0\% Done}.
+
+\textbf{Daily Scrum.} Les Developers ont utilisé le suivi quotidien pour inspecter la progression vers le Sprint Goal et adapter leur plan de travail. Le tableau Jira a servi de support à cette inspection, en rendant visibles les stories en cours et l'avancement des sous-tâches ; le Daily Scrum ne se réduit pas à une mise à jour des statuts.
+
+\clearpage
+\section{Sprint Review}
+À l'issue du travail du Sprint, nous avons réalisé la Sprint Review pour inspecter l'Increment et examiner le résultat au regard du Sprint Goal. Cet échange avec les parties prenantes sert à recueillir les retours et à orienter la suite du Product Backlog. Il est distinct du statut technique \texttt{In Review} utilisé dans Jira pendant la réalisation.
+
+\section{Sprint Retrospective}
+Nous avons ensuite réalisé la Sprint Retrospective, centrée sur le fonctionnement de l'équipe : collaboration, organisation du travail et pratiques de qualité. Elle complète la Review en examinant la manière de travailler, afin d'améliorer l'efficacité du prochain Sprint. Les fichiers ne contenant pas le détail du bilan, aucun problème précis ni action chiffrée n'est attribué à cette rétrospective.
+
+\section{Clôture du Sprint et vélocité}
+Nous avons achevé le cycle du TP par la clôture du Sprint dans Jira, après le bilan du travail réalisé. Le Sprint prend fin à l'expiration de sa durée ; sa clôture dans l'outil enregistre le résultat pour le suivi. La capture fournie précède cette étape et affiche encore le bouton \textit{Complete sprint}.
+
+Dans cette vue intermédiaire, \ticket{ML-8} est au statut \texttt{Done} avec \textbf{3 points}. Le total de \textbf{27 points} correspond au travail sélectionné au départ ; il ne doit pas être confondu avec une mesure de vélocité issue d'un rapport final.
+
+La vélocité se mesure à partir des points des stories terminées et conformes à la Definition of Done, sans crédit partiel et sans double comptage des sous-tâches. Le relevé final des points livrés n'étant pas fourni, nous ne donnons pas de valeur numérique de vélocité.
+
+\section{Conclusion}
+Ce TP nous a permis de gérer le Product Backlog de MentorLoop, depuis les User Stories et leur raffinement jusqu'à l'estimation, la priorisation et la décomposition de \ticket{ML-9}. La planification du Sprint 1, son suivi quotidien, la Review, la rétrospective et la clôture ont relié les pratiques Jira aux responsabilités, événements et artefacts Scrum.
+
+\end{document}

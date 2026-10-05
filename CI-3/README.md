@@ -4,9 +4,16 @@ Semester 9 labs and revision notes for the **IAGI** program at **ENSAM Casablanc
 
 ## Coursework
 
-| Area   | Subjects                 |
-| ------ | ------------------------ |
-| DevOps | [Docker](DevOps-Docker/) |
+| Area                 | Subjects                 |
+| -------------------- | ------------------------ |
+| Software Engineering | [Agile Methods](Agiles/) |
+| DevOps               | [Docker](DevOps-Docker/) |
+
+## Projects
+
+| Project                                                          | Description         |
+| ---------------------------------------------------------------- | ------------------- |
+| [GraphQL Video Service](https://github.com/rabraghib/S9-GraphQL) | System Design lab 2 |
 
 ---
 
