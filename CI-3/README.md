@@ -4,10 +4,10 @@ Semester 9 labs and revision notes for the **IAGI** program at **ENSAM Casablanc
 
 ## Coursework
 
-| Area                 | Subjects                 |
-| -------------------- | ------------------------ |
-| Software Engineering | [Agile Methods](Agiles/) |
-| DevOps               | [Docker](DevOps-Docker/) |
+| Area                 | Subjects                                        |
+| -------------------- | ----------------------------------------------- |
+| Software Engineering | [Agile Methods](Agiles/)                        |
+| DevOps               | [Git](DevOps/Git/) and [Docker](DevOps-Docker/) |
 
 ## Projects
 
