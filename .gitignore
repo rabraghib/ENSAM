@@ -28,6 +28,7 @@ __pycache__/
 target/
 build/
 dist/
+_skbuild/
 *.aux
 *.log
 *.synctex.gz
