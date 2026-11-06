@@ -18,7 +18,7 @@ Labs, projects and course notes from my preparatory years (API) and engineering 
 | ---------------------- | ------------------------------------------------------ |
 | [CI-1](CI-1/#projects) | Clinic Management, Attendly and Automata               |
 | [CI-2](CI-2/#projects) | Hospital Management, VoiceFL, mobile apps and IoT labs |
-| [CI-3](CI-3/#projects) | GraphQL                                                |
+| [CI-3](CI-3/#projects) | GraphQL and DevOps                                     |
 
 ---
 

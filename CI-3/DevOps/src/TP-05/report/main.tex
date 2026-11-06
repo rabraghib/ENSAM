@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx,booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{iftex}
+\ifPDFTeX\DisableLigatures[-]{encoding=T1,family=tt*}\fi
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\setlist[itemize]{nosep,leftmargin=1.5em,topsep=3pt}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\question}[2]{\par\medskip\noindent\textbf{#1. #2}\par\nopagebreak\smallskip}
+\newcommand{\capture}[3][.19\textheight]{%
+  \par\smallskip\noindent
+  \begin{minipage}{\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=#1,keepaspectratio]{captures/#2}\\[3pt]
+    {\small #3}
+  \end{minipage}
+  \par\smallskip
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries TP 5 -- Construire un workflow CI}\par
+  \smallskip
+  {\large avec GitHub Actions}\par
+  \medskip
+  Rabyâ RAGHIB \quad | \quad IAGI -- CI-3
+\end{center}
+
+\textbf{Dépôt :} \url{https://github.com/rabraghib/S9-DevOps-TP-05}\par
+\textbf{Branche :} \code{feature/tp-ci}.
+
+\section*{Étape 0 -- Préparation de dépôt}
+
+\question{2a}{Dans quels dossiers se trouvent le code et les tests ?}
+Le code se trouve dans \code{app/} et les tests dans \code{tests/}.
+
+\question{2b}{Quel fichier liste les dépendances de développement ?}
+Le fichier \code{requirements-dev.txt} liste les dépendances de développement.
+
+\question{2c}{Existe-t-il un dossier .github ?}
+Oui, le dossier \code{.github/} existe et contient \code{workflows/}.
+
+Les workflows du fork sont activés. \code{ruff check .} et \code{pytest} passent en local.
+
+\section*{Étape 1 -- Événements et filtres}
+
+\question{Q1}{Configurer les événements et les filtres de 01-filtres.yml.}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.4cm}X}
+\toprule
+Événement / filtre & Configuration \\
+\midrule
+\code{push.branches} & \code{[main, 'feature/**']} \\
+\code{push.paths} & \code{['app/**', 'tests/**']} \\
+\code{pull_request.types} & \code{[opened, synchronize]} \\
+\bottomrule
+\end{tabularx}
+
+\question{Q2}{Le workflow se lance-t-il après modification du README, puis d'un fichier de app/ ? Pourquoi ?}
+\begin{itemize}
+  \item \code{README.md} seul : le workflow ne se lance pas, car le chemin ne correspond pas au filtre.
+  \item Changement dans \code{app/} : le workflow se lance, car la branche et le chemin correspondent.
+\end{itemize}
+
+\question{Q3}{Entre branches et paths : ET ou OU ? Et entre deux types d'activité ?}
+\code{branches} et \code{paths} sont combinés par \textbf{ET}.
+Les types \code{opened} et \code{synchronize} sont des alternatives : \textbf{OU}.
+
+\question{Q4}{Créer tag.yml, déclenché uniquement par les tags v*, et le tester.}
+Le filtre \code{push.tags: ['v*']} exclut les pushes de branches.
+\code{git tag v1.0.0}, puis \code{git push --tags}, déclenchent le workflow \textbf{Tags}.
+
+\clearpage
+\section*{Étape 2 -- Jobs, steps et needs}
+
+\question{Q5}{Compléter les trois jobs : lint et build en parallèle, puis test.}
+Chaque job de \code{02-ci.yml} utilise \code{ubuntu-latest},
+\code{actions/checkout@v7} et \code{actions/setup-python@v7} avec Python 3.13,
+puis installe \code{requirements.txt} et \code{requirements-dev.txt}.
+
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.4cm}X>{\raggedright\arraybackslash}p{3cm}}
+\toprule
+Job & Vérification & Dépendances \\
+\midrule
+\code{lint} & \code{ruff check .} & Aucune \\
+\code{build} & \code{python -m compileall app}, puis import de \code{app.main.app} et affichage de \code{app.title}. & Aucune \\
+\code{test} & \code{python -m pytest} & \code{[lint, build]} \\
+\bottomrule
+\end{tabularx}
+
+\question{Q6}{Sans needs, que changent l'ordre et la durée ? Avec needs restauré et une erreur lint, que devient test ?}
+Sans \code{needs}, les trois jobs peuvent démarrer en parallèle.
+La durée totale passe de \textbf{51~s avec needs} à \textbf{27~s sans needs}.
+
+\noindent
+\begin{minipage}[t]{.49\linewidth}
+  \capture{01-ci-with-needs.png}{Avec needs : test attend lint et build.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+  \capture{01-ci-without-needs.png}{Sans needs : les trois jobs sont indépendants.}
+\end{minipage}
+
+Après restauration de \code{needs: [lint, build]}, l'import inutilisé provoque
+l'erreur Ruff \code{F401} : \code{lint} échoue et \code{test} est \textbf{skipped}.
+
+\capture[.27\textheight]{02-lint-failure.png}{L'échec du lint empêche le démarrage du job test.}
+
+\question{Q7}{Pourquoi refaire checkout et setup-python dans le job test ?}
+Chaque job utilise un runner distinct. Il faut donc récupérer le code,
+configurer Python et installer les dépendances dans chaque job.
+
+\clearpage
+\section*{Étape 3 -- Contextes}
+
+\question{Q8}{Afficher le nom de l'application, l'acteur, l'événement, la branche, le SHA et l'OS : quels contextes utiliser ?}
+Dans \code{03-contextes.yml}, les valeurs sont affichées avec \verb|${{ ... }}|.
+
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm}X}
+\toprule
+Valeur & Expression de contexte \\
+\midrule
+Nom de l'application & \code{env.APP_NAME} : \code{fastapi-starter} \\
+Acteur & \code{github.actor} \\
+Événement & \code{github.event_name} \\
+Branche / référence & \code{github.ref} \\
+SHA du commit & \code{github.sha} \\
+OS du runner & \code{runner.os} \\
+\bottomrule
+\end{tabularx}
+
+\question{Q9}{Ouvrir une PR vers main : comment changent \code{event_name}, \code{head_ref} et \code{base_ref} par rapport à un push ?}
+La \href{https://github.com/rabraghib/S9-DevOps-TP-05/pull/1}{PR \#1}
+compare \code{feature/tp-ci} à \code{main} dans le même fork.
+
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4cm}XX}
+\toprule
+Contexte & Push & Pull request \\
+\midrule
+\code{github.event_name} & \code{push} & \code{pull_request} \\
+\code{github.head_ref} & Vide & \code{feature/tp-ci} \\
+\code{github.base_ref} & Vide & \code{main} \\
+\bottomrule
+\end{tabularx}
+
+\question{Q10}{Afficher toJson(github) et retrouver le message du commit.}
+Dans le JSON du run déclenché par \code{push},
+\code{github.event.head_commit.message} contient
+\og Afficher le contexte GitHub en JSON \fg{}.
+
+\section*{Livrable}
+
+\begin{itemize}
+  \item \textbf{Dépôt :} \url{https://github.com/rabraghib/S9-DevOps-TP-05}
+  \item \textbf{Run complet et vert :} \url{https://github.com/rabraghib/S9-DevOps-TP-05/actions/runs/42257771893}
+\end{itemize}
+
+\capture[.23\textheight]{03-final-green-run.png}{Les trois jobs réussissent avec les dépendances rétablies.}
+
+\end{document}
