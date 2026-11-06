@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx,booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{iftex}
+\ifPDFTeX\DisableLigatures[-]{encoding=T1,family=tt*}\fi
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\setlist[itemize]{nosep,leftmargin=1.5em,topsep=3pt}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\question}[2]{\par\medskip\noindent\textbf{#1. #2}\par\nopagebreak\smallskip}
+\newcommand{\capture}[3][.30\textheight]{%
+  \par\smallskip\noindent
+  \begin{minipage}{\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=#1,keepaspectratio]{captures/#2}\\[3pt]
+    {\small #3}
+  \end{minipage}
+  \par\smallskip
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries TP 3 -- Git Flow}\par
+  \medskip
+  Rabyâ RAGHIB \quad | \quad IAGI -- CI-3
+\end{center}
+
+\section*{Partie 0 : Mise en place}
+
+Les clones \code{sara} et \code{omar} simulent deux postes partageant le dépôt
+central \code{origin.git}.
+
+Les conventions retenues sont \code{main} pour
+la production, \code{dev} pour le développement et \code{v} pour les tags de version.
+
+\section*{Mission 1 : Deux fonctionnalités en parallèle}
+
+\textbf{Développement des deux fonctionnalités}
+
+\begin{itemize}
+  \item \textbf{Sara} crée \code{feature/panier} depuis \code{dev}, ajoute la page
+    et son lien au menu, puis publie le commit \code{f18836d}.
+  \item \textbf{Omar} part du même commit initial \code{20ba367} pour créer
+    \code{feature/recherche} et le commit \code{d404857}.
+    Le titre \og Rechercer \fg{} est volontairement conservé à cette étape.
+\end{itemize}
+
+\capture[.32\textheight]{04-2-panier-feature.png.png}{Sara : les deux fichiers modifiés sont validés, puis la fonctionnalité panier est publiée.}
+
+\capture[.18\textheight]{05-2-recherche-feature.png}{Omar : la recherche et son lien sont validés sur une branche indépendante.}
+
+Sara intègre panier en premier : dans cette exécution, \code{feature finish}
+effectue une \textbf{avance rapide}, supprime la branche locale et distante,
+puis Sara pousse \code{dev}.
+
+\clearpage
+\section*{Mission 1 : Résolution et réponses}
+
+Omar récupère \code{dev}, puis la fusionne dans \code{feature/recherche}.
+Les deux ajouts au même endroit du menu provoquent le conflit attendu.
+
+\capture[.49\textheight]{07-2-conflict.png}{Conflit dans index.html : UU signale le fichier non fusionné ; les deux liens occupent la même zone.}
+
+\question{1}{Où voit-on le développement en parallèle ?}
+Le graphe de fin de mission 3 présente deux chemins issus de \code{20ba367} :
+\code{f18836d} pour panier et \code{d404857} pour recherche.
+
+Ils se rejoignent dans \code{7c4f5c5}, le commit de résolution,
+avant l'intégration dans \code{dev} par \code{308100d}.
+
+\question{2}{Pourquoi résoudre sur la fonctionnalité plutôt que sur dev ?}
+La résolution garde les deux liens et est validée sur \code{feature/recherche}.
+
+\code{dev} reste exploitable par l'équipe et pour préparer une release ;
+la fonctionnalité n'y est intégrée qu'une fois cohérente.
+
+\question{3}{Quelles décisions faudrait-il prendre avec Git seul ?}
+\begin{itemize}
+  \item Choisir le nom de branche et partir de \code{dev}.
+  \item Synchroniser la fonctionnalité, résoudre les conflits et choisir
+    le mode de fusion ; ici panier est une avance rapide, recherche une fusion.
+  \item Pousser le résultat et supprimer les branches terminées, localement
+    et sur le dépôt central.
+\end{itemize}
+Sans conventions connues, un nouvel arrivant peut partir de la mauvaise branche,
+livrer un travail incomplet ou oublier une intégration. Git Flow automatise ces
+opérations selon la configuration ; leur respect reste une discipline d'équipe.
+
+\clearpage
+\section*{Mission 2 : Figer la version 1.0.0}
+
+\begin{itemize}
+  \item \textbf{Sara} prépare \code{release/1.0.0} et y corrige le titre de
+    recherche (\code{f348b17}).
+  \item \textbf{Omar} publie en parallèle \code{feature/avis}
+    (\code{feebb6a}) sans la terminer.
+\end{itemize}
+
+\capture[.29\textheight]{10-release-checks.png}{Livraison vérifiée : tag v1.0.0, VERSION à 1.0.0, faute corrigée dans dev et absence de avis.html dans main.}
+
+\question{1}{Pourquoi le travail d'Omar ne compromet-il pas la démo ?}
+La release isole le périmètre à stabiliser, tandis qu'\code{avis.html}
+reste sur \code{feature/avis}. Cette branche n'étant fusionnée ni dans
+la release ni dans \code{main}, son contenu ne fait pas partie de la livraison.
+
+\question{2}{Comment livrer sans avis avec seulement main et une branche commune ?}
+\begin{itemize}
+  \item \textbf{Méthode :} sélectionner les seuls commits prêts avec
+    \code{cherry-pick} sur une branche issue de \code{main}.
+  \item \textbf{Risques :} oublier une dépendance, rencontrer des conflits
+    et produire de nouveaux identifiants, ce qui complique les intégrations suivantes.
+\end{itemize}
+
+\question{3}{Que devient la correction si la release n'est pas réintégrée dans dev ?}
+\code{dev} conserverait la faute et une version ultérieure risquerait de la
+réintroduire.
+
+Ici, la fusion de la release vers \code{main}, puis du tag
+\code{v1.0.0} vers \code{dev}, conserve la correction dans les deux branches.
+
+\section*{Mission 3 : Corriger la production}
+
+\question{1}{Combien de commandes et quel effet sur le travail d'Omar ?}
+La réparation utilise \textbf{cinq commandes Git} : démarrer le hotfix,
+indexer le fichier, créer le commit, terminer le hotfix et pousser les branches
+avec les tags. Ce décompte exclut l'édition du fichier et les contrôles.
+
+La page avis reste intacte sur sa branche ; Omar y intègre ensuite \code{dev}.
+
+\question{2}{Qui reporte le correctif dans main et dev ?}
+\begin{itemize}
+  \item \textbf{Git Flow} réalise les deux fusions et crée le tag \code{v1.0.1}
+    lors du \code{hotfix finish}. Le correctif \code{b3cd47a} devient accessible
+    depuis \code{main} et \code{dev}.
+  \item \textbf{Sara} publie ensuite les branches et le tag par \code{push}.
+\end{itemize}
+
+\clearpage
+\section*{Mission 3 : Vérifications et graphe final}
+
+Les frais passent de \textbf{50 EUR à 5 EUR} dans \code{v1.0.1} et \code{dev}.
+
+Après récupération de \code{dev}, Omar conserve sa page avis et reçoit le
+correctif dans \code{feature/avis} (fusion locale \code{f36ed24}).
+
+\capture[.16\textheight]{12-2-omar-update.png}{Omar reste sur feature/avis : sa page est présente et les frais sont corrigés à 5 EUR.}
+
+\textbf{Capture demandée : fin de mission 3, dépôt Sara}
+
+\capture[.54\textheight]{13-m3-final-graph.png}{Graphe complet obtenu avec git lg : livraisons v1.0.0 et v1.0.1, fusions vers main et dev, avis toujours isolé.}
+
+\begin{itemize}
+  \item \code{main} pointe sur \code{0100aa4}, marqué \code{v1.0.1} ;
+    \code{dev} pointe sur \code{dfc1730}, après report du correctif.
+  \item \code{origin/feature/avis} reste sur \code{feebb6a} : le travail
+    inachevé n'est inclus dans aucune livraison.
+\end{itemize}
+
+\clearpage
+\section*{Mission 3 bis : Contre-expérience avec Git seul}
+
+Dans le clone jetable \code{sans-gitflow}, le commit \code{78c57a0} ajoute
+\og TVA incluse \fg{}. Il est intégré dans \code{main} par avance rapide
+et marqué \code{v1.0.2}. \textbf{Rien n'est poussé.}
+
+\capture[.62\textheight]{14-m3bis-manual-hotfix.png}{La branche main contient la mention TVA ; dev ne la contient pas. Le tag v1.0.2 reste propre à cette copie jetable.}
+
+\question{1}{Où est le correctif et quelle étape manque ?}
+Il est sur \code{main} et \code{hotfix-tva}, pas sur \code{dev}.
+
+Il manque la fusion vers \code{dev}. Les tests et développements suivants ignoreraient
+la TVA, avec un risque de régression à la prochaine release.
+
+\question{2}{Reconnaît-on un hotfix dans l'historique ?}
+Le nom \code{hotfix-tva} et le tag donnent un indice, mais l'avance rapide
+ne crée aucun commit de fusion dédié. Chez Sara, les fusions du hotfix vers
+\code{main} puis \code{dev} rendent les deux intégrations explicites.
+
+\question{3}{Quelles étapes sont faciles à oublier sous pression ?}
+Oublis possibles : bonne base sur \code{main}, report vers \code{dev}, tag
+et nettoyage. Ici, le report a été omis.
+
+\clearpage
+\section*{Mission 4 : Enquête dans le dépôt Sara}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.5cm}X}
+\toprule
+Question & Résultat obtenu avec Git \\
+\midrule
+Version en production ? & \code{git describe --tags main} donne \code{v1.0.1}. \\
+Fonctionnalités livrées en 1.0.0 ? & Panier (\code{f18836d}) et recherche
+  (\code{d404857}). Le graphe et la liste des fichiers confirment leur présence ; avis est absent. \\
+Changement de 1.0.0 à 1.0.1 ? & Un seul fichier : \code{panier.html}.
+  Une ligne remplacée, de 50 EUR à 5 EUR. \\
+Versions contenant le correctif ? & \code{git tag --contains b3cd47a}
+  donne \code{v1.0.1}. Les branches \code{main} et \code{dev}, ainsi que
+  leurs références distantes dans Sara, le contiennent. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\capture[.235\textheight]{15-1-versions.png}{Identification de la production et contenu de v1.0.0. Panier apparaît dans le graphe, même sans commit de fusion propre à sa fonctionnalité.}
+
+\capture[.31\textheight]{15-2-hotfix-investigation.png}{Diff exact, commit b3cd47a et références qui le contiennent. v1.0.0 ne contient pas encore cette correction.}
+
+\question{Réflexion}{L'historique serait-il aussi exploitable sans conventions ni tags ?}
+Sans conventions ni tags, associer les commits aux livraisons serait moins fiable.
+
+Noms cohérents, messages précis, fusions et tags rendent les versions
+et leur contenu identifiables.
+
+\textbf{Fichier VERSION :} il reste à \code{1.0.0}, car le hotfix ne le modifie
+pas automatiquement. Le tag de production est bien \code{v1.0.1}.
+
+\textbf{Copie jetable :} son tag \code{v1.0.2} n'a pas été publié et ne figure
+pas dans Sara.
+
+\clearpage
+\section*{Tableau bilan}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.45cm}
+  >{\raggedright\arraybackslash}p{3.1cm}
+  >{\raggedright\arraybackslash}p{2.65cm}X}
+\toprule
+Besoin & Git seul & Git Flow & Mon constat pendant le TP \\
+\midrule
+Démarrer au bon endroit & Choisir la branche de départ.
+  & \code{feature start} depuis \code{dev}.
+  & Panier et recherche partent tous deux de \code{20ba367}, avant leur intégration. \\
+\addlinespace
+Livrer un travail terminé & Choisir la fusion, puis supprimer la branche.
+  & \code{feature finish}.
+  & Panier est intégré par avance rapide ; recherche par fusion. La branche panier est supprimée aussi sur origin. \\
+\addlinespace
+Figer une version & Définir le périmètre et sélectionner les changements.
+  & Branche \code{release/}.
+  & La 1.0.0 contient panier et recherche, mais pas la page avis pourtant déjà publiée sur sa branche. \\
+\addlinespace
+Corriger la production & Partir de main, fusionner, taguer et penser à dev.
+  & \code{hotfix start} / \code{finish}.
+  & Les frais sont corrigés dans main et dev ; la contre-expérience laisse au contraire la TVA absente de dev. \\
+\addlinespace
+Retrouver une version & Poser et maintenir les tags manuellement.
+  & Tag créé au \code{finish} d'une release ou d'un hotfix.
+  & Les tags v1.0.0 et v1.0.1 identifient les livraisons ; VERSION seul ne suffit pas après le hotfix. \\
+\addlinespace
+Lire l'historique & Dépend des conventions et des messages.
+  & Préfixes et intégrations structurées.
+  & Les fusions de release/hotfix sont explicites. Une fonctionnalité peut néanmoins être intégrée sans commit de fusion, comme panier. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{Mission 5 : Esprit critique}
+
+\begin{minipage}{\linewidth}
+\small
+Pour trois personnes et dix déploiements web par jour, Git Flow serait trop lourd.\\
+Je privilégierais un développement sur tronc commun, avec des branches courtes.\\
+Des tests automatisés fréquents et des fonctionnalités activables facilitent ce rythme.\\
+Pour une application mobile, une release peut stabiliser une version pendant la validation.\\
+Le développement suivant continue, tandis qu'un hotfix part de la production stable.\\
+Des branches de support peuvent isoler les versions maintenues ; les reports restent à organiser.\\
+Le coût est davantage de branches, de fusions, de conflits possibles et de discipline.\\
+Des branches conservées longtemps retardent l'intégration et le retour des tests.
+\end{minipage}
+
+\end{document}

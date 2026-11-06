@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx,booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{iftex}
+\ifPDFTeX\DisableLigatures[-]{encoding=T1,family=tt*}\fi
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\setlist[itemize]{nosep,leftmargin=1.5em,topsep=3pt}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\question}[2]{\par\medskip\noindent\textbf{#1. #2}\par\nopagebreak\smallskip}
+\newcommand{\capture}[3][.40\textheight]{%
+  \par\smallskip\noindent
+  \begin{minipage}{\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=#1,keepaspectratio]{captures/#2}\\[3pt]
+    {\small #3}
+  \end{minipage}
+  \par\smallskip
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries TP 4 -- GitHub Actions}\par
+  \smallskip
+  {\large Partie 1 : Workflows et événements déclencheurs}\par
+  \medskip
+  Rabyâ RAGHIB \quad | \quad IAGI -- CI-3
+\end{center}
+
+\section*{Partie 0 : Préparation de l'environnement}
+
+Le dépôt \code{tp-github-actions-events} contient un \code{README.md}
+et le dossier \code{.github/workflows} à sa racine.
+
+\question{0.1}{Pourquoi ce nom de dossier et cet emplacement ?}
+GitHub recherche les fichiers de workflow dans \code{.github/workflows},
+à la racine du dépôt. Ce chemin est une convention imposée : un fichier placé
+ailleurs n'est pas reconnu comme workflow GitHub Actions.
+
+\section*{Partie 1 : Premier workflow}
+
+Le fichier \code{01-premier-workflow.yml} est ajouté dans ce dossier,
+puis validé et poussé sur GitHub.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2cm}X}
+\toprule
+Élément & Configuration \\
+\midrule
+\code{name} & \code{Premier workflow}, nom affiché dans Actions. \\
+\code{on} & \code{push}, événement déclencheur. \\
+\code{jobs} & Modèle fourni : le job \code{dire-bonjour} affiche le message demandé. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\question{1.1}{Quel événement a déclenché l'exécution et où le voit-on ?}
+\begin{itemize}
+  \item L'événement est \code{push}, après l'envoi du premier workflow sur \code{main}.
+  \item Dans \textbf{Actions > Premier workflow > Summary}, la mention
+    \og Triggered via push \fg{} identifie le déclencheur.
+\end{itemize}
+
+\capture{03-1-push-trigger.png}{Première exécution : déclenchement par push et statut Success.}
+
+\clearpage
+\section*{Partie 1 : Journaux et modification du README}
+
+Le job \code{dire-bonjour} réussit. Dans l'étape \textbf{Afficher un message},
+le journal contient bien \og Bonjour depuis GitHub Actions ! \fg{}.
+
+\capture{03-2-greeting-log.png}{Le journal confirme l'affichage du message prévu par le workflow.}
+
+\question{1.2}{Combien de nouvelles exécutions après modification du README ?}
+Après modification de \code{README.md}, un nouveau commit et un \code{push}
+créent \textbf{une seule nouvelle exécution} : le total passe de \textbf{1 à 2}.
+
+\capture[.25\textheight]{04-readme-push.png}{Deux exécutions réussies : ajout du workflow, puis modification du README.}
+
+Le déclencheur \code{on: push} ne contient aucun filtre de fichiers :
+le workflow s'exécute donc aussi lorsque seul le README change.
+
+\clearpage
+\section*{Mini-défi : Casser puis réparer le workflow}
+
+\question{1.3}{Que se passe-t-il avec une mauvaise indentation et comment trouver l'erreur ?}
+\begin{itemize}
+  \item \textbf{Observation :} après suppression de deux espaces devant
+    \code{runs-on: ubuntu-latest}, le commit poussé produit le statut
+    \textbf{Failure}. Le job ne démarre pas et le graphe n'est pas généré.
+  \item \textbf{Diagnostic utile :} l'annotation \og Invalid workflow file \fg{}
+    signale une erreur de syntaxe YAML à la \textbf{ligne 8}
+    du fichier \code{01-premier-workflow.yml}.
+\end{itemize}
+
+\capture[.33\textheight]{05-invalid-indentation.png}{Le workflow est refusé avant l'exécution du job ; l'annotation localise l'erreur à la ligne 8.}
+
+\textbf{Réparation :} les deux espaces sont rétablis pour aligner \code{runs-on}
+avec \code{steps}. Après un nouveau commit et un \code{push},
+l'exécution suivante et le job \code{dire-bonjour} réussissent.
+
+\capture[.29\textheight]{06-repaired-workflow.png}{Après correction de l'indentation, le workflow retrouve le statut Success.}
+
+\end{document}

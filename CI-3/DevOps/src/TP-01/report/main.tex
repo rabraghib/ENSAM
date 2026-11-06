@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{iftex}
+\ifPDFTeX\DisableLigatures[-]{encoding=T1,family=tt*}\fi
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\question}[2]{\par\medskip\noindent\textbf{#1. #2}\par\nopagebreak\smallskip}
+
+% Ajouter les captures PNG dans report/captures/ avec les noms ci-dessous.
+% Le cadre est automatiquement remplacé par l'image dès que le fichier existe.
+\newcommand{\capture}[2]{%
+  \par\nopagebreak\smallskip\nopagebreak
+  \noindent\begin{minipage}{\linewidth}
+    \centering
+    \IfFileExists{captures/#1.png}{%
+      \includegraphics[width=\linewidth,height=.30\textheight,keepaspectratio]{captures/#1.png}%
+    }{%
+      \fbox{\parbox[c][1cm][c]{.94\linewidth}{\centering\small
+        Capture à ajouter : \texttt{captures/#1.png}}}%
+    }\\[3pt]
+    {\small #2}
+    \end{minipage}
+  \par\smallskip
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries TP 1 -- Git : installation et configuration}\par
+  \medskip
+  Rabyâ RAGHIB \quad | \quad IAGI -- CI-3
+\end{center}
+
+\section*{Partie 1 : Installation de Git}
+
+\question{1.1}{Vérifier l'installation}
+Git est installé sous Windows. \code{git --version} affiche
+\code{git version 2.47.1.windows.2}.
+\capture{p1-e1}{Version de Git.}
+
+\section*{Partie 2 : Configuration de Git}
+
+\question{2.1}{Explorer la configuration actuelle}
+\code{git config --list --show-origin} affiche les paramètres et le fichier
+qui fournit chaque valeur.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{llX}
+\toprule
+Paramètre & Valeur & Fichier d'origine \\
+\midrule
+\code{core.fscache} & \code{true} & \code{C:/Program Files/Git/etc/gitconfig} \\
+\code{user.name} & Rabyâ RAGHIB & \code{C:/Users/rabraghib/.gitconfig} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\capture{p2-e1}{Configuration et fichiers d'origine.}
+
+\question{2.2}{Configurer son identité}
+Mon identité est déjà enregistrée.
+\capture{p2-e2}{Nom et adresse e-mail configurés.}
+
+\question{2.3}{Choisir la branche par défaut}
+\code{git config --global init.defaultBranch main} impose le nom
+\code{main} aux nouveaux dépôts.
+Sans aucun réglage, Git 2.47 utilise normalement \code{master}.
+
+\section*{Partie 3 : Les alias}
+
+\question{3.1}{Créer des raccourcis}
+Les alias sont définis avec \code{git config --global alias.nom commande}.
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Alias & Commande \\
+\midrule
+\code{st} & \code{status} \\
+\code{co} & \code{switch} \\
+\code{ci} & \code{commit} \\
+\code{br} & \code{branch} \\
+\code{lg} & \code{log --oneline --graph --all} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\capture{p3-e1}{Alias Git configurés.}
+
+\section*{Partie 4 : Configuration SSH}
+
+\question{4.1 à 4.3}{Vérifier, générer et enregistrer une clé}
+
+Le fichier \code{~/.ssh/id_ed25519.pub} existe déjà.
+Il n'est donc pas nécessaire de générer une nouvelle clé.
+La clé publique est ajoutée à GitHub.
+
+\question{4.4}{Tester la connexion}
+
+\code{ssh -T git@github.com} confirme l'authentification de \code{rabraghib}.
+\capture{p4-e4}{Authentification SSH réussie sur GitHub.}
+
+\section*{Partie 5 : Premier dépôt local}
+
+\question{5.1 et 5.2}{Initialiser un dépôt et premier commit}
+
+Git crée le sous-dossier caché \code{.git}.
+Il contient les objets, les références, l'index et la configuration du dépôt.
+
+\code{git st} indique que la branche active est \code{main}.
+
+Le fichier \code{README.md} contient une phrase de présentation.
+
+\capture{p5-e2}{Premier commit et historique initial.}
+
+\question{5.3}{Ajouter les fichiers et modifier le README}
+
+\code{git add *}, puis
+\code{git ci -m "ajout des fichiers app.py et notes.txt"} créent le deuxième commit.
+La modification de \code{README.md}, suivie de \code{git add README.md}
+et d'un nouveau \code{git ci}, crée le troisième commit.
+L'historique affiché par \code{git lg} contient donc \textbf{trois commits}.
+\capture{p5-e3}{Historique des trois commits.}
+
+\section*{Partie 6 : Cloner un dépôt distant}
+
+\question{6.1 à 6.3}{Créer le dépôt et le cloner deux fois}
+
+Le dépôt GitHub \code{rabraghib/tp_devops} contient un \code{README.md}.
+Les commandes sont exécutées depuis le dossier parent.
+
+\begin{verbatim}
+git clone git@github.com:rabraghib/tp_devops.git
+git clone git@github.com:rabraghib/tp_devops.git mon_dossier_devops
+\end{verbatim}
+
+\capture{p6-e2}{Clonage SSH et historique du dépôt distant.}
+
+Le premier clonage crée \code{tp_devops}.
+Le second crée \code{mon_dossier_devops}.
+Seul le nom du dossier local change.
+Les deux copies ont le même historique et le même dépôt distant.
+
+\capture{p6-e3}{Clonage dans mon\_dossier\_devops.}
+
+\question{6.4}{Comparer SSH et HTTPS}
+
+Un dépôt public se clone en HTTPS sans authentification.
+Pour un dépôt privé, une authentification est nécessaire.
+SSH utilise une clé et peut demander sa passphrase.
+
+\clearpage
+\section*{Partie 7 : Questions de compréhension}
+
+\question{1}{Qu'est-ce qu'un système de contrôle de version ?}
+Il conserve les versions d'un projet.
+Il permet de suivre les changements, de retrouver une ancienne version
+et de travailler à plusieurs.
+
+\question{2}{Pourquoi les VCS locaux comme RCS limitent-ils le travail à plusieurs ?}
+Leur historique reste sur une machine.
+Ils ne proposent pas de mécanisme de synchronisation entre plusieurs postes.
+
+\question{3}{Quel est le point unique de panne des VCS centralisés ?}
+C'est le serveur central. Sa panne bloque les échanges.
+Sans sauvegarde, sa perte peut supprimer l'historique partagé.
+
+\question{4}{Comment Git résout-il ce problème ?}
+Un clone complet conserve l'historique localement.
+On peut créer des commits hors ligne et utiliser une autre copie
+pour restaurer le dépôt.
+
+\question{5}{Quelle différence entre git init et git clone ?}
+\code{git init} initialise un dépôt dans un dossier neuf ou existant.
+Il sert à commencer un projet.
+\code{git clone} copie un dépôt existant et son historique.
+Il sert à reprendre un projet ou à rejoindre une équipe.
+
+\question{6}{Pourquoi configurer user.name et user.email ?}
+Ces valeurs identifient l'auteur des commits.
+Une adresse associée au compte GitHub permet de relier les commits au profil.
+
+\question{7}{Quelle option définit un nom différent pour un seul projet ?}
+L'option \code{--local} :
+\code{git config --local user.name "Autre Nom"}.
+La valeur est enregistrée dans \code{.git/config}.
+
+\question{8}{Pourquoi utiliser SSH plutôt que HTTPS ?}
+SSH permet de s'authentifier avec une clé.
+Avec une clé disponible dans l'agent, il évite de saisir un jeton à chaque opération.
+HTTPS reste aussi sécurisé et peut mémoriser les identifiants.
+
+\end{document}

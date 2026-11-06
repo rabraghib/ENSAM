@@ -1,0 +1,410 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\question}[2]{\par\medskip\noindent\textbf{#1. #2}\par\nopagebreak\smallskip}
+
+% Ajouter les captures PNG dans report/captures/ avec les noms ci-dessous.
+% Le cadre est automatiquement remplacé par l'image dès que le fichier existe.
+\newcommand{\capture}[3][.30\textheight]{%
+  \par\smallskip
+  \begin{center}
+    \IfFileExists{captures/#2.png}{%
+      \includegraphics[width=\linewidth,height=#1,keepaspectratio]{captures/#2.png}%
+    }{%
+      \fbox{\parbox[c][1cm][c]{.94\linewidth}{\centering\small
+        Capture à ajouter : \texttt{captures/#2.png}}}%
+    }\\[3pt]
+    {\small #3}
+  \end{center}
+  \smallskip
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries TP 2 -- Git : les branches}\par
+  \medskip
+  Rabyâ RAGHIB \quad | \quad IAGI -- CI-3
+\end{center}
+
+\section*{Exercice 1 : Ce qu'est vraiment une branche}
+
+\textbf{Mise en place}
+\capture{e1-q0}{Création du dépôt atelier-pointeurs et des trois premiers commits.}
+
+\question{1}{Prédiction : commits et étiquettes}
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Branche & Commit pointé & Contient C4 ? & HEAD est-il ici ? \\
+\midrule
+main & C5 & Non & Non \\
+alpha & C3 & Non & Oui \\
+beta & C4 & Oui & Non \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{verbatim}
+C1 -- C2 -- C3 (HEAD -> alpha)
+             |-- C4 (beta)
+             +-- C5 (main)
+\end{verbatim}
+
+\question{2}{Exécution et comparaison}
+\capture{e1-q2-a}{Après l'action a : main et alpha pointent sur C3.}
+\capture{e1-q2-fin}{Graphe final : commits et étiquettes des trois branches.}
+\textbf{Tableau constaté :}
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Branche & Commit pointé & Contient C4 ? & HEAD est-il ici ? \\
+\midrule
+main & C5 (\code{e89a4bd}) & Non & Non \\
+alpha & C3 (\code{ec5e356}) & Non & Oui \\
+beta & C4 (\code{bb2cade}) & Oui & Non \\
+\bottomrule
+\end{tabular}
+\end{center}
+Les résultats correspondent à la prédiction.
+
+\question{3}{Branche active et HEAD}
+\capture{e1-q3-1}{Liste des branches et branche active.}
+Dans le graphe final, \code{HEAD -> alpha} indique que HEAD est sur alpha.
+\capture{e1-q3-2}{Position de HEAD dans le graphe final.}
+
+\question{4}{Pourquoi créer une branche est-il peu coûteux ?}
+Une branche est un pointeur vers un commit.
+Sa création ne copie ni les fichiers ni les commits.
+Sur la première capture, main et alpha désignent le même commit C3.
+
+\question{5}{Répertoire de travail}
+Sur alpha et beta, les fichiers sont \code{document.txt} et \code{notes.txt} ;
+beta contient la modification de C4 dans \code{notes.txt}.
+Sur main, \code{autre.txt} apparaît : le répertoire de travail s'adapte
+au commit pointé par la branche.
+\capture{e1-q5}{Fichiers présents sur alpha, beta et main.}
+
+\question{6}{Modifications non validées}
+\textbf{Prédiction :} passer vers main est accepté ; passer vers beta est refusé.
+\capture{e1-q6}{Résultats des changements de branche et message exact du refus.}
+La prédiction est confirmée. Git accepte le changement vers main, où la version
+validée de \code{notes.txt} est identique, mais refuse celui vers beta,
+qui écraserait la modification locale.
+
+\question{7}{Ramener notes.txt à son dernier état validé}
+\capture{e1-q7}{Restauration de notes.txt : état propre et aucune différence.}
+
+\question{8}{Créer une branche sans basculer}
+\code{git branch alpha} permet de garder un point de départ pour une future
+fonctionnalité, tout en continuant à travailler sur main.
+
+\clearpage
+\section*{Exercice 2 : Choisir la bonne stratégie d'intégration}
+
+\question{1}{Prédictions}
+Les branches jazz et tarifs partent du même commit initial.
+\begin{center}
+\begin{tabularx}{\linewidth}{lXl}
+\toprule
+Demande & Méthode retenue & Commit de fusion créé ? \\
+\midrule
+1 & Avance rapide (fast-forward) & Non \\
+2 & Fusion à trois & Oui \\
+3 & Squash, puis commit clair & Non \\
+4 & Rebase, puis avance rapide & Non \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\question{2}{Graphes après chaque demande}
+\capture{e2-q2-d1}{Demande 1 : intégration de ajout-scene-jazz.}
+\capture{e2-q2-d2}{Demande 2 : intégration de refonte-tarifs.}
+\capture{e2-q2-d3}{Demande 3 : un seul commit clair sur main après squash.}
+\capture{e2-q2-d4}{Demande 4 : rebase de affiche, puis avance rapide de main.}
+
+\question{3}{Tableau des résultats constatés}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{lXlll}
+\toprule
+Demande & Méthode & Fusion ? & Linéaire ? & Preuve \\
+\midrule
+1 & Avance rapide & Non & Oui & D1 : \code{7051b3a} \\
+2 & Fusion à trois & Oui & Non & D2 : \code{7977fcd} \\
+3 & Squash, puis commit & Non & Non & D3 : \code{27129c3} \\
+4 & Rebase, puis avance rapide & Non & Non & D4 : \code{50e97ce} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+La colonne \og Linéaire ? \fg{} concerne l'historique complet de main.
+D3 et D4 n'ajoutent aucune fusion, mais celle de D2 reste présente.
+
+\question{4}{Pourquoi D1 est-elle une avance rapide, mais pas D2 ?}
+Pour D1, main est un ancêtre de jazz : Git avance son pointeur.
+Pour D2, main a déjà avancé et les branches ont divergé : Git compare leurs
+derniers commits à leur ancêtre commun pour créer un commit de fusion.
+
+\question{5}{État du dépôt après squash}
+\capture{e2-q5}{État du dépôt après squash, avant le commit.}
+Les modifications sont indexées, mais HEAD ne change pas : il reste à créer
+le commit sur main. communication existe toujours ; ses quatre commits
+restent sur cette branche et ne sont pas dans l'historique de main.
+
+\question{6}{Identifiants avant et après rebase}
+\capture{e2-q6}{Les deux commits de affiche avant et après rebase.}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Commit & Avant rebase & Après rebase \\
+\midrule
+Creer affiche & \code{8749067} & \code{d323717} \\
+Completer affiche & \code{0416161} & \code{50e97ce} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Les deux identifiants changent : rebase met les changements de côté, puis
+les rejoue sur la nouvelle base. Si ces commits étaient déjà partagés,
+les coéquipiers conserveraient l'ancien historique et les copies divergeraient.
+
+\question{7}{Fusion en une seule commande dans festival-copie}
+\capture{e2-q7}{Commande d'intégration parallèle et graphe de festival-copie.}
+Le graphe a la même forme que celui de la fusion séquentielle : jazz et tarifs
+se rejoignent dans un commit de fusion. En parallèle, plusieurs branches
+peuvent modifier les mêmes lignes sans tenir compte des changements des autres,
+ce qui augmente le risque de conflit.
+
+\question{8}{Politique d'équipe}
+Je choisis le squash pour avoir un commit lisible par fonctionnalité sur main.
+On perd le détail des commits intermédiaires et leur lien d'ascendance avec main.
+
+\clearpage
+\section*{Exercice 3 : Conflits de fusion, prédire, comprendre, résoudre}
+
+\question{1}{Prédictions}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{lXll}
+\toprule
+Branche & Type de fusion & Commits de fusion & Fichier en conflit \\
+\midrule
+maj-prix & Avance rapide & 0 & Aucun \\
+vendredi & Fusion à trois sans conflit & 1 & Aucun \\
+nouveau-plat & Conflit & 0, puis 1 après résolution & menu.txt \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\question{2}{Deux premières fusions}
+Les deux premières fusions confirment la prédiction.
+\capture{e3-q2}{Graphe après les deux premières fusions.}
+
+\question{3}{Troisième fusion, sans toucher aux fichiers}
+\capture{e3-q3}{Messages pour les deux fichiers, symbole d'erreur dans l'invite et état du dépôt.}
+
+\question{4}{Annuler la fusion et le prouver}
+\capture{e3-q4}{Annulation de la fusion et trois preuves du retour à l'état précédent.}
+Le dépôt retrouve le commit \code{d7d536e}, avec un état propre et aucune différence.
+
+\question{5}{Origine des parties du conflit et commandes d'examen}
+La partie HEAD vient de main : poulet au prix de 35.
+L'autre partie vient de nouveau-plat : omelette au prix de 30.
+\capture{e3-q5-1}{Parties du conflit dans menu.txt et historique des changements.}
+\capture{e3-q5-2}{Détail du commit nouveau-plat et comparaison des deux branches.}
+\begin{center}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Commande & Ce qu'elle apporte \\
+\midrule
+\code{git log} & Situe les commits qui ont modifié menu.txt. \\
+\code{git show nouveau-plat} & Détaille le changement du plat Mardi dans ce commit. \\
+\code{git diff main nouveau-plat} & Compare les deux états : différences sur Mardi et Vendredi. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\question{6}{Résolution manuelle}
+\capture{e3-q6}{menu.txt résolu et commit de fusion.}
+
+\question{7}{Parents du dernier commit}
+Le commit \code{5be33d7} possède deux parents : \code{d7d536e} et \code{9e352c3}.
+On le voit par les deux lignes qui se rejoignent dans le graphe.
+\capture{e3-q7}{Graphe final après résolution du conflit.}
+
+\question{8}{Réflexion}
+\textbf{a)} Non. Une ligne peut indiquer \og sans allergènes \fg{} alors
+qu'une modification sur une autre ligne ajoute \og œufs : oui \fg{}.
+
+\textbf{b)} Git peut accepter un fichier indexé avec ses marqueurs.
+L'équipe peut les repérer lors de la revue de code.
+
+\textbf{c)} Si nouveau-plat était fusionné en premier, maj-prix provoquerait
+le conflit : les deux branches changent la même ligne Mardi.
+
+\clearpage
+\section*{Exercice 4 : Supprimer une branche, puis la retrouver}
+
+\subsection*{Partie A : une branche jamais fusionnée}
+
+\question{1}{Créer idee-a avec deux commits, puis revenir sur main}
+\capture{e4-q1}{Avant suppression : messages des commits, hash final et contenu de journal.txt.}
+
+\question{2}{Prédire et essayer la suppression sûre}
+\textbf{Prédiction :} refus, car les commits de idee-a ne sont pas
+accessibles depuis main.
+
+\question{3}{Forcer la suppression et noter l'identifiant}
+\capture{e4-q2-3}{Refus de la suppression sûre, puis suppression forcée avec le hash affiché.}
+Identifiant noté : \code{c085bf3}.
+
+\subsection*{Partie B : du bruit dans l'historique}
+
+\question{4}{Bruit dans l'historique}
+\capture{e4-q4}{Trois commits sur main et changements de branches temporaires.}
+
+\subsection*{Partie C : récupération}
+
+\question{5}{Journal des positions de HEAD}
+\capture{e4-q5}{Journal complet des positions de HEAD.}
+Ligne repérée : \fbox{\code{c085bf3 HEAD@{8}: commit: A2}}.
+Je l'ai reconnue par le message A2 et le hash noté à l'étape 3.
+
+\question{6}{Recréer idee-a et prouver la récupération}
+\capture{e4-q6}{Branche récupérée : log des commits, hash final et contenu du fichier.}
+Les messages A1 et A2, le hash final \code{c085bf3} et le contenu de
+\code{journal.txt} sont identiques à ceux d'avant la suppression.
+
+\subsection*{Partie D : le cas du squash}
+
+\question{7}{Créer idee-b et l'intégrer par squash}
+\capture{e4-q7-8}{Intégration par squash et essai de suppression sûre de idee-b.}
+
+\question{8}{Prédire et essayer la suppression sûre de idee-b}
+\textbf{Prédiction :} refus. Le squash intègre le contenu dans un nouveau
+commit sans rendre les trois commits originaux ancêtres de main ;
+la suppression sûre vérifie cette ascendance.
+
+\question{9}{Vérifications avant de forcer la suppression}
+\capture{e4-q9}{Vérifications avant suppression et preuve que main reste intact après suppression.}
+J'ai examiné les commits non fusionnés et comparé les contenus : aucune
+différence. Après suppression, main reste sur \code{708b2f0} et l'état
+du dépôt est propre.
+
+\subsection*{Partie E}
+
+\question{10}{Pourquoi agir rapidement ?}
+Les commits que plus aucune branche ne référence peuvent finir par être
+supprimés après expiration des reflogs et nettoyage. Leur récupération
+n'est donc pas garantie indéfiniment.
+
+\question{11}{Que contient le journal consulté ?}
+Il enregistre les déplacements de HEAD. Un commit jamais visité par HEAD
+peut ne pas y apparaître ; son absence ne prouve donc pas sa suppression.
+
+\clearpage
+\section*{Exercice 5 : Travailler à deux sur une branche distante (binôme)}
+
+A : Rabyâ RAGHIB \quad | \quad B : Ilias NADMI
+
+\subsection*{Partie A : publier une branche}
+
+\question{1}{Créer le dépôt et envoyer main}
+\capture[.40\textheight]{e5-q1-2-A}{A : création du dépôt local et publication de main.}
+
+\question{2}{Cloner le dépôt en SSH}
+\capture{e5-q1-2-B}{B : clone du dépôt.}
+Le clone présenté utilise HTTPS dans recettes-duo, au lieu de SSH dans recettes-B demandé.
+
+\question{3}{Premier push sans paramètre}
+\capture{e5-q3}{Premier git push sans paramètre : absence d'upstream.}
+
+\question{4}{Publier et lier la branche distante}
+\capture[.50\textheight]{e5-q4}{Publication de la branche, nouveau commit et push sans paramètre.}
+Le lien upstream associe la branche locale à \code{origin/feature/entrees} ;
+les futurs push/pull peuvent utiliser cette destination sans paramètre.
+
+\question{5}{Branches locales et distantes}
+\capture{e5-q5}{Branches locales et références distantes chez A.}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Ligne & Signification \\
+\midrule
+\code{* feature/entrees} & Branche locale active. \\
+\code{main} & Branche locale principale. \\
+\code{remotes/origin/feature/entrees} & Référence locale au dernier état connu de feature/entrees sur le serveur. \\
+\code{remotes/origin/main} & Référence locale au dernier état connu de main sur le serveur. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{Partie B : récupérer le travail de l'autre}
+
+\question{6}{Récupérer la branche chez B}
+\textbf{Prédiction :} feature/entrees n'apparaît pas avant fetch.
+\capture[.50\textheight]{e5-q6}{B : branches avant et après fetch, puis création de la branche locale de suivi.}
+La prédiction est confirmée.
+
+\question{7}{Push refusé chez B}
+\capture{e5-q7-1}{B : commit local pour plats.txt.}
+\capture{e5-q7-2}{A : commit pour salades.txt, envoyé en premier.}
+\capture{e5-q7-3}{B : refus du push.}
+Le serveur contient le commit de A absent de l'historique local de B.
+Git refuse donc cet envoi, qui ne serait pas une avance rapide.
+
+\subsection*{Partie C : deux façons de se synchroniser}
+
+\question{8}{Synchronisation par fusion}
+\capture[.45\textheight]{e5-q8-1}{B : synchronisation par fusion et push.}
+\capture{e5-q8-2}{Graphe après synchronisation par fusion.}
+Un commit de fusion apparaît : \code{d120f71}.
+
+\question{9}{Synchronisation avec réapplication}
+\capture[.35\textheight]{e5-q9-1A}{A : mise à jour et commit local pour desserts.txt.}
+\capture{e5-q9-2B}{B : commit local pour boissons.txt.}
+\capture{e5-q9-3A}{A : push en premier.}
+\capture[.50\textheight]{e5-q9-4B}{B : réapplication, push et graphe final.}
+
+\question{10}{Comparaison des deux graphes}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{Xll}
+\toprule
+Critère & Par fusion & Avec réapplication \\
+\midrule
+Commit de fusion créé ? & Oui & Non \\
+Historique linéaire sur cette synchronisation ? & Non & Oui \\
+Identifiant du commit local de B modifié ? & Non & Oui \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Le commit boissons de B passe de \code{b6e72ce} à \code{626b026}.
+La fusion \code{d120f71} de l'étape 8 reste dans le graphe de l'étape 9 ;
+seule la nouvelle synchronisation est linéaire.
+
+\subsection*{Partie D}
+
+\question{11}{Intégration dans main et suppression locale}
+\capture[.65\textheight]{e5-q11-1A}{A : intégration par avance rapide et publication de main.}
+\capture[.50\textheight]{e5-q11-2B}{B : mise à jour de main et suppression sûre de la branche locale.}
+Je choisis l'avance rapide car main n'a pas divergé.
+La suppression sûre chez B est acceptée : les commits de feature/entrees
+sont accessibles depuis main.
+
+\question{12}{Quand la réapplication est-elle sans danger ?}
+Elle convient aux commits locaux de B qui ne sont pas encore publiés.
+Réécrire des commits déjà récupérés par A ferait diverger les historiques du binôme.
+
+\end{document}

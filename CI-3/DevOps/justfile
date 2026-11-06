@@ -1,0 +1,16 @@
+set shell := ["powershell.exe", "-NoProfile", "-Command"]
+
+compile := "latexmk -cd -pdf -interaction=nonstopmode -halt-on-error"
+clean := "latexmk -cd -c"
+export REPORT_DIR := justfile_directory() / "build"
+report_args := '"-jobname=Rabya_RAGHIB_$($env:lab.ToUpperInvariant())_DevOps" "-outdir=$env:REPORT_DIR" "src/$($env:lab.ToUpperInvariant())/report/main.tex"'
+
+[private]
+default:
+    @just --list
+
+
+# Compile the current report as Rabya_RAGHIB_<lab>_DevOps.pdf (en or fr).
+lab $lab:
+    {{ compile }} {{ report_args }}
+    {{ clean }} {{ report_args }}
