@@ -717,3 +717,7 @@ Tu dois pouvoir justifier ces choix sans réciter uniquement leurs noms :
 - **Panorama :** [stitching.py](/D:/GitHub/Study/S9/Computer-Vision/Labs/Work/stitching.py) et [projet panorama](/D:/GitHub/Study/S9/Computer-Vision/Labs/TP-08/src/project/main.py).
 - **Visages :** [détection](</D:/GitHub/Study/S9/Computer-Vision/TPs/face_detection (1)/face_detection.py>) et [reconnaissance](</D:/GitHub/Study/S9/Computer-Vision/TPs/face recognition equipeMA (2)/code_lab - 7.py>).
 - **Landmarks et dessin :** [maquillage](</D:/GitHub/Study/S9/Computer-Vision/TPs/code_lab_makup (1)/code_lab_makup.py>).
+
+---
+
+<p align="center">Made with ❤️ by <a href="https://rabraghib.com/">Rabyâ RAGHIB</a></p>

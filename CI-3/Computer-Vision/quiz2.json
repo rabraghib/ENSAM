@@ -1,0 +1,1347 @@
+{
+  "title": "Vision par ordinateur — Révision complète en 125 questions",
+  "description": "Quiz condensé en français couvrant les concepts essentiels du cours, OpenCV, les labs et les TP : images et couleurs, manipulation, géométrie, filtrage, contours, caractéristiques locales, matching, homographies, panoramas, pièces et visages. Une seule réponse correcte sauf mention « Plusieurs réponses ». Toutes les données particulières nécessaires sont fournies ; les questions « Défi » combinent plusieurs notions.",
+  "questions": [
+    {
+      "text": "Quelle distinction entre image processing et computer vision est correcte ?",
+      "options": [
+        "Traitement : capter ; vision : supprimer",
+        "Traitement : imprimer ; vision : compresser",
+        "Traitement : transformer ; vision : interpréter",
+        "Traitement : reconnaître ; vision : stocker"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le traitement d'images améliore ou transforme les données ; la vision utilise ces données pour analyser ou interpréter une scène."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles relations entre vision, robotique et apprentissage sont correctes ?",
+      "options": [
+        "Toute vision repose obligatoirement sur le deep learning",
+        "Le deep learning fait partie du machine learning",
+        "La robotique peut utiliser la vision",
+        "Les méthodes classiques sont exclues de la vision"
+      ],
+      "correctAnswersIdx": [1, 2],
+      "explanation": "La robotique exploite la vision et le deep learning appartient au machine learning. La vision comprend aussi de nombreuses méthodes classiques."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations décrivent correctement l’acquisition numérique ?",
+      "options": [
+        "L’échantillonnage discrétise les positions",
+        "La lumière traverse l’optique avant d’atteindre le capteur",
+        "La quantification discrétise les intensités",
+        "La quantification choisit les positions des pixels"
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "L’optique forme une image sur le capteur ; la numérisation discrétise l’espace par échantillonnage et les niveaux par quantification."
+    },
+    {
+      "text": "Quelle distinction entre définition et résolution d'une image est correcte ?",
+      "options": [
+        "Définition : poids du fichier ; résolution : format",
+        "Définition : contraste ; résolution : lumière",
+        "Définition : bits ; résolution : canaux",
+        "Définition : W×H ; résolution : pixels/longueur"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "La définition indique les dimensions W×H ; la résolution décrit une densité spatiale, notamment en pixels par pouce."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur le codage sont correctes ?",
+      "options": [
+        "16 bits offrent 65 536 niveaux",
+        "8 bits offrent 256 niveaux",
+        "14 bits offrent 16 384 niveaux",
+        "Un tableau uint8 binaire occupe nécessairement un bit par élément"
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "Une profondeur b offre 2^b niveaux. Un élément uint8 occupe huit bits, même si seules deux valeurs sont utilisées."
+    },
+    {
+      "text": "Défi — Une image BGR 640×480 en 8 bits/canal est réduite à 320×240 puis convertie en grayscale 8 bits. Par quel facteur la mémoire brute est-elle divisée ?",
+      "options": ["6", "3", "4", "12"],
+      "correctAnswersIdx": [3],
+      "explanation": "La réduction divise le nombre de pixels par quatre et le passage de trois canaux à un par trois : facteur total 12."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles propriétés des formats sont correctes ?",
+      "options": [
+        "SVG décrit des primitives vectorielles",
+        "PNG permet une compression sans pertes et un canal alpha",
+        "Un PDF peut combiner raster et vectoriel",
+        "JPEG évite toute perte"
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "JPEG utilise une compression avec pertes. SVG est vectoriel ; PNG peut conserver les pixels et la transparence ; PDF peut mélanger les représentations."
+    },
+    {
+      "text": "Quelle association entre formats et types de données est correcte ?",
+      "options": [
+        "GIF : palette/animation ; RAW : capteur ; PSD : calques",
+        "RAW : dessin vectoriel ; PSD : données capteur",
+        "TIFF : uniquement animation ; SVG : grille de pixels",
+        "BMP : réseau neuronal ; EPS : flux vidéo"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "GIF permet des images à palette et des animations, RAW conserve des données d'acquisition et PSD permet le travail avec calques."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles associations entre tâches et résultats sont correctes ?",
+      "options": [
+        "Segmentation : classes ou régions par pixel",
+        "Détection : compression sans pertes",
+        "Classification : étiquette globale",
+        "Tracking : suivi entre frames"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "La classification caractérise l’image, la segmentation ses régions et le tracking l’évolution temporelle. La détection localise des objets."
+    },
+    {
+      "text": "Plusieurs réponses — Quels phénomènes compliquent la vision ?",
+      "options": [
+        "La suppression de toutes les ambiguïtés",
+        "La variation d'illumination",
+        "Les déformations non rigides",
+        "L'occlusion"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "Occlusion, illumination variable et déformations modifient les observations d'une même scène et rendent leur interprétation difficile."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur les canaux couleur sont correctes ?",
+      "options": [
+        "Le rouge pur BGR vaut (0,0,255)",
+        "cv2.split sépare les canaux",
+        "Matplotlib attend une image couleur BGR",
+        "cv2.imread charge habituellement en BGR"
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "OpenCV lit habituellement en BGR ; Matplotlib attend RGB. split renvoie chaque canal séparément."
+    },
+    {
+      "text": "Quelles sont les plages HSV standard d'OpenCV pour une image uint8 ?",
+      "options": [
+        "H : 0–359 ; S,V : 0–255",
+        "H : 0–179 ; S,V : 0–255",
+        "Tous les canaux : 0–1",
+        "H : 0–255 ; S,V : 0–100"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La teinte est approximativement divisée par deux ; saturation et valeur utilisent l'échelle 0–255."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles propriétés HSV sont correctes ?",
+      "options": [
+        "S=0 correspond à une couleur achromatique",
+        "V=0 correspond au noir",
+        "H devient plus fiable lorsque S tend vers zéro",
+        "Le rouge peut apparaître près des deux extrémités de H"
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "Sans saturation la couleur est achromatique ; sans valeur elle est noire. La teinte est circulaire et peu informative sous faible saturation."
+    },
+    {
+      "text": "Pour les composantes RGB normalisées (1,0.5,0), quelles sont H, S et V théoriques ?",
+      "options": [
+        "H=60°, S=0.5, V=1",
+        "H=30°, S=1, V=1",
+        "H=0°, S=0, V=1",
+        "H=120°, S=1, V=0.5"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "M=max(R,G,B)=1 et Δ=M−min(R,G,B)=1. Le rouge étant maximal, H=60×(G−B)/Δ=30°, S=Δ/M=1 et V=M=1."
+    },
+    {
+      "text": "Quelle formule approche une conversion RGB en niveaux de gris pondérée ?",
+      "options": [
+        "0.114R+0.299G+0.587B",
+        "max(R,G,B)",
+        "(R+G+B)/255",
+        "0.299R+0.587G+0.114B"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "La conversion pondère davantage le vert et ne correspond pas à une moyenne arithmétique simple."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles associations de conversion sont correctes ?",
+      "options": [
+        "BGR→HSV : COLOR_BGR2HSV",
+        "HSV→BGR : COLOR_HSV2BGR",
+        "BGR→gris : COLOR_HSV2BGR",
+        "RGB→BGR : COLOR_RGB2BGR"
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "Les constantes nomment l'espace de départ puis l'espace d'arrivée ; HSV2BGR ne produit pas du grayscale."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles associations sont correctes ?",
+      "options": [
+        "OpenCV : import opencv_python",
+        "Installation de base : python -m pip install opencv-python",
+        "Pillow : images RGB/RGBA et dessin",
+        "Matplotlib : visualisations",
+        "NumPy : tableaux et calculs"
+      ],
+      "correctAnswersIdx": [1, 2, 3, 4],
+      "explanation": "Le paquet opencv-python s’importe sous le nom cv2. Les autres bibliothèques servent respectivement au dessin, aux visualisations et au calcul."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles précautions ou options de lecture sont correctes ?",
+      "options": [
+        "IMREAD_UNCHANGED conserve notamment l’alpha éventuel",
+        "Une lecture échouée renvoie toujours un tableau noir",
+        "Tester img is None permet de détecter un échec",
+        "IMREAD_GRAYSCALE lit en niveaux de gris"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "Les modes contrôlent les données chargées. Une lecture échouée peut renvoyer None ; ce résultat doit être vérifié avant tout traitement."
+    },
+    {
+      "text": "Plusieurs réponses — Pour une image BGR de shape=(380,480,3), quelles affirmations sont correctes ?",
+      "options": [
+        "La largeur vaut 480",
+        "La forme suit hauteur, largeur, canaux",
+        "La largeur vaut 380",
+        "Le rouge en x=30,y=10 se lit img[10,30,2]"
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "NumPy indexe les lignes avant les colonnes, donc y avant x. Le rouge est le dernier canal BGR."
+    },
+    {
+      "text": "Quelle distinction entre size et nbytes est correcte ?",
+      "options": [
+        "size : pixels ; nbytes : canaux",
+        "size : octets ; nbytes : éléments",
+        "size : largeur ; nbytes : hauteur",
+        "size : éléments ; nbytes : octets"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "size compte les éléments scalaires du tableau ; nbytes dépend également du nombre d'octets par élément."
+    },
+    {
+      "text": "Défi — On calcule en uint8 les carrés de [0]−[255] et obtient 1. Quelle erreur réelle le calcul flottant doit-il produire ?",
+      "options": ["255", "65 025", "1", "0"],
+      "correctAnswersIdx": [1],
+      "explanation": "La différence réelle vaut −255 et son carré 65 025 ; le résultat 1 révèle le bouclage de l'arithmétique uint8."
+    },
+    {
+      "text": "Quelle différence arithmétique existe entre NumPy uint8 et cv2.add ?",
+      "options": [
+        "Les deux produisent des flottants",
+        "NumPy peut boucler ; cv2.add sature",
+        "NumPy sature ; cv2.add boucle",
+        "Les deux saturent en uint8"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Les opérations NumPy en uint8 peuvent boucler, tandis que l'addition OpenCV en 8 bits sature à la borne."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur l’affichage et la sauvegarde OpenCV sont correctes ?",
+      "options": [
+        "destroyAllWindows ferme les fenêtres",
+        "destroyAllWindows libère la capture vidéo",
+        "waitKey(0) attend une touche sans délai fixé",
+        "imwrite renvoie un booléen de réussite"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "La sauvegarde doit être contrôlée ; waitKey gère aussi les événements. Une capture vidéo se libère avec release, distinct de la fermeture des fenêtres."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles pratiques conviennent à une capture vidéo OpenCV ?",
+      "options": [
+        "Il faut vérifier le statut de chaque lecture",
+        "Il faut libérer la capture avec release",
+        "read renvoie un statut et une frame",
+        "À 25 FPS, 1000/FPS vaut 25 ms",
+        "VideoCapture(0) ouvre habituellement la webcam par défaut"
+      ],
+      "correctAnswersIdx": [0, 1, 2, 4],
+      "explanation": "La capture doit être ouverte et chaque lecture vérifiée. À 25 FPS, le délai nominal vaut 40 ms, hors temps de traitement ; release libère la ressource."
+    },
+    {
+      "text": "Pourquoi cap.set(CAP_PROP_BRIGHTNESS,valeur) ne garantit-il pas le même effet sur toutes les caméras ?",
+      "options": [
+        "Le support dépend du pilote",
+        "La propriété est seulement logicielle",
+        "La propriété impose un grayscale",
+        "La valeur est toujours un pourcentage"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Les propriétés de capture sont des demandes dont le support et l'interprétation dépendent du périphérique et du pilote."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur les callbacks souris sont correctes ?",
+      "options": [
+        "EVENT_LBUTTONUP désigne le relâchement gauche",
+        "setMouseCallback reçoit le résultat d’un appel immédiat",
+        "La signature usuelle est f(event,x,y,flags,param)",
+        "flags & EVENT_FLAG_LBUTTON teste le bouton gauche maintenu"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "OpenCV reçoit une fonction sans l’appeler immédiatement. event décrit l’événement, flags des états combinables, et x,y la position."
+    },
+    {
+      "text": "Un cercle a pour centre (10,20) et passe par (13,24). Quel rayon utilise-t-on pour le tracer ?",
+      "options": ["7", "1", "25", "5"],
+      "correctAnswersIdx": [3],
+      "explanation": "La distance euclidienne vaut √((13−10)²+(24−20)²)=5. Dans cv2.ellipse, les valeurs axes sont aussi des demi-axes, pas des diamètres."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur le dessin OpenCV sont correctes ?",
+      "options": [
+        "putText utilise fontScale comme facteur d’échelle",
+        "Les polices Hershey couvrent tous les caractères Unicode",
+        "Les fonctions modifient généralement le tableau fourni",
+        "fillPoly remplit un polygone",
+        "LINE_AA active l’anticrénelage"
+      ],
+      "correctAnswersIdx": [0, 2, 3, 4],
+      "explanation": "Le dessin s’effectue généralement en place. Les polices Hershey ont une couverture limitée et l’origine de putText est liée à la ligne de base."
+    },
+    {
+      "text": "Plusieurs réponses — Un outil interactif conserve les sommets d’un polygone et affiche un tracé provisoire. Quelles pratiques sont correctes ?",
+      "options": [
+        "Dessiner le polygone avant de vider sa liste de sommets",
+        "Séparer le tracé provisoire du dessin validé",
+        "Effacer les sommets avant de dessiner leurs segments",
+        "Prévisualiser depuis une copie de l’état validé"
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "Une copie évite les traces des positions intermédiaires. Les sommets doivent rester disponibles jusqu’au dessin définitif."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles pratiques conviennent à une TrackBar pilotant un filtre à noyau impair ?",
+      "options": [
+        "Supprimer toute gestion des événements",
+        "Lire la valeur avec getTrackbarPos",
+        "Créer la fenêtre avant le curseur",
+        "Transformer une valeur entière par k=max(3,value|1)"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "La fenêtre doit exister et les événements être traités. Le OU avec 1 impose l’impair ; max impose un minimum de 3, avec une borne maximale à adapter."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles pratiques de structuration Python sont correctes ?",
+      "options": [
+        "cv2.imshow(\"titre\",image) utilise la valeur de la variable titre",
+        "if __name__ == \"__main__\" réserve le lancement principal à l’exécution directe",
+        "__init__ initialise les propriétés de l’objet",
+        "Des wrappers centralisent les réglages de dessin"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "Une chaîne entre guillemets reste littérale : pour utiliser la variable, écrire imshow(titre,image). Le garde __main__ évite de lancer le programme lors d’un import."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur resize et ses interpolations sont correctes ?",
+      "options": [
+        "dsize suit largeur, hauteur",
+        "INTER_LINEAR conserve nécessairement les classes originales",
+        "INTER_AREA convient à une réduction",
+        "INTER_NEAREST convient aux cartes de classes",
+        "INTER_CUBIC peut servir à agrandir"
+      ],
+      "correctAnswersIdx": [0, 2, 3, 4],
+      "explanation": "dsize inverse l’ordre spatial de shape. NEAREST évite de mélanger les classes ; AREA est adapté à la réduction et CUBIC à l’agrandissement."
+    },
+    {
+      "text": "Plusieurs réponses — Pour une sélection dans les limites de l’image, quelles affirmations sur img[100:400,100:530] sont correctes ?",
+      "options": [
+        "Le slicing crée toujours une mémoire indépendante",
+        "Ajouter .copy() permet une modification indépendante",
+        "Sa largeur vaut 430",
+        "Sa hauteur vaut 300"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "Les bornes finales sont exclues. Le slicing peut renvoyer une vue partageant la mémoire avec l’image ; copy crée un tableau indépendant."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles propriétés d’une transformation affine générale sont correctes ?",
+      "options": [
+        "Elle conserve le parallélisme",
+        "Une matrice 2×3 la représente",
+        "Elle conserve nécessairement les angles et distances",
+        "Trois paires non colinéaires suffisent à la déterminer"
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "Une transformation affine conserve les droites et leur parallélisme. Échelle non uniforme et cisaillement peuvent modifier distances et angles."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur getRotationMatrix2D et la rotation sont correctes ?",
+      "options": [
+        "Un angle positif donne une rotation antihoraire",
+        "L’angle est exprimé en radians",
+        "Un canevas de taille inchangée peut couper l’image",
+        "Une image 640×480 tournée de 90° tient dans une enveloppe 480×640 correctement repositionnée"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "Les angles sont en degrés. Pour éviter les coupures, on adapte le canevas et la translation ; un quart de tour échange largeur et hauteur."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles précautions sont nécessaires pour redresser un quadrilatère ?",
+      "options": [
+        "Choisir des dimensions de sortie positives",
+        "Fournir quatre points tous identiques",
+        "Associer les coins dans un ordre cohérent",
+        "Éviter une configuration dégénérée"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "Les quatre correspondances doivent être distinctes, sans trois points alignés, et ordonnées de façon cohérente. Le canevas de sortie doit avoir des dimensions valides."
+    },
+    {
+      "text": "Quelle association entre fonctions et rôles est correcte ?",
+      "options": [
+        "warpAffine exige une homographie 3×3 générale",
+        "warpPerspective calcule les correspondances locales",
+        "perspectiveTransform transforme des coordonnées ; warpPerspective transforme une image",
+        "getPerspectiveTransform transforme directement toute l’image"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "getPerspectiveTransform calcule une matrice 3×3 à partir de quatre paires de points. perspectiveTransform transforme des points, warpPerspective rééchantillonne l’image et warpAffine utilise une matrice 2×3."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur les intensités, la fusion et les masques sont correctes ?",
+      "options": [
+        "Dans clip(αf+β,0,255), β décale la luminosité",
+        "addWeighted réalise un ET logique",
+        "Les images à fusionner doivent avoir des tailles et types compatibles",
+        "αf1+(1−α)f2 avec α=0.5 donne une moyenne",
+        "Un masque nul exclut la zone correspondante"
+      ],
+      "correctAnswersIdx": [0, 2, 3, 4],
+      "explanation": "La fusion combine arithmétiquement les intensités ; bitwise_and agit sur les bits. Les masques sélectionnent les zones sans corriger leur alignement. Dans la transformation photométrique, α règle l’échelle des intensités et β leur décalage."
+    },
+    {
+      "text": "Quelle distinction entre feature et descriptor est correcte ?",
+      "options": [
+        "Une feature impose une reconnaissance parfaite",
+        "Une feature est toujours une identité",
+        "Un descriptor est nécessairement une couleur",
+        "Une feature est une propriété mesurée ; un descriptor sa représentation numérique"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Les caractéristiques peuvent être générales ou spécifiques à un domaine, comme les empreintes. Leur représentation numérique permet la comparaison."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur les caractérisations sont exactes ?",
+      "options": [
+        "Une caractérisation locale est toujours sémantique",
+        "Les caractéristiques haut niveau peuvent être construites sur le bas niveau",
+        "Les caractéristiques bas niveau sont proches des pixels",
+        "Une caractérisation globale peut perdre la disposition spatiale"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "Les signatures globales résument l'image ; les niveaux d'abstraction distinguent mesures proches des pixels et interprétations plus conceptuelles."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles propriétés d’un histogramme de N pixels sont correctes ?",
+      "options": [
+        "h(k) compte les pixels du bin k",
+        "L’histogramme global détermine toutes les positions",
+        "p(k)=h(k)/N et Σp(k)=1",
+        "Une concentration vers les faibles niveaux suggère une image sombre"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "L’histogramme décrit une distribution d’intensités, sans conserver leur disposition spatiale. On peut aussi le calculer sur une ROI et modifier le nombre de bins."
+    },
+    {
+      "text": "Plusieurs réponses — Défi — Deux images de deux pixels RGB contiennent respectivement {(255,0,0),(0,255,0)} et {(255,255,0),(0,0,0)}. Quelles affirmations sont correctes ?",
+      "options": [
+        "Les histogrammes conjoints de couleurs sont identiques",
+        "Les combinaisons de couleurs diffèrent",
+        "Les images doivent représenter la même scène",
+        "Les histogrammes marginaux de chaque canal sont identiques"
+      ],
+      "correctAnswersIdx": [1, 3],
+      "explanation": "Chaque canal rouge ou vert contient un zéro et un 255 dans les deux images, mais leurs associations par pixel sont différentes. Les histogrammes conjoints peuvent distinguer ces associations."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles méthodes peuvent caractériser statistiquement une texture ou l'analyser dans un espace transformé ?",
+      "options": [
+        "Modèles de Markov",
+        "Tri des noms de fenêtres",
+        "Matrices de co-occurrences",
+        "Analyse de Fourier"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "Co-occurrences et Markov modélisent des relations statistiques ; Fourier étudie la texture dans un espace transformé."
+    },
+    {
+      "text": "Quelle association entre approches d’analyse est correcte ?",
+      "options": [
+        "Texture structurelle : primitives et placement ; région : homogénéité ; contour : discontinuité",
+        "Texture structurelle : FPS ; région : compression ; contour : canaux",
+        "Texture structurelle : intensité moyenne ; région : fréquence ; contour : nom du fichier",
+        "Texture structurelle : profondeur ; région : rotation ; contour : échelle"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "L’analyse structurelle décrit l’organisation de primitives, éventuellement par graphes. Régions et contours exploitent respectivement homogénéités et frontières."
+    },
+    {
+      "text": "Pour un noyau centré, quelle affirmation distingue convolution et cv2.filter2D ?",
+      "options": [
+        "La convolution ne dépend pas du voisinage",
+        "filter2D applique directement une médiane",
+        "filter2D applique une corrélation ; un noyau symétrique donne le même résultat que la convolution",
+        "La convolution calcule toujours un maximum"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La convolution s’écrit J(x,y)=ΣK(u,v)I(x−u,y−v). La corrélation n’inverse pas les décalages ; cette différence disparaît pour un noyau symétrique centré."
+    },
+    {
+      "text": "Plusieurs réponses — Sur une région constante, hors bords, quelles propriétés des noyaux linéaires sont correctes ?",
+      "options": [
+        "Une somme nulle garantit une image identique",
+        "La valeur de sortie vaut la constante multipliée par la somme des poids",
+        "Une somme de poids nulle donne une réponse nulle",
+        "Une somme de poids égale à 1 conserve la constante"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "Sur une entrée constante c, la réponse vaut c×ΣK : la normalisation conserve c et une somme nulle annule la réponse."
+    },
+    {
+      "text": "Pour K=(1/16)×[[1,2,1],[2,4,2],[1,2,1]], quel est le poids central normalisé ?",
+      "options": ["2/16", "1", "4/16", "1/9"],
+      "correctAnswersIdx": [2],
+      "explanation": "Le coefficient central 4 est divisé par la somme des coefficients, qui vaut 16."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur le filtre gaussien sont correctes ?",
+      "options": [
+        "À fenêtre fixe, un σ très grand rend les poids plus uniformes",
+        "σ=0 signifie nécessairement une image noire",
+        "σ est l’écart-type et σ² la variance",
+        "Avec une taille positive fournie, sigmaX=0 peut laisser OpenCV déduire σ"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "σ règle l’étalement du gaussien. Son interprétation doit être distinguée du paramètre nul utilisé pour une estimation automatique."
+    },
+    {
+      "text": "Plusieurs réponses — Pour des tailles explicites au moins égales à 3, quelles règles sont correctes ?",
+      "options": [
+        "Le moyenneur peut utiliser une taille paire",
+        "medianBlur exige une taille impaire",
+        "Tout filtre accepte nécessairement k=2",
+        "GaussianBlur exige des dimensions impaires"
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "Les contraintes dépendent du filtre : la possibilité d’un noyau pair pour le moyenneur ne s’étend pas aux filtres médian et gaussien."
+    },
+    {
+      "text": "Quels filtres ne se réduisent pas à une convolution par un noyau fixe ?",
+      "options": [
+        "Médian et bilatéral",
+        "Sobel et moyenneur",
+        "Moyenneur et gaussien",
+        "Laplacien et gaussien"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le médian dépend du classement des valeurs et convient au sel-poivre ; le bilatéral dépend des écarts d’intensité. Le moyenneur utilise des poids uniformes normalisés."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles interprétations du bilatéral sont correctes ?",
+      "options": [
+        "d règle le diamètre du voisinage",
+        "sigmaSpace règle la portée spatiale",
+        "sigmaColor règle la tolérance aux écarts d'intensité",
+        "Une hausse de tous les paramètres garantit tous les détails"
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "Le bilatéral combine distance spatiale et distance d'intensité : un voisin très différent peut recevoir un faible poids malgré sa proximité. De grands paramètres peuvent néanmoins effacer des structures."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles associations entre bruit et modèle sont correctes ?",
+      "options": [
+        "Uniforme additif : n suit U(a,b)",
+        "Uniforme : variance nécessairement nulle",
+        "Sel-poivre : remplacement de certains pixels par 0 ou 255",
+        "Gaussien additif : J=I+n, avec n suivant N(μ,σ²)"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "Les bruits gaussien et uniforme peuvent être ajoutés au signal ; le sel-poivre remplace des pixels par des valeurs extrêmes."
+    },
+    {
+      "text": "Avec u uniforme dans [0,1), quelles conditions créent environ 5 % de bruit sel-poivre équilibré ?",
+      "options": [
+        "u<0.025 noir ; u≥0.025 blanc",
+        "u<0.05 noir ; u≥0.975 blanc",
+        "u<0.025 noir ; u≥0.975 blanc",
+        "u<0.5 noir ; u≥0.5 blanc"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Chaque extrémité occupe 2.5 % de l'intervalle, soit 5 % au total."
+    },
+    {
+      "text": "Quelle est la MSE entre une référence propre [0,10] et une reconstruction [0,14] ?",
+      "options": ["2", "8", "4", "16"],
+      "correctAnswersIdx": [1],
+      "explanation": "MSE=Σ(I−J)²/N=(0²+4²)/2=8. Pour évaluer le débruitage, la référence pertinente est l’image propre, pas l’image bruitée."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles précautions rendent une comparaison de filtres interprétable ?",
+      "options": [
+        "Sauvegarder en JPEG entre les traitements pour garantir les pixels",
+        "Employer la même entrée bruitée et fixer la graine",
+        "Comparer à la référence propre",
+        "Examiner détails et tâche finale en plus de la MSE"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "Les mêmes données rendent la comparaison équitable. JPEG ajoute des pertes indépendantes du filtre ; une faible erreur contre le bruité mesure surtout le faible changement."
+    },
+    {
+      "text": "Quel appel calcule la composante Ix du gradient en conservant des réponses négatives ?",
+      "options": [
+        "cv2.Sobel(gray,cv2.CV_8U,1,0,ksize=3)",
+        "cv2.Sobel(gray,cv2.CV_32F,0,1,ksize=3)",
+        "cv2.Sobel(gray,cv2.CV_32F,1,1,ksize=3)",
+        "cv2.Sobel(gray,cv2.CV_32F,1,0,ksize=3)"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Le gradient est (Ix,Iy). dx=1,dy=0 dérive selon x et révèle surtout les frontières verticales ; float32 préserve le signe avant magnitude et orientation."
+    },
+    {
+      "text": "Quelle description du gradient local est correcte ?",
+      "options": [
+        "Toujours horizontal et positif",
+        "Tangent au contour, orienté vers le plus sombre",
+        "Dirigé vers le centre de l’objet",
+        "Normal au contour, orienté vers le plus clair"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Le gradient indique l’augmentation maximale. Sa magnitude L2 vaut √(Ix²+Iy²) et son orientation atan2(Iy,Ix), qui tient compte des signes."
+    },
+    {
+      "text": "Que fait convertScaleAbs ?",
+      "options": [
+        "Extraire des contours binaires",
+        "Convertir BGR en niveaux de gris",
+        "Normaliser automatiquement le maximum",
+        "Échelle, absolu, saturation uint8"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "convertScaleAbs applique l'échelle et le décalage fournis, l'absolu puis la saturation uint8. Elle ne déduit pas automatiquement une normalisation par le maximum."
+    },
+    {
+      "text": "Quel compromis apparaît quand on augmente fortement la taille du masque de dérivation ?",
+      "options": [
+        "Moins de bruit, coût accru, localisation étalée",
+        "Plus de bruit, coût réduit, aucune dérivée",
+        "Moins de bruit, coût nul, localisation exacte",
+        "Invariance d’échelle, coût inchangé, contours exacts"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Une grande zone d'intégration peut atténuer le bruit mais étaler les réponses et augmenter les calculs."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur le Laplacien sont correctes ?",
+      "options": [
+        "ΔI=Ixx+Iyy",
+        "Un lissage préalable réduit le bruit amplifié par la dérivée seconde",
+        "La valeur absolue conserve les passages par zéro signés",
+        "Avec le noyau [[0,1,0],[1,−4,1],[0,1,0]], I−λΔI accentue les détails pour λ>0"
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "Le Laplacien est sensible au bruit. Il faut garder le signe pour les passages par zéro et adapter le signe de l’accentuation à celui du noyau."
+    },
+    {
+      "text": "Quel ordre correspond à Canny ?",
+      "options": [
+        "Hystérésis → lissage → gradient → seuillage → NMS",
+        "Gradient → reconnaissance → projection → dilatation",
+        "Lissage → gradient → NMS → double seuil → hystérésis",
+        "Double seuil → moyenne → histogramme → homographie"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le prétraitement réduit le bruit, le gradient mesure les transitions, la NMS affine et le double seuil avec hystérésis sélectionne les contours."
+    },
+    {
+      "text": "Quel est le rôle de la non-maximum suppression dans Canny ?",
+      "options": [
+        "Remplir les régions fermées",
+        "Conserver les maxima dans la direction du gradient",
+        "Garder toute région lumineuse",
+        "Sélectionner les plus grandes valeurs d’intensité"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La NMS élimine les réponses voisines non maximales à travers l'épaisseur du contour."
+    },
+    {
+      "text": "Défi — Des pixels de gradient 200, 90 et 70 forment une chaîne connectée ; un pixel de valeur 80 est isolé. Avec seuils 50/150, lesquels sont conservés après hystérésis, en supposant la NMS déjà effectuée ?",
+      "options": [
+        "200, 90 et 70",
+        "Uniquement 200",
+        "200 et 80",
+        "Tous les pixels"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La réponse forte 200 valide la chaîne de réponses faibles 90 et 70 ; la réponse faible isolée 80 n'est pas reliée à un fort."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur les seuils Canny sont correctes ?",
+      "options": [
+        "Trop hauts : des contours utiles peuvent disparaître",
+        "Trop bas : davantage de contours parasites",
+        "Les valeurs doivent être adaptées aux données",
+        "50/150 est universel pour toutes les images"
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "Les seuils règlent la sensibilité aux transitions ; aucun couple n’est universel."
+    },
+    {
+      "text": "Défi — Après NMS, un pixel isolé a Gx=3 et Gy=4, sans voisin fort. Avec seuils bas/haut 4 et 6, quelle différence attend-on entre les décisions fondées sur les normes L1 et L2 ?",
+      "options": [
+        "L1 : rejeté ; L2 : fort gardé",
+        "L1 et L2 : sous le seuil bas",
+        "L1 et L2 : forts gardés",
+        "L1 : fort ; L2 : faible isolé rejeté"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "La norme L1 vaut 7, au-dessus du seuil haut ; L2 vaut 5 et reste faible. Sans connexion à un fort, l'hystérésis rejette cette réponse faible. L2gradient=True sélectionne la norme L2."
+    },
+    {
+      "text": "Un pipeline affiche la magnitude Sobel pour inspection après filtrage. Quelle entrée donner à Canny pour suivre sa procédure habituelle ?",
+      "options": [
+        "L’image filtrée",
+        "La magnitude affichée en uint8",
+        "Les coordonnées des contours",
+        "La carte de couleurs HSV"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le gradient Sobel peut être affiché pour inspection ; Canny calcule son propre gradient à partir de son image d'entrée."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur findContours et ses modes sont correctes ?",
+      "options": [
+        "L'entrée est une carte binaire",
+        "Le nombre de contours est toujours celui des objets",
+        "RETR_EXTERNAL conserve les contours externes",
+        "CHAIN_APPROX_SIMPLE compresse des segments"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "Les modes règlent récupération et représentation des contours. Bruit, fragmentation ou objets collés empêchent d'assimiler leur nombre à celui des objets."
+    },
+    {
+      "text": "Plusieurs réponses — Sur un premier plan blanc, quelles propriétés morphologiques sont correctes ?",
+      "options": [
+        "La fermeture peut reconnecter des coupures et fusionner des voisins",
+        "Ouverture : érosion puis dilatation",
+        "Fermeture : dilatation puis érosion",
+        "L’ouverture remplit nécessairement tous les trous"
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "L’ouverture élimine notamment de petits éléments blancs ; la fermeture comble de petites interruptions, avec un risque de fusion dépendant du noyau."
+    },
+    {
+      "text": "Quelle distinction entre detection, description et matching est correcte ?",
+      "options": [
+        "Classer / segmenter / compresser",
+        "Localiser / décrire / apparier",
+        "Charger / afficher / sauvegarder",
+        "Lisser / seuiller / dilater"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Les étapes répondent respectivement à où se trouvent les caractéristiques, comment les représenter et lesquelles se correspondent."
+    },
+    {
+      "text": "Plusieurs réponses — Quels attributs un cv2.KeyPoint peut-il porter ?",
+      "options": [
+        "Une matrice de projection 3×3",
+        "octave",
+        "pt",
+        "size",
+        "angle"
+      ],
+      "correctAnswersIdx": [1, 2, 3, 4],
+      "explanation": "Un KeyPoint peut porter position, taille, orientation, réponse et octave. Ces attributs n'ont pas tous une valeur informative avec chaque détecteur."
+    },
+    {
+      "text": "Que renvoie detectAndCompute(gray,None) pour SIFT ou ORB ?",
+      "options": [
+        "Des coordonnées et des identités",
+        "Une image et son histogramme",
+        "Une matrice et un masque d’inliers",
+        "Des keypoints et des descripteurs"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "La méthode combine détection et description ; les descripteurs peuvent être None si aucun point approprié n'est trouvé."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations fondent Harris ?",
+      "options": [
+        "M contient des sommes pondérées de Ix², IxIy et Iy²",
+        "Deux petites valeurs propres indiquent une région plate",
+        "Taylor au premier ordre approxime le déplacement local",
+        "Une seule grande valeur propre indique nécessairement un coin"
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "Le changement local devient une forme quadratique. Deux grandes valeurs propres signalent un coin ; une seule grande valeur correspond plutôt à une arête."
+    },
+    {
+      "text": "Pour Harris avec k=0.04, que donnent respectivement les couples de valeurs propres (4,4) et (10,0) ?",
+      "options": [
+        "R=13.44, coin ; R=−4, arête",
+        "R=0.64 dans les deux cas",
+        "R=16 et R=0",
+        "R=−4, arête ; R=13.44, coin"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "R=det(M)−k trace(M)²=λ1λ2−0.04(λ1+λ2)² donne 13.44 pour (4,4) et −4 pour (10,0), distinguant coin et arête."
+    },
+    {
+      "text": "Plusieurs réponses — Quels paramètres de cornerHarris sont correctement interprétés pour une image gray float32 ?",
+      "options": [
+        "ksize : ouverture Sobel",
+        "gray : image monocanal float32 dans cet appel",
+        "blockSize : voisinage d’intégration",
+        "k : plafond de coins"
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "blockSize et ksize contrôlent des voisinages distincts. k est le coefficient de pénalité, pas un plafond de points."
+    },
+    {
+      "text": "Quelle affirmation sur la sortie et la visualisation de cornerHarris est correcte ?",
+      "options": [
+        "La sortie contient des identités ; la dilatation les classe",
+        "La dilatation remplace nécessairement toute sélection de points",
+        "La sortie contient des descripteurs ; la dilatation les apparie",
+        "La sortie est une carte de scores ; la dilatation élargit les marques sans sélectionner des maxima uniques"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Les coordonnées intéressantes doivent être sélectionnées dans la carte de réponses. Une dilatation de visualisation ne remplace pas une sélection de maxima."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles propriétés de Harris sont correctes ?",
+      "options": [
+        "Il est sensible au bruit et aux réglages",
+        "Son principe est robuste à la rotation",
+        "Il fournit automatiquement un descripteur couleur à huit composantes",
+        "Il possède une invariance d'échelle intrinsèque complète"
+      ],
+      "correctAnswersIdx": [0, 1],
+      "explanation": "Harris est robuste à la rotation mais sensible au bruit ; il ne fournit ni une invariance d’échelle complète ni un descripteur natif."
+    },
+    {
+      "text": "Défi — On utilise I'=2I pour Harris, sans écrêtage, hors effets de bord et à k fixe. Comment évoluent la matrice de structure M et la réponse R ?",
+      "options": [
+        "M inchangée et R×4",
+        "M×2 et R×2",
+        "M×4 et R×16",
+        "M×4 et R×4"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Les dérivées doublent, leurs produits quadruplent ; déterminant et carré de la trace d'une matrice 2×2 sont alors multipliés par 16."
+    },
+    {
+      "text": "Défi — On remplace I par 2I pour Harris, sans écrêtage ni effets de bord, à paramètres fixes. Pour la sélection R>0.01×Rmax, que prévoit le modèle idéal ?",
+      "options": [
+        "La sélection est inchangée",
+        "Le ratio doit être multiplié par 16",
+        "Tous les coins sont rejetés",
+        "Tous les pixels deviennent des coins"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "R et Rmax sont multipliés par le même facteur 16 ; leur comparaison relative reste identique."
+    },
+    {
+      "text": "Une signature est définie par (R,‖∇R‖²,V,‖∇V‖²,B,‖∇B‖²,∇R×∇V,∇R×∇B), avec V=vert. Quelles informations résume-t-elle ?",
+      "options": [
+        "Des seuils de détection",
+        "Couleurs et gradients",
+        "Des classes d’identité",
+        "Des coordonnées de boîtes"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La recette fournie combine couleurs et informations différentielles du premier ordre ; elle ne constitue pas une identité ni une sortie native de cornerHarris."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur Shi-Tomasi et goodFeaturesToTrack sont correctes ?",
+      "options": [
+        "qualityLevel est relatif au meilleur score",
+        "Le score vaut min(λ1,λ2)",
+        "minDistance règle l’espacement minimal",
+        "maxCorners garantit un nombre exact de coins"
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "Une grande plus petite valeur propre indique une variation dans plusieurs directions. maxCorners est un plafond ; moins de points peuvent satisfaire les critères."
+    },
+    {
+      "text": "Pourquoi la sortie de goodFeaturesToTrack convient-elle au suivi de points ?",
+      "options": [
+        "Elle fournit des identités faciales",
+        "Elle fournit des coordonnées de coins localisés dans plusieurs directions",
+        "Elle impose des descriptions ORB",
+        "Elle fournit directement les homographies de toutes les frames"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Les coins réduisent l’ambiguïté tangentielle des arêtes. La sortie usuelle est (N,1,2) en float32 et peut être None sans détection."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur FAST sont correctes ?",
+      "options": [
+        "La NMS peut limiter les points adjacents",
+        "FAST seul fournit obligatoirement un descripteur",
+        "Un arc contigu doit être plus clair ou plus sombre que le centre au-delà du seuil",
+        "Le test classique examine 16 pixels sur un cercle de rayon 3",
+        "Un seuil plus bas peut augmenter les détections"
+      ],
+      "correctAnswersIdx": [0, 2, 3, 4],
+      "explanation": "FAST utilise des comparaisons locales rapides. La longueur d’arc dépend de la variante ; détection et description restent distinctes."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur la détection SIFT sont correctes ?",
+      "options": [
+        "Les différences de gaussiennes approchent le LoG à moindre coût",
+        "Une seule image sans échelles suffit à assurer l’invariance d’échelle",
+        "Un extremum est comparé à 26 voisins spatiaux et inter-échelles",
+        "L(x,y,σ)=Gσ*I(x,y)"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "La pyramide gaussienne et les différences entre niveaux permettent une détection multi-échelles : 8 voisins au niveau courant et 9 dans chacun des niveaux adjacents."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles opérations appartiennent à SIFT ?",
+      "options": [
+        "Rejeter des réponses dominées par une arête",
+        "Attribuer une orientation dominante",
+        "Traiter tout point comme invariant à toute déformation",
+        "Rejeter les points de faible contraste"
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "SIFT affine et filtre les points puis aligne leur description ; sa robustesse reste limitée pour les changements trop importants."
+    },
+    {
+      "text": "Comment SIFT obtient-il une description usuelle de dimension fixe malgré des échelles et orientations différentes ?",
+      "options": [
+        "4×4 cellules de 8 orientations, dans un voisinage normalisé",
+        "128 canaux couleur indépendants",
+        "Une valeur par pixel de l’image entière",
+        "Une longueur égale au nombre de keypoints"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Les 16 cellules donnent 128 composantes. L’échelle et l’orientation du point définissent le repère local ; une pondération gaussienne limite l’influence des gradients éloignés."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur la détection SURF sont correctes ?",
+      "options": [
+        "Elle calcule une homographie à chaque pixel",
+        "Elle repose sur la Hessienne",
+        "Des filtres rectangulaires et images intégrales accélèrent les calculs",
+        "Le déterminant approché vaut DxxDyy−(0.9Dxy)²"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "SURF approxime les dérivées secondes et leur déterminant avec des opérations rapides sur des régions rectangulaires."
+    },
+    {
+      "text": "Comment obtient-on les 64 composantes standard de SURF ?",
+      "options": [
+        "8 histogrammes de 8 couleurs",
+        "64 centres de cercles",
+        "16 régions de 4 sommes Haar",
+        "32 bits sur deux échelles"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Chaque sous-région fournit Σdx, Σdy, Σ|dx| et Σ|dy| ; 16 sous-régions donnent 64 valeurs. Les sommes absolues conservent des variations qui pourraient s’annuler dans les sommes signées."
+    },
+    {
+      "text": "Quel effet a upright=True dans SURF ?",
+      "options": [
+        "Il désactive l’espace d’échelles",
+        "Il augmente le contraste",
+        "Il omet l’orientation",
+        "Il impose 128 valeurs"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le mode upright évite l'estimation d'orientation ; il ne conserve pas le même comportement face aux rotations."
+    },
+    {
+      "text": "Plusieurs réponses — xfeatures2d est présent, mais SURF signale une compilation sans fonctions nonfree. Quelles conclusions sont fondées ?",
+      "options": [
+        "La présence du module ne prouve pas l’activation de SURF",
+        "Une compilation avec OPENCV_ENABLE_NONFREE=ON peut être requise",
+        "Le problème concerne la configuration du binaire chargé",
+        "Réinstaller exactement le même binaire garantit l’activation"
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "Un module peut être présent sans que SURF soit activé ; il faut un binaire compilé avec la configuration appropriée dans l'environnement utilisé."
+    },
+    {
+      "text": "Quelle description correspond à ORB par défaut ?",
+      "options": [
+        "DoG et 128 valeurs flottantes",
+        "Histogramme global sans points locaux",
+        "Hessienne et 64 sommes Haar",
+        "FAST orienté et BRIEF tourné, 32 octets uint8 par point"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "ORB combine Oriented FAST and Rotated BRIEF. Chaque ligne de descripteur contient habituellement 32 octets, soit 256 bits ; N points donnent (N,32)."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles associations entre descripteurs et distances sont correctes ?",
+      "options": [
+        "ORB avec WTA_K=3 ou 4 : Hamming2",
+        "ORB avec WTA_K=2 : Hamming",
+        "SIFT/SURF flottants : L2",
+        "Tous les vecteurs de même dimension sont sémantiquement interchangeables"
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "La norme doit correspondre au codage. Deux signatures à 128 composantes, par exemple SIFT et faciale, représentent des informations différentes et ne sont pas directement interchangeables."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur BFMatcher et DMatch sont correctes ?",
+      "options": [
+        "queryIdx désigne le point source et trainIdx le point cible",
+        "Une faible distance indique une proximité descriptive",
+        "BFMatcher compare les descriptions pour chercher des voisins",
+        "La distance est directement une probabilité d’identité"
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "Les indices permettent de retrouver kp1[m.queryIdx].pt et kp2[m.trainIdx].pt. La proximité descriptive ne prouve pas la cohérence géométrique."
+    },
+    {
+      "text": "Quelle condition définit crossCheck=True ?",
+      "options": [
+        "Distance sous un seuil absolu",
+        "Meilleurs voisins réciproques",
+        "Même nombre de points",
+        "Distances minimale et seconde égales"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Un appariement est retenu si chaque descripteur choisit l'autre comme meilleur voisin."
+    },
+    {
+      "text": "Pour le test de Lowe, d1=30 est la meilleure distance, d2=50 la seconde et r=0.7. Quelle décision suit le critère usuel ?",
+      "options": [
+        "Accepter car d1<r×d2",
+        "Rejeter car d1>d2",
+        "Accepter car d1+d2>r",
+        "Rejeter car d1 doit être nulle"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le test d1<r×d2 donne 30<35 : le meilleur voisin est assez séparé du second. Diminuer r rend ce test plus strict."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles précautions conviennent avec knnMatch(k=2) ?",
+      "options": [
+        "Vérifier que chaque résultat contient deux voisins",
+        "Vérifier que les descripteurs existent",
+        "Associer directement crossCheck=True dans cette procédure",
+        "Utiliser une norme compatible avec le descripteur"
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "Le ratio nécessite deux voisins et des données valides. La procédure crossCheck directe et la procédure k=2 sont distinctes."
+    },
+    {
+      "text": "Comment imposer à la fois le ratio test et la réciprocité des correspondances ?",
+      "options": [
+        "crossCheck=True avec k=2 directement",
+        "Suppression d’une direction d’appariement",
+        "Tri des points selon leur position",
+        "Ratio dans les deux sens puis contrôle des indices"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "La réciprocité peut être imposée explicitement après un ratio test directionnel dans chaque sens."
+    },
+    {
+      "text": "Que démontre l'affichage des 50 matches les plus proches ?",
+      "options": [
+        "Une géométrie certaine",
+        "Une identité certaine",
+        "Une répétabilité parfaite",
+        "Une visualisation à vérifier"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "drawMatches dessine les correspondances ; des distances faibles ou une apparence plausible ne suffisent pas à valider le modèle."
+    },
+    {
+      "text": "Pourquoi faut-il au minimum quatre correspondances non dégénérées pour estimer une homographie ?",
+      "options": [
+        "Chaque image possède quatre coins",
+        "Chaque paire apporte huit contraintes",
+        "8 DOF, 2 contraintes par paire",
+        "Quatre points garantissent la précision"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Une homographie possède huit degrés de liberté ; chaque paire donne deux contraintes. L’ensemble minimal doit être non dégénéré, notamment sans trois points colinéaires."
+    },
+    {
+      "text": "Plusieurs réponses — Dans quelles situations une homographie globale est-elle appropriée ?",
+      "options": [
+        "Pour toute scène 3D avec translation arbitraire",
+        "Pour une rotation de caméra autour du centre optique",
+        "Pour un objet plan observé dans une scène",
+        "Pour supprimer toute déformation non rigide"
+      ],
+      "correctAnswersIdx": [1, 2],
+      "explanation": "Le modèle convient aux plans et aux vues liées par rotation autour du centre optique. La parallaxe d'une scène 3D avec translation peut le contredire."
+    },
+    {
+      "text": "Quel enchaînement décrit RANSAC ?",
+      "options": [
+        "Tri des points puis histogramme",
+        "Moyenne globale puis seuillage",
+        "Dilatation, fermeture, ouverture",
+        "Échantillon, modèle, consensus, répétition"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "RANSAC échantillonne, estime puis recherche le consensus. Un inlier a une erreur compatible avec le modèle et le seuil ; un outlier ne la respecte pas."
+    },
+    {
+      "text": "Défi — Les deux vues sont redimensionnées uniformément à 50 %. Un seuil RANSAC de 3 pixels est conservé. Que devient sa tolérance exprimée dans les pixels des images originales ?",
+      "options": ["1.5 pixel", "6 pixels", "12 pixels", "3 pixels"],
+      "correctAnswersIdx": [1],
+      "explanation": "À 50 %, un pixel représente deux pixels originaux : le seuil conservé correspond à 6 pixels originaux. Les seuils géométriques doivent tenir compte de la résolution."
+    },
+    {
+      "text": "Quelle association entre sens de projection et fonctions est correcte ?",
+      "options": [
+        "findHomography(src,dst) donne src→dst ; perspectiveTransform projette les points",
+        "findHomography renvoie les noms des points",
+        "findHomography(src,dst) donne dst→src",
+        "warpPerspective sert uniquement aux coordonnées de quatre coins"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "H projette les coordonnées source vers destination. perspectiveTransform transforme les points, notamment les coins ; warpPerspective transforme l’image entière."
+    },
+    {
+      "text": "Plusieurs réponses — Que faut-il vérifier avant d'utiliser l'homographie estimée ?",
+      "options": [
+        "La plausibilité de la projection",
+        "Que H et le masque d'inliers existent",
+        "Que quatre inliers garantissent toute la fiabilité",
+        "La répartition et la proportion des inliers"
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "Le minimum algébrique ne suffit pas ; stabilité du consensus et géométrie projetée doivent être examinées. Le code utilisant H doit rester protégé si l’estimation échoue."
+    },
+    {
+      "text": "Un évaluateur attend 100 correspondances ; 80 sont proposées, dont 60 correctes. Quelles sont la précision et le rappel ?",
+      "options": [
+        "Précision 80 %, rappel 60 %",
+        "Précision 75 %, rappel 80 %",
+        "Précision 60 %, rappel 75 %",
+        "Précision 75 %, rappel 60 %"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "La précision vaut 60/80=75 % et le rappel 60/100=60 % ; leurs dénominateurs sont différents."
+    },
+    {
+      "text": "Pourquoi obtenir 100 keypoints dans deux images ne prouve-t-il pas leur répétabilité ?",
+      "options": [
+        "Parce que 100 est toujours trop petit",
+        "Parce que les images doivent obligatoirement être identiques",
+        "Parce que les descripteurs doivent être absents",
+        "Parce que les points peuvent correspondre à des structures différentes"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Un même effectif ne dit rien sur les correspondances entre les structures détectées."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur l’information et la complémentarité des caractéristiques sont correctes ?",
+      "options": [
+        "Le nombre de points suffit à mesurer leur pouvoir discriminant",
+        "Une entropie −Σp log p décrit la diversité de leur distribution",
+        "Deux détecteurs identiques maximisent nécessairement la complémentarité",
+        "La complémentarité recherche des apports non redondants"
+      ],
+      "correctAnswersIdx": [1, 3],
+      "explanation": "Les distributions et la diversité importent au-delà du nombre de points. Des détecteurs complémentaires couvrent des structures différentes."
+    },
+    {
+      "text": "Défi — Une homographie a pour dénominateur x/100−1 sur une image couvrant x de 0 à 200. Les quatre coins ont des projections finies. Faut-il accepter automatiquement le canevas ?",
+      "options": [
+        "Oui, le numérateur suffit",
+        "Non, aucune homographie n’est exploitable",
+        "Non, un horizon traverse l’image",
+        "Oui, les coins finis suffisent"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le dénominateur change de signe et s'annule à x=100 : un horizon projectif traverse l'image malgré des coins individuellement finis."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles conditions ou mesures géométriques sont correctes pour analyser des contours arrondis ?",
+      "options": [
+        "Un périmètre nul peut être utilisé sans précaution dans la circularité",
+        "Un cercle idéal a une circularité proche de 1",
+        "La circularité vaut 4πA/P²",
+        "fitEllipse demande au moins cinq points"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "La circularité associe aire et périmètre non nul. L’ajustement d’ellipse exige au moins cinq points ; les mesures numériques restent affectées par la discrétisation."
+    },
+    {
+      "text": "Plusieurs réponses — Quels critères permettent de vérifier des candidats à la détection de pièces circulaires ?",
+      "options": [
+        "Rapport des axes de l’ellipse",
+        "Ordre alphabétique du fichier",
+        "Soutien par les bords",
+        "Circularité"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "Circularité, rapport des axes et présence de bords soutiennent la géométrie du candidat ; il faut aussi limiter les doublons."
+    },
+    {
+      "text": "Plusieurs réponses — Pour HoughCircles avec HOUGH_GRADIENT, quelles associations sont correctes ?",
+      "options": [
+        "param2 : seuil d’accumulation des centres",
+        "param1 : seuil haut Canny",
+        "minDist : distance minimale entre centres",
+        "dp : diamètre réel en millimètres",
+        "minRadius/maxRadius : bornes de rayon"
+      ],
+      "correctAnswersIdx": [0, 1, 2, 4],
+      "explanation": "Ces paramètres contrôlent les bords, les votes et les dimensions des candidats. dp règle le rapport de résolution de l’accumulateur, pas une unité physique."
+    },
+    {
+      "text": "Une référence de diamètre 24 mm mesure 48 pixels. Quel diamètre réel correspond à une pièce de rayon 27 pixels dans le même plan ?",
+      "options": ["27 mm", "54 mm", "13.5 mm", "24 mm"],
+      "correctAnswersIdx": [0],
+      "explanation": "L'échelle vaut 48/24=2 px/mm ; le diamètre 54 pixels vaut donc 27 mm."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles limites concernent l'estimation des valeurs de pièces ?",
+      "options": [
+        "Le diamètre le plus proche ne garantit pas l'identité",
+        "La perspective peut modifier la taille apparente",
+        "Une calibration reste nécessaire pour passer des pixels aux millimètres",
+        "Les reflets garantissent une meilleure circularité"
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "La mesure dépend de la géométrie et de l'échelle ; la classification par proximité de diamètre n'est qu'un critère. Un redimensionnement impose d’adapter la calibration."
+    },
+    {
+      "text": "Pourquoi l’assemblage par caractéristiques suit-il features → matches → modèle → projection → fusion, avec un graphe de recouvrements connecté ?",
+      "options": [
+        "Chaque vue doit pouvoir être reliée à une référence commune avant fusion",
+        "Le graphe connecté impose des images identiques",
+        "La fusion peut remplacer toute géométrie",
+        "Toutes les paires doivent nécessairement se recouvrir"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Les correspondances estiment les transformations. Une chaîne de liens fiables relie chaque vue à la référence ; la fusion intervient après l’alignement."
+    },
+    {
+      "text": "Défi — H(i→p) est une translation de +10 selon x et H(p→r) une multiplication uniforme des coordonnées par 2. Où arrive un point de x=5 après composition ?",
+      "options": ["x=15", "x=20", "x=25", "x=30"],
+      "correctAnswersIdx": [3],
+      "explanation": "Avec des points colonnes, H(i→r)=H(p→r)H(i→p). Le point passe à 15, puis 30 ; inverser l’ordre donne un autre résultat."
+    },
+    {
+      "text": "Défi — Au même pixel du panorama, une vue apporte l'intensité 200 avec poids 1 et une autre 100 avec poids 3. Quelle intensité fusionnée obtient-on ?",
+      "options": ["300", "150", "125", "175"],
+      "correctAnswersIdx": [2],
+      "explanation": "La moyenne pondérée vaut (1×200+3×100)/(1+3)=125. En général, P=ΣwiIi/Σwi là où la somme des poids est positive."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles précautions conviennent à la fusion pondérée d’un panorama ?",
+      "options": [
+        "Considérer tout pixel noir comme une absence de données",
+        "Translater le canevas si des coordonnées projetées sont négatives",
+        "Utiliser un masque de validité indépendant de la couleur noire",
+        "Normaliser par la somme des poids là où elle est positive",
+        "Prémultiplier la couleur par le poids avant projection"
+      ],
+      "correctAnswersIdx": [1, 2, 3, 4],
+      "explanation": "Un pixel noir peut être valide. Projeter des couleurs prémultipliées et les poids de façon cohérente limite les liserés avant normalisation. Une translation repositionne les vues dans un repère de sortie positif."
+    },
+    {
+      "text": "Plusieurs réponses — Comment stabiliser et vérifier un panorama face à une permutation des entrées ?",
+      "options": [
+        "Fixer les tirages aléatoires et l’ordre d’accumulation",
+        "Trier selon une empreinte du contenu",
+        "Comparer directement les pixels des sorties après permutation",
+        "Comparer seulement les noms et dimensions des fichiers"
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "Un ordre déterministe et des tirages fixés réduisent les variations. Une comparaison effective des sorties vérifie l’invariance annoncée dans l’environnement testé."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles limites concernent un panorama par homographies et fusion pondérée ?",
+      "options": [
+        "La pondération rend toute scène 3D compatible avec une homographie",
+        "Les objets mobiles peuvent créer des doubles contours",
+        "La fusion ne corrige pas la parallaxe",
+        "Comparer toutes les paires donne un nombre de comparaisons quadratique"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "Les incohérences de profondeur ou de mouvement restent présentes après fusion ; n vues impliquent n(n−1)/2 paires."
+    },
+    {
+      "text": "Quelle distinction entre face detection et face recognition est correcte ?",
+      "options": [
+        "Détection : localisation ; reconnaissance : comparaison de signatures",
+        "La détection nécessite toujours une galerie nominative",
+        "Détection : identité ; reconnaissance : uniquement rectangle",
+        "Les deux ne produisent que des histogrammes"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La localisation ne donne pas l’identité. face_encodings représente chaque visage par 128 valeurs ; la reconnaissance les compare à une galerie selon une règle de décision."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles conventions de face_recognition sont correctes ?",
+      "options": [
+        "L’affichage OpenCV attend directement cet ordre RGB",
+        "load_image_file charge habituellement en RGB",
+        "Le recadrage s’écrit rgb[top:bottom,left:right]",
+        "face_locations donne (top,right,bottom,left)"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "Le slicing utilise lignes puis colonnes et exclut les bornes finales. La chaîne OpenCV couleur attend BGR : une conversion est nécessaire."
+    },
+    {
+      "text": "Plusieurs réponses — Défi — Les distances faciales à deux références sont 0.58 et 0.42 avec tolérance 0.6. Quelles conclusions sont correctes ?",
+      "options": [
+        "Les deux références peuvent passer compare_faces",
+        "La distance 0.58 représente une certitude de 58 %",
+        "La référence à 0.42 est la plus proche",
+        "Le premier True donne nécessairement la référence à 0.42"
+      ],
+      "correctAnswersIdx": [0, 2],
+      "explanation": "Les deux distances euclidiennes sont sous la tolérance ; le minimum vaut 0.42. Choisir le premier True dépend de l’ordre de la galerie. Réduire la tolérance rend la décision plus stricte ; la distance n’est pas une probabilité."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations sur les landmarks et RGBA sont correctes ?",
+      "options": [
+        "Les landmarks peuvent localiser lèvres, yeux et sourcils",
+        "Avec a=alpha/255, C=aCdessin+(1−a)Cfond décrit la fusion sur un fond opaque",
+        "RGBA transforme les distances faciales en probabilités",
+        "Alpha=0 signifie transparent et alpha=255 opaque"
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "Les landmarks repèrent des structures anatomiques ; alpha contrôle l’opacité. À alpha proche de 128, la couleur est approximativement la moyenne du dessin et du fond."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles pratiques conviennent à une annotation Pillow de plusieurs visages ?",
+      "options": [
+        "Recréer l’image originale à chaque visage pour conserver toutes les annotations",
+        "Calculer la largeur depuis textbbox par right−left",
+        "Fermer une ligne par points+[points[0]]",
+        "Créer l’image une seule fois pour cumuler les dessins"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "Repartir de l’original dans la boucle peut perdre les dessins précédents. textbbox fournit quatre bornes ; répéter le premier point ferme une ligne."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles précautions rendent les scripts portables et robustes ?",
+      "options": [
+        "Accéder toujours à face_encodings(reference)[0] sans contrôle",
+        "Conserver les noms et signatures de la galerie alignés",
+        "Construire les chemins depuis le dossier du script",
+        "Tester les lectures et les résultats None ou vides avant indexation",
+        "Séparer l’original des annotations"
+      ],
+      "correctAnswersIdx": [1, 2, 3, 4],
+      "explanation": "La référence peut ne produire aucun encodage. Des chemins adaptés, des vérifications et un alignement noms/signatures évitent erreurs d’exécution et identités mal attribuées."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles associations entre méthodes et tâches sont correctes ?",
+      "options": [
+        "K-means : clustering ; AdaBoost : apprentissage",
+        "Otsu/GrabCut : segmentation ; Delaunay/Voronoï : géométrie",
+        "waitKey : entraînement neuronal ; colorisation : suppression de toute couleur",
+        "Viola-Jones/Haar : visages ; YOLOv3/SSD : objets ; OCR : texte",
+        "Lucas–Kanade : flux optique ; MeanShift/CamShift : suivi"
+      ],
+      "correctAnswersIdx": [0, 1, 3, 4],
+      "explanation": "Ces familles couvrent mouvement, segmentation, géométrie, détection et apprentissage. waitKey gère les événements ; la colorisation ajoute des couleurs à une image en niveaux de gris."
+    }
+  ]
+}

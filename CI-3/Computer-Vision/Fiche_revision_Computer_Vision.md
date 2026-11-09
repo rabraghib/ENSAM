@@ -872,4 +872,6 @@ Depuis la racine du dépôt, environnement des labs :
 
 **Vérifications techniques de la fiche :** [OpenCV Harris](https://docs.opencv.org/4.x/dc/d0d/tutorial_py_features_harris.html), [OpenCV FAST](https://docs.opencv.org/4.x/df/d0c/tutorial_py_fast.html), [face_recognition API](https://face-recognition.readthedocs.io/en/latest/face_recognition.html), [Pillow ImageDraw](https://pillow.readthedocs.io/en/stable/reference/ImageDraw.html). Contrôles d'erreur, formules de mémoire et rappels photométriques/morphologiques complètent les procédures. Versions/statistiques des diapositives : historiques, pas faits actuels à mémoriser.
 
+---
+
 <p align="center">Made with ❤️ by <a href="https://rabraghib.com/">Rabyâ RAGHIB</a></p>

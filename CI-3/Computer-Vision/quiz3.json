@@ -1,0 +1,693 @@
+{
+  "title": "Vision par ordinateur — QCM Code et paramètres (72 questions)",
+  "description": "Entraînement en français sur le code Python, NumPy et OpenCV des TP. Lire un extrait, interpréter ses paramètres, prédire une sortie ou repérer un cas d’échec. Une seule réponse correcte sauf mention « Plusieurs réponses ».",
+  "questions": [
+    {
+      "text": "Le pixel lu par OpenCV vaut [12, 34, 200]. Que vaut le pixel après cv2.cvtColor(img, cv2.COLOR_BGR2RGB) ?",
+      "options": [
+        "[12, 34, 200]",
+        "[200, 12, 34]",
+        "[200, 34, 12]",
+        "[34, 200, 12]"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le code échange le premier et le troisième canal. Le vert reste au milieu."
+    },
+    {
+      "text": "Une image couleur a pour forme (480, 640, 3). Quel appel lit la composante rouge du pixel de coordonnées x=40, y=15 ?",
+      "options": [
+        "img[15, 40, 0]",
+        "img[40, 15, 0]",
+        "img[15, 40, 2]",
+        "img[40, 15, 2]"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "NumPy indexe par ligne puis colonne. En BGR, le rouge est au canal 2."
+    },
+    {
+      "text": "Plusieurs réponses — Que peut renvoyer cv2.imread(path, cv2.IMREAD_GRAYSCALE) ?",
+      "options": [
+        "Un tableau (H, W, 1) à chaque lecture réussie",
+        "False si le chemin est introuvable",
+        "Un tableau (H, W) si la lecture réussit",
+        "None si le fichier ne peut pas être décodé"
+      ],
+      "correctAnswersIdx": [2, 3],
+      "explanation": "Le mode gris produit un tableau bidimensionnel. Un échec de lecture renvoie None."
+    },
+    {
+      "text": "Le fichier contient quatre canaux BGRA de 8 bits. Quel appel conserve le canal alpha à la lecture ?",
+      "options": [
+        "cv2.imread(path, cv2.IMREAD_REDUCED_COLOR_2)",
+        "cv2.imread(path, cv2.IMREAD_GRAYSCALE)",
+        "cv2.imread(path, cv2.IMREAD_COLOR)",
+        "cv2.imread(path, cv2.IMREAD_UNCHANGED)"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "IMREAD_UNCHANGED conserve les canaux d’origine. Le chargement couleur ordinaire renvoie du BGR."
+    },
+    {
+      "text": "Que valent les deux composantes de img[1, 2, :2] après ce code ?\nimg = np.zeros((3, 4, 3), np.uint8)\nroi = img[1:3, 2:4]\nroi[0, 0] = (9, 20, 70)",
+      "options": ["[0, 0]", "[20, 70]", "[9, 70]", "[9, 20]"],
+      "correctAnswersIdx": [3],
+      "explanation": "Le slicing de base produit une vue. Son premier pixel correspond à img[1, 2], puis :2 conserve les deux premiers canaux."
+    },
+    {
+      "text": "a et b sont deux tableaux distincts, initialisés avec np.array([[250]], dtype=np.uint8). On fait b[0, 0] = 20. Que valent (a+b)[0,0] et cv2.add(a,b)[0,0] ?",
+      "options": ["255 et 14", "14 et 14", "14 et 255", "270 et 255"],
+      "correctAnswersIdx": [2],
+      "explanation": "NumPy effectue ici l’addition modulo 256. OpenCV sature à 255 pour une sortie uint8."
+    },
+    {
+      "text": "Après hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV), quel appel extrait la saturation seule ?",
+      "options": [
+        "hsv[1, :, :]",
+        "hsv[:, :, 1]",
+        "hsv[:, :, 0]",
+        "hsv[:, :, 2]"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "L’ordre des canaux est H, S, V. L’axe des canaux est le dernier."
+    },
+    {
+      "text": "img est un tableau BGR uint8 de forme (6, 8, 3). Que vaut cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).nbytes ?",
+      "options": ["144", "24", "48", "384"],
+      "correctAnswersIdx": [2],
+      "explanation": "La conversion produit 6×8 pixels sur un seul canal uint8, soit 48 octets."
+    },
+    {
+      "text": "Laquelle de ces lignes affiche l’image BGR img avec les couleurs correctes dans Matplotlib ?",
+      "options": [
+        "plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))",
+        "plt.imshow(img, cmap=\"gray\")",
+        "plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2HSV))",
+        "plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY))"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Pour un tableau couleur à trois canaux, Matplotlib interprète les composantes comme R, G et B."
+    },
+    {
+      "text": "Que signifie ok = cv2.imwrite(\"sortie.png\", img) si ok vaut True ?",
+      "options": [
+        "L’écriture de l’image a réussi.",
+        "Une fenêtre d’affichage est prête.",
+        "L’encodeur a renvoyé un tableau RGB.",
+        "Le fichier a été relu pour vérifier son contenu."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "imwrite encode et écrit l’image sur disque. Son retour True indique que cette écriture a réussi."
+    },
+    {
+      "text": "Plusieurs réponses — Dans une boucle vidéo, le code fait ok, frame = cap.read() puis if not ok: break. Pour un fichier vidéo, quand ce break peut-il se déclencher ?",
+      "options": [
+        "Quand le temps passé dans waitKey dépasse 1 ms",
+        "À chaque fois que frame contient du noir",
+        "À la fin du fichier",
+        "Si une image ne peut pas être lue"
+      ],
+      "correctAnswersIdx": [2, 3],
+      "explanation": "Le booléen indique si une image a été obtenue. Une fin de flux ou un échec déclenche la sortie."
+    },
+    {
+      "text": "Quel remplacement permet de tester la touche q dans if (cv2.waitKey(20) & 0xFF) == 27: break ?",
+      "options": [
+        "Remplacer 20 par ord(\"q\").",
+        "Remplacer 27 par la chaîne \"q\".",
+        "Remplacer 27 par ord(\"q\").",
+        "Remplacer 0xFF par ord(\"q\")."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "waitKey retourne un code numérique. ord(\"q\") fournit le code à comparer. 20 correspond au délai demandé."
+    },
+    {
+      "text": "Une fenêtre \"Image\" existe déjà. Dans cv2.createTrackbar(\"Seuil\", \"Image\", 30, 200, on_slide), que signifient 30 et 200 ?",
+      "options": [
+        "Nombre de graduations 30 et délai 200 ms",
+        "Position initiale 200 et valeur maximale 30",
+        "Valeur minimale 30 et valeur initiale 200",
+        "Position initiale 30 et valeur maximale 200"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Le curseur part de 30, évolue dans l’intervalle 0 à 200 et transmet sa valeur au callback."
+    },
+    {
+      "text": "Le callback def on_mouse(event, x, y, flags, param): ... est défini. Quelle ligne l’enregistre pour la fenêtre \"Image\" ?",
+      "options": [
+        "cv2.setMouseCallback(on_mouse, \"Image\")",
+        "cv2.setMouseCallback(\"Image\", on_mouse())",
+        "cv2.setMouseCallback(\"Image\", \"on_mouse\")",
+        "cv2.setMouseCallback(\"Image\", on_mouse)"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Il faut transmettre l’objet fonction pour qu’OpenCV l’appelle plus tard avec les arguments de l’événement."
+    },
+    {
+      "text": "Que produit cv2.circle(overlay, (30, 20), 7, (0, 0, 255), -1) sur une image BGR ?",
+      "options": [
+        "Un disque rouge de rayon 7 centré en x=30, y=20",
+        "Un contour rouge d’un pixel de rayon 7 centré en x=30, y=20",
+        "Un disque rouge de diamètre 7 centré en x=20, y=30",
+        "Un cercle bleu de rayon 7 centré en x=30, y=20"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le tuple couleur est BGR, le centre s’écrit (x, y), le troisième argument est le rayon et l’épaisseur −1 remplit le cercle."
+    },
+    {
+      "text": "Le curseur passe successivement de p1 à p2 puis p3. À chaque déplacement, le rectangle d’aperçu est dessiné sur la même image sans la réinitialiser. Quelle correction évite que les aperçus s’accumulent ?",
+      "options": [
+        "Copier une fois l’image avant la boucle et dessiner toujours sur cette copie.",
+        "À chaque déplacement, repartir d’une copie de l’image validée.",
+        "Appeler waitKey(0) après chaque rectangle.",
+        "Doubler l’épaisseur de chaque tracé."
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Les fonctions de dessin modifient le tableau en place. Une copie fraîche à chaque événement efface les aperçus précédents tout en gardant les tracés validés."
+    },
+    {
+      "text": "On exécute img2 = cv2.resize(img, (90, 60)) avec une image BGR. Quelle est la forme de img2 ?",
+      "options": ["(3, 60, 90)", "(60, 90)", "(90, 60, 3)", "(60, 90, 3)"],
+      "correctAnswersIdx": [3],
+      "explanation": "dsize reçoit (largeur, hauteur). La forme NumPy suit (hauteur, largeur, canaux)."
+    },
+    {
+      "text": "gray.shape vaut (100, 160). Quelle forme produit cv2.resize(gray, None, fx=0.5, fy=2) ?",
+      "options": ["(50, 320)", "(320, 50)", "(200, 80)", "(80, 200)"],
+      "correctAnswersIdx": [2],
+      "explanation": "fx agit sur la largeur 160 et fy sur la hauteur 100. Le résultat comporte 200 lignes de 80 pixels."
+    },
+    {
+      "text": "Pour recadrer entre (9, 15) et (3, 8), on trie les bornes et on exclut la ligne et la colonne de fin. Quelle tranche convient ?",
+      "options": [
+        "img[8:15, 3:9]",
+        "img[3:9, 8:15]",
+        "img[15:8, 9:3]",
+        "img[8:16, 3:10]"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Les coordonnées x et y sont triées séparément. Les lignes y précèdent les colonnes x, et le slicing exclut la borne supérieure."
+    },
+    {
+      "text": "M = cv2.getRotationMatrix2D((40, 30), 90, 1.0). Où M envoie-t-elle le point (50, 30) avant rééchantillonnage ?",
+      "options": ["(30, 30)", "(40, 40)", "(50, 30)", "(40, 20)"],
+      "correctAnswersIdx": [3],
+      "explanation": "Le point se trouve 10 pixels à droite du centre. Une rotation positive de 90° le place 10 pixels au-dessus, donc à y=20."
+    },
+    {
+      "text": "M = np.float32([[1, 0, 5], [0, 1, -3]]). Dans cv2.warpAffine(img, M, (w, h)) sans WARP_INVERSE_MAP, où est envoyé le point source (20, 12) ?",
+      "options": ["(15, 15)", "(25, 9)", "(17, 17)", "(20, 12)"],
+      "correctAnswersIdx": [1],
+      "explanation": "La dernière colonne de M ajoute 5 à x et −3 à y dans le repère de destination."
+    },
+    {
+      "text": "Quelles lignes calculent une homographie à partir de quatre paires de coins puis redressent l’image entière dans un canevas de 300×200 ?",
+      "options": [
+        "H = cv2.getPerspectiveTransform(src, dst)\nout = cv2.warpPerspective(img, H, (200, 300))",
+        "H = cv2.getPerspectiveTransform(src, dst)\nout = cv2.perspectiveTransform(img, H)",
+        "H = cv2.getPerspectiveTransform(src, dst)\nout = cv2.warpPerspective(img, H, (300, 200))",
+        "H = cv2.getPerspectiveTransform(src, dst)\nout = cv2.warpAffine(img, H, (300, 200))"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "getPerspectiveTransform estime une matrice 3×3. warpPerspective rééchantillonne une image et reçoit la largeur avant la hauteur."
+    },
+    {
+      "text": "a et b sont des images uint8 compatibles. En un même pixel gris, a vaut 200 et b vaut 100. Que donne cv2.addWeighted(a, 0.25, b, 0.75, 10) à cet endroit ?",
+      "options": ["125", "185", "135", "175"],
+      "correctAnswersIdx": [2],
+      "explanation": "Le calcul pondéré vaut 0,25×200 + 0,75×100 + 10 = 135. Le dernier argument ajoute un décalage constant."
+    },
+    {
+      "text": "hsv contient trois pixels consécutifs (35, 50, 255), (60, 49, 180) et (86, 80, 100). Quelles valeurs produit cv2.inRange(hsv, (35, 50, 50), (85, 255, 255)) ?",
+      "options": ["[0, 0, 0]", "[255, 0, 0]", "[255, 255, 0]", "[255, 0, 255]"],
+      "correctAnswersIdx": [1],
+      "explanation": "Les bornes sont inclusives et tous les canaux doivent passer. Le deuxième pixel échoue sur S et le troisième sur H."
+    },
+    {
+      "text": "gray = np.uint8([[0, 127, 128, 255]]). Que contient dst après _, dst = cv2.threshold(gray, 127, 200, cv2.THRESH_BINARY) ?",
+      "options": [
+        "[[0, 0, 255, 255]]",
+        "[[200, 200, 0, 0]]",
+        "[[0, 0, 200, 200]]",
+        "[[0, 200, 200, 200]]"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "THRESH_BINARY applique la valeur maximale 200 aux pixels strictement supérieurs à 127."
+    },
+    {
+      "text": "gray = np.uint8([[0, 64, 127, 128, 255]]). Que donne cv2.calcHist([gray], [0], None, [2], [0, 256]).ravel() ?",
+      "options": ["[0, 255]", "[2, 2]", "[2, 3]", "[3, 2]"],
+      "correctAnswersIdx": [3],
+      "explanation": "Deux classes couvrent [0,128[ et [128,256[. La première contient trois valeurs et la seconde deux."
+    },
+    {
+      "text": "Deux tableaux ont les mêmes pixels gris, mais leur ordre spatial diffère. Que peut-on affirmer sur cv2.calcHist([gray], [0], None, [256], [0,256]) pour ces deux tableaux ?",
+      "options": [
+        "Le deuxième histogramme est l’inverse du premier.",
+        "Les histogrammes diffèrent si les dimensions restent identiques.",
+        "Les histogrammes sont identiques.",
+        "Le deuxième histogramme suit le déplacement des pixels."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Sans masque, le calcul compte les occurrences par intensité. Une permutation des pixels laisse ces effectifs inchangés."
+    },
+    {
+      "text": "mask vaut 255 sur une pièce et 0 ailleurs. Des taches blanches isolées de 1 pixel l’entourent. Quel appel est prévu pour retirer ces taches avant de mesurer la pièce ?",
+      "options": [
+        "cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((3,3), np.uint8))",
+        "cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3,3), np.uint8))",
+        "cv2.dilate(mask, np.ones((3,3), np.uint8))",
+        "cv2.morphologyEx(mask, cv2.MORPH_GRADIENT, np.ones((3,3), np.uint8))"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "L’ouverture érode d’abord les petites taches blanches, puis redilate les structures qui ont survécu."
+    },
+    {
+      "text": "Que signifient -1 et K dans cv2.filter2D(gray, -1, K) ?",
+      "options": [
+        "-1 inverse l’image. K donne la taille de sortie.",
+        "-1 demande une sortie signée. K indique le mode de bord.",
+        "-1 choisit le canal rouge. K fixe le nombre de canaux.",
+        "-1 conserve la profondeur d’entrée. K fournit les poids du voisinage."
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Le deuxième argument est ddepth. OpenCV applique les coefficients du noyau K à chaque voisinage."
+    },
+    {
+      "text": "Sur une zone uniforme à 100, loin des bords de l’image, cv2.filter2D applique K = np.ones((3,3), np.float32) / 9. Quelle sortie attend-on dans cette zone ?",
+      "options": ["900", "100", "11", "0"],
+      "correctAnswersIdx": [1],
+      "explanation": "La somme des poids vaut 1. Neuf contributions de 100/9 donnent une sortie de 100."
+    },
+    {
+      "text": "Un voisinage 3×3 contient huit pixels à 20 et un pixel à 245. Quelle valeur cv2.medianBlur(gray, 3) produit-il au centre de ce voisinage ?",
+      "options": ["245", "20", "132", "45"],
+      "correctAnswersIdx": [1],
+      "explanation": "La cinquième valeur après tri est 20. La valeur 45 correspond à la moyenne du voisinage."
+    },
+    {
+      "text": "Plusieurs réponses — Quelles affirmations décrivent cv2.GaussianBlur(gray, (5,5), 0) ?",
+      "options": [
+        "Le dernier 0 active un filtre médian.",
+        "Le dernier 0 laisse forcément tous les pixels inchangés.",
+        "OpenCV déduit l’écart-type de la taille de la fenêtre.",
+        "La fenêtre a 5 lignes et 5 colonnes."
+      ],
+      "correctAnswersIdx": [2, 3],
+      "explanation": "Le tuple définit la taille du noyau gaussien. Avec sigmaX à 0, l’écart-type est calculé à partir de cette taille."
+    },
+    {
+      "text": "Dans cv2.bilateralFilter(gray, 9, 25, 75), quel changement augmente la tolérance aux différences d’intensité sans changer le diamètre ni le réglage spatial ?",
+      "options": [
+        "Échanger 25 et 75.",
+        "Remplacer 75 par 120.",
+        "Remplacer 9 par 15.",
+        "Remplacer 25 par 60."
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Le troisième argument est sigmaColor. Le dernier est sigmaSpace et le deuxième fixe le diamètre."
+    },
+    {
+      "text": "Pour injecter du sel et du poivre, on tire u uniformément dans [0,1[. On affecte 0 si u < 0.02 et 255 si u >= 0.98. Quelle fraction des positions est sélectionnée en moyenne ?",
+      "options": ["98 %", "4 %", "2 %", "8 %"],
+      "correctAnswersIdx": [1],
+      "explanation": "Chaque extrémité de l’intervalle représente 2 %. Les deux conditions disjointes sélectionnent donc 4 % des positions."
+    },
+    {
+      "text": "ref = np.uint8([[0, 255]]) et out = np.uint8([[255, 0]]). Quel est le résultat de np.mean((ref.astype(np.float32) - out.astype(np.float32)) ** 2) ?",
+      "options": ["0", "1", "65 025", "255"],
+      "correctAnswersIdx": [2],
+      "explanation": "Les différences signées valent −255 et +255. Les deux carrés valent 65 025, valeur conservée par le calcul flottant."
+    },
+    {
+      "text": "Quelle modification transforme cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3) en dérivée première selon y ?",
+      "options": [
+        "Garder (1, 0) et mettre ksize=5.",
+        "Utiliser (0, 1) à la place de (1, 0).",
+        "Garder (1, 0) et utiliser CV_64F.",
+        "Utiliser (1, 1) à la place de (1, 0)."
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Les troisième et quatrième arguments sont les ordres dx et dy. L’ordre y doit être 1 et l’ordre x doit être 0."
+    },
+    {
+      "text": "Un pixel d’une dérivée Sobel vaut −50. Que vaut ce pixel dans cv2.convertScaleAbs(gx) avec les réglages par défaut ?",
+      "options": [
+        "50 dans un tableau uint8",
+        "206 dans un tableau uint8",
+        "−50 dans un tableau float32",
+        "0 dans un tableau uint8"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La fonction prend la valeur absolue puis convertit avec saturation en uint8. Elle convient à l’affichage quand le signe n’est plus nécessaire."
+    },
+    {
+      "text": "lap = cv2.Laplacian(gray, cv2.CV_32F, ksize=1). Dans sharp = np.clip(gray.astype(np.float32) - 0.5*lap, 0, 255), que vaut un pixel dont gray=100 et lap=−40 ?",
+      "options": ["120", "80", "60", "140"],
+      "correctAnswersIdx": [0],
+      "explanation": "Soustraire 0,5×(−40) ajoute 20 à l’intensité. La valeur 120 reste dans la plage 0–255."
+    },
+    {
+      "text": "Quel énoncé décrit le passage de cv2.Canny(smooth, 50, 150) à cv2.Canny(smooth, 50, 150, L2gradient=True) ?",
+      "options": [
+        "Les seuils deviennent relatifs au maximum du gradient.",
+        "Les dérivées de Sobel sont remplacées par un Laplacien.",
+        "Le seuil haut s’applique avant la suppression des non-maxima.",
+        "La magnitude passe de |Gx|+|Gy| à √(Gx²+Gy²)."
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "L2gradient choisit la formule de magnitude. Les seuils fournis et le rôle des autres étapes restent les mêmes."
+    },
+    {
+      "text": "Un filtre précède Canny. On a smooth = cv2.GaussianBlur(gray, (5,5), 0) et gx = cv2.Sobel(smooth, cv2.CV_32F, 1, 0). Quel appel détecte les bords à partir de l’image filtrée avec les deux directions de gradient ?",
+      "options": [
+        "cv2.Canny(gray, 50, 150)",
+        "cv2.Canny(cv2.convertScaleAbs(gx), 150, 200)",
+        "cv2.Canny(cv2.convertScaleAbs(gx), 50, 150)",
+        "cv2.Canny(smooth, 50, 150)"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Canny calcule ses dérivées à partir de smooth. La visualisation de gx contient seulement une dérivée et a perdu le signe."
+    },
+    {
+      "text": "edges est une carte binaire. Quelle combinaison récupère uniquement les contours extérieurs puis les dessine tous sur overlay ?",
+      "options": [
+        "contours, _ = cv2.findContours(edges, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)\ncv2.drawContours(overlay, contours, -1, color, 1)",
+        "contours, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)\ncv2.drawContours(overlay, contours, 0, color, 1)",
+        "contours, _ = cv2.findContours(edges, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)\ncv2.drawContours(overlay, contours, 0, color, 1)",
+        "contours, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)\ncv2.drawContours(overlay, contours, -1, color, 1)"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "RETR_EXTERNAL récupère les contours extérieurs. L’indice −1 dans drawContours demande de tous les tracer."
+    },
+    {
+      "text": "Plusieurs réponses — Pour obtenir une carte de Harris, on exécute R = cv2.cornerHarris(np.float32(gray), 2, 3, 0.04). Quelles lectures de cet appel sont correctes ?",
+      "options": [
+        "R contient un score par pixel.",
+        "3 est la taille du noyau Sobel.",
+        "2 est la taille du voisinage d’intégration.",
+        "0.04 impose le seuil relatif R > 0.04*R.max()."
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "blockSize et ksize désignent deux voisinages distincts. Le dernier argument est le coefficient k du score de Harris. Le seuillage de R intervient ensuite."
+    },
+    {
+      "text": "Le code contient R2 = cv2.dilate(R, None) puis peaks = (R == R2) & (R > 0.01*R.max()), avec R.max() > 0. Que cherche peaks ?",
+      "options": [
+        "Les maxima locaux de R qui dépassent le seuil relatif.",
+        "Les minima locaux dont la valeur absolue dépasse le seuil.",
+        "Les pixels dont la dilatation a strictement augmenté le score.",
+        "Tous les pixels de R2 qui dépassent le seuil relatif."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "L’égalité au maximum du voisinage sélectionne des maxima locaux, plateaux inclus. La deuxième condition impose un score supérieur à 1 % du maximum."
+    },
+    {
+      "text": "Plusieurs réponses — Dans cv2.goodFeaturesToTrack(gray, 80, 0.01, 12), quelles lectures sont correctes ?",
+      "options": [
+        "12 fixe une distance minimale en pixels.",
+        "0.01 fixe 1 % de tous les pixels comme coins.",
+        "Le résultat contient toujours exactement 80 coins.",
+        "80 fixe le maximum de coins à retourner."
+      ],
+      "correctAnswersIdx": [0, 3],
+      "explanation": "maxCorners fixe un plafond. minDistance impose un espacement. qualityLevel compare les scores à une fraction du meilleur score."
+    },
+    {
+      "text": "corners est la sortie de goodFeaturesToTrack, de forme (N,1,2) avec N >= 2. Quel code récupère le deuxième point sous la forme x, y ?",
+      "options": [
+        "x, y = corners[:, 0, 1]",
+        "x, y = corners[1, 1]",
+        "x, y = corners[0, 1]",
+        "x, y = corners[1, 0]"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "L’indice 1 sélectionne le deuxième point. L’axe intermédiaire a un seul élément et le dernier axe contient x puis y."
+    },
+    {
+      "text": "Dans fast = cv2.FastFeatureDetector_create(threshold=20, nonmaxSuppression=True), puis kp = fast.detect(gray, None), que contient kp ?",
+      "options": [
+        "Une carte dense de scores au format (H,W).",
+        "Une paire formée des points et d’une matrice de descripteurs.",
+        "Des coordonnées et 32 octets de BRIEF pour chaque point.",
+        "Des points d’intérêt sans descripteurs associés par cet appel."
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "FAST détecte des points. La suppression des non-maxima élimine des réponses voisines plus faibles. La méthode detect renvoie les points."
+    },
+    {
+      "text": "On augmente contrastThreshold dans cv2.SIFT_create, tous les autres réglages restant fixes. Quel est le rôle de ce changement ?",
+      "options": [
+        "Conserver davantage de candidats à faible contraste.",
+        "Augmenter le nombre de couches par octave.",
+        "Écarter davantage de candidats à faible contraste.",
+        "Réduire la taille du descripteur de 128 à 64."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "contrastThreshold filtre les réponses faibles. La dimension usuelle du descripteur SIFT reste 128."
+    },
+    {
+      "text": "Dans orb.detectAndCompute(gray, mask), mask est un tableau uint8 à zéro hors d’un rectangle et non nul à l’intérieur. À quoi sert mask ?",
+      "options": [
+        "Choisir la distance Hamming ou Hamming2.",
+        "Limiter la recherche de positions de points d’intérêt à la zone autorisée.",
+        "Masquer uniquement les tracés produits après drawMatches.",
+        "Multiplier chaque descripteur par les valeurs du masque."
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le masque contrôle les emplacements admissibles des points. La norme de matching se choisit séparément, selon le descripteur et WTA_K."
+    },
+    {
+      "text": "Plusieurs réponses — Pour une image qui produit des points, que peut-on affirmer sur kp, des = cv2.SIFT_create().detectAndCompute(gray, None) avec les réglages usuels ?",
+      "options": [
+        "kp[i].pt renvoie la position sous la forme (y, x).",
+        "None empêche le calcul des descripteurs.",
+        "Chaque ligne de des contient 128 composantes.",
+        "des[i] décrit le voisinage du point kp[i]."
+      ],
+      "correctAnswersIdx": [2, 3],
+      "explanation": "Le détecteur renvoie les points et les lignes de descripteurs dans le même ordre. SIFT fournit 128 composantes et .pt expose (x, y). None signifie qu’aucun masque ne limite la recherche."
+    },
+    {
+      "text": "On modifie l’appel SURF du TP en cv2.xfeatures2d.SURF_create(hessianThreshold=400, extended=True, upright=True). Quel effet ont extended et upright ?",
+      "options": [
+        "Descripteur de 128 composantes et orientation non estimée",
+        "Descripteur de 64 composantes et orientation non estimée",
+        "Descripteur de 32 octets et orientation dominante estimée",
+        "Descripteur de 128 composantes et orientation dominante estimée"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "extended active la variante SURF de 128 composantes. upright désactive l’estimation de l’orientation. L’appel suppose une compilation compatible."
+    },
+    {
+      "text": "On remplace cv2.ORB_create(WTA_K=2) par cv2.ORB_create(WTA_K=4). Quelle norme utiliser dans BFMatcher avec les nouveaux descripteurs ?",
+      "options": [
+        "cv2.NORM_L1",
+        "cv2.NORM_L2",
+        "cv2.NORM_HAMMING2",
+        "cv2.NORM_HAMMING"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Avec WTA_K=3 ou 4, ORB code le gagnant sur deux bits. NORM_HAMMING2 compare ces groupes de deux bits."
+    },
+    {
+      "text": "Dans une fonction de matching, des vaut None après kp, des = sift.detectAndCompute(gray, None). Quel test quitte proprement la fonction avant d’accéder à des.shape ?",
+      "options": [
+        "if des.dtype != np.float32: return None",
+        "if len(des) < 2: return None",
+        "if des.shape[0] == 0: return None",
+        "if des is None: return None"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "L’identité à None est vérifiée avant l’accès à un attribut ou à la longueur. Les autres propositions échouent dès l’évaluation du test si des vaut None."
+    },
+    {
+      "text": "On veut matcher des descripteurs SIFT avec le test de Lowe. Quelle configuration permet d’obtenir les deux meilleurs candidats ?",
+      "options": [
+        "cv2.BFMatcher(cv2.NORM_L2, crossCheck=True).match(d1, d2)",
+        "cv2.BFMatcher(cv2.NORM_L2, crossCheck=True).knnMatch(d1, d2, k=2)",
+        "cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=False).knnMatch(d1, d2, k=2)",
+        "cv2.BFMatcher(cv2.NORM_L2, crossCheck=False).knnMatch(d1, d2, k=2)"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "SIFT se compare en L2. Le ratio a besoin de deux voisins via knnMatch et crossCheck doit être désactivé pour cet appel."
+    },
+    {
+      "text": "knnMatch(d1, d2, k=2) donne une paire avec m.distance=30 et n.distance=40. Le code garde m si m.distance < ratio*n.distance. Que se passe-t-il avec ratio=0.75 puis 0.8 ?",
+      "options": [
+        "Accepté avec les deux ratios.",
+        "Rejeté avec les deux ratios.",
+        "Accepté avec 0.75, rejeté avec 0.8.",
+        "Rejeté avec 0.75, accepté avec 0.8."
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "30 est égal à 0,75×40, ce qui échoue au test strict. 30 est inférieur à 0,8×40, donc le match passe."
+    },
+    {
+      "text": "On obtient pairs = [[m], [p, q]] après knnMatch(..., k=2). Que se passe-t-il à la première itération de for best, second in pairs: ?",
+      "options": [
+        "IndexError sur le deuxième groupe.",
+        "ValueError, car le premier groupe ne fournit qu’un élément.",
+        "Le second voisin reçoit None.",
+        "Le premier groupe est sauté automatiquement."
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "L’affectation à deux variables exige exactement deux éléments. Tester len(pair) == 2 avant de déballer la paire évite l’erreur."
+    },
+    {
+      "text": "d1 est associé à kp1, d2 à kp2. Après bf.knnMatch(d1, d2, k=2), un match retenu m a queryIdx=4 et trainIdx=7. Quel couple alimente src puis dst ?",
+      "options": [
+        "kp2[7].pt puis kp1[4].pt",
+        "kp2[4].pt puis kp1[7].pt",
+        "kp1[7].pt puis kp2[4].pt",
+        "kp1[4].pt puis kp2[7].pt"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "queryIdx indexe le tableau de requête d1 et trainIdx le tableau cible d2. Les points reprennent cet ordre source puis destination."
+    },
+    {
+      "text": "On exécute H, mask = cv2.findHomography(src, dst, cv2.RANSAC, 5.0) avec des coordonnées en pixels. Que désignent H, mask et 5.0 si l’estimation réussit ?",
+      "options": [
+        "H transforme src vers dst, mask contient des distances et 5.0 fixe le nombre d’itérations.",
+        "H transforme dst vers src, mask repère les inliers et 5.0 est le nombre minimal de points.",
+        "H transforme src vers dst, mask repère les inliers et 5.0 est la tolérance de reprojection en pixels.",
+        "H transforme src vers dst, mask colore l’image et 5.0 est la tolérance en degrés."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "On mesure l’erreur entre chaque point destination et la projection du point source par H. Le masque repère les correspondances retenues comme inliers."
+    },
+    {
+      "text": "Le code du TP initialise w et H uniquement dans if len(good) >= 4:. Après ce bloc, une ligne construit box avec w, puis une autre appelle perspectiveTransform(box, H). Le script démarre avec trois bons matches. Quelle est la première conséquence ?",
+      "options": [
+        "Le script projette une boîte vide avec H=None.",
+        "perspectiveTransform échoue avant la construction de box.",
+        "La construction de box échoue car w n’a jamais été affectée.",
+        "RANSAC estime une transformation affine à partir des trois matches."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La condition est fausse et Python saute les affectations. La première lecture de w échoue avant d’atteindre l’appel de projection."
+    },
+    {
+      "text": "mask = np.uint8([[1], [0], [1], [1], [0], [1]]) est le masque RANSAC. Un filtre de panorama accepte un lien si mask.sum() >= 4 and mask.mean() >= 0.75. Quel résultat obtient-on ?",
+      "options": [
+        "Rejet, car il y a quatre inliers sur six.",
+        "Acceptation, car le masque contient six lignes.",
+        "Acceptation, car mask.mean() vaut 0.75.",
+        "Rejet, car mask.sum() vaut 2."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La somme vaut 4. La moyenne est la fraction d’inliers, soit 4/6, en dessous de 0,75. Les deux conditions doivent être vraies."
+    },
+    {
+      "text": "On doit projeter le point (10, 4) avec H = np.float32([[2,0,0], [0,2,0], [0,0,2]]). Quel résultat donne cv2.perspectiveTransform sur ce point ?",
+      "options": ["(5, 2)", "(20, 8, 2)", "(20, 8)", "(10, 4)"],
+      "correctAnswersIdx": [3],
+      "explanation": "Le produit homogène donne (20,8,2). La conversion en coordonnées image divise x et y par le troisième terme."
+    },
+    {
+      "text": "La largeur et la hauteur des deux vues sont multipliées par 0.25. On veut garder la même tolérance RANSAC qu’un seuil de 8 px dans la destination originale. Quelle valeur passer à findHomography pour les petites vues ?",
+      "options": ["2.0", "8.0", "0.25", "32.0"],
+      "correctAnswersIdx": [0],
+      "explanation": "Une distance de 8 pixels dans la destination originale devient 8×0,25 = 2 pixels après redimensionnement."
+    },
+    {
+      "text": "Un pipeline évalue 24 matches retenus, dont 18 corrects, alors que la vérité terrain contient 30 matches corrects possibles. Que donnent precision = TP/(TP+FP) et recall = TP/(TP+FN) ?",
+      "options": [
+        "Précision 75 %, rappel 60 %",
+        "Précision 60 %, rappel 75 %",
+        "Précision 80 %, rappel 60 %",
+        "Précision 75 %, rappel 80 %"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La précision utilise les 24 matches prédits au dénominateur. Le rappel utilise les 30 correspondances de vérité terrain."
+    },
+    {
+      "text": "Dans cv2.HoughCircles(smooth, cv2.HOUGH_GRADIENT, dp=1, minDist=30, param1=120, param2=32), quel paramètre modifier pour exiger des centres plus éloignés sans modifier les seuils ?",
+      "options": [
+        "Augmenter minDist.",
+        "Diminuer dp.",
+        "Augmenter param1.",
+        "Diminuer param2."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "minDist fixe la distance minimale entre centres. param1 règle le seuil haut du Canny interne et param2 le seuil de votes."
+    },
+    {
+      "text": "L’algorithme de mesure utilise (x, y, r) renvoyé par HoughCircles. Une pièce étalon de 25 mm de diamètre a un rayon mesuré de 20 px, et une autre a un rayon de 16 px dans le même plan. Quelle mesure donne diameter_mm = 2*r / px_per_mm pour la seconde ?",
+      "options": ["12,8 mm", "10 mm", "20 mm", "40 mm"],
+      "correctAnswersIdx": [2],
+      "explanation": "L’étalon a un diamètre de 40 px, soit 1,6 px/mm. La seconde mesure 32 px de diamètre, donc 20 mm."
+    },
+    {
+      "text": "On calcule A = cv2.contourArea(c), puis P = cv2.arcLength(c, True), puis score = 4*np.pi*A/P**2. Quelle protection empêche une division par zéro ?",
+      "options": [
+        "Calculer le score seulement si P > 0.",
+        "Calculer le score seulement si A >= 0.",
+        "Convertir P en int avant la division.",
+        "Appeler arcLength(c, False) avant la division."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le dénominateur dépend de P. Le booléen True ferme le contour, mais un contour dégénéré peut tout de même avoir un périmètre nul."
+    },
+    {
+      "text": "H_ip projette une image i dans le repère parent p. H_pr projette p dans le repère du panorama r. Quelle matrice passer à warpPerspective pour placer directement i dans r, avec des vecteurs colonnes ?",
+      "options": ["H_ip @ H_pr", "H_pr * H_ip", "H_pr @ H_ip", "H_ip + H_pr"],
+      "correctAnswersIdx": [2],
+      "explanation": "La première transformation à appliquer se trouve à droite du produit. @ réalise la multiplication matricielle alors que * opère élément par élément sur les tableaux NumPy."
+    },
+    {
+      "text": "Dans le panorama, un pixel reçoit 80 avec poids 1 et 200 avec poids 3. Quelle valeur donne out = (w1*p1 + w2*p2)/(w1+w2) en flottant ?",
+      "options": ["170", "140", "160", "255"],
+      "correctAnswersIdx": [0],
+      "explanation": "La somme pondérée vaut 80 + 600 = 680. La somme des poids vaut 4, donc la valeur finale vaut 170."
+    },
+    {
+      "text": "face_locations(rgb) renvoie (10, 40, 30, 15) pour un visage. Quelle tranche donne la boîte et quelle forme a-t-elle pour rgb à trois canaux ?",
+      "options": [
+        "rgb[10:30, 15:40], forme (20, 25, 3)",
+        "rgb[10:40, 15:30], forme (30, 15, 3)",
+        "rgb[10:31, 15:41], forme (21, 26, 3)",
+        "rgb[15:40, 10:30], forme (25, 20, 3)"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Les bornes sont top, right, bottom, left. Les lignes sont top:bottom et les colonnes left:right, avec la borne haute exclue."
+    },
+    {
+      "text": "Pour noms = [\"Amina\", \"Nour\", \"Lina\"], face_distance renvoie [0.54, 0.43, 0.64]. À tolerance=0.50, que renvoie le code i = np.argmin(d), puis noms[i] if d[i] <= tolerance else \"Unknown\" ?",
+      "options": ["\"Lina\"", "\"Unknown\"", "\"Nour\"", "\"Amina\""],
+      "correctAnswersIdx": [2],
+      "explanation": "argmin choisit la distance minimale, 0,43. Cette distance passe la tolérance de 0,50 et correspond à Nour."
+    },
+    {
+      "text": "known = fr.face_encodings(reference)[0] échoue avec IndexError. Quel cas explique directement cette erreur et quel contrôle la prévient ?",
+      "options": [
+        "La liste d’encodages est vide. Tester sa longueur avant [0].",
+        "La boîte du visage est en coordonnées (top,right,bottom,left). Inverser les axes.",
+        "La liste contient un vecteur de 128 valeurs. Réduire le vecteur à une dimension.",
+        "La liste contient plusieurs visages. Tester si len(encodings) == 1 après [0]."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "face_encodings peut renvoyer une liste vide si aucun visage n’est encodé. Il faut contrôler cette liste avant d’accéder au premier élément."
+    },
+    {
+      "text": "pil est une image RGB. draw = ImageDraw.Draw(pil, \"RGBA\") puis draw.polygon(lips, fill=(200, 0, 0, 0)). Quel effet produit le dernier 0 ?",
+      "options": [
+        "Le canal bleu passe à 200.",
+        "Le polygone est rouge opaque.",
+        "Le dessin est transparent et le fond reste visible.",
+        "Le polygone remplace le fond par du noir."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La quatrième valeur est alpha. Avec alpha égal à zéro, la couleur du dessin ne contribue pas à la fusion sur le fond RGB."
+    },
+    {
+      "text": "Un script utilise img = fr.load_image_file(path), dessine sur une image Pillow, puis écrit cv2.imwrite(\"out.png\", np.array(pil)). pil est en RGB. Quelle conversion placer avant imwrite pour conserver les couleurs ?",
+      "options": [
+        "cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2HSV)",
+        "cv2.cvtColor(np.array(pil), cv2.COLOR_RGBA2GRAY)",
+        "cv2.cvtColor(np.array(pil), cv2.COLOR_BGR2GRAY)",
+        "cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Pillow fournit ici du RGB. OpenCV attend du BGR pour écrire un tableau couleur à trois canaux."
+    }
+  ]
+}

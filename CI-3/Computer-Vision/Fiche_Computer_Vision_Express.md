@@ -274,3 +274,7 @@ mse = np.mean(err**2)
 **Réflexe final :** préparer > détecter > décrire > associer > vérifier > interpréter.
 
 Synthèse des cours, TP et applications du workspace. Extraits courts ; paramètres d'exemple à adapter. Les axes 17-19 se suivent ; `a,b` sont deux images grises, `c` un contour ; MSE suppose une référence et un résultat de même taille.
+
+---
+
+<p align="center">Made with ❤️ by <a href="https://rabraghib.com/">Rabyâ RAGHIB</a></p>
