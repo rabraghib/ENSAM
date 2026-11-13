@@ -1,6 +1,6 @@
 .venv/
 __pycache__/
 .ipynb_checkpoints/
-/S01/data/
-/S01/results/
+/*/data/
+/*/results/
 /dist/
