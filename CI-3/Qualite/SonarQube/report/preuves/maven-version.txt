@@ -1,0 +1,5 @@
+Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)
+Maven home: C:\Bin\apache-maven-3.10.0
+Java version: 21.0.6, vendor: JetBrains s.r.o., runtime: C:\Users\rabraghib\AppData\Local\Programs\Android Studio\jbr
+Default locale: en_US, platform encoding: UTF-8, time zone: Africa/Casablanca
+OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"

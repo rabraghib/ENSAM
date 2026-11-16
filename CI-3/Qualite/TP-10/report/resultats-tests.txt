@@ -1,0 +1,17 @@
+TP 10 - Resultats verifies
+Releve : 2026-10-26T15:50:32+00:00
+Commande : .\mvnw.cmd test
+Maven 3.9.16 - Java 21.0.6 - JUnit Jupiter 5.12.2
+
+Tests run: 89, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+
+q1_setSecondes_accepteToutesLesValeursValides : 60 executions reussies
+q2_formatDuree_retourneLeFormatAttendu : 8 executions reussies
+q3_comparer_litLesCasDuCsv : 9 executions reussies
+q4_isEquals_verifieLesObjets : 7 executions reussies
+q5_comparer_resteCoherent : 5 executions reussies
+
+Duree.java : copie identique au fichier fourni avec le cours.
+SHA256 : 537d320ff0920ad5a4eeab19e2ca03cd0ae65bf5ce8ea5441adcb1cdca905da4
+Source des compteurs : project/target/surefire-reports/TEST-DureeTest.xml

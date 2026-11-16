@@ -1,0 +1,105 @@
+{
+  "name": "SchoolQualityGates",
+  "conditions": [
+    {
+      "id": "ab2c6f5b-c330-4c9a-8cdd-78805729659e",
+      "metric": "coverage",
+      "op": "LT",
+      "error": "80",
+      "isCaycCondition": false
+    },
+    {
+      "id": "c7c1b9dd-f2d8-488f-97e1-a2edfd363cda",
+      "metric": "complexity",
+      "op": "GT",
+      "error": "50",
+      "isCaycCondition": false
+    },
+    {
+      "id": "a96b78b0-9146-4f05-807f-51bdabde0b53",
+      "metric": "software_quality_high_issues",
+      "op": "GT",
+      "error": "20",
+      "isCaycCondition": false
+    },
+    {
+      "id": "d64e6072-1eb4-4d59-a59b-56214d58e64f",
+      "metric": "software_quality_maintainability_issues",
+      "op": "GT",
+      "error": "20",
+      "isCaycCondition": false
+    },
+    {
+      "id": "47c30f6a-4adb-47f5-9c22-e666710738f8",
+      "metric": "software_quality_security_issues",
+      "op": "GT",
+      "error": "20",
+      "isCaycCondition": false
+    },
+    {
+      "id": "10520b93-cdee-45e3-a76c-39b0cc67b718",
+      "metric": "uncovered_conditions",
+      "op": "GT",
+      "error": "2",
+      "isCaycCondition": false
+    },
+    {
+      "id": "a7f3bf6e-a141-4625-be72-32c5f9de3527",
+      "metric": "software_quality_info_issues",
+      "op": "GT",
+      "error": "90",
+      "isCaycCondition": false
+    },
+    {
+      "id": "363b36e1-e737-498d-9c6a-20670f9457d7",
+      "metric": "duplicated_lines",
+      "op": "GT",
+      "error": "20",
+      "isCaycCondition": false
+    },
+    {
+      "id": "01fe4749-328a-40e3-88d2-af7e32f8d792",
+      "metric": "security_hotspots_reviewed",
+      "op": "LT",
+      "error": "2",
+      "isCaycCondition": false
+    },
+    {
+      "id": "bd83a412-fc8a-4ed0-a7e1-d2e7a6109a92",
+      "metric": "classes",
+      "op": "GT",
+      "error": "20",
+      "isCaycCondition": false
+    },
+    {
+      "id": "5c65a4f1-9a56-49db-9d68-2c58fadfe720",
+      "metric": "conditions_to_cover",
+      "op": "GT",
+      "error": "4",
+      "isCaycCondition": false
+    },
+    {
+      "id": "478c5bd1-651c-415b-8ef1-0474cd0aabdc",
+      "metric": "software_quality_reliability_rating",
+      "op": "GT",
+      "error": "2",
+      "isCaycCondition": false
+    }
+  ],
+  "isBuiltIn": false,
+  "actions": {
+    "rename": false,
+    "setAsDefault": false,
+    "copy": false,
+    "associateProjects": false,
+    "delete": false,
+    "manageConditions": false,
+    "delegate": false,
+    "manageAiCodeAssurance": false
+  },
+  "caycStatus": "non-compliant",
+  "isDefault": true,
+  "hasStandardConditions": false,
+  "hasMQRConditions": true,
+  "isAiCodeSupported": false
+}

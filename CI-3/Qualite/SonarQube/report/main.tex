@@ -1,0 +1,233 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{iftex}
+\ifPDFTeX\DisableLigatures[-]{encoding=T1,family=tt*}\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.12}
+\hypersetup{pdftitle={TP 8 Inspection continue avec SonarQube},pdfauthor={Rabya RAGHIB}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\question}[2]{\par\medskip\noindent\textbf{#1) #2}\par\nopagebreak\smallskip}
+\newcommand{\capture}[2]{%
+  \par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=\linewidth]{captures/#1.png}\\[3pt]
+  {\small #2}\end{minipage}\par\smallskip
+}
+\newenvironment{puces}{\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}}{\end{itemize}}
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries TP 8 -- Inspection continue avec SonarQube}\\[3pt]
+  {\large Qualité logicielle}\par\medskip
+  Rabyâ RAGHIB \quad | \quad IAGI -- CI-3
+\end{center}
+
+\section*{Partie 1 -- Installation et première analyse}
+Projet étudié : \code{GestionComptesAvantCorrectionsCodeSmells}.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Étapes & Réalisation \\
+\midrule
+1 & JDK 21.0.6 ; compilation Java 17. \\
+2--5 & SonarQube Community Build 26.10 est installé et démarré ; le serveur répond sur \url{http://localhost:9000}. \\
+6 & Maven 3.10.0 vérifié ; wrapper Maven 3.9.16 fourni. \\
+7 & \code{settings.xml} définit le groupe du plugin Sonar et l'URL du serveur local. \\
+7a & Le POM configure JUnit 5.12.2, Surefire 3.5.4 et le plugin JaCoCo 0.8.13. \\
+8--9 & Projet créé avec la clé \code{ExempleGestionComptes}, identique au \code{groupId} et à l'\code{artifactId}. \\
+10--12 & Un jeton du projet permet de lancer l'analyse locale Maven. \\
+13 & \code{mvn compile} compile les sources dans \code{target/classes}. \\
+14--15 & \code{mvn clean verify sonar:sonar} produit \code{BUILD SUCCESS} et \code{ANALYSIS SUCCESSFUL}. \\
+16 & Dans \emph{Overall Code} : 25 code smells, couverture de 61,4\,\%, 0 bogue et 0 vulnérabilité. \\
+\bottomrule
+\end{tabularx}
+}
+
+\question{17}{Tests et couverture}
+\begin{puces}
+\item \textbf{b--c.} \code{mvn clean} supprime le dossier \code{target}.
+\item \textbf{d.} La version Java vérifiée est 21.0.6.
+\item \textbf{e.} Dans l'IDE, \emph{Maven > Update Project} recharge le POM et ses dépendances.
+\item \textbf{f--g.} \code{mvn install} recrée les classes, les rapports Surefire, le JAR et les rapports JaCoCo dans \code{target}.
+\item \textbf{h.} La nouvelle analyse importe le XML JaCoCo et les résultats des tests.
+\end{puces}
+La couverture est disponible dès la première analyse grâce à la génération du rapport JaCoCo avant le scanner.
+
+\capture{01-avant}{Analyse initiale : 25 code smells et 61,4\,\% de couverture.}
+
+\clearpage
+\section*{Partie 1 -- 18 Correction des code smells}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Question & Correction effectuée \\
+\midrule
+a & Renommage du package \code{System} en \code{system}, dans les sources et les tests. \\
+b & Suppression de l'ancienne déclaration de logger commentée. \\
+c & Liste \code{mCompte} rendue privée ; ajout de \code{getMCompte()} et \code{setMCompte(...)}. Le test utilise le getter, appelle \code{initialiseFileHandler()} et déclare \code{throws IOException}. \\
+d & Utilisation de \code{new ArrayList<>()} : le compilateur déduit le type depuis Java 7. \\
+e & Remplacement de \code{System.out.println} par un logger écrivant dans \code{app.log}. Le handler est fermé après utilisation. \\
+f & Nommage en camelCase : \code{m_Compte} devient \code{mCompte} et \code{Solde} devient \code{solde}. \\
+\bottomrule
+\end{tabularx}
+}
+
+Les autres corrections suppriment les \code{finalize()} obsolètes, remplacent \code{Date} par \code{LocalDate} et ajoutent des assertions aux tests.
+
+\question{18g}{Relancer l'analyse}
+Avec le scénario du sujet, l'analyse donne \textbf{0 code smell} et \textbf{73,4\,\% de couverture}.
+
+\question{18h--j}{Vérifier les Security Hotspots}
+Aucun hotspot n'est détecté sur cette installation. Il n'y a donc aucun statut à modifier.
+Si un hotspot est présent, il faut l'examiner dans \emph{Security Hotspots} avant de choisir \emph{Safe}.
+
+\question{18k}{Vérifier les corrections}
+La réanalyse confirme \textbf{0 code smell, 0 bogue et 0 vulnérabilité}.
+La porte échoue encore, notamment parce que la couverture reste inférieure à 80\,\%.
+
+\capture{02-corrections}{Code corrigé : aucun problème détecté, couverture de 73,4\,\%.}
+
+\clearpage
+\section*{Partie 2 -- I Portes de qualité}
+
+\question{1}{Porte par défaut}
+\textbf{Sonar way} est la porte intégrée utilisée par défaut avant la création de \code{SchoolQualityGates}.
+
+\question{2}{Conditions de Sonar way}
+Sur le nouveau code, les quatre exigences sont :
+\begin{puces}
+\item aucun nouveau problème ;
+\item tous les hotspots examinés ;
+\item couverture d'au moins 80\,\% ;
+\item au plus 3\,\% de lignes dupliquées.
+\end{puces}
+
+\capture{03-sonar-way}{Les quatre conditions de Sonar way sur l'installation utilisée.}
+
+\question{3}{Seuils demandés}
+Les douze seuils du sujet sont définis sur le \textbf{code global}.
+Le tableau de la page suivante donne les conditions de réussite.
+Une seule condition non satisfaite suffit à faire échouer la porte.
+
+\clearpage
+\section*{Partie 2 -- I Configuration de SchoolQualityGates}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+\toprule
+Métrique du sujet et intitulé MQR utilisé & Condition de réussite \\
+\midrule
+Coverage & $\geq 80\,\%$ \\
+Cyclomatic Complexity & $\leq 4$, puis $\leq 50$ en Q11 \\
+Critical Issues / High Severity Issues & $\leq 20$ \\
+Code Smells / Maintainability Issues & $\leq 20$ \\
+Vulnerabilities / Security Issues & $\leq 20$ \\
+Uncovered Conditions & $\leq 2$ \\
+Reliability Rating & A ou B \\
+Info Issues / Info Severity Issues & $\leq 90$ \\
+Duplicated Lines & $\leq 20$ \\
+Security Hotspots Reviewed & $\geq 2\,\%$ \\
+Classes & $\leq 20$ \\
+Conditions to Cover & $\leq 4$ \\
+\bottomrule
+\end{tabularx}
+}
+
+Les intitulés sont adaptés au mode MQR : ils décrivent les impacts sur la qualité et ne sont pas strictement équivalents aux anciens types.
+\emph{Hotspots Reviewed} est un pourcentage ; sans hotspot, sa valeur n'est pas calculée.
+
+\question{4--6}{Création et affectation}
+\begin{puces}
+\item \textbf{4.} Création de \code{SchoolQualityGates} dans \emph{Quality gates}.
+\item \textbf{5.} Ajout des douze conditions via \emph{Add Condition > On Overall Code}.
+\item \textbf{6.} Définition comme porte par défaut avec \emph{Actions > Set as default}.
+\end{puces}
+
+\capture{04-school-gate}{SchoolQualityGates par défaut, après le passage du seuil de complexité à 50 en Q11.}
+
+\clearpage
+\section*{Partie 2 -- I Analyse et amélioration}
+
+\question{7--9}{Relancer l'analyse et examiner l'échec}
+Après \code{mvn clean verify sonar:sonar}, la version corrigée échoue sur quatre conditions :
+{\small
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Métrique & Valeur & Seuil requis \\
+\midrule
+Coverage & 73,4\,\% & $\geq 80\,\%$ \\
+Cyclomatic Complexity & 33 & $\leq 4$ \\
+Uncovered Conditions & 6 & $\leq 2$ \\
+Conditions to Cover & 16 & $\leq 4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+}
+
+\capture{05-echec}{Les quatre conditions échouées avant les améliorations finales.}
+
+\question{10}{Dette technique}
+La dette technique estime le temps nécessaire pour corriger les problèmes de maintenabilité détectés.
+Elle passe de \textbf{214 minutes (3 h 34)} à \textbf{0 minute} après correction.
+
+\question{11}{Porter le seuil de complexité à 50}
+La complexité mesurée reste \textbf{33}. Avec le seuil fixé à \textbf{50}, cette condition réussit.
+
+\clearpage
+\section*{Partie 2 -- I 12 Résultats finaux}
+Les tests ajoutés vérifient les accesseurs, les cas limites, les opérations acceptées ou refusées et l'écriture du journal.
+Les virements sans provision et les montants négatifs sont contrôlés.
+
+{\small
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Mesure & Initial & Corrigé & Final \\
+\midrule
+Tests réussis & 1 & 1 & 13 \\
+Code smells & 25 & 0 & 0 \\
+Couverture SonarQube & 61,4\,\% & 73,4\,\% & 100\,\% \\
+Conditions non couvertes & 2 & 6 & 0 \\
+Dette technique (minutes) & 214 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+}
+Le Quality Gate reste \textbf{Failed uniquement pour Conditions to Cover : $16 > 4$}.
+Ce compteur désigne les conditions existantes ; elles sont ici toutes couvertes par les tests.
+
+\capture{06-final}{Couverture de 100\,\%, aucun problème détecté et une seule condition bloquante.}
+\capture{07-tests}{Terminal : 13 tests réussis, aucun échec ni erreur ; analyse et construction réussies.}
+\capture{07-jacoco}{JaCoCo : 63 lignes et 16 branches couvertes à 100\,\%.}
+
+\clearpage
+\begingroup\small
+\section*{Analyse complémentaire -- DRL-Project}
+Le dossier \code{src} du projet Python \code{DRL-Project} est analysé avec SonarScanner for Python,
+sans modification du code.
+\begin{puces}
+\item \textbf{17 problèmes distincts} : 2 touchent la sécurité (note D), 5 la fiabilité (B) et 15 la maintenabilité (A).
+Un même problème peut affecter plusieurs catégories.
+\item \textbf{Quality Gate Failed} : couverture de $0\,\% < 80\,\%$ et complexité cyclomatique de $169 > 50$.
+Aucun rapport de couverture n'a été fourni pour cette analyse.
+\end{puces}
+\capture{08-drl-analyse}{DRL-Project : bilan de l'analyse et deux conditions échouées.}
+
+Les alertes visibles concernent notamment \code{torch.load} et l'absence de \code{weight_decay}
+dans un optimiseur PyTorch. L'analyse ne relève aucune duplication ni aucun hotspot.
+\capture{09-drl-issue}{Liste des problèmes détectés : chargement des modèles et configuration des optimiseurs.}
+\endgroup
+
+\end{document}
+

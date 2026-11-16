@@ -1,0 +1,112 @@
+{
+  "component": {
+    "key": "ExempleGestionComptes",
+    "name": "GestionComptes",
+    "qualifier": "TRK",
+    "measures": [
+      {
+        "metric": "coverage",
+        "value": "61.4",
+        "bestValue": false
+      },
+      {
+        "metric": "complexity",
+        "value": "26"
+      },
+      {
+        "metric": "reliability_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "code_smells",
+        "value": "25",
+        "bestValue": false
+      },
+      {
+        "metric": "duplicated_lines_density",
+        "value": "0.0",
+        "bestValue": true
+      },
+      {
+        "metric": "duplicated_lines",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "functions",
+        "value": "23"
+      },
+      {
+        "metric": "classes",
+        "value": "2"
+      },
+      {
+        "metric": "security_hotspots",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "sqale_index",
+        "value": "214",
+        "bestValue": false
+      },
+      {
+        "metric": "alert_status",
+        "value": "ERROR"
+      },
+      {
+        "metric": "bugs",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "test_failures",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "lines_to_cover",
+        "value": "51"
+      },
+      {
+        "metric": "uncovered_conditions",
+        "value": "2",
+        "bestValue": false
+      },
+      {
+        "metric": "tests",
+        "value": "1"
+      },
+      {
+        "metric": "branch_coverage",
+        "value": "66.7",
+        "bestValue": false
+      },
+      {
+        "metric": "uncovered_lines",
+        "value": "20",
+        "bestValue": false
+      },
+      {
+        "metric": "vulnerabilities",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "conditions_to_cover",
+        "value": "6"
+      },
+      {
+        "metric": "line_coverage",
+        "value": "60.8",
+        "bestValue": false
+      },
+      {
+        "metric": "test_errors",
+        "value": "0",
+        "bestValue": true
+      }
+    ]
+  }
+}

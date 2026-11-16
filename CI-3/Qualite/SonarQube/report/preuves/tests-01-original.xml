@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="System.CompteTest" time="0.064" tests="1" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="D:\GitHub\Study\S9\Agiles\SonarQube\samples\GestionComptesAvantCorrectionsCodeSmells\target\test-classes;D:\GitHub\Study\S9\Agiles\SonarQube\samples\GestionComptesAvantCorrectionsCodeSmells\target\classes;C:\Users\rabraghib\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.12.2\junit-jupiter-api-5.12.2.jar;C:\Users\rabraghib\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\rabraghib\.m2\repository\org\junit\platform\junit-platform-commons\1.12.2\junit-platform-commons-1.12.2.jar;C:\Users\rabraghib\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\rabraghib\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.12.2\junit-jupiter-engine-5.12.2.jar;C:\Users\rabraghib\.m2\repository\org\junit\platform\junit-platform-engine\1.12.2\junit-platform-engine-1.12.2.jar;C:\Users\rabraghib\.m2\repository\org\junit\platform\junit-platform-launcher\1.12.2\junit-platform-launcher-1.12.2.jar;"/>
+    <property name="java.vm.vendor" value="JetBrains s.r.o."/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://openjdk.org/"/>
+    <property name="user.timezone" value="Africa/Casablanca"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="C:\Users\rabraghib\AppData\Local\Programs\Android Studio\jbr\bin"/>
+    <property name="sun.java.command" value="C:\Users\rabraghib\AppData\Local\Temp\surefire5471526994579462346\surefirebooter-20261102173634583_3.jar C:\Users\rabraghib\AppData\Local\Temp\surefire5471526994579462346 2026-11-02T17-36-33_655-jvmRun1 surefire-20261102173634583_1tmp surefire_0-20261102173634583_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="D:\GitHub\Study\S9\Agiles\SonarQube\samples\GestionComptesAvantCorrectionsCodeSmells\target\test-classes;D:\GitHub\Study\S9\Agiles\SonarQube\samples\GestionComptesAvantCorrectionsCodeSmells\target\classes;C:\Users\rabraghib\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.12.2\junit-jupiter-api-5.12.2.jar;C:\Users\rabraghib\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\rabraghib\.m2\repository\org\junit\platform\junit-platform-commons\1.12.2\junit-platform-commons-1.12.2.jar;C:\Users\rabraghib\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\rabraghib\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.12.2\junit-jupiter-engine-5.12.2.jar;C:\Users\rabraghib\.m2\repository\org\junit\platform\junit-platform-engine\1.12.2\junit-platform-engine-1.12.2.jar;C:\Users\rabraghib\.m2\repository\org\junit\platform\junit-platform-launcher\1.12.2\junit-platform-launcher-1.12.2.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\rabraghib"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-01-21"/>
+    <property name="java.home" value="C:\Users\rabraghib\AppData\Local\Programs\Android Studio\jbr"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="D:\GitHub\Study\S9\Agiles\SonarQube\samples\GestionComptesAvantCorrectionsCodeSmells"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="intellij.os.virtualization" value="none"/>
+    <property name="jbr.virtualization.information" value="Hyper-V role"/>
+    <property name="surefire.real.class.path" value="C:\Users\rabraghib\AppData\Local\Temp\surefire5471526994579462346\surefirebooter-20261102173634583_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.6+-13368085-b895.109"/>
+    <property name="user.name" value="rabraghib"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="localRepository" value="C:\Users\rabraghib\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\RABRAG~1\AppData\Local\Temp\"/>
+    <property name="java.version" value="21.0.6"/>
+    <property name="user.dir" value="D:\GitHub\Study\S9\Agiles\SonarQube\samples\GestionComptesAvantCorrectionsCodeSmells"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Users\rabraghib\AppData\Local\Programs\Android Studio\jbr\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\PowerShell\7;C:\Users\rabraghib\.codex\tmp\arg0-windows\codex-arg0teZa0H;C:\Users\rabraghib\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\libheif\libheif\bin;C:\Users\rabraghib\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\jxrlib\jxrlib\bin;C:\Users\rabraghib\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\poppler\Library\bin;C:\Users\rabraghib\.cache\codex-runtimes\codex-primary-runtime\dependencies\bin\override;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\bin\x64;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Git\cmd;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\xampp\php;C:\Program Files (x86)\GnuWin32\bin;C:\Program Files\PKWARE\pkzipc;C:\ProgramData\ComposerSetup\bin;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\NVIDIA Corporation\Nsight Compute 2026.1.0\;C:\Program Files\Mosquitto;C:\Program Files\dotnet\;C:\Program Files\Go\bin;C:\Program Files\WSL\;C:\Program Files\PowerShell\7\;C:\Users\rabraghib\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell;C:\Users\rabraghib\AppData\Local\Microsoft\WindowsApps;C:\Users\rabraghib\AppData\Local\Python\bin;C:\Users\rabraghib\AppData\Local\agy\bin;C:\Users\rabraghib\AppData\Local\Programs\Python\Launcher\;C:\Users\rabraghib\AppData\Local\pnpm;C:\Users\rabraghib\AppData\Local\Programs\oh-my-posh\bin\;C:\Users\rabraghib\AppData\Local\JetBrains\Toolbox\scripts;C:\Users\rabraghib\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\rabraghib\AppData\Local\Microsoft\WinGet\Packages\Schniz.fnm_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Users\rabraghib\AppData\Local\Programs\flutter\bin;C:\Users\rabraghib\AppData\Local\Android\Sdk\platform-tools;C:\Users\rabraghib\AppData\Local\Programs\Android Studio\jbr\bin;C:\Users\rabraghib\AppData\Local\Pub\Cache\bin;C:\Users\rabraghib\AppData\Roaming\Composer\vendor\bin;C:\Bin\rclone;C:\Users\rabraghib\AppData\Local\Programs\Antigravity\bin;C:\Users\rabraghib\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin;C:\Users\rabraghib\AppData\Local\Programs\Python\Python314\;C:\Program Files\Graphviz\bin;C:\Users\rabraghib\AppData\Local\nvm;C:\nvm4w\nodejs;C:\Bin\texlive\2026\bin\windows;:\Users\rabraghib\AppData\Local\Programs\Python\Python314\Scripts;C:\Users\rabraghib\AppData\Local\Programs\Ollama;D:\GitHub\Work\BI-Reverse-Agent\.tools\dotnet-home\.dotnet\tools;C:\Users\rabraghib\.local\bin;C:\Users\rabraghib\.dotnet\tools;C:\Users\rabraghib\AppData\Local\Microsoft\WindowsApps;C:\Users\rabraghib\AppData\Local\Python\bin;C:\msys64\usr\bin;C:\msys64\mingw64\bin;C:\Users\rabraghib\go\bin;C:\Users\rabraghib\AppData\Local\Microsoft\WinGet\Links;C:\Users\rabraghib\.cache\codex-runtimes\codex-primary-runtime\dependencies\bin\fallback;C:\Users\rabraghib\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin;C:\Users\rabraghib\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\git\cmd;C:\Users\rabraghib\AppData\Local\OpenAI\Codex\bin\57159798136552f4;C:\Users\rabraghib\AppData\Local\OpenAI\Codex\bin\22cfb1d302613eae;."/>
+    <property name="java.vm.info" value="mixed mode"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="JetBrains s.r.o."/>
+    <property name="java.vm.version" value="21.0.6+-13368085-b895.109"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="test" classname="System.CompteTest" time="0.042">
+    <system-out><![CDATA[ nom du client:zakrani
+le nom du client:zakrani
+le pr nom du client:abdelali
+------- Les comptes bancaires associ s : --------
+Compte cr�e le Tue Jan 10 00:10:00 WET 2017, NumCompte=1, Solde=1000.0]
+Compte cr�e le Wed Jan 11 00:11:00 WET 2017, NumCompte=2, Solde=2000.0]
+ nom du client:zakrani
+le nom du client:zakrani
+le pr nom du client:abdelali
+------- Les comptes bancaires associ s : --------
+Compte cr�e le Tue Jan 10 00:10:00 WET 2017, NumCompte=1, Solde=1500.0]
+Compte cr�e le Wed Jan 11 00:11:00 WET 2017, NumCompte=2, Solde=2000.0]
+ nom du client:zakrani
+le nom du client:zakrani
+le pr nom du client:abdelali
+------- Les comptes bancaires associ s : --------
+Compte cr�e le Tue Jan 10 00:10:00 WET 2017, NumCompte=1, Solde=500.0]
+Compte cr�e le Wed Jan 11 00:11:00 WET 2017, NumCompte=2, Solde=3000.0]
+]]></system-out>
+  </testcase>
+</testsuite>

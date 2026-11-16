@@ -1,0 +1,91 @@
+{
+  "projectStatus": {
+    "status": "ERROR",
+    "conditions": [
+      {
+        "status": "ERROR",
+        "metricKey": "coverage",
+        "comparator": "LT",
+        "errorThreshold": "80",
+        "actualValue": "61.4"
+      },
+      {
+        "status": "OK",
+        "metricKey": "classes",
+        "comparator": "GT",
+        "errorThreshold": "20",
+        "actualValue": "2"
+      },
+      {
+        "status": "OK",
+        "metricKey": "complexity",
+        "comparator": "GT",
+        "errorThreshold": "50",
+        "actualValue": "26"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "conditions_to_cover",
+        "comparator": "GT",
+        "errorThreshold": "4",
+        "actualValue": "6"
+      },
+      {
+        "status": "OK",
+        "metricKey": "duplicated_lines",
+        "comparator": "GT",
+        "errorThreshold": "20",
+        "actualValue": "0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "software_quality_high_issues",
+        "comparator": "GT",
+        "errorThreshold": "20",
+        "actualValue": "7"
+      },
+      {
+        "status": "OK",
+        "metricKey": "software_quality_info_issues",
+        "comparator": "GT",
+        "errorThreshold": "90",
+        "actualValue": "1"
+      },
+      {
+        "status": "ERROR",
+        "metricKey": "software_quality_maintainability_issues",
+        "comparator": "GT",
+        "errorThreshold": "20",
+        "actualValue": "25"
+      },
+      {
+        "status": "OK",
+        "metricKey": "software_quality_reliability_rating",
+        "comparator": "GT",
+        "errorThreshold": "2",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "software_quality_security_issues",
+        "comparator": "GT",
+        "errorThreshold": "20",
+        "actualValue": "0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "uncovered_conditions",
+        "comparator": "GT",
+        "errorThreshold": "2",
+        "actualValue": "2"
+      }
+    ],
+    "ignoredConditions": false,
+    "period": {
+      "mode": "PREVIOUS_VERSION",
+      "date": "2026-11-02T16:52:08+00:00",
+      "parameter": "3.0-tests-complets"
+    },
+    "caycStatus": "non-compliant"
+  }
+}

@@ -1,0 +1,24 @@
+# Java / Maven
+target/
+*.class
+
+# IDE files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# LaTeX temporary files
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Local temporary files
+/tmp/
+.DS_Store
+Thumbs.db

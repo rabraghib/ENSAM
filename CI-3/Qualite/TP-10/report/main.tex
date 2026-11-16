@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{iftex}
+\ifPDFTeX\DisableLigatures[-]{encoding=T1,family=tt*}\fi
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\question}[2]{\par\medskip\noindent\textbf{Question #1 : #2}\par\nopagebreak\smallskip}
+% Les images conservent leur emplacement avant leur insertion.
+\newcommand{\capture}[2]{%
+  \par\smallskip
+  \noindent\begin{minipage}{\linewidth}
+  \centering
+  \IfFileExists{captures/#1.png}{%
+    \includegraphics[width=\linewidth,height=.18\textheight,keepaspectratio]{captures/#1.png}%
+  }{\parbox[c][.18\textheight][c]{\linewidth}{\mbox{}}}\\[3pt]
+  {\small #2}
+  \end{minipage}\par\smallskip
+}
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries TP 10 -- Qualité logicielle}\\[3pt]
+  {\large Tests paramétrés avec JUnit 5}\par
+  \medskip
+  Rabyâ RAGHIB \quad | \quad IAGI -- CI-3
+\end{center}
+
+\question{1}{Utilisation de \code{@ParameterizedTest} avec \code{@ValueSource}}
+Le test fournit les \textbf{60 valeurs de 0 à 59 inclus} à \code{setSecondes}.
+Chaque exécution crée une nouvelle durée et vérifie :
+\begin{itemize}
+  \setlength{\itemsep}{0pt}
+  \item l'absence d'exception avec \code{assertDoesNotThrow} ;
+  \item la valeur enregistrée avec \code{assertEquals(secondes, duree.getSecondes())}.
+\end{itemize}
+\textbf{Résultat :} les 60 valeurs sont acceptées.
+
+\question{2}{Utilisation de \code{@CsvSource}}
+Chaque ligne fournit les heures, les minutes, les secondes et le format attendu.
+L'assertion \code{assertEquals(attendu, duree.formatDuree())} vérifie la chaîne retournée.
+
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+Heures & Minutes & Secondes & Format attendu \\
+\midrule
+0 & 0 & 0 & \code{00:00:00} \\
+0 & 0 & 1 & \code{00:00:01} \\
+0 & 1 & 0 & \code{00:01:00} \\
+1 & 0 & 0 & \code{01:00:00} \\
+1 & 2 & 3 & \code{01:02:03} \\
+9 & 9 & 9 & \code{09:09:09} \\
+12 & 34 & 56 & \code{12:34:56} \\
+23 & 59 & 59 & \code{23:59:59} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Résultat :} les huit chaînes correspondent au format attendu.
+
+\question{3}{Utilisation de \code{@CsvFileSource}}
+Le fichier \code{duree_comparer_tests.csv} contient les colonnes
+\code{heures1}, \code{minutes1}, \code{secondes1}, \code{heures2},
+\code{minutes2}, \code{secondes2} et \code{resultatAttendu}.
+Il est placé dans \code{src/test/resources}.
+
+{\small
+\begin{verbatim}
+@CsvFileSource(resources = "/duree_comparer_tests.csv",
+               numLinesToSkip = 1)
+\end{verbatim}
+}
+L'en-tête est ignoré. Les neuf cas vérifient l'égalité, les deux sens de comparaison
+et la priorité des heures puis des minutes.
+\code{assertEquals(attendu, premiere.comparer(seconde))} contrôle le résultat :
+$-1$ si la première durée est inférieure, $0$ si elles sont égales, $1$ sinon.
+
+\textbf{Résultat :} les neuf comparaisons sont correctes.
+\capture{csv-donnees}{Fichier CSV et emplacement dans les ressources de test.}
+
+\clearpage
+
+\question{4}{Utilisation de \code{@MethodSource}}
+La méthode statique \code{casEgalite()} retourne un \code{Stream<Arguments>}.
+Elle construit les objets et fournit deux durées, le booléen attendu et un libellé.
+Le test utilise \code{@MethodSource("casEgalite")}.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{Xcr}
+\toprule
+Cas & Résultat attendu & Nombre \\
+\midrule
+Objets distincts de mêmes composantes & \code{true} & 3 \\
+Différence sur les heures, les minutes ou les secondes & \code{false} & 3 \\
+Même instance & \code{true} & 1 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+L'assertion compare le booléen attendu avec \code{premiere.isEquals(seconde)}.
+Le sens inverse est également vérifié.
+
+\textbf{Résultat :} les sept cas d'égalité réussissent.
+
+\question{5}{Utilisation de \code{@RepeatedTest}}
+La méthode \code{comparer} est choisie car elle détermine l'ordre des durées.
+\code{@RepeatedTest(value = 5)} exécute le test cinq fois.
+Chaque répétition crée de nouveaux objets et vérifie les trois relations :
+
+\begin{center}
+\small
+\begin{tabular}{llr}
+\toprule
+Première durée & Seconde durée & Résultat attendu \\
+\midrule
+\code{00:59:59} & \code{01:00:00} & $-1$ \\
+\code{01:00:00} & \code{00:59:59} & $1$ \\
+\code{01:00:00} & \code{01:00:00} & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Résultat :} les trois assertions réussissent à chacune des cinq répétitions.
+
+\medskip
+\textbf{Bilan d'exécution}
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Question & Exécutions & Échecs & Erreurs & Ignorés \\
+\midrule
+1 & 60 & 0 & 0 & 0 \\
+2 & 8 & 0 & 0 & 0 \\
+3 & 9 & 0 & 0 & 0 \\
+4 & 7 & 0 & 0 & 0 \\
+5 & 5 & 0 & 0 & 0 \\
+\midrule
+\textbf{Total} & \textbf{89} & \textbf{0} & \textbf{0} & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\capture{junit-resultats}{Résultat JUnit : 89 tests réussis et code de sortie 0.}
+
+\end{document}

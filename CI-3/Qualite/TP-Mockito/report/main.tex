@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{iftex}
+\ifPDFTeX\DisableLigatures[-]{encoding=T1,family=tt*}\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\question}[2]{\par\medskip\noindent\textbf{#1) #2}\par\nopagebreak\smallskip}
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries TP -- Mockito}\\[3pt]
+  {\large Qualité logicielle}\par
+  \medskip
+  Rabyâ RAGHIB \quad | \quad IAGI -- CI-3
+\end{center}
+
+\section*{Exercice 1}
+
+\question{1}{Tester la méthode \code{aire(List<IForme>)}}
+La calculatrice additionne les aires d'un cercle de rayon 2 et d'un rectangle
+de largeur 2 et de hauteur 4.
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Forme & Aire \\
+\midrule
+Cercle de rayon 2 & $4\pi \approx 12{,}56637$ \\
+Rectangle $2 \times 4$ & $8$ \\
+\midrule
+Total & $4\pi + 8 \approx 20{,}56637$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\small
+\begin{verbatim}
+List<IForme> formes = Arrays.asList(
+    new Cercle(2.0), new Rectangle(2, 4));
+assertEquals(20.56, CalculatriceAire.aire(formes), 0.01);
+\end{verbatim}
+}
+La tolérance de \code{0.01} accepte l'approximation utilisée dans le test.
+\textbf{Résultat : le test réussit.}
+
+\question{2}{Tester une forme dont la classe n'est pas développée}
+
+\textbf{a. Créer un objet simulé avec Mockito}
+
+Le carré est représenté par un mock de l'interface \code{IForme}.
+Il n'est donc pas nécessaire de créer une classe \code{Carre}.
+
+{\small
+\begin{verbatim}
+IForme carre = mock(IForme.class);
+\end{verbatim}
+}
+
+\textbf{b. Renvoyer 4 lors de l'appel de \code{aire()}}
+
+Le comportement du mock est fixé avec \code{when(...).thenReturn(...)}.
+La liste contient le cercle, le rectangle et le carré simulé.
+
+{\small
+\begin{verbatim}
+when(carre.aire()).thenReturn(4.0);
+List<IForme> formes = Arrays.asList(
+    new Cercle(2.0), new Rectangle(2, 4), carre);
+assertEquals(24.56, CalculatriceAire.aire(formes), 0.01);
+\end{verbatim}
+}
+
+L'aire totale vaut $4\pi + 8 + 4 \approx 24{,}56637$.
+
+\textbf{c. Vérifier que la méthode est appelée}
+
+{\small
+\begin{verbatim}
+verify(carre, times(1)).aire();
+\end{verbatim}
+}
+Cette vérification confirme que la calculatrice appelle une seule fois la méthode
+\code{aire()} du carré.
+\textbf{Résultat : le total et le nombre d'appels sont corrects.}
+
+\clearpage
+\section*{Exercice 2}
+
+\question{1}{Tester l'addition avec Mockito}
+L'interface \code{Iaddition} déclare \code{int add(int num1, int num2)}.
+Un mock remplace l'additionneur et est injecté dans \code{Calculatrice}.
+
+{\small
+\begin{verbatim}
+Iaddition service = mock(Iaddition.class);
+when(service.add(10, 20)).thenReturn(30);
+Calculatrice calculatrice = new Calculatrice(service);
+
+assertEquals(30, calculatrice.calCSomme(10, 20));
+verify(service, times(1)).add(10, 20);
+\end{verbatim}
+}
+\textbf{Résultat :} l'appel renvoie 30 et la délégation à \code{add(10, 20)}
+est effectuée une seule fois. Le mock fournit le résultat configuré.
+
+\question{2}{Créer l'additionneur et tester l'objet concret}
+La classe \code{additionneur} implémente l'interface \code{Iaddition}
+et réalise l'addition.
+
+{\small
+\begin{verbatim}
+public class additionneur implements Iaddition {
+    @Override
+    public int add(int num1, int num2) {
+        return num1 + num2;
+    }
+}
+\end{verbatim}
+}
+
+\textbf{Quelle partie du code change ?}
+
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item La création \code{mock(Iaddition.class)} est remplacée par
+\code{new additionneur()}.
+\item La configuration \code{when(...).thenReturn(30)} est supprimée.
+\item La vérification Mockito \code{verify(...)} est retirée du test concret.
+\item L'injection dans \code{Calculatrice} et l'assertion du résultat restent identiques.
+\end{itemize}
+
+\textbf{Résultat :} le calcul réel de $10 + 20$ renvoie 30.
+
+\medskip
+\textbf{Bilan d'exécution}
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Exercice & Tests & Échecs & Erreurs & Ignorés \\
+\midrule
+1 & 2 & 0 & 0 & 0 \\
+2 & 2 & 0 & 0 & 0 \\
+\midrule
+\textbf{Total} & \textbf{4} & \textbf{0} & \textbf{0} & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\includegraphics[width=\linewidth,height=.14\textheight,keepaspectratio]{captures/junit-resultats.png}\\[3pt]
+{\small Résultat JUnit : quatre tests réussis et code de sortie 0.}
+\end{center}
+\end{document}

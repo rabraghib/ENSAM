@@ -1,0 +1,1162 @@
+{
+  "total": 25,
+  "p": 1,
+  "ps": 500,
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 500,
+    "total": 25
+  },
+  "effortTotal": 214,
+  "issues": [
+    {
+      "key": "9f47e96e-f4a8-4e9c-9345-407e39055a1d",
+      "rule": "java:S120",
+      "severity": "MINOR",
+      "component": "ExempleGestionComptes",
+      "project": "ExempleGestionComptes",
+      "flows": [],
+      "status": "OPEN",
+      "message": "Rename package \"System\" to match the regular expression '^[a-z_]+(\\.[a-z_][a-z0-9_]*)*$'.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "convention"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "IDENTIFIABLE",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "df11c9ee-34bc-4805-abf4-e645af3f39c6",
+      "rule": "java:S125",
+      "severity": "MAJOR",
+      "component": "ExempleGestionComptes:src/main/java/System/Client.java",
+      "project": "ExempleGestionComptes",
+      "line": 12,
+      "hash": "a1cfc07282d9d4062e5d854085bb97bb",
+      "textRange": {
+        "startLine": 12,
+        "endLine": 12,
+        "startOffset": 6,
+        "endOffset": 69
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "This block of commented-out lines of code should be removed.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "unused"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CLEAR",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "c884f593-9473-453b-badd-8dc06b102680",
+      "rule": "java:S116",
+      "severity": "MINOR",
+      "component": "ExempleGestionComptes:src/main/java/System/Client.java",
+      "project": "ExempleGestionComptes",
+      "line": 14,
+      "hash": "539f7f36cb1489eb9f9804a1be17ef7a",
+      "textRange": {
+        "startLine": 14,
+        "endLine": 14,
+        "startOffset": 16,
+        "endOffset": 25
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Rename this field \"NomClient\" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.",
+      "effort": "2min",
+      "debt": "2min",
+      "author": "",
+      "tags": [
+        "convention"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "IDENTIFIABLE",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "25e469e8-ab73-4903-ba04-ef84b05a0621",
+      "rule": "java:S116",
+      "severity": "MINOR",
+      "component": "ExempleGestionComptes:src/main/java/System/Client.java",
+      "project": "ExempleGestionComptes",
+      "line": 15,
+      "hash": "ea158b70599d00648db015f851ef2e6c",
+      "textRange": {
+        "startLine": 15,
+        "endLine": 15,
+        "startOffset": 13,
+        "endOffset": 22
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Rename this field \"NumClient\" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.",
+      "effort": "2min",
+      "debt": "2min",
+      "author": "",
+      "tags": [
+        "convention"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "IDENTIFIABLE",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "721b2d79-1844-4e13-b22a-fd01e9c8e2ed",
+      "rule": "java:S116",
+      "severity": "MINOR",
+      "component": "ExempleGestionComptes:src/main/java/System/Client.java",
+      "project": "ExempleGestionComptes",
+      "line": 16,
+      "hash": "653215efc28ede878ed729bcc0f51b26",
+      "textRange": {
+        "startLine": 16,
+        "endLine": 16,
+        "startOffset": 16,
+        "endOffset": 28
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Rename this field \"PrenomClient\" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.",
+      "effort": "2min",
+      "debt": "2min",
+      "author": "",
+      "tags": [
+        "convention"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "IDENTIFIABLE",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "200bbe23-f05c-4cee-a6b4-220b80b04c1b",
+      "rule": "java:S116",
+      "severity": "MINOR",
+      "component": "ExempleGestionComptes:src/main/java/System/Client.java",
+      "project": "ExempleGestionComptes",
+      "line": 17,
+      "hash": "2e9631d4751e3b8ce7586ad890c48626",
+      "textRange": {
+        "startLine": 17,
+        "endLine": 17,
+        "startOffset": 21,
+        "endOffset": 29
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Rename this field \"m_Compte\" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.",
+      "effort": "2min",
+      "debt": "2min",
+      "author": "",
+      "tags": [
+        "convention"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "IDENTIFIABLE",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "8d248bd9-a364-4c41-93a8-c22d01fd4651",
+      "rule": "java:S1186",
+      "severity": "CRITICAL",
+      "component": "ExempleGestionComptes:src/main/java/System/Client.java",
+      "project": "ExempleGestionComptes",
+      "line": 29,
+      "hash": "8315c073f1fd31277eb1d191c98015cc",
+      "textRange": {
+        "startLine": 29,
+        "endLine": 29,
+        "startOffset": 13,
+        "endOffset": 21
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "suspicious"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "aee2051f-b038-4086-9688-52f613d3d7aa",
+      "rule": "java:S5738",
+      "severity": "MAJOR",
+      "component": "ExempleGestionComptes:src/main/java/System/Client.java",
+      "project": "ExempleGestionComptes",
+      "line": 29,
+      "hash": "8315c073f1fd31277eb1d191c98015cc",
+      "textRange": {
+        "startLine": 29,
+        "endLine": 29,
+        "startOffset": 13,
+        "endOffset": 21
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Don't override this deprecated method, it has been marked for removal.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "obsolete",
+        "cert"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "b3878da4-e97b-45f5-a0b5-5ea3993f8ae0",
+      "rule": "java:S1113",
+      "severity": "CRITICAL",
+      "component": "ExempleGestionComptes:src/main/java/System/Client.java",
+      "project": "ExempleGestionComptes",
+      "line": 29,
+      "hash": "8315c073f1fd31277eb1d191c98015cc",
+      "textRange": {
+        "startLine": 29,
+        "endLine": 29,
+        "startOffset": 13,
+        "endOffset": 21
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not override the Object.finalize() method.",
+      "effort": "20min",
+      "debt": "20min",
+      "author": "",
+      "tags": [
+        "unpredictable",
+        "cert"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "e21db0d6-ff34-4d85-9c6a-6563cefc9a46",
+      "rule": "java:S1174",
+      "severity": "CRITICAL",
+      "component": "ExempleGestionComptes:src/main/java/System/Client.java",
+      "project": "ExempleGestionComptes",
+      "line": 29,
+      "hash": "8315c073f1fd31277eb1d191c98015cc",
+      "textRange": {
+        "startLine": 29,
+        "endLine": 29,
+        "startOffset": 13,
+        "endOffset": 21
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make this finalize() method protected.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "cert"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "MODULAR",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "fddd5bc7-33c6-4660-8fd4-bc40109cf090",
+      "rule": "java:S106",
+      "severity": "MAJOR",
+      "component": "ExempleGestionComptes:src/main/java/System/Client.java",
+      "project": "ExempleGestionComptes",
+      "line": 34,
+      "hash": "7a6cb22807865688098d649120f35882",
+      "textRange": {
+        "startLine": 34,
+        "endLine": 34,
+        "startOffset": 2,
+        "endOffset": 12
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Replace this use of System.out by a logger.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "bad-practice",
+        "cert"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "MODULAR",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "b693fbdb-55f6-42de-96a4-460b2b7f4741",
+      "rule": "java:S106",
+      "severity": "MAJOR",
+      "component": "ExempleGestionComptes:src/main/java/System/Client.java",
+      "project": "ExempleGestionComptes",
+      "line": 35,
+      "hash": "bb6b241898d5a95c3a62be1d5c25fab3",
+      "textRange": {
+        "startLine": 35,
+        "endLine": 35,
+        "startOffset": 2,
+        "endOffset": 12
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Replace this use of System.out by a logger.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "bad-practice",
+        "cert"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "MODULAR",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "b9a9c996-0821-4fdf-8e1d-c7617eb89f8d",
+      "rule": "java:S106",
+      "severity": "MAJOR",
+      "component": "ExempleGestionComptes:src/main/java/System/Client.java",
+      "project": "ExempleGestionComptes",
+      "line": 36,
+      "hash": "a14f26364a1092d28f25915e5dabc2b6",
+      "textRange": {
+        "startLine": 36,
+        "endLine": 36,
+        "startOffset": 2,
+        "endOffset": 12
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Replace this use of System.out by a logger.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "bad-practice",
+        "cert"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "MODULAR",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d3cfc819-95cd-4c7d-a94c-9d1d7159660e",
+      "rule": "java:S106",
+      "severity": "MAJOR",
+      "component": "ExempleGestionComptes:src/main/java/System/Client.java",
+      "project": "ExempleGestionComptes",
+      "line": 37,
+      "hash": "2624632125972a904784ce6d2d6b62e2",
+      "textRange": {
+        "startLine": 37,
+        "endLine": 37,
+        "startOffset": 2,
+        "endOffset": 12
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Replace this use of System.out by a logger.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "bad-practice",
+        "cert"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "MODULAR",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d101b00c-4602-4520-ab2f-652f566b27a3",
+      "rule": "java:S3973",
+      "severity": "CRITICAL",
+      "component": "ExempleGestionComptes:src/main/java/System/Client.java",
+      "project": "ExempleGestionComptes",
+      "line": 38,
+      "hash": "8ca6c92c71da2b649a2cf81930c4c280",
+      "textRange": {
+        "startLine": 38,
+        "endLine": 38,
+        "startOffset": 2,
+        "endOffset": 36
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "ExempleGestionComptes:src/main/java/System/Client.java",
+              "textRange": {
+                "startLine": 39,
+                "endLine": 39,
+                "startOffset": 2,
+                "endOffset": 49
+              },
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Use indentation to denote the code conditionally executed by this \"for\".",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "confusing",
+        "suspicious"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "FORMATTED",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "74aab9a3-b44e-4a52-b7d4-4e6b142451c0",
+      "rule": "java:S106",
+      "severity": "MAJOR",
+      "component": "ExempleGestionComptes:src/main/java/System/Client.java",
+      "project": "ExempleGestionComptes",
+      "line": 39,
+      "hash": "13fcd80e75667394f1ef26087719f6a7",
+      "textRange": {
+        "startLine": 39,
+        "endLine": 39,
+        "startOffset": 2,
+        "endOffset": 12
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Replace this use of System.out by a logger.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "bad-practice",
+        "cert"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "MODULAR",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "933c87b4-e191-41a6-aa7f-fd523f6df2be",
+      "rule": "java:S2143",
+      "severity": "INFO",
+      "component": "ExempleGestionComptes:src/main/java/System/Compte.java",
+      "project": "ExempleGestionComptes",
+      "flows": [],
+      "status": "OPEN",
+      "message": "Use the \"java.time\" API for date and time.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "",
+      "tags": [
+        "java8",
+        "pitfall"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "INFO"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "62affaac-8ca8-4504-a1f0-aed684ed3979",
+      "rule": "java:S116",
+      "severity": "MINOR",
+      "component": "ExempleGestionComptes:src/main/java/System/Compte.java",
+      "project": "ExempleGestionComptes",
+      "line": 12,
+      "hash": "55cb8b723bc9c277b7528b698a223f90",
+      "textRange": {
+        "startLine": 12,
+        "endLine": 12,
+        "startOffset": 14,
+        "endOffset": 26
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Rename this field \"DateCreation\" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.",
+      "effort": "2min",
+      "debt": "2min",
+      "author": "",
+      "tags": [
+        "convention"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "IDENTIFIABLE",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "bd3cdd1b-3cc5-433b-86bc-c45f082021ed",
+      "rule": "java:S116",
+      "severity": "MINOR",
+      "component": "ExempleGestionComptes:src/main/java/System/Compte.java",
+      "project": "ExempleGestionComptes",
+      "line": 13,
+      "hash": "bd511e973f81e208c32f2320301dd861",
+      "textRange": {
+        "startLine": 13,
+        "endLine": 13,
+        "startOffset": 13,
+        "endOffset": 22
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Rename this field \"NumCompte\" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.",
+      "effort": "2min",
+      "debt": "2min",
+      "author": "",
+      "tags": [
+        "convention"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "IDENTIFIABLE",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "550111c7-3aac-4733-bb84-bcccca1a7a01",
+      "rule": "java:S116",
+      "severity": "MINOR",
+      "component": "ExempleGestionComptes:src/main/java/System/Compte.java",
+      "project": "ExempleGestionComptes",
+      "line": 14,
+      "hash": "87627f0dbc29aada5f58c0266e6b384a",
+      "textRange": {
+        "startLine": 14,
+        "endLine": 14,
+        "startOffset": 15,
+        "endOffset": 20
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Rename this field \"Solde\" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.",
+      "effort": "2min",
+      "debt": "2min",
+      "author": "",
+      "tags": [
+        "convention"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "IDENTIFIABLE",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "397023d9-f3dd-403a-bc92-7d3d7e755b21",
+      "rule": "java:S1113",
+      "severity": "CRITICAL",
+      "component": "ExempleGestionComptes:src/main/java/System/Compte.java",
+      "project": "ExempleGestionComptes",
+      "line": 38,
+      "hash": "8315c073f1fd31277eb1d191c98015cc",
+      "textRange": {
+        "startLine": 38,
+        "endLine": 38,
+        "startOffset": 13,
+        "endOffset": 21
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not override the Object.finalize() method.",
+      "effort": "20min",
+      "debt": "20min",
+      "author": "",
+      "tags": [
+        "unpredictable",
+        "cert"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "66575eeb-1bfe-45ee-8411-f6de337bcfb4",
+      "rule": "java:S5738",
+      "severity": "MAJOR",
+      "component": "ExempleGestionComptes:src/main/java/System/Compte.java",
+      "project": "ExempleGestionComptes",
+      "line": 38,
+      "hash": "8315c073f1fd31277eb1d191c98015cc",
+      "textRange": {
+        "startLine": 38,
+        "endLine": 38,
+        "startOffset": 13,
+        "endOffset": 21
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Don't override this deprecated method, it has been marked for removal.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "obsolete",
+        "cert"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "a0302037-b6d9-459d-8f1f-c0ea2b35d53c",
+      "rule": "java:S1186",
+      "severity": "CRITICAL",
+      "component": "ExempleGestionComptes:src/main/java/System/Compte.java",
+      "project": "ExempleGestionComptes",
+      "line": 38,
+      "hash": "8315c073f1fd31277eb1d191c98015cc",
+      "textRange": {
+        "startLine": 38,
+        "endLine": 38,
+        "startOffset": 13,
+        "endOffset": 21
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "",
+      "tags": [
+        "suspicious"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d16aff26-c676-4091-bda1-eaf208a39707",
+      "rule": "java:S1174",
+      "severity": "CRITICAL",
+      "component": "ExempleGestionComptes:src/main/java/System/Compte.java",
+      "project": "ExempleGestionComptes",
+      "line": 38,
+      "hash": "8315c073f1fd31277eb1d191c98015cc",
+      "textRange": {
+        "startLine": 38,
+        "endLine": 38,
+        "startOffset": 13,
+        "endOffset": 21
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make this finalize() method protected.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "cert"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "MODULAR",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "17a8ebbf-640d-4cae-a1d3-6d97f6c82e02",
+      "rule": "java:S2699",
+      "severity": "BLOCKER",
+      "component": "ExempleGestionComptes:src/test/java/System/CompteTest.java",
+      "project": "ExempleGestionComptes",
+      "line": 12,
+      "hash": "5d8c6039fa74166a3da40958659ca9b4",
+      "textRange": {
+        "startLine": 12,
+        "endLine": 12,
+        "startOffset": 6,
+        "endOffset": 10
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add at least one assertion to this test case.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "",
+      "tags": [
+        "junit",
+        "tests"
+      ],
+      "creationDate": "2026-11-02T16:39:36+00:00",
+      "updateDate": "2026-11-02T17:01:22+00:00",
+      "type": "CODE_SMELL",
+      "scope": "TEST",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TESTED",
+      "cleanCodeAttributeCategory": "ADAPTABLE",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "BLOCKER"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    }
+  ],
+  "components": [
+    {
+      "key": "ExempleGestionComptes:src/main/java/System/Compte.java",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Compte.java",
+      "longName": "src/main/java/System/Compte.java",
+      "path": "src/main/java/System/Compte.java"
+    },
+    {
+      "key": "ExempleGestionComptes:src/main/java/System/Client.java",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Client.java",
+      "longName": "src/main/java/System/Client.java",
+      "path": "src/main/java/System/Client.java"
+    },
+    {
+      "key": "ExempleGestionComptes",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "GestionComptes",
+      "longName": "GestionComptes"
+    },
+    {
+      "key": "ExempleGestionComptes:src/test/java/System/CompteTest.java",
+      "enabled": true,
+      "qualifier": "UTS",
+      "name": "CompteTest.java",
+      "longName": "src/test/java/System/CompteTest.java",
+      "path": "src/test/java/System/CompteTest.java"
+    }
+  ],
+  "facets": []
+}

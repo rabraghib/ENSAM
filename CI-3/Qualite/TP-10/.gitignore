@@ -1,0 +1,7 @@
+project/target/
+project/.idea/
+project/*.iml
+report/*.aux
+report/*.log
+report/*.out
+report/*.synctex.gz

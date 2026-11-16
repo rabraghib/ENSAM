@@ -1,0 +1,13 @@
+TP Mockito - Resultats verifies
+Commande : .\mvnw.cmd -o test
+JUnit Jupiter 5.12.2 - Mockito 5.20.0
+
+mock2.CalculatriceTest : 2 tests reussis
+  - calCSomme_utiliseAdditionneurConcret
+  - calCSomme_utiliseLeServiceSimule
+test.CalculatriceAireTest : 2 tests reussis
+  - aire_utiliseLeCarreSimuleUneSeuleFois
+  - aire_additionneLesFormesConcretes
+
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
