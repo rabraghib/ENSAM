@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{iftex}
+\ifPDFTeX\DisableLigatures[-]{encoding=T1,family=tt*}\fi
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\hypersetup{pdftitle={TP 3 - Selenium WebDriver et JMeter},pdfauthor={Rabya RAGHIB}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\question}[2]{\par\medskip\noindent\textbf{#1) #2}\par\nopagebreak\smallskip}
+\newcommand{\capture}[3][]{%
+  \par\medskip\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=\linewidth,#1]{captures/#2.png}\\[3pt]
+  {\small #3}\end{minipage}\par\smallskip
+}
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries TP 3 -- Qualité logicielle}\\[3pt]
+  {\large Tests fonctionnels et tests de performance}\par
+  \medskip
+  Rabyâ RAGHIB \quad | \quad IAGI -- CI-3
+\end{center}
+
+\section*{\pdfbookmark[0]{Partie A - Selenium WebDriver}{partie-selenium}Partie A -- Selenium WebDriver}
+
+\question{Q1}{Localisateurs de la page de connexion}
+{\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Élément & Localisateur Selenium \\
+\midrule
+Identifiant & \code{By.id("username")} \\
+Mot de passe & \code{By.id("password")} \\
+Bouton de connexion & \texttt{By.cssSelector("\#login button[type=\textquotesingle submit\textquotesingle]")} \\
+Bandeau après soumission & \code{By.id("flash")} \\
+\bottomrule
+\end{tabularx}\par}
+\smallskip
+Ordre de préférence \code{id} $>$ \code{name} $>$ CSS $>$ XPath.
+Un \code{id} unique cible directement l'élément. \code{name} convient aux formulaires
+et peut être partagé. CSS cible les attributs et leur contexte. XPath parcourt le DOM,
+où un chemin absolu dépend de la structure de la page.
+
+\question{Q2}{Connexion avec des identifiants valides}
+Le test \code{connexionValide} soumet \code{tomsmith} et \code{SuperSecretPassword!}.
+Il vérifie le message « You logged into a secure area! » et l'URL exacte
+\url{https://the-internet.herokuapp.com/secure}.
+
+\question{Q3}{Connexion avec un mot de passe erroné}
+Avec \code{tomsmith} et \code{incorrect}, \code{motDePasseErrone} vérifie le message
+« Your password is invalid! » et le retour sur \code{/login}.
+
+\question{Q4}{Page Object et déconnexion}
+\code{LoginPage} gère le formulaire et \code{PageSecurisee} la déconnexion.
+Le test \code{deconnexion} se connecte, clique sur \emph{Logout}, puis vérifie \code{/login} et le message
+« You logged out of the secure area! ».
+
+\question{Q5}{Attentes explicites et mode sans fenêtre}
+\code{WebDriverWait} stabilise la CI en attendant une condition jusqu'à 10 s
+(visibilité, élément cliquable ou URL). L'option \code{--headless=new} lance Chrome sans fenêtre.
+
+\capture{a-selenium}{Trois tests Selenium réussis en mode sans fenêtre.}
+
+\subsection*{Bonus -- Tests sur Chrome et Edge}
+Les mêmes tests sont exécutés sans fenêtre. L'option \code{-Dselenium.browser=edge}
+sélectionne Edge. Les deux navigateurs utilisent Chromium.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Navigateur & Q2 Connexion valide & Q3 Mot de passe erroné & Q4 Déconnexion \\
+\midrule
+Chrome 157.0.8103.51 & Réussi & Réussi & Réussi \\
+Edge 157.0.4341.60 & Réussi & Réussi & Réussi \\
+\bottomrule
+\end{tabular*}\par}
+
+\clearpage
+\section*{\pdfbookmark[0]{Partie B - JMeter}{partie-jmeter}Partie B -- JMeter}
+
+\question{Q1}{Plan de test}
+Les sources annoncées manquent au dossier. L'API locale \code{ProduitsApi.java}
+renvoie les produits en JSON avec dix fils et un délai uniforme de 20 à 80 ms.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Élément & Configuration de \code{produits.jmx} \\
+\midrule
+Groupe d'unités & 50 utilisateurs, rampe de 10 s, 10 itérations par utilisateur \\
+Échantillonneur & \code{GET http://localhost:8080/api/produits} \\
+Assertions & HTTP 200 et durée $\leq 500$ ms \\
+Récepteur & Rapport de synthèse \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\capture[trim=0bp 155bp 283bp 64bp,clip]{b-plan}{Plan de test JMeter.}
+
+\question{Q2}{Exécution non graphique et rapport HTML}
+La commande enregistre les mesures dans \code{50.jtl} et génère le rapport dans \code{html-50}.
+
+{\small
+\begin{verbatim}
+jmeter -n -t produits.jmx -Jutilisateurs=50 -Jrampe=10 -l 50.jtl -e -o html-50
+\end{verbatim}
+}
+
+\question{Q3}{Relance avec 200 utilisateurs et une rampe de 2 s}
+La relance utilise \code{-Jutilisateurs=200} et \code{-Jrampe=2}, avec dix itérations par utilisateur.
+Les temps sont en ms et le débit en requêtes/s.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Profil & Requêtes & Moyenne & Médiane & P90 & P95 & P99 & Débit & Échecs \\
+\midrule
+50 util., 10 s & 500 & 59,01 & 62,00 & 79,00 & 92,00 & 94,99 & 48,50 & 0,00\,\% \\
+200 util., 2 s & 2\,000 & 913,42 & 1\,031,00 & 1\,157,90 & 1\,170,00 & 1\,190,99 & 174,43 & 87,75\,\% \\
+\bottomrule
+\end{tabular*}
+\end{center}
+À 200 utilisateurs, les dix fils saturent. Le débit augmente et l'attente en file allonge
+les temps de réponse. Les 1\,755 échecs correspondent à des réponses HTTP 200 au-delà de 500 ms.
+
+\clearpage
+\capture{b-jmeter-50}{Q2 -- Tableau de bord, 50 utilisateurs.}
+\capture{b-jmeter-200}{Q3 -- Tableau de bord, 200 utilisateurs.}
+
+\question{Q4}{Débit théorique et pistes d'amélioration}
+Le délai moyen vaut $(20+80)/2=50$ ms. Avec dix fils occupés, le débit théorique
+est de $10/0{,}050 \simeq 200$ requêtes/s avant les surcoûts HTTP et système.
+La borne idéale à 20 ms par requête est de 500 requêtes/s.
+
+\begin{itemize}
+  \setlength{\itemsep}{0pt}
+  \item Porter le pool de 10 à 20 fils si les ressources le permettent.
+  \item Mettre en cache la liste de produits avec une durée de vie définie.
+\end{itemize}
+Tester chaque changement séparément. Rejouer les deux profils dans les mêmes conditions
+et comparer le débit, le P95, le P99 et le taux d'échec.
+
+\question{Q5}{Autorisation avant un test de charge}
+Un test de charge peut saturer un service de production ou tiers et perturber ses utilisateurs.
+Une autorisation explicite fixe les systèmes visés, la charge, le créneau et les critères d'arrêt.
+
+\end{document}
