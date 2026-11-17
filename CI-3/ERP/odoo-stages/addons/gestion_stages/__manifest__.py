@@ -8,6 +8,7 @@
     "security/ir.model.access.csv",
     "views/offre_views.xml",
     "views/domaine_views.xml",
+    "views/res_partner_views.xml",
     "views/menus.xml",
   ],
   "license": "LGPL-3",

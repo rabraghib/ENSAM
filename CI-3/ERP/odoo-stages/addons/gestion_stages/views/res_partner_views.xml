@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_partner_form_stages" model="ir.ui.view">
+        <field name="name">res.partner.form.stages</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <field name="category_id" position="after">
+                <field name="est_entreprise_accueil"/>
+            </field>
+            <xpath expr="//form/sheet/notebook" position="inside">
+                <page name="stages" string="Stages">
+                    <group>
+                        <field name="nb_offres"/>
+                    </group>
+                    <field name="offre_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="domaine_id"/>
+                            <field name="date_debut"/>
+                            <field name="etat"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

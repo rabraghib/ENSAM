@@ -39,7 +39,8 @@
                     <group>
                         <group>
                             <field name="domaine_id" readonly="etat in ('pourvue', 'annulee')"/>
-                            <field name="entreprise_id" readonly="etat in ('pourvue', 'annulee')"/>
+                            <field name="entreprise_id" domain="[('est_entreprise_accueil', '=', True)]"
+                                   options="{'no_create': True}" readonly="etat in ('pourvue', 'annulee')"/>
                             <field name="lieu" readonly="etat in ('pourvue', 'annulee')"/>
                             <field name="responsable_id" readonly="etat in ('pourvue', 'annulee')"/>
                         </group>
