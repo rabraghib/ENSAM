@@ -42,6 +42,8 @@ class StageOffre(models.Model):
     nb_candidatures = fields.Integer(
         string="Nombre de candidatures", compute="_compute_nb_candidatures"
     )
+    nb_places = fields.Integer(string="Nombre de places", default=1, required=True)
+    places_restantes = fields.Integer(string="Places restantes", compute="_compute_places_restantes")
 
     @api.depends("date_debut", "duree")
     def _compute_date_fin(self):
@@ -55,6 +57,14 @@ class StageOffre(models.Model):
     def _compute_nb_candidatures(self):
         for offre in self:
             offre.nb_candidatures = len(offre.candidature_ids)
+
+    @api.depends("nb_places", "candidature_ids.etat")
+    def _compute_places_restantes(self):
+        for offre in self:
+            offre.places_restantes = max(0, offre.nb_places - offre._nombre_candidatures_acceptees())
+
+    def _nombre_candidatures_acceptees(self):
+        return len(self.candidature_ids.filtered(lambda candidature: candidature.etat == "acceptee"))
 
     @api.onchange("entreprise_id")
     def _onchange_entreprise_id(self):
@@ -89,6 +99,26 @@ class StageOffre(models.Model):
                     "La date limite de candidature doit précéder la date de début."
                 ))
 
+    @api.constrains("nb_places")
+    def _check_nb_places(self):
+        for offre in self:
+            if offre.nb_places < 1:
+                raise ValidationError(self.env._("Le nombre de places doit être d'au moins 1."))
+            nb_acceptees = offre._nombre_candidatures_acceptees()
+            if offre.nb_places < nb_acceptees:
+                raise ValidationError(self.env._(
+                    "Le nombre de places ne peut pas être inférieur au nombre de candidatures acceptées."
+                ))
+            if offre.etat == "pourvue" and offre.nb_places != nb_acceptees:
+                raise ValidationError(self.env._("Le nombre de places d'une offre pourvue est fixe."))
+            if offre.etat == "publiee" and offre.nb_places == nb_acceptees:
+                offre.write({"etat": "pourvue"})
+                offre._refuser_candidatures_en_attente()
+
+    def _refuser_candidatures_en_attente(self):
+        en_attente = self.candidature_ids.filtered(lambda candidature: candidature.etat == "en_attente")
+        en_attente.write({"etat": "refusee"})
+
     def action_publier(self):
         self.ensure_one()
         if self.etat != "brouillon":
@@ -96,6 +126,8 @@ class StageOffre(models.Model):
         if not self.entreprise_id or not self.date_debut:
             raise UserError(self.env._("Renseignez l'entreprise et la date de début avant de publier."))
         self._check_date_limite_candidature()
+        if not self.places_restantes:
+            raise UserError(self.env._("Il doit rester au moins une place pour publier l'offre."))
         return self.write({"etat": "publiee"})
 
     def action_annuler(self):

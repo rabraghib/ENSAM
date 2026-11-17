@@ -13,6 +13,7 @@
                 <field name="duree"/>
                 <field name="etat"/>
                 <field name="nb_candidatures"/>
+                <field name="places_restantes"/>
             </list>
         </field>
     </record>
@@ -50,6 +51,8 @@
                             <field name="date_limite_candidature" required="etat in ('brouillon', 'publiee')"
                                    readonly="etat in ('pourvue', 'annulee')"/>
                             <field name="duree" readonly="etat in ('pourvue', 'annulee')"/>
+                            <field name="nb_places" readonly="etat in ('pourvue', 'annulee')"/>
+                            <field name="places_restantes"/>
                             <field name="gratification" readonly="etat in ('pourvue', 'annulee')"/>
                             <field name="teletravail" readonly="etat in ('pourvue', 'annulee')"/>
                         </group>

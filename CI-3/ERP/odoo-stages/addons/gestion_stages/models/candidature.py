@@ -43,11 +43,16 @@ class StageCandidature(models.Model):
         offre = self.offre_id
         if offre.etat != "publiee":
             raise UserError(self.env._("L'offre doit être publiée pour accepter une candidature."))
+        places_restantes = offre.places_restantes
+        if not places_restantes:
+            raise UserError(self.env._("Il ne reste aucune place pour cette offre."))
 
-        offre.write({"etat": "pourvue"})
+        derniere_place = places_restantes == 1
+        # Écrire sur l'offre à chaque acceptation pour sérialiser les acceptations concurrentes.
+        offre.write({"etat": "pourvue" if derniere_place else "publiee"})
         self.write({"etat": "acceptee"})
-        autres_en_attente = offre.candidature_ids.filtered(lambda candidature: candidature.etat == "en_attente")
-        autres_en_attente.write({"etat": "refusee"})
+        if derniere_place:
+            offre._refuser_candidatures_en_attente()
         return True
 
     def action_refuser(self):
