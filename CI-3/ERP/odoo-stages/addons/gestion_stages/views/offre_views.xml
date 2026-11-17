@@ -9,8 +9,10 @@
                 <field name="entreprise_id"/>
                 <field name="domaine_id"/>
                 <field name="date_debut"/>
+                <field name="date_fin"/>
                 <field name="duree"/>
                 <field name="etat"/>
+                <field name="nb_candidatures"/>
             </list>
         </field>
     </record>
@@ -34,6 +36,7 @@
                         </group>
                         <group>
                             <field name="date_debut"/>
+                            <field name="date_fin"/>
                             <field name="duree"/>
                             <field name="gratification"/>
                             <field name="teletravail"/>
@@ -45,6 +48,15 @@
                     <notebook>
                         <page name="description" string="Description">
                             <field name="description"/>
+                        </page>
+                        <page name="candidatures" string="Candidatures">
+                            <field name="candidature_ids">
+                                <list editable="bottom">
+                                    <field name="etudiant_id"/>
+                                    <field name="date_candidature"/>
+                                    <field name="etat"/>
+                                </list>
+                            </field>
                         </page>
                     </notebook>
                 </sheet>

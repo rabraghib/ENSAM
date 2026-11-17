@@ -1,4 +1,6 @@
-from odoo import fields, models
+from dateutil.relativedelta import relativedelta
+
+from odoo import api, fields, models
 
 class StageOffre(models.Model):
     _name = "stage.offre"
@@ -11,6 +13,7 @@ class StageOffre(models.Model):
     duree = fields.Integer(string="Durée (mois)", default=2)
     gratification = fields.Float(string="Gratification mensuelle")
     date_debut = fields.Date(string="Date de début")
+    date_fin = fields.Date(string="Date de fin", compute="_compute_date_fin", store=True)
     teletravail = fields.Boolean(string="Télétravail possible")
     etat = fields.Selection(
         [
@@ -33,3 +36,20 @@ class StageOffre(models.Model):
         string="Responsable pédagogique",
         default=lambda self: self.env.user,
     )
+    candidature_ids = fields.One2many("stage.candidature", "offre_id", string="Candidatures")
+    nb_candidatures = fields.Integer(
+        string="Nombre de candidatures", compute="_compute_nb_candidatures"
+    )
+
+    @api.depends("date_debut", "duree")
+    def _compute_date_fin(self):
+        for offre in self:
+            if offre.date_debut:
+                offre.date_fin = offre.date_debut + relativedelta(months=offre.duree)
+            else:
+                offre.date_fin = False
+
+    @api.depends("candidature_ids")
+    def _compute_nb_candidatures(self):
+        for offre in self:
+            offre.nb_candidatures = len(offre.candidature_ids)
