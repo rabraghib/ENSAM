@@ -15,6 +15,7 @@ class StageOffre(models.Model):
     gratification = fields.Float(string="Gratification mensuelle")
     date_debut = fields.Date(string="Date de début")
     date_fin = fields.Date(string="Date de fin", compute="_compute_date_fin", store=True)
+    date_limite_candidature = fields.Date(string="Date limite de candidature")
     teletravail = fields.Boolean(string="Télétravail possible")
     etat = fields.Selection(
         [
@@ -72,12 +73,29 @@ class StageOffre(models.Model):
             if offre.gratification < 0:
                 raise ValidationError(self.env._("La gratification mensuelle ne peut pas être négative."))
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        offres = super().create(vals_list)
+        offres._check_date_limite_candidature()
+        return offres
+
+    @api.constrains("date_debut", "date_limite_candidature")
+    def _check_date_limite_candidature(self):
+        for offre in self:
+            if not offre.date_limite_candidature:
+                raise ValidationError(self.env._("Renseignez la date limite de candidature."))
+            if offre.date_debut and offre.date_limite_candidature >= offre.date_debut:
+                raise ValidationError(self.env._(
+                    "La date limite de candidature doit précéder la date de début."
+                ))
+
     def action_publier(self):
         self.ensure_one()
         if self.etat != "brouillon":
             raise UserError(self.env._("Seule une offre en brouillon peut être publiée."))
         if not self.entreprise_id or not self.date_debut:
             raise UserError(self.env._("Renseignez l'entreprise et la date de début avant de publier."))
+        self._check_date_limite_candidature()
         return self.write({"etat": "publiee"})
 
     def action_annuler(self):

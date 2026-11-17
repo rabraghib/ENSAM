@@ -47,6 +47,8 @@
                         <group>
                             <field name="date_debut" readonly="etat in ('pourvue', 'annulee')"/>
                             <field name="date_fin"/>
+                            <field name="date_limite_candidature" required="etat in ('brouillon', 'publiee')"
+                                   readonly="etat in ('pourvue', 'annulee')"/>
                             <field name="duree" readonly="etat in ('pourvue', 'annulee')"/>
                             <field name="gratification" readonly="etat in ('pourvue', 'annulee')"/>
                             <field name="teletravail" readonly="etat in ('pourvue', 'annulee')"/>
@@ -88,6 +90,9 @@
                 <field name="entreprise_id"/>
                 <field name="domaine_id"/>
                 <filter name="publiees" string="Publiées" domain="[('etat', '=', 'publiee')]"/>
+                <separator/>
+                <filter name="encore_ouvertes" string="Encore ouvertes"
+                        domain="[('etat', '=', 'publiee'), ('date_limite_candidature', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
                 <separator/>
                 <filter name="teletravail" string="Télétravail" domain="[('teletravail', '=', True)]"/>
                 <separator/>

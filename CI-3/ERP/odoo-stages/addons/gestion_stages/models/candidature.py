@@ -1,5 +1,5 @@
-from odoo import fields, models
-from odoo.exceptions import UserError
+from odoo import api, fields, models
+from odoo.exceptions import UserError, ValidationError
 
 
 class StageCandidature(models.Model):
@@ -24,6 +24,17 @@ class StageCandidature(models.Model):
         "UNIQUE(offre_id, etudiant_id)",
         "Un étudiant ne peut candidater qu'une seule fois à la même offre.",
     )
+
+    @api.constrains("offre_id", "date_candidature")
+    def _check_date_candidature(self):
+        for candidature in self:
+            date_limite = candidature.offre_id.date_limite_candidature
+            if not date_limite:
+                raise ValidationError(self.env._("Renseignez la date limite de candidature de l'offre."))
+            if not candidature.date_candidature:
+                raise ValidationError(self.env._("Renseignez la date de candidature."))
+            if candidature.date_candidature > date_limite:
+                raise ValidationError(self.env._("La date limite de candidature est dépassée."))
 
     def action_accepter(self):
         self.ensure_one()
