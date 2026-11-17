@@ -5,6 +5,7 @@
   "author": "Rabyâ RAGHIB",
   "depends": ["base"],
   "data": [
+    "security/groupes.xml",
     "security/ir.model.access.csv",
     "views/offre_views.xml",
     "views/domaine_views.xml",

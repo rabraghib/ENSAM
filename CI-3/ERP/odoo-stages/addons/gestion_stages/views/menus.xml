@@ -5,7 +5,8 @@
     <menuitem id="menu_offres" name="Offres" parent="menu_stages_root" sequence="10"/>
     <menuitem id="menu_offres_stage" name="Offres de stage" parent="menu_offres" action="action_offre"/>
 
-    <menuitem id="menu_configuration" name="Configuration" parent="menu_stages_root" sequence="20"/>
+    <menuitem id="menu_configuration" name="Configuration" parent="menu_stages_root" sequence="20"
+              groups="gestion_stages.group_stage_responsable"/>
     <menuitem id="menu_domaines" name="Domaines" parent="menu_configuration" action="action_domaine" sequence="10"/>
     <menuitem id="menu_competences" name="Compétences" parent="menu_configuration" action="action_competence" sequence="20"/>
 </odoo>

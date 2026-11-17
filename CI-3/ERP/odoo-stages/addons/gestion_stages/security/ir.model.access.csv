@@ -1,5 +1,9 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-acces_offre_tous,stage.offre.tous,model_stage_offre,base.group_user,1,1,1,1
-acces_domaine_tous,stage.domaine.tous,model_stage_domaine,base.group_user,1,1,1,1
-acces_competence_tous,stage.competence.tous,model_stage_competence,base.group_user,1,1,1,1
-acces_candidature_tous,stage.candidature.tous,model_stage_candidature,base.group_user,1,1,1,1
+acces_offre_tous,stage.offre.tous,model_stage_offre,base.group_user,1,0,0,0
+acces_domaine_tous,stage.domaine.tous,model_stage_domaine,base.group_user,1,0,0,0
+acces_competence_tous,stage.competence.tous,model_stage_competence,base.group_user,1,0,0,0
+acces_candidature_tous,stage.candidature.tous,model_stage_candidature,base.group_user,1,1,1,0
+acces_offre_responsable,stage.offre.responsable,model_stage_offre,gestion_stages.group_stage_responsable,1,1,1,1
+acces_domaine_responsable,stage.domaine.responsable,model_stage_domaine,gestion_stages.group_stage_responsable,1,1,1,1
+acces_competence_responsable,stage.competence.responsable,model_stage_competence,gestion_stages.group_stage_responsable,1,1,1,1
+acces_candidature_responsable,stage.candidature.responsable,model_stage_candidature,gestion_stages.group_stage_responsable,1,1,1,1

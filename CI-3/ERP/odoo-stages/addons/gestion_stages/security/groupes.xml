@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="group_stage_responsable" model="res.groups">
+        <field name="name">Responsable des stages</field>
+    </record>
+</odoo>
