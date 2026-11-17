@@ -18,3 +18,8 @@ class StageCandidature(models.Model):
         default="en_attente",
     )
     entreprise_id = fields.Many2one(related="offre_id.entreprise_id", string="Entreprise")
+
+    _unique_offre_etudiant = models.Constraint(
+        "UNIQUE(offre_id, etudiant_id)",
+        "Un étudiant ne peut candidater qu'une seule fois à la même offre.",
+    )

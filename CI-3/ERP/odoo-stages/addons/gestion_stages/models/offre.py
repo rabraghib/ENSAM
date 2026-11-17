@@ -1,6 +1,7 @@
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 class StageOffre(models.Model):
     _name = "stage.offre"
@@ -53,3 +54,20 @@ class StageOffre(models.Model):
     def _compute_nb_candidatures(self):
         for offre in self:
             offre.nb_candidatures = len(offre.candidature_ids)
+
+    @api.onchange("entreprise_id")
+    def _onchange_entreprise_id(self):
+        if not self.lieu and self.entreprise_id.city:
+            self.lieu = self.entreprise_id.city
+
+    @api.constrains("duree")
+    def _check_duree(self):
+        for offre in self:
+            if not 1 <= offre.duree <= 6:
+                raise ValidationError(self.env._("La durée doit être comprise entre 1 et 6 mois."))
+
+    @api.constrains("gratification")
+    def _check_gratification(self):
+        for offre in self:
+            if offre.gratification < 0:
+                raise ValidationError(self.env._("La gratification mensuelle ne peut pas être négative."))
