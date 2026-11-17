@@ -1,7 +1,7 @@
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 class StageOffre(models.Model):
     _name = "stage.offre"
@@ -71,3 +71,23 @@ class StageOffre(models.Model):
         for offre in self:
             if offre.gratification < 0:
                 raise ValidationError(self.env._("La gratification mensuelle ne peut pas être négative."))
+
+    def action_publier(self):
+        self.ensure_one()
+        if self.etat != "brouillon":
+            raise UserError(self.env._("Seule une offre en brouillon peut être publiée."))
+        if not self.entreprise_id or not self.date_debut:
+            raise UserError(self.env._("Renseignez l'entreprise et la date de début avant de publier."))
+        return self.write({"etat": "publiee"})
+
+    def action_annuler(self):
+        self.ensure_one()
+        if self.etat not in ("brouillon", "publiee"):
+            raise UserError(self.env._("Seule une offre en brouillon ou publiée peut être annulée."))
+        return self.write({"etat": "annulee"})
+
+    def action_remettre_brouillon(self):
+        self.ensure_one()
+        if self.etat != "annulee":
+            raise UserError(self.env._("Seule une offre annulée peut être remise en brouillon."))
+        return self.write({"etat": "brouillon"})

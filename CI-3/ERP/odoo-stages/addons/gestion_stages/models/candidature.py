@@ -1,4 +1,5 @@
 from odoo import fields, models
+from odoo.exceptions import UserError
 
 
 class StageCandidature(models.Model):
@@ -23,3 +24,23 @@ class StageCandidature(models.Model):
         "UNIQUE(offre_id, etudiant_id)",
         "Un étudiant ne peut candidater qu'une seule fois à la même offre.",
     )
+
+    def action_accepter(self):
+        self.ensure_one()
+        if self.etat != "en_attente":
+            raise UserError(self.env._("Seule une candidature en attente peut être acceptée."))
+        offre = self.offre_id
+        if offre.etat != "publiee":
+            raise UserError(self.env._("L'offre doit être publiée pour accepter une candidature."))
+
+        offre.write({"etat": "pourvue"})
+        self.write({"etat": "acceptee"})
+        autres_en_attente = offre.candidature_ids.filtered(lambda candidature: candidature.etat == "en_attente")
+        autres_en_attente.write({"etat": "refusee"})
+        return True
+
+    def action_refuser(self):
+        self.ensure_one()
+        if self.etat != "en_attente":
+            raise UserError(self.env._("Seule une candidature en attente peut être refusée."))
+        return self.write({"etat": "refusee"})

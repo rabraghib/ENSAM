@@ -22,39 +22,53 @@
         <field name="model">stage.offre</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_publier" type="object" string="Publier" class="oe_highlight"
+                            invisible="etat != 'brouillon'"/>
+                    <button name="action_annuler" type="object" string="Annuler"
+                            invisible="etat not in ('brouillon', 'publiee')"/>
+                    <button name="action_remettre_brouillon" type="object" string="Remettre en brouillon"
+                            invisible="etat != 'annulee'"/>
+                    <field name="etat" widget="statusbar" readonly="1"/>
+                </header>
                 <sheet>
                     <div class="oe_title">
                         <label for="name"/>
-                        <h1><field name="name"/></h1>
+                        <h1><field name="name" readonly="etat in ('pourvue', 'annulee')"/></h1>
                     </div>
                     <group>
                         <group>
-                            <field name="domaine_id"/>
-                            <field name="entreprise_id"/>
-                            <field name="lieu"/>
-                            <field name="responsable_id"/>
+                            <field name="domaine_id" readonly="etat in ('pourvue', 'annulee')"/>
+                            <field name="entreprise_id" readonly="etat in ('pourvue', 'annulee')"/>
+                            <field name="lieu" readonly="etat in ('pourvue', 'annulee')"/>
+                            <field name="responsable_id" readonly="etat in ('pourvue', 'annulee')"/>
                         </group>
                         <group>
-                            <field name="date_debut"/>
+                            <field name="date_debut" readonly="etat in ('pourvue', 'annulee')"/>
                             <field name="date_fin"/>
-                            <field name="duree"/>
-                            <field name="gratification"/>
-                            <field name="teletravail"/>
+                            <field name="duree" readonly="etat in ('pourvue', 'annulee')"/>
+                            <field name="gratification" readonly="etat in ('pourvue', 'annulee')"/>
+                            <field name="teletravail" readonly="etat in ('pourvue', 'annulee')"/>
                         </group>
                     </group>
                     <group>
-                        <field name="competence_ids" widget="many2many_tags"/>
+                        <field name="competence_ids" widget="many2many_tags"
+                               readonly="etat in ('pourvue', 'annulee')"/>
                     </group>
                     <notebook>
                         <page name="description" string="Description">
-                            <field name="description"/>
+                            <field name="description" readonly="etat in ('pourvue', 'annulee')"/>
                         </page>
                         <page name="candidatures" string="Candidatures">
-                            <field name="candidature_ids">
+                            <field name="candidature_ids" readonly="etat in ('pourvue', 'annulee')">
                                 <list editable="bottom">
                                     <field name="etudiant_id"/>
                                     <field name="date_candidature"/>
-                                    <field name="etat"/>
+                                    <field name="etat" readonly="1"/>
+                                    <button name="action_accepter" type="object" string="Accepter"
+                                            invisible="etat != 'en_attente'"/>
+                                    <button name="action_refuser" type="object" string="Refuser"
+                                            invisible="etat != 'en_attente'"/>
                                 </list>
                             </field>
                         </page>
