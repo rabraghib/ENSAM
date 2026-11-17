@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_domaine_form" model="ir.ui.view">
+        <field name="name">stage.domaine.form</field>
+        <field name="model">stage.domaine</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <field name="offre_ids">
+                        <list>
+                            <field name="name"/>
+                            <field name="entreprise_id"/>
+                            <field name="date_debut"/>
+                            <field name="duree"/>
+                            <field name="etat"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

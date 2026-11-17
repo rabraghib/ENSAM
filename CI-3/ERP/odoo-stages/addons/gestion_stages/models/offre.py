@@ -1,0 +1,35 @@
+from odoo import fields, models
+
+class StageOffre(models.Model):
+    _name = "stage.offre"
+    _description = "Offre de stage"
+    _order = "date_debut desc"
+
+    name = fields.Char(string="Intitulé", required=True)
+    description = fields.Text(string="Description")
+    lieu = fields.Char(string="Lieu")
+    duree = fields.Integer(string="Durée (mois)", default=2)
+    gratification = fields.Float(string="Gratification mensuelle")
+    date_debut = fields.Date(string="Date de début")
+    teletravail = fields.Boolean(string="Télétravail possible")
+    etat = fields.Selection(
+        [
+            ("brouillon", "Brouillon"),
+            ("publiee", "Publiée"),
+            ("pourvue", "Pourvue"),
+            ("annulee", "Annulée"),
+        ],
+        string="État",
+        default="brouillon",
+    )
+
+    domaine_id = fields.Many2one(
+        "stage.domaine", string="Domaine", required=True, ondelete="restrict"
+    )
+    competence_ids = fields.Many2many("stage.competence", string="Compétences")
+    entreprise_id = fields.Many2one("res.partner", string="Entreprise")
+    responsable_id = fields.Many2one(
+        "res.users",
+        string="Responsable pédagogique",
+        default=lambda self: self.env.user,
+    )
