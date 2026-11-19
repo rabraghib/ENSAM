@@ -1,0 +1,12 @@
+Spark est un moteur de calcul distribué. Spark traite les données en mémoire, ce qui le rend beaucoup plus rapide que MapReduce.
+Les données sont découpées en partitions, et chaque partition est traitée en parallèle par un exécuteur.
+Un RDD est une collection de données distribuée : un RDD est immuable, et chaque transformation produit un nouveau RDD.
+Les transformations sont paresseuses : Spark n'exécute rien tant qu'une action n'est pas appelée.
+Une action, comme count ou collect, déclenche le calcul sur le cluster.
+Avec Hadoop, les données sont stockées dans HDFS ; avec Spark, les données peuvent aussi venir de HDFS, de fichiers locaux ou d'une base de données.
+En cas de panne d'un nœud, Spark recalcule les partitions perdues grâce au lignage du RDD : c'est la résilience.
+Le WordCount est le "Hello World" du Big Data : il compte combien de fois chaque mot apparaît dans un texte.
+Le même programme fonctionne sur un ordinateur portable ou sur un cluster de mille machines : seule la commande de lancement change.
+Python est très utilisé en Big Data, et PySpark permet d'écrire des programmes Spark en Python.
+Le master Spark répartit le travail entre les workers ; chaque worker lance des exécuteurs qui traitent les partitions.
+Le Big Data, c'est du volume, de la vitesse et de la variété : Spark répond aux trois !

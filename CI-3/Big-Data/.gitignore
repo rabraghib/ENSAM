@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+.ipynb_checkpoints/
+
+/Lab-03/work/sortie_wc/
+/TP4_SparkSQL/work/data/
+/TP4_SparkSQL/work/output/

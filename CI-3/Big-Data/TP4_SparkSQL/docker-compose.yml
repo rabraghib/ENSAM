@@ -1,0 +1,88 @@
+# ---------------------------------------------------------------------------
+# Lab 4 - Spark SQL et optimisation
+# Same Spark 4.1 standalone cluster as Lab 3 (1 master + 2 workers)
+# + one "jupyter" container that runs JupyterLab and the Spark driver.
+# ---------------------------------------------------------------------------
+name: spark-lab
+
+# Settings shared by the Spark containers.
+x-spark: &spark
+  image: apache/spark:4.1.3-scala2.13-java17-python3-ubuntu
+  user: root
+  volumes:
+    - ./work:/work                                                    # shared folder : your machine <-> containers
+    - ./conf/log4j2.properties:/opt/spark/conf/log4j2.properties:ro   # quiet logs (WARN)
+  networks: [spark-net]
+
+services:
+
+  # ===== Spark master : cluster manager ======================================
+  spark-master:
+    <<: *spark
+    container_name: spark-master
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master",
+              "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+    environment:
+      SPARK_DAEMON_MEMORY: "512m"
+    ports:
+      - "8080:8080"              # Spark Master web UI
+    healthcheck:
+      test: ["CMD", "bash", "-c", "echo > /dev/tcp/127.0.0.1/8080"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  # ===== Worker 1 : runs executors ===========================================
+  spark-worker-1:
+    <<: *spark
+    container_name: spark-worker-1
+    hostname: spark-worker-1
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "spark://spark-master:7077", "--cores", "2", "--memory", "1g", "--webui-port", "8081"]
+    environment:
+      SPARK_DAEMON_MEMORY: "512m"
+    ports:
+      - "8081:8081"              # Worker 1 web UI
+    depends_on:
+      spark-master:
+        condition: service_healthy
+
+  # ===== Worker 2 : runs executors ===========================================
+  spark-worker-2:
+    <<: *spark
+    container_name: spark-worker-2
+    hostname: spark-worker-2
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "spark://spark-master:7077", "--cores", "2", "--memory", "1g", "--webui-port", "8081"]
+    environment:
+      SPARK_DAEMON_MEMORY: "512m"
+    ports:
+      - "8082:8081"              # Worker 2 web UI (8081 inside the container)
+    depends_on:
+      spark-master:
+        condition: service_healthy
+
+  # ===== JupyterLab + Spark driver ===========================================
+  # Built from ./jupyter/Dockerfile : same Spark image + JupyterLab.
+  # The notebook's SparkSession (the driver) runs here ; executors run on the workers.
+  jupyter:
+    build: ./jupyter
+    image: spark-lab-jupyter:4.1.3
+    container_name: jupyter
+    hostname: jupyter
+    user: root
+    volumes:
+      - ./work:/work
+      - ./conf/log4j2.properties:/opt/spark/conf/log4j2.properties:ro
+    networks: [spark-net]
+    ports:
+      - "8888:8888"              # JupyterLab
+      - "4040:4040"              # web UI of the running application (driver)
+    depends_on:
+      spark-master:
+        condition: service_healthy
+
+networks:
+  spark-net:
+    name: spark-net
