@@ -1,6 +1,6 @@
 {
-  "title": "Méthodes agiles — 125 questions",
-  "description": "Révision condensée des méthodes agiles, de Scrum à Jira, avec calculs et cas pratiques.",
+  "title": "Méthodes agiles — 82 questions",
+  "description": "Programme de l’examen (pages 1 à 103 du PDF).",
   "questions": [
     {
       "text": "Quelles préférences sont formulées dans le Manifeste agile ? (Plusieurs réponses.)",
@@ -328,7 +328,7 @@
         "Abaisser la DoD pour inclure les stories incomplètes dans l’Increment du Sprint"
       ],
       "correctAnswersIdx": [0, 1],
-      "explanation": "La Retrospective clôt le Sprint et inspecte la manière de travailler. L’atelier Now, Next, Future aide à échelonner les progrès de qualité. La Review inspecte le résultat et la suite du produit."
+      "explanation": "La Retrospective clôt le Sprint et inspecte la manière de travailler. L’atelier Now / Next / Future distingue les pratiques systématiques, les prochaines améliorations et les investissements à préparer. La Review inspecte le résultat du Sprint et la suite du produit."
     },
     {
       "text": "Cas SmartCampus. Une équipe a promis « réserver et confirmer ». La réservation est conforme à la DoD. La confirmation passe la recette métier, mais sa CI échoue. La direction demande un export. L’objectif reste pertinent et les Developers ne peuvent finir à la fois la confirmation et l’export. Que faire ?",
@@ -652,7 +652,7 @@
         "Un Sprint unique et un changement de cadence donnent une base fragile pour extrapoler"
       ],
       "correctAnswersIdx": [0, 2, 3],
-      "explanation": "La vélocité aide une équipe à prévoir sous conditions comparables. Une base de plusieurs observations, une cadence stable et la qualité de l’Increment rendent son usage plus fiable."
+      "explanation": "La vélocité aide une équipe à prévoir sous conditions comparables. La loi de Goodhart explique pourquoi en faire une cible peut gonfler les estimations. Plusieurs observations et une cadence stable rendent la prévision plus fiable."
     },
     {
       "text": "Que représente chaque graphique ? (Plusieurs réponses.)",
@@ -734,311 +734,85 @@
       "explanation": "Une étiquette Should n’annule pas une dépendance. Les deux Sprints donnent 2 × 13 = 26 à 2 × 16 = 32. Le retrait de quatre points laisse 27. À 26 points terminés, le MVP à 24 est atteignable mais la release restante dépasse cette borne."
     },
     {
-      "text": "Quelles associations relient les origines de Lean et ses principes ? (Plusieurs réponses.)",
+      "text": "Une équipe tient ses réunions, mais cache ses erreurs et refuse de revoir son plan malgré les retours. Quel changement traduit un état d’esprit agile ?",
       "options": [
-        "Le flux tiré et la recherche de la perfection prolongent les premiers principes",
-        "Le kaizen consiste à fixer définitivement le processus après une réorganisation",
-        "Le juste-à-temps produit selon la demande et le jidoka arrête le processus au défaut",
-        "Le Lean Thinking part de la valeur client, cartographie la chaîne et fluidifie le travail"
+        "Multiplier les tableaux pour matérialiser davantage de rituels",
+        "Rendre les erreurs visibles, en tirer des enseignements et ajuster le travail selon la valeur pour le client",
+        "Remplacer les retours utilisateurs par une estimation initiale plus détaillée",
+        "Maintenir les décisions initiales tant que toutes les réunions ont lieu"
       ],
-      "correctAnswersIdx": [0, 2, 3],
-      "explanation": "Le Toyota Production System combine juste-à-temps et jidoka. L’amélioration continue ou kaizen s’appuie sur l’observation locale. La cartographie aide aussi à comparer temps de traitement et d’attente."
+      "correctAnswersIdx": [1],
+      "explanation": "L’oignon agile distingue les outils et pratiques visibles des principes, des valeurs et de l’état d’esprit. Avec un état d’esprit de croissance, l’erreur devient une occasion d’apprendre."
     },
     {
-      "text": "Quelles associations distinguent les gaspillages et leurs causes ? (Plusieurs réponses.)",
+      "text": "Quels repères expliquent la crise du logiciel dans les premières diapositives ? (Plusieurs réponses.)",
       "options": [
-        "Mura signifie surcharge des personnes et muri délai d’attente",
-        "Le travail à moitié terminé et les fonctionnalités superflues relèvent du muda",
-        "Le réapprentissage inutile, les transferts et les délais d’attente sont des gaspillages logiciels",
-        "Les changements de tâche et les défauts font partie des sept gaspillages"
+        "Le support rattache la naissance du génie logiciel à la conférence de Garmisch en 1968",
+        "La baisse du coût du matériel supprime la majeure partie de la maintenance logicielle",
+        "Dans No Silver Bullet, Fred Brooks souligne qu’aucune technique seule ne résout la complexité essentielle",
+        "Une détection tardive des anomalies réduit le coût de leur correction"
       ],
-      "correctAnswersIdx": [1, 2, 3],
-      "explanation": "Mura désigne l’irrégularité et muri la surcharge. Les sept gaspillages incluent travail partiel, fonctionnalités en trop, réapprentissage, transferts, attentes, changements de tâche et défauts."
+      "correctAnswersIdx": [0, 2],
+      "explanation": "Garmisch situe l’origine de la discipline dans le support. Brooks explique pourquoi la complexité essentielle persiste. Tester et livrer tôt raccourcit le délai de détection des problèmes."
     },
     {
-      "text": "Quelles décisions suivent les principes du Lean Software Development ? (Plusieurs réponses.)",
+      "text": "Quelle association distingue un processus défini d’un processus empirique ?",
       "options": [
-        "Reporter un engagement irréversible au dernier moment responsable",
-        "S’engager au plus tôt sur toute solution, même avant d’avoir levé une incertitude",
-        "Livrer vite en petits lots, respecter les personnes et optimiser l’ensemble du système",
-        "Intégrer la qualité au flux et créer de la connaissance"
+        "Défini : faire un essai à chaque changement. Empirique : dérouler un plan prédéterminé",
+        "Défini : mêmes entrées et résultats attendus reproductibles. Empirique : observer les résultats et adapter le plan",
+        "Défini : réservé au logiciel. Empirique : réservé à la production matérielle",
+        "Défini : utiliser un outil de suivi. Empirique : supprimer la planification"
       ],
-      "correctAnswersIdx": [0, 2, 3],
-      "explanation": "Les décisions sont informées par l’apprentissage et le système entier prime sur l’occupation de chaque poste. L’élimination des gaspillages complète ces principes."
+      "correctAnswersIdx": [1],
+      "explanation": "Un processus défini convient lorsque les entrées et sorties sont suffisamment prévisibles. L’empirisme s’appuie sur la transparence, l’inspection et l’adaptation, par exemple pour piloter un produit complexe."
     },
     {
-      "text": "Quelles décisions transforment progressivement un tableau de tâches en système Kanban ? (Plusieurs réponses.)",
+      "text": "Quels repères sur XP figurent dans le panorama agile et le passage sur le rythme soutenable ? (Plusieurs réponses.)",
       "options": [
-        "Observer la demande et le service actuel et encourager des changements évolutifs à tous les niveaux",
-        "Expliciter les politiques, établir des boucles de retour et expérimenter des améliorations",
-        "Instaurer de nouveaux rôles et des Sprints avant d’observer le système",
-        "Conserver les règles de sortie implicites dès lors que le tableau affiche le nom des étapes",
-        "Visualiser les étapes, limiter le WIP et gérer les blocages et le flux"
+        "XP remplace les engagements de Scrum par des seuils individuels de productivité",
+        "Le binôme, le TDD et l’intégration continue illustrent son accent sur l’excellence technique",
+        "Le support cite la semaine de 40 heures et recommande d’éviter deux semaines d’heures supplémentaires consécutives",
+        "La vélocité doit augmenter chaque Sprint, même au prix d’une cadence difficile à tenir"
       ],
-      "correctAnswersIdx": [0, 1, 4],
-      "explanation": "La méthode privilégie les besoins du client et l’autogestion autour du travail. Les cartes Toyota inspirent le tirage. David J. Anderson formalise la méthode pour les activités de service. Les six pratiques rendent le flux observable et améliorable."
+      "correctAnswersIdx": [1, 2],
+      "explanation": "Le panorama présente XP comme une approche d’excellence technique qui peut compléter Scrum. Le rythme soutenable aide à maintenir la qualité et la capacité de travail dans la durée."
     },
     {
-      "text": "Que précise une Definition of Workflow ? (Plusieurs réponses.)",
+      "text": "Dans le diagramme du cycle en V, quelles correspondances sont correctes ? (Plusieurs réponses.)",
       "options": [
-        "Les unités de travail, les états et les bornes de début et de fin",
-        "Un délai contractuel identique pour chaque carte",
-        "Le contrôle du WIP et les politiques de circulation",
-        "Le classement des personnes par nombre de tickets clos",
-        "Une attente de niveau de service, par exemple un SLE en temps et probabilité"
+        "Exigences et tests d’acceptation",
+        "Conception générale et tests d’intégration",
+        "Spécifications et tests unitaires",
+        "Spécifications et tests système",
+        "Conception détaillée et tests unitaires"
       ],
-      "correctAnswersIdx": [0, 2, 4],
-      "explanation": "La DoW établit comment le travail circule et comment l’équipe interprète ses mesures. La DoD peut servir de politique de sortie."
+      "correctAnswersIdx": [0, 1, 3, 4],
+      "explanation": "Les tests se préparent dès la conception. Les exigences correspondent à l’acceptation, les spécifications aux tests système, la conception générale à l’intégration et la conception détaillée aux tests unitaires."
     },
     {
-      "text": "La colonne Revue a atteint sa limite, et plusieurs cartes attendent d’être prises en charge. Quel changement applique au mieux le flux tiré et rend l’attente observable ?",
+      "text": "La salle TP-12 est réservée de 14 h à 16 h. Dans un scénario Gherkin, que vérifier pour une demande de 15 h à 17 h ?",
       "options": [
-        "Retirer les cartes bloquées du WIP et tirer un remplacement jusqu’à la résolution de chaque obstacle",
-        "Relever la limite à chaque arrivée et garder une seule colonne pour éviter le morcellement du tableau",
-        "Démarrer de nouvelles cartes en amont et transmettre chacune dès la fin du développement",
-        "Afficher la file de revue, aider à la résorber et tirer seulement quand une place se libère"
+        "Alors le créneau est accepté puisque son heure de début est différente",
+        "Alors la réservation est refusée et le message « Créneau indisponible » apparaît",
+        "Alors le service privilégie la demande la plus récente et annule la réservation existante",
+        "Alors la story est automatiquement terminée dès que le scénario est rédigé"
       ],
-      "correctAnswersIdx": [3],
-      "explanation": "Le goulot limite le débit global. Ajouter du travail en amont peut augmenter les files. Les cartes indiquent âge et blocage afin de concentrer l’aide sur le travail engagé."
+      "correctAnswersIdx": [1],
+      "explanation": "Les créneaux se chevauchent de 15 h à 16 h. Soit décrit la réservation existante, Quand la nouvelle demande et Alors le résultat observable. Le support cite Cucumber comme exemple d’outil pour automatiser ce test d’acceptation."
     },
     {
-      "text": "Quelles règles associent correctement une classe de service à une cadence ou une politique Kanban ? (Plusieurs réponses.)",
+      "text": "La DoD d’un projet Java exige une PR approuvée, une CI verte et au moins 80 % de couverture sur le code modifié. La couverture atteint 84 %, mais la PR attend une approbation. Quel bilan est correct ?",
       "options": [
-        "Intangible — traiter avant toute demande standard parce que son coût immédiat est maximal",
-        "Décider des prochains éléments à la revue stratégique et réserver le réapprovisionnement aux cartes urgentes",
-        "Urgente — traiter un coût du retard immédiat et prévoir une exception explicite, souvent une seule à la fois",
-        "Date fixe — démarrer à temps pour l’échéance. Standard — souvent premier entré, premier sorti",
-        "Réapprovisionnement — sélectionner le prochain travail. Réunion quotidienne — examiner âge et blocages"
-      ],
-      "correctAnswersIdx": [2, 3, 4],
-      "explanation": "Les politiques rendent la priorité visible. L’intangible attend de la capacité. La planification de livraison et les revues de service, d’opérations, de risques et de stratégie complètent les cadences selon le contexte."
-    },
-    {
-      "text": "Dans la démarche STATIK, que faut-il faire avant de dessiner le tableau cible ?",
-      "options": [
-        "Examiner le service, la demande, la capacité et le flux actuel",
-        "Calculer d’abord la vélocité de tous les Developers",
-        "Attendre la fin d’une transformation complète avant de comparer la demande et la capacité",
-        "Fixer les colonnes types d’un outil et les imposer à tous les services"
-      ],
-      "correctAnswersIdx": [0],
-      "explanation": "STATIK part du service et des faits, puis définit des classes de service et un système adapté. Il est ensuite déployé et ajusté empiriquement."
-    },
-    {
-      "text": "Le mardi, une demande arrive. Le travail commence jeudi et se termine le mardi suivant, jour de livraison. Avant cette fin, quelle distinction entre mesures est correcte ?",
-      "options": [
-        "Le débit correspond à la durée passée sur chaque carte",
-        "L’âge se mesure depuis la demande pour toute carte, même non commencée",
-        "Le WIP comprend toutes les idées en attente, même en dehors des bornes définies",
-        "Lead time depuis la demande selon les bornes. Cycle et âge depuis le démarrage"
-      ],
-      "correctAnswersIdx": [3],
-      "explanation": "Le lead time dépend des bornes déclarées. Le temps de cycle va du début à la fin, l’âge du début à l’instant d’observation et le débit compte des sorties par période."
-    },
-    {
-      "text": "Un flux stable compte 12 éléments en cours pour quatre sorties par semaine. Une demande y prend dix jours, dont 3,5 jours de travail actif. Quelles mesures ou conclusions sont cohérentes ? (Plusieurs réponses.)",
-      "options": [
-        "Un temps de cycle moyen de trois semaines selon la loi de Little",
-        "Pour viser 1,5 semaine, viser six éléments de WIP moyen si le débit est maintenu",
-        "Une efficience de 65 % pour cette demande, car 6,5 jours se passent en attente",
-        "Une efficience de 35 %, ce qui justifie d’examiner les attentes et transferts"
-      ],
-      "correctAnswersIdx": [0, 1, 3],
-      "explanation": "Le temps moyen vaut WIP moyen ÷ débit. L’efficience vaut temps actif ÷ délai total. La loi utilise des moyennes, des bornes identiques et un flux suffisamment stable."
-    },
-    {
-      "text": "Dans le CFD du TD 3, entre S1 et S10, les sorties passent de 0 à 27. En S10, les frontières « Terminé », « En test » et « En développement » sont à 27, 45 et 54. La bande de test s’élargit et les arrivées valent environ 4,4 par semaine. Quels constats sont fondés ? (Plusieurs réponses.)",
-      "options": [
-        "En S10, il y a 18 éléments en test et neuf en développement",
-        "Le débit moyen sur la fenêtre est de trois éléments par semaine",
-        "Le temps de cycle moyen prouvé par la loi de Little est exactement de neuf semaines",
-        "Les arrivées dépassent les sorties et l’accumulation en test indique un goulot à examiner"
-      ],
-      "correctAnswersIdx": [0, 1, 3],
-      "explanation": "Les sorties augmentent de 27 sur neuf intervalles. Les différences verticales mesurent le WIP instantané. Le ratio 27 ÷ 3 donne un ordre de grandeur, mais le WIP de S10 est ponctuel et le flux s’accumule. Sur un CFD, la pente des sorties mesure le débit, l’écart vertical mesure le nombre d’éléments dans un état et l’écart horizontal peut approximer un délai."
-    },
-    {
-      "text": "Comment utiliser des données de flux pour prévoir un délai individuel ou une release ? (Plusieurs réponses.)",
-      "options": [
-        "Lire le percentile de temps de cycle dans la dispersion des éléments terminés pour formuler un SLE",
-        "Un SLE de sept jours à 85 % garantit sept jours pour chaque nouvelle demande",
-        "Additionner les percentiles individuels pour garantir la date de livraison complète",
-        "Rééchantillonner les débits historiques et répéter de nombreuses trajectoires pour simuler le délai ou le volume d’une release"
-      ],
-      "correctAnswersIdx": [0, 3],
-      "explanation": "Un SLE exprime une durée et une probabilité pour des éléments comparables. Monte-Carlo utilise la variabilité du débit. Les deux prévisions dépendent de la représentativité de l’historique."
-    },
-    {
-      "text": "Quelles configurations sont cohérentes pour Scrum, Kanban et Scrumban ? (Plusieurs réponses.)",
-      "options": [
-        "En Scrumban, réapprovisionner sous un seuil de file et garder des revues et rétrospectives régulières",
-        "Pour du support à arrivées irrégulières, Kanban permet un flux continu sans imposer de Sprints",
-        "Passer au Scrumban signifie figer le périmètre et supprimer le réapprovisionnement à la demande",
-        "Ajouter à Scrum WIP, âge des cartes, débit et SLE tout en gardant événements et responsabilités"
-      ],
-      "correctAnswersIdx": [0, 1, 3],
-      "explanation": "Corey Ladas décrit Scrumban. Avec Scrum et Kanban, les métriques éclairent le Planning et la Review. Le Daily aide à débloquer le flux et la Retrospective permet d’ajuster la Definition of Workflow."
-    },
-    {
-      "text": "Quelles valeurs et pratiques relèvent de l’eXtreme Programming ? (Plusieurs réponses.)",
-      "options": [
-        "Concentration, ouverture et engagement forment les trois valeurs techniques propres à XP",
-        "Petites livraisons, implication du client et rythme soutenable",
-        "Propriété collective du code, standards, intégration continue et pratiques de test et de refactoring",
-        "Communication, simplicité, feedback, courage et respect"
-      ],
-      "correctAnswersIdx": [1, 2, 3],
-      "explanation": "Kent Beck développe XP autour d’un travail d’ingénierie de qualité. Le binôme, le TDD et la conception simple font partie des pratiques. XP complète l’organisation du travail par Scrum."
-    },
-    {
-      "text": "Quels choix associent le contrôle à un niveau de test approprié ? (Plusieurs réponses.)",
-      "options": [
-        "Vérifier isolément le calcul du quota avec JUnit 5",
-        "Vérifier la persistance réelle de la réservation avec un test d’intégration et Testcontainers",
-        "Automatiser un parcours critique de bout en bout avec Selenium ou Playwright et compléter par de l’exploration",
-        "Tester les moindres variantes du calcul de remise dans le navigateur à chaque PR"
-      ],
-      "correctAnswersIdx": [0, 1, 2],
-      "explanation": "Le niveau le plus ciblé donne un retour rapide et aide à localiser le défaut. L’exploration manuelle complète les contrôles connus."
-    },
-    {
-      "text": "Quel ordre respecte le TDD ?",
-      "options": [
-        "Refactorer, écrire le code complet, écrire un test de non-régression",
-        "Écrire un test qui passe sur le code existant, le supprimer puis continuer le développement",
-        "Test en échec, code minimal pour le faire passer, refactoring sous tests",
-        "Écrire tous les cas métier puis déployer une première version",
-        "Écrire du code jusqu’à la réussite, supprimer les assertions fragiles puis modifier le comportement"
+        "La couverture suffit à faire passer l’élément en Terminé",
+        "L’élément peut contribuer à la vélocité dès que le PO accepte le résultat fonctionnel",
+        "La couverture satisfait son critère, mais la DoD reste incomplète en attendant l’approbation",
+        "Le seuil de 80 % s’applique automatiquement à tous les projets Scrum"
       ],
       "correctAnswersIdx": [2],
-      "explanation": "Red valide que le test détecte l’absence du comportement. Green ajoute le minimum nécessaire. Refactor améliore la conception par petits pas sans modifier le comportement observable."
+      "explanation": "Tous les critères de la DoD applicable doivent être satisfaits. Le seuil de couverture de cet exemple est un choix de qualité du projet."
     },
     {
-      "text": "Quelles conclusions sur une stratégie de tests agile sont justifiées ? (Plusieurs réponses.)",
-      "options": [
-        "Mettre l’essentiel des tests au navigateur accélère et simplifie leur diagnostic",
-        "Les tests unitaires du TDD accélèrent le retour, tandis que les tests d’intégration contrôlent les interactions réelles",
-        "Une pyramide comporte de nombreux tests unitaires, moins d’intégration et quelques parcours complets",
-        "Une couverture élevée garantit des assertions sensibles aux cas limites"
-      ],
-      "correctAnswersIdx": [1, 2],
-      "explanation": "Un « cornet de glace » met trop de tests lents au sommet. La couverture décrit ce qui s’exécute. Les assertions, les tests exploratoires et les exemples métier complètent cette information."
-    },
-    {
-      "text": "Le panier du cours contient deux articles à 40 DH et un à 21 DH. La remise de 10 % s’applique au-dessus de 100 DH. Quels résultats sont exacts ? (Plusieurs réponses.)",
-      "options": [
-        "Un panier vide lève obligatoirement une exception",
-        "Le panier coûte 90,90 DH après remise",
-        "Une quantité nulle ou négative doit être rejetée",
-        "Un panier à exactement 100 DH reste à 100 DH"
-      ],
-      "correctAnswersIdx": [1, 2, 3],
-      "explanation": "Le brut vaut 2 × 40 + 21 = 101 DH. Le multiplicateur de 0,90 donne 90,90. Le seuil est strict et le panier vide vaut zéro."
-    },
-    {
-      "text": "Quelles associations décrivent les vérifications JUnit 5 du panier ? (Plusieurs réponses.)",
-      "options": [
-        "Remplacer le test du seuil par un seul cas à 120 DH, car ce cas vérifie aussi l’absence de remise à 100 DH",
-        "@DisplayName réexécute un test avec toutes les valeurs proches du seuil",
-        "À 99, 100 et 101 DH, assertEquals peut vérifier 99, 100 et 90,90 avec une petite tolérance numérique",
-        "@BeforeEach prépare l’état et @ParameterizedTest avec @CsvSource fournit plusieurs cas",
-        "assertThrows contrôle le rejet d’une quantité invalide"
-      ],
-      "correctAnswersIdx": [2, 3, 4],
-      "explanation": "@Test déclare un test simple et @DisplayName le nomme. La remise de 10 % s’applique strictement au-dessus de 100. Pour un calcul monétaire réel, choisir des centimes ou BigDecimal et une règle d’arrondi."
-    },
-    {
-      "text": "Quelles étapes produisent une spécification vivante en BDD ? (Plusieurs réponses.)",
-      "options": [
-        "Certifier les stories à partir du texte Gherkin et garder son exécution hors du pipeline",
-        "Rédiger en Gherkin le comportement et le relier à des définitions d’étapes Cucumber",
-        "Exécuter régulièrement les scénarios et vérifier des effets observables",
-        "Faire discuter le métier, le développement et la perspective de test autour d’exemples concrets"
-      ],
-      "correctAnswersIdx": [1, 2, 3],
-      "explanation": "Les « trois amis » alignent les attentes. Gherkin décrit le comportement. Cucumber relie les étapes à du code vérifiant les résultats et les teste au fil des changements."
-    },
-    {
-      "text": "Quelles associations de symptômes et refactorings sont correctes ? (Plusieurs réponses.)",
-      "options": [
-        "Classe trop grande — Extract Class",
-        "Nombres magiques — constantes nommées",
-        "Longue liste de paramètres — Introduce Parameter Object",
-        "Feature envy — recopier les données dans la classe qui s’en sert"
-      ],
-      "correctAnswersIdx": [0, 1, 2],
-      "explanation": "Extraire ou déplacer les responsabilités améliore la structure. Move Method rapproche une méthode des données qu’elle manipule. Les tests protègent le comportement attendu. Les principes SOLID guident ces choix avec la responsabilité unique, l’ouvert/fermé, la substitution de Liskov, la ségrégation des interfaces et l’inversion des dépendances."
-    },
-    {
-      "text": "Le panier contient des conditions répétées selon le type de remise. Quel choix applique le refactoring et une idée SOLID ?",
-      "options": [
-        "Supprimer les tests de cas limites pour permettre le redécoupage",
-        "Extraire des stratégies de remise sous la protection des tests",
-        "Changer simultanément les taux, l’API et le stockage avant d’exécuter les tests",
-        "Ajouter de nouvelles conditions dans chaque méthode utilisant le panier"
-      ],
-      "correctAnswersIdx": [1],
-      "explanation": "Une stratégie isole la variation, ce qui facilite l’extension. Le refactoring garde le résultat observable et les tests vérifient la non-régression à chaque petit pas."
-    },
-    {
-      "text": "En binôme, Salma écrit un test qui échoue. Amine le fait passer puis écrit le premier test de la règle suivante. Quelle pratique est illustrée ?",
-      "options": [
-        "Relecture asynchrone par Pull Request",
-        "Ping-pong TDD",
-        "Mob programming avec changement de navigateur",
-        "Binôme à pilote fixe et navigation alternée"
-      ],
-      "correctAnswersIdx": [1],
-      "explanation": "Le binôme peut tourner toutes les 15 à 30 minutes. Il donne un retour immédiat, comme la programmation en groupe. La PR ajoute une revue généralement asynchrone."
-    },
-    {
-      "text": "Que vérifie une revue de Pull Request utile ? (Plusieurs réponses.)",
-      "options": [
-        "La personnalité de l’auteur et son nombre de commits",
-        "La lisibilité, la gestion des erreurs et l’absence de secrets dans le code",
-        "Les régressions possibles et les mises à jour de documentation nécessaires",
-        "Le respect des critères et la présence de tests nominaux et limites"
-      ],
-      "correctAnswersIdx": [1, 2, 3],
-      "explanation": "Le cours propose des PR petites, focalisées, relues rapidement, avec une approbation et une CI réussie. Les commentaires portent sur le code et ses effets."
-    },
-    {
-      "text": "Quelles associations sont correctes pour versionner et intégrer un changement SCAMP-5 ? (Plusieurs réponses.)",
-      "options": [
-        "git push -u fusionne automatiquement la branche dans main après la revue",
-        "git pull --ff-only refuse une fusion automatique si main a divergé, et git switch -c crée puis sélectionne la branche courte",
-        "GitHub Flow passe par une PR avant fusion. Trunk-based raccourcit le travail hors du tronc et GitFlow prévoit des branches de release et correctif",
-        "git add prépare des fichiers et git commit -m peut mettre la clé Jira dans le message"
-      ],
-      "correctAnswersIdx": [1, 2, 3],
-      "explanation": "Git est distribué. Mettre main à jour, créer la branche, valider le changement, préparer les fichiers, committer puis publier avec git push -u origin branche avant la PR. La clé relie le commit au ticket lorsque Git est intégré à Jira."
-    },
-    {
-      "text": "Quelles affirmations décrivent CI, livraison et déploiement continus ? (Plusieurs réponses.)",
-      "options": [
-        "La livraison continue impose une publication automatique après chaque test vert, et le déploiement continu attend une décision humaine",
-        "La livraison continue maintient un artefact déployable. Le déploiement continu publie automatiquement après validation",
-        "Une PR ou un push sur main peut déclencher GitHub Actions et mvn -B verify, avec JaCoCo si configuré",
-        "Annuler la configuration JaCoCo si un autre outil exécute le build, car seule la plateforme CI peut collecter les résultats",
-        "Le pipeline peut ajouter SonarQube, une image Docker et la recette. Une CI obligatoire en échec empêche la fusion"
-      ],
-      "correctAnswersIdx": [1, 2, 4],
-      "explanation": "La CI intègre fréquemment et exécute le build et les tests. Réparer un build cassé en priorité. GitLab CI ou Jenkins peuvent remplir un rôle comparable. En DevOps, développement et exploitation partagent la responsabilité du service."
-    },
-    {
-      "text": "Cas métriques. La CI passe au vert plus vite, le délai commit–production diminue et la fréquence de déploiement augmente. Le taux de déploiements provoquant un incident et le temps de restauration augmentent. Quels constats sont cohérents ? (Plusieurs réponses.)",
-      "options": [
-        "Le taux d’échec des changements doit être ignoré si le nombre de mises en production augmente",
-        "Les indicateurs de vitesse s’améliorent et les mesures de stabilité se dégradent",
-        "L’équipe doit examiner les défauts échappant aux tests et le dispositif de restauration avant de généraliser le changement",
-        "Déployer vite prouve que la fiabilité s’améliore",
-        "Le délai commit–production mesure aussi le temps de restauration"
-      ],
-      "correctAnswersIdx": [1, 2],
-      "explanation": "Le débit de livraison et la stabilité sont distincts. Le déploiement rapide rend les vérifications utiles, mais la hausse des incidents et la récupération lente justifient une inspection des contrôles et de l’exploitation."
-    },
-    {
-      "text": "Quatre équipes responsables de l’interface, de l’API, des données et des tests doivent se transmettre chaque fonctionnalité. Quelles premières mesures répondent à leur problème d’échelle ? (Plusieurs réponses.)",
+      "text": "Quatre équipes responsables de l’interface, de l’API, des données et des tests doivent se transmettre chaque fonctionnalité. Quelles mesures réduisent ces transferts et favorisent un Increment intégré ? (Plusieurs réponses.)",
       "options": [
         "Rapprocher les compétences dans des équipes feature et intégrer plus fréquemment",
         "Partager Product Goal, Product Backlog et DoD entre les équipes",
@@ -1049,288 +823,48 @@
       "explanation": "Réduire les dépendances et le couplage peut apporter plus que de multiplier les réunions. Une direction commune et l’intégration fréquente maintiennent la cohérence produit."
     },
     {
-      "text": "Quelles associations entre cadres d’échelle et usages sont correctes ? (Plusieurs réponses.)",
+      "text": "Quelles associations correspondent aux exemples de tableau Scrum, de DoD et de dette technique donnés au cours ? (Plusieurs réponses.)",
       "options": [
-        "Nexus — trois à neuf équipes, une équipe d’intégration et un Increment intégré",
-        "Scrum@Scale — Scrum of Scrums pour la coordination des équipes et MetaScrum pour leurs priorités",
-        "LeSS — deux à huit équipes feature, un PO, un backlog et un Sprint communs",
-        "SAFe — Nexus Integration Team obligatoire, avec un PI Planning quotidien",
-        "SAFe — Agile Release Train de 50 à 125 personnes et PI Planning d’environ deux jours sur une cadence de 8 à 12 semaines"
-      ],
-      "correctAnswersIdx": [0, 1, 2, 4],
-      "explanation": "Nexus s’attaque aux dépendances et à l’intégration. LeSS s’étend par LeSS Huge au-delà de huit équipes. Scrum@Scale coordonne récursivement les équipes par Scrum of Scrums et les priorités par MetaScrum. Le choix dépend notamment du produit, de la taille et des niveaux à aligner."
-    },
-    {
-      "text": "Quel ordre décrit les activités de CRISP-DM présentées dans le cours ?",
-      "options": [
-        "Préparation, évaluation, compréhension métier, déploiement, modélisation, compréhension des données",
-        "Modélisation, compréhension métier, déploiement, préparation, évaluation, tests",
-        "Compréhension métier, Planning, Daily, Review, Retrospective, déploiement",
-        "Compréhension métier, compréhension des données, préparation, modélisation, évaluation, déploiement"
-      ],
-      "correctAnswersIdx": [3],
-      "explanation": "Les six activités de CRISP-DM sont itératives. Scrum apporte une cadence pour inspecter les résultats et choisir les prochaines hypothèses."
-    },
-    {
-      "text": "Comment passer d’une idée « prédire l’affluence » à un Sprint Goal d’apprentissage crédible ?",
-      "options": [
-        "Entraîner de nombreux modèles jusqu’à obtenir le score souhaité sur le jeu de test",
-        "Réserver un Sprint sans résultat inspectable à cause de l’incertitude initiale",
-        "Mesurer sur un sous-ensemble si les historiques font mieux qu’une référence",
-        "Livrer dans deux semaines la prédiction finale avec un taux garanti sans examiner les données"
-      ],
-      "correctAnswersIdx": [2],
-      "explanation": "Un spike à durée limitée rend l’incertitude testable. Une référence, une mesure et un périmètre précis permettent une inspection. Un résultat négatif est utile s’il éclaire la décision."
-    },
-    {
-      "text": "Le modèle détecte 36 des 45 étudiants à risque et signale aussi 12 étudiants qui ne le sont pas. Le seuil de rappel est de 0,80. Quels constats sont exacts ? (Plusieurs réponses.)",
-      "options": [
-        "Le seuil atteint suffit pour conclure que l’usage est équitable et conforme à la DoD",
-        "Avec 12 faux positifs, le rappel doit être corrigé à la baisse même si les vrais positifs et faux négatifs sont inchangés",
-        "Les 12 faux positifs restent à examiner selon le coût des alertes et les écarts entre sous-groupes",
-        "Le rappel est de 36 ÷ 45 = 0,80 et atteint le seuil",
-        "Le rappel est de 36 ÷ 48 = 0,75"
-      ],
-      "correctAnswersIdx": [2, 3],
-      "explanation": "Le rappel mesure les vrais positifs parmi les personnes réellement à risque. La fraction 36 ÷ 48 mesure la proportion de vrais cas parmi les alertes. Les résultats doivent aussi être validés du point de vue métier et éthique."
-    },
-    {
-      "text": "Quelles conditions permettent d’inspecter un modèle ML avant un usage d’alerte étudiante ? (Plusieurs réponses.)",
-      "options": [
-        "Versionner code, données, paramètres et modèle et vérifier la non-régression",
-        "Examiner les biais et erreurs par groupe, protéger les accès et documenter usage, limites et supervision",
-        "Valider l’équité sur la seule moyenne de rappel, puis décider automatiquement des suites pour chaque étudiant",
-        "Comparer à une référence et vérifier les seuils sur un jeu de test figé"
-      ],
-      "correctAnswersIdx": [0, 1, 3],
-      "explanation": "Une DoD adaptée couvre la qualité des données, la reproductibilité, l’explicabilité, l’éthique et la mise en service. La model card explicite l’usage et ses limites. Le modèle aide une décision humaine."
-    },
-    {
-      "text": "Un nouveau bâtiment change la distribution des salles réservées. Puis l’affluence varie différemment pour les mêmes réservations. Quelles réponses relient diagnostic et MLOps ? (Plusieurs réponses.)",
-      "options": [
-        "Le registre des modèles remplace le contrôle du jeu de test dès que le code de l’entraînement est versionné",
-        "Examiner un data drift pour la première observation et un concept drift pour la seconde",
-        "Déclencher sans validation la publication immédiate d’un nouveau modèle dès la première alerte",
-        "Surveiller les entrées et la performance, inspecter l’alerte et ordonner la suite au Product Backlog",
-        "Versionner les données avec DVC et suivre expériences et modèles avec MLflow"
-      ],
-      "correctAnswersIdx": [1, 3, 4],
-      "explanation": "Le pipeline automatise selon les contrôles l’entraînement, l’évaluation, le registre puis le déploiement et la supervision. Docker et Kubeflow peuvent aider à exécuter ou orchestrer les étapes. Une dérive motive un diagnostic avant le remplacement."
-    },
-    {
-      "text": "Quelles règles s’appliquent à l’IA générative dans l’équipe ? (Plusieurs réponses.)",
-      "options": [
-        "Vérifier les sorties plausibles mais erronées, dépendances, licences et effets de sécurité",
-        "Accepter un test généré dès qu’il est syntaxiquement valide puis différer son examen métier à la prochaine release",
-        "L’utiliser pour proposer stories, tests ou documentation puis vérifier avec les personnes compétentes",
-        "Protéger le code et les données sensibles et expliciter les règles dans les accords de travail"
-      ],
-      "correctAnswersIdx": [0, 2, 3],
-      "explanation": "Les usages proposés accélèrent une ébauche. L’équipe garde la responsabilité de la validation, des tests et du respect de la DoD."
-    },
-    {
-      "text": "Quelles associations d’outils et d’organismes sont correctes ? (Plusieurs réponses.)",
-      "options": [
-        "PMI-ACP relève du PMI, SAFe Agilist de Scaled Agile et ICP d’ICAgile",
-        "Jira, GitHub Projects ou Azure Boards pour le travail. Miro ou FigJam pour les ateliers et Confluence ou Notion pour la documentation",
-        "PSM et PSPO sont associés à Scrum.org. CSM et CSPO sont associés à Scrum Alliance",
-        "PMI-ACP relève de Scrum.org et ICP de Scaled Agile"
+        "JaCoCo — mesurer la couverture du code modifié",
+        "Jira, GitHub Projects ou Azure Boards — afficher le travail du Sprint sur un tableau numérique",
+        "SonarQube — repérer des défauts ou suivre des signaux de qualité",
+        "Un tableau numérique est obligatoire pour rendre le Sprint Backlog transparent"
       ],
       "correctAnswersIdx": [0, 1, 2],
-      "explanation": "Les outils servent des besoins distincts. Les Open Assessments de Scrum.org permettent de s’entraîner. Le support donne pour PSM I le repère indicatif de 80 questions en 60 minutes et 85 % pour réussir."
+      "explanation": "Le support donne un tableau physique ou numérique comme exemple de transparence. JaCoCo et SonarQube illustrent des contrôles de qualité dans l’exemple de DoD ou de dette technique."
     },
     {
-      "text": "Cas IA. Deux modèles sont évalués. Le candidat atteint 0,84 de rappel seulement après que son seuil a été choisi sur le jeu de test final. Le modèle actuel obtient 0,80 et une alerte de dérive apparaît en production. La DoD exige un jeu de test figé indépendant, une analyse par sous-groupe et une expérience reproductible. Quelles actions suivent le cours ? (Plusieurs réponses.)",
+      "text": "Une équipe hésite entre 5 et 13 points au Planning Poker. Quelles décisions préservent une estimation relative utile ? (Plusieurs réponses.)",
       "options": [
-        "Diagnostiquer la dérive et vérifier si la baisse tient aux entrées ou à leur relation avec la cible",
-        "Valider la reproductibilité sur les mêmes données finales suffirait à corriger l’absence d’un jeu indépendant",
-        "Versionner l’expérience et examiner les erreurs par sous-groupe avant de remplacer le modèle",
-        "Publier le candidat immédiatement parce que 0,84 est supérieur à 0,80",
-        "Réévaluer le candidat et la référence selon un protocole qui préserve un jeu final indépendant"
+        "Comparer à une story de référence et expliciter l’effort, la complexité et l’incertitude",
+        "Reporter directement la moyenne des votes pour éviter une discussion",
+        "Faire expliquer les raisons des votes extrêmes et revoter après clarification",
+        "Publier d’avance le vote du participant le plus expérimenté pour donner une référence"
       ],
-      "correctAnswersIdx": [0, 2, 4],
-      "explanation": "Utiliser le jeu final pour choisir un seuil compromet son indépendance. Le diagnostic du flux de données et une comparaison reproductible permettent d’inspecter performance et risques avant le déploiement."
+      "correctAnswersIdx": [0, 2],
+      "explanation": "La référence est une story connue. Le vote secret et la révélation simultanée limitent l’ancrage. Les écarts de votes révèlent des interprétations à discuter avant de retenir une estimation."
     },
     {
-      "text": "Quelles actions correspondent à la prise en main et à l’administration du TP 1 Jira Cloud ? (Plusieurs réponses.)",
+      "text": "Une équipe prépare un Sprint de réservation alors que deux Developers seront absents une partie du temps. Quelles décisions relèvent du Sprint Planning ? (Plusieurs réponses.)",
       "options": [
-        "Utiliser scrum-team-gXX et prévoir un deuxième administrateur, en conservant des comptes traçables",
-        "Choisir le français et Africa/Casablanca, puis inviter chacun avec son propre compte et les droits nécessaires",
-        "Créer le site Free iagi3-gXX, vérifier l’offre et distinguer préférences du compte et paramètres par défaut du site",
-        "Faire de tous les membres des administrateurs du site pour simplifier les invitations"
+        "Sélectionner les mêmes points que le Sprint précédent automatiquement",
+        "Définir un objectif métier cohérent avec le Product Goal",
+        "Confier au Scrum Master l’affectation de chaque tâche",
+        "Utiliser la capacité prévue, le travail antérieur et la DoD pour choisir une quantité réalisable, puis établir le plan"
       ],
-      "correctAnswersIdx": [0, 1, 2],
-      "explanation": "Organisation, site, application Jira, espace et ticket sont des niveaux distincts. Le support indique pour Free dix utilisateurs, 2 Go et certaines limites de droits et d’automatisation. Les paramètres du site se vérifient dans Système et Facturation."
+      "correctAnswersIdx": [1, 3],
+      "explanation": "La Scrum Team clarifie le pourquoi. Les Developers choisissent le quoi en discutant avec le PO puis élaborent le comment. Une absence change la capacité de ce Sprint."
     },
     {
-      "text": "Que doit montrer le « Bac à sable » Kanban du TP 1 ? (Plusieurs réponses.)",
+      "text": "Sur le tableau Scrum, une story est en revue et son critère de réservation concurrente échoue. Quels gestes rendent le suivi fiable ? (Plusieurs réponses.)",
       "options": [
-        "Une limite au niveau de la colonne donne une mesure de l’efficience des tâches sans relever la durée active",
-        "Jira empêche toujours de déplacer une troisième carte dans une colonne de WIP limité à deux",
-        "La limite à deux signale visuellement le dépassement sans bloquer le déplacement dans cet exercice",
-        "Un exemple d’assignation, d’étiquette, d’échéance, de mention et de lien « est bloqué par »",
-        "Un espace BAC géré par l’équipe, avec cinq tâches de préparation"
+        "Rendre visible l’obstacle et inspecter sa conséquence sur le Sprint Goal au Daily",
+        "Faire passer la story en Terminé parce que le cas nominal est accepté",
+        "Garder la story ouverte tant qu’elle ne satisfait pas la DoD",
+        "Compter les points partiels pour aligner le burndown sur la diagonale idéale"
       ],
-      "correctAnswersIdx": [2, 3, 4],
-      "explanation": "Les tâches portent notamment sur JDK, dépôt, README, CI et charte. Le tableau met en évidence une politique de WIP que l’équipe doit appliquer. Le TP demande aussi un filtre enregistré sur le travail personnel en cours."
-    },
-    {
-      "text": "Pour SmartCampus, quel paramétrage du TP 2 permet à l’équipe de gérer ses propres champs et Sprints avec les accès prévus ?",
-      "options": [
-        "SCAMP privé, Kanban team-managed, PO et SM administrateurs du site et estimation uniquement en heures",
-        "SCAMP privé, Scrum team-managed, PO et SM administrateurs de l’espace, Developers membres, enseignant en lecture",
-        "SCAMP privé, Scrum company-managed, Developers administrateurs du site et enseignant en lecture",
-        "SCAMP public, Scrum team-managed, aucun droit d’administration locale pour le PO ni le SM"
-      ],
-      "correctAnswersIdx": [1],
-      "explanation": "Team-managed permet une configuration locale par l’équipe. Company-managed partage davantage de schémas administrés. Les autorisations Jira de l’espace sont distinctes des responsabilités Scrum ou des droits du site."
-    },
-    {
-      "text": "Dans le workflow Story du TP 2, quelles règles aident les rapports à refléter l’état réel ? (Plusieurs réponses.)",
-      "options": [
-        "Autoriser un retour de Revue en cours vers En cours",
-        "Placer « Revue en cours » dans la catégorie En cours",
-        "Faire passer automatiquement une story en Terminé dès le début de la revue",
-        "Associer « Revue en cours » à Terminé parce que le code est écrit"
-      ],
-      "correctAnswersIdx": [0, 1],
-      "explanation": "La revue est une étape non terminale et le travail peut revenir pour correction. La catégorie En cours maintient l’élément dans la mesure du travail restant."
-    },
-    {
-      "text": "Quelles associations champ–usage sont correctes dans SmartCampus ? (Plusieurs réponses.)",
-      "options": [
-        "Critères d’acceptation — paragraphe propre à la story",
-        "Priorité MoSCoW — liste fermée pour le périmètre de la release",
-        "Priorité Jira — rang exact qui remplace le glisser-déposer du backlog",
-        "Story point estimate — taille relative de l’élément"
-      ],
-      "correctAnswersIdx": [0, 1, 3],
-      "explanation": "La priorité Jira standard décrit l’urgence et le rank donne l’ordre total. Les étiquettes représentent les thèmes dans le TP."
-    },
-    {
-      "text": "Quels rattachements respectent le backlog du TP 2 ? (Plusieurs réponses.)",
-      "options": [
-        "E7 Prédiction appartient au socle et pilotage et commence par une exploration",
-        "E3 Emploi du temps relève de la pédagogie et couvre R1 et R2",
-        "E4 Notifications est un prérequis d’E2 Réservation en R1",
-        "E5 Signalement d’incidents est un epic de pédagogie livré dans R1",
-        "E2 Réservation appartient à la vie étudiante et E4 Notifications dépend de E2"
-      ],
-      "correctAnswersIdx": [0, 1, 4],
-      "explanation": "Comptes et accès est E1 en R1. Signalement d’incidents E5 et Pilotage E6 sont en R2. E7 reste à explorer et les rappels de E4 présupposent la réservation de E2. Les étiquettes du TP sont theme-vie-etudiante, theme-pedagogie et theme-socle-pilotage. La chronologie sert à montrer les epics et leurs dépendances."
-    },
-    {
-      "text": "Quelles réalisations satisfont les principales consignes de rédaction et de hiérarchie du TP 2 ? (Plusieurs réponses.)",
-      "options": [
-        "Créer les sous-tâches données, API, écran et tests sous la story, puis rattacher le bug du créneau à E2",
-        "Au moins quinze stories avec rôle, action, bénéfice, parent, thème et deux critères. Pour E2, écrire des critères en Gherkin",
-        "Remplacer les critères des stories par un document DoD commun sans exemples métier",
-        "Ajouter une tâche CI et publier une DoD d’au moins six critères"
-      ],
-      "correctAnswersIdx": [0, 1, 3],
-      "explanation": "E2 couvre notamment la recherche, le conflit, l’annulation, le filtre et le quota de quatre heures par jour. Les sous-tâches servent le parcours vertical. Le bug du créneau 12 h–14 h est rattaché à l’epic, et la DoD s’applique au travail achevé."
-    },
-    {
-      "text": "Quelles étapes sont pertinentes pour l’import des stories depuis un CSV dans les supports Jira ? (Plusieurs réponses.)",
-      "options": [
-        "Le champ de destination doit toujours être Étiquettes pour conserver l’ordre du backlog après import",
-        "Choisir fichier et espace cible, régler encodage, séparateur et format des dates",
-        "Inspecter ensuite les tickets, les types et les relations de parenté importés",
-        "Supprimer les tickets d’origine avant toute vérification, quelle que soit la configuration",
-        "Associer les colonnes aux champs, dont Résumé, vérifier les valeurs et lancer l’import"
-      ],
-      "correctAnswersIdx": [1, 2, 4],
-      "explanation": "Le parcours se trouve selon l’interface sous l’importation externe du système ou dans le menu de la vue Tickets. Les correspondances et la vérification après import contrôlent le résultat."
-    },
-    {
-      "text": "Quelles manipulations figurent dans les TP eNotica ? (Plusieurs réponses.)",
-      "options": [
-        "Créer la story de compte bénéficiaire, rattacher ses tickets enfants et afficher la colonne Parent en vue Liste",
-        "Créer un projet Scrum, inviter les membres et vérifier les droits du groupe, dont « Parcourir les utilisateurs et les groupes »",
-        "Changer un vote Poker en modifiant uniquement la priorité de Medium à Highest",
-        "Ajouter le champ Priorité à la configuration Story et sauvegarder l’estimation dans Story point estimate"
-      ],
-      "correctAnswersIdx": [0, 1, 3],
-      "explanation": "Les anciens écrans illustrent invitation, permissions globales, hiérarchie et configuration. Ils séparent priorité standard, estimation relative et liste personnalisée MoSCoW."
-    },
-    {
-      "text": "Que faut-il vérifier avant d’utiliser une application Marketplace de Planning Poker, puis pendant la séance ? (Plusieurs réponses.)",
-      "options": [
-        "Révéler ensemble, discuter des divergences, revoter si besoin et sauvegarder l’estimation retenue",
-        "L’échelle, les votants, les éléments sélectionnés et le champ d’estimation synchronisé",
-        "Enregistrer automatiquement le plus petit vote dès le premier tour",
-        "Qui peut l’installer, son accès aux données et ses conditions d’usage"
-      ],
-      "correctAnswersIdx": [0, 1, 3],
-      "explanation": "Le TP permet aussi d’utiliser des cartes ou une solution externe. Le résultat appartient aux Developers et peut être reporté au champ Story point estimate."
-    },
-    {
-      "text": "Quelle requête enregistre « Mon travail en cours » dans l’espace BAC, éléments les plus récemment mis à jour en premier ?",
-      "options": [
-        "project = BAC AND assignee = currentUser() AND statusCategory != Done",
-        "project = BAC AND statusCategory = \"In Progress\" ORDER BY created ASC",
-        "project = BAC AND assignee = currentUser() AND statusCategory = \"In Progress\" ORDER BY updated DESC",
-        "project = SCAMP AND assignee = currentUser() AND statusCategory = \"In Progress\" ORDER BY updated DESC"
-      ],
-      "correctAnswersIdx": [2],
-      "explanation": "project restreint l’espace, currentUser() utilise le compte actif et la catégorie sélectionnée exclut le travail à faire et terminé. ORDER BY updated DESC règle le tri."
-    },
-    {
-      "text": "Quelles requêtes trouvent les éléments personnels non terminés et les stories SCAMP des Sprints actifs ? (Plusieurs réponses.)",
-      "options": [
-        "project = SCAMP AND sprint in futureSprints() AND type = Story",
-        "assignee = currentUser() AND statusCategory != Done",
-        "project = SCAMP AND sprint in openSprints() AND type = Story",
-        "assignee = currentUser() AND statusCategory = Done ORDER BY updated DESC"
-      ],
-      "correctAnswersIdx": [1, 2],
-      "explanation": "currentUser() filtre sur le compte courant. La catégorie différente de Done couvre plusieurs états ouverts. openSprints() limite aux Sprints ouverts et type = Story conserve la granularité demandée."
-    },
-    {
-      "text": "Quelle requête affiche les stories Must de SCAMP dans l’ordre du backlog ?",
-      "options": [
-        "project = SCAMP AND type = Story AND \"Priorité MoSCoW\" = \"Must have\" ORDER BY rank DESC",
-        "project = SCAMP AND type = Story AND \"Priorité MoSCoW\" = \"Could have\" ORDER BY rank",
-        "project = SCAMP AND priority = Highest ORDER BY updated DESC",
-        "project = SCAMP AND type = Story AND \"Priorité MoSCoW\" = \"Must have\" ORDER BY rank",
-        "project = SCAMP AND type = Story AND \"Priorité MoSCoW\" = \"Must have\" ORDER BY priority DESC"
-      ],
-      "correctAnswersIdx": [3],
-      "explanation": "La priorité MoSCoW porte la classe de la release. Le champ de tri rank suit la séquence du backlog. Les noms de champs contenant des espaces sont entre guillemets."
-    },
-    {
-      "text": "Quelles associations suivent le mémento JQL ? (Plusieurs réponses.)",
-      "options": [
-        "type = Bug AND statusCategory != Done ORDER BY priority DESC — bugs non terminés par priorité",
-        "is not EMPTY sur Story point estimate — stories sans estimation",
-        "updated >= -7d ORDER BY updated DESC — modifiés depuis sept jours, plus récents en premier",
-        "flagged is not EMPTY — élément signalé. parent = SCAMP-2 — enfant de SCAMP-2",
-        "Avec cf[10042] pour MoSCoW, cf[10042] = \"Must have\" AND \"Story point estimate\" is EMPTY cible les Must non estimés"
-      ],
-      "correctAnswersIdx": [0, 2, 3, 4],
-      "explanation": "Pour trouver les Must non estimés, combiner le champ MoSCoW avec \"Story point estimate\" is EMPTY. Mettre les champs contenant des espaces entre guillemets et utiliser, si nécessaire, l’identifiant proposé pour le champ ambigu, comme cf[10042]. AND exige plusieurs conditions, OR accepte l’une d’entre elles et NOT exclut une condition. Les parenthèses explicitent leur combinaison."
-    },
-    {
-      "text": "Dans le TP 3, quels travaux précèdent le démarrage du Sprint ? (Plusieurs réponses.)",
-      "options": [
-        "Calculer la capacité, convenir d’un objectif et sélectionner des stories cohérentes",
-        "Créer le Sprint dans Backlog, y glisser les éléments, vérifier le total et renseigner durée et dates au démarrage",
-        "Créer, si la fonction est disponible, une Version distincte pour la release",
-        "Démarrer d’abord, puis choisir l’objectif après le premier Daily"
-      ],
-      "correctAnswersIdx": [0, 1, 2],
-      "explanation": "La version représente une livraison, le Sprint une période de travail. La prévision est élaborée avant de démarrer, en fonction de l’objectif et de la disponibilité."
-    },
-    {
-      "text": "Comment rendre fidèles et utiles le tableau et les rapports du TP 3 ? (Plusieurs réponses.)",
-      "options": [
-        "Terminer le Sprint, réexaminer les éléments ouverts et consulter vélocité, burnup et Résumé",
-        "Reconnaître que les transitions de trois journées simulées illustrent le calcul et garder plusieurs Sprints représentatifs pour une vraie prévision",
-        "À la simulation, déplacer en Revue en cours, signaler un blocage avec drapeau et commentaire, puis clore seulement selon la DoD",
-        "Clôturer une story à 90 % pour rapprocher l’engagé du terminé dans le rapport"
-      ],
-      "correctAnswersIdx": [0, 1, 2],
-      "explanation": "Dans Jira, le statut terminal alimente les rapports. L’écart prévision–réalisation aide à discuter du découpage et de la capacité. Les délais fictifs et un seul Sprint ne justifient pas une projection réelle."
+      "correctAnswersIdx": [0, 2],
+      "explanation": "Le tableau rend visibles l’état et les obstacles. Le Daily permet d’adapter le plan. Seuls les éléments conformes à la DoD contribuent à la vélocité."
     },
     {
       "text": "La R1 vaut 38 points, dont 23 Must. Au Sprint 1, 13 points sont terminés sur 38 jours-personnes. Le Sprint 2 dispose de 40 jours-personnes et termine 14 nouveaux points, dont les derniers Must. Quel bilan retenir ?",
@@ -1341,28 +875,18 @@
         "Prévision de 15,2 points au Sprint 2, puis MVP livrable et 9 points restant après déduction de tout le travail engagé"
       ],
       "correctAnswersIdx": [1],
-      "explanation": "La prévision donne 13 ÷ 38 × 40 ≈ 13,7. La portée restante est 38 − 13 − 14 = 11. Le ratio MoSCoW vaut 23 ÷ 38 ≈ 60,5 %, repris dans le corrigé comme proche du repère de 60 %. Pour démarrer, quatre Developers sur dix jours moins deux jours d’absence donnent 38 jours-personnes. L’hypothèse de 0,4 point par jour-personne explique la sélection d’environ 15 points."
+      "explanation": "La prévision donne 13 ÷ 38 × 40 ≈ 13,7 points. Il reste 38 − 13 − 14 = 11 points du périmètre complet. Les derniers Must étant conformes à la DoD, le MVP peut être livré et le reste réordonné."
     },
     {
-      "text": "Quelles actions relient automatisation, code et documentation dans le dernier TP ? (Plusieurs réponses.)",
+      "text": "Quels repères l’organisation du module annonce-t-elle en page 3 du PDF ? (Plusieurs réponses.)",
       "options": [
-        "Configurer le passage en Revue quand toutes les sous-tâches sont terminées et consulter le journal d’audit après un essai",
-        "Faire passer directement en Terminé toute story dont le pipeline a démarré",
-        "Publier les comptes rendus de Review et de Retrospective dans un espace partagé",
-        "Relier le dépôt et citer une clé comme SCAMP-12 dans les branches ou commits"
+        "Un total de 24 heures : 10 de cours, 6 de TD, 6 de TP et 2 d’évaluation",
+        "Une évaluation exclusivement pratique",
+        "Un examen écrit avec QCM, études de cas et exercice de planification",
+        "Six heures d’examen consacrées à la restitution du cours"
       ],
-      "correctAnswersIdx": [0, 2, 3],
-      "explanation": "L’automatisation doit être testée et la revue précède la clôture selon la DoD. La clé Jira relie les travaux Git au ticket si l’intégration est configurée."
-    },
-    {
-      "text": "Quels repères d’évaluation sont donnés pour le module ? (Plusieurs réponses.)",
-      "options": [
-        "Le QCM repose principalement sur la version 2017 du Scrum Guide",
-        "24 heures au total, dont 10 de cours, 6 de TD, 6 de TP et 2 d’évaluation",
-        "Un examen de 2 h sans documents, avec un barème indicatif de 6 points pour le QCM, 6 pour trois cas et 8 pour la planification"
-      ],
-      "correctAnswersIdx": [1, 2],
-      "explanation": "Le cours distingue les compétences Scrum vérifiées par le QCM, le jugement appliqué dans les cas et la construction d’un backlog avec prévisions dans l’exercice de planification. La partie A prévoit environ trente questions inspirées du PSM I, avec le Scrum Guide 2020 comme référence. La partie C inclut stories et critères, estimation, WSJF, burndown et prévision de release."
+      "correctAnswersIdx": [0, 2],
+      "explanation": "L’organisation du module attribue deux heures à l’évaluation écrite. Elle annonce les trois types d’épreuves."
     },
     {
       "text": "Dans la structure de réponse à une étude de cas du module, que doit contenir le triplet constat, règle, action ?",
@@ -1373,17 +897,6 @@
       ],
       "correctAnswersIdx": [0],
       "explanation": "Le constat établit le problème. La règle, par exemple la timebox du Daily ou la DoD, explique l’écart. L’action concrète rétablit le fonctionnement."
-    },
-    {
-      "text": "Quelles pièces et pondérations correspondent au mini-projet du module ? (Plusieurs réponses.)",
-      "options": [
-        "Le Product Backlog vaut quatre points et priorisation, planification et Jira valent trois points chacun",
-        "Au moins quinze stories avec critères, une séance de Poker et la priorisation expliquées, un plan de release et au moins deux Sprints",
-        "Le rapport et la soutenance valent quatre points à eux seuls",
-        "Une équipe de quatre à six, un sujet validé ou SmartCampus, un rapport d’au plus 25 pages hors annexes et un accès Jira en lecture"
-      ],
-      "correctAnswersIdx": [0, 1, 3],
-      "explanation": "La vision, l’estimation et le regard critique valent deux points chacun, le rapport et la soutenance un point. Le rendu doit expliquer les dépendances, calculs, rapports et leurs limites, ainsi que les actions de Retrospective."
     },
     {
       "text": "Cas de découverte. Sur un pilote, la recherche des salles est beaucoup utilisée, mais les utilisateurs abandonnent la réservation. L’équipe ignore si le réseau faible ou la règle de 4 h produit l’abandon. Quel prochain Increment aide à décider ?",
@@ -1397,15 +910,15 @@
       "explanation": "L’instrumentation, les observations et des exemples validés rendent les hypothèses vérifiables. Le PO peut ensuite ordonner les corrections selon la valeur et les contraintes de réservation."
     },
     {
-      "text": "Cas du support. Les entrées dépassent les sorties, le test est saturé et une échéance contractuelle arrive dans deux semaines. Quelle politique traite à la fois le système et l’échéance ?",
+      "text": "Quels signaux suggèrent un Zombie Scrum ? (Plusieurs réponses.)",
       "options": [
-        "Supprimer la classe standard et remplacer chaque carte par une estimation individuelle",
-        "Planifier la demande en date fixe et aider le test à résorber sa file",
-        "Classer toute demande en urgence et démarrer toutes les cartes",
-        "Déclarer que le débit augmentera dès que le WIP augmente"
+        "Les Developers adaptent le plan après avoir inspecté le Sprint Goal",
+        "Les parties prenantes sont absentes des Reviews et aucun Increment ne parvient aux utilisateurs",
+        "Les retours de Review font évoluer l’ordre du Product Backlog",
+        "Les mêmes problèmes reviennent après chaque rétrospective et les décisions restent imposées à l’équipe"
       ],
-      "correctAnswersIdx": [1],
-      "explanation": "La classe date fixe traduit le coût du retard à une date précise. Soutenir le goulot, limiter les nouvelles entrées et suivre le débit traitent l’accumulation de fond."
+      "correctAnswersIdx": [1, 3],
+      "explanation": "Les événements peuvent avoir lieu alors que livraison, retour utilisateur, amélioration et autogestion restent faibles. Examiner ces quatre symptômes et décider d’actions visibles."
     }
   ]
 }
