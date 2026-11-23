@@ -4,12 +4,12 @@ Semester 9 labs and revision notes for the **IAGI** program at **ENSAM Casablanc
 
 ## Coursework
 
-| Area                     | Subjects                                                                                |
-| ------------------------ | --------------------------------------------------------------------------------------- |
-| AI & Data                | [Computer Vision](Computer-Vision/), [Generative AI](Gen-AI/) and [Big Data](Big-Data/) |
-| Software Engineering     | [Software Quality](Qualite/) and [Agile Methods](Agiles/)                               |
-| DevOps                   | [Git](DevOps/Git/), [GitHub Actions](DevOps/Git/TP-04/) and [Docker](DevOps-Docker/)    |
-| Business & Communication | [ERP](ERP/) and [English](English/)                                                     |
+| Area                     | Subjects                                                                                                 |
+| ------------------------ | -------------------------------------------------------------------------------------------------------- |
+| AI & Data                | [Computer Vision](Computer-Vision/), [Generative AI](Gen-AI/), [Big Data](Big-Data/) and [MLOps](MLOps/) |
+| Software Engineering     | [Software Quality](Qualite/) and [Agile Methods](Agiles/)                                                |
+| DevOps                   | [Git](DevOps/Git/), [GitHub Actions](DevOps/Git/TP-04/) and [Docker](DevOps-Docker/)                     |
+| Business & Communication | [ERP](ERP/) and [English](English/)                                                                      |
 
 ## Projects
 
