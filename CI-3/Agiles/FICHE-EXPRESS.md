@@ -1,169 +1,277 @@
 # Fiche express Agile et Scrum
 
-**Examen · PDF p. 1 à 103 · jusqu’à Zombie Scrum**
+**Examen · Support de cours p. 1 à 102 · Jusqu’à la dette technique**
 
-[Scrum](#scrum) · [Backlog](#backlog) · [Calculs](#calculs-et-pilotage) · [Fondements](#fondements-agiles) · [Équipes](#personnes-et-équipes)
+[Scrum](#scrum) · [Product Backlog](#product-backlog) · [Pilotage](#pilotage-et-amélioration-continue) · [Fondements](#fondements-agiles) · [Équipes](#personnes-et-équipes)
 
 ## Scrum
 
-**3 responsabilités · 5 événements · 3 artefacts, chacun avec un engagement**
+**3 responsabilités · 5 événements · 3 artefacts et 3 engagements**
 
-### Équipe et responsabilités
+- **Cadre** — Léger et incomplet par choix. Valeur en contexte complexe, empirisme et pensée Lean.
+- **CFORE** — Courage, Focus, Ouverture, Respect, Engagement.
+- **Scrum Team** — Autogérée, pluridisciplinaire, généralement **≤ 10 personnes**. Une seule équipe, sans sous-équipes ni hiérarchie interne. Responsable du travail lié au produit.
+- **Plusieurs équipes, un produit** — Product Goal, Product Backlog et Product Owner partagés.
 
-La Scrum Team est autogérée et pluridisciplinaire. Elle compte généralement **10 personnes ou moins**.
+### Responsabilités
 
-| Qui ?             | Décision ou responsabilité                                                                               |
-| ----------------- | -------------------------------------------------------------------------------------------------------- |
-| **Product Owner** | Maximise la valeur. Porte le Product Goal et **ordonne** le Product Backlog.                             |
-| **Developers**    | **Estiment, sélectionnent et planifient** le travail du Sprint. Adaptent leur plan et appliquent la DoD. |
-| **Scrum Master**  | Établit Scrum, améliore l’efficacité de l’équipe, coache l’autogestion et fait lever les obstacles.      |
+| Qui                    | Responsabilités                                                                                                                                                                              |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **PO — Product Owner** | Valeur du produit, communication du Product Goal, clarté, visibilité et ordre du Product Backlog. Une personne mandatée. Responsabilité conservée en cas de délégation.                      |
+| **Developers**         | Estimation, sélection, planification et adaptation du travail. Qualité selon la **DoD — Definition of Done**. Responsabilité mutuelle. Toutes les compétences qui contribuent à l’Increment. |
+| **SM — Scrum Master**  | Mise en place de Scrum, efficacité de l’équipe, coaching de l’autogestion, aide à lever les obstacles. Événements productifs dans leur timebox, soutien au PO et à l’organisation.           |
 
 ### Événements
 
 ```mermaid
 flowchart LR
-    P["Planning"] --> D["Travail et Daily"]
-    D --> R["Review"]
-    R --> T["Retrospective"]
+    P["Sprint Planning"] --> D["Travail et Daily Scrum"]
+    D --> R["Sprint Review"]
+    R --> T["Sprint Retrospective"]
     T --> P
 ```
 
-| Événement         | Focus                                                                                      | Timebox                   |
-| ----------------- | ------------------------------------------------------------------------------------------ | ------------------------- |
-| **Sprint**        | Contient les autres événements. Durée fixe, suivant immédiat.                              | **≤ 1 mois**              |
-| **Planning**      | Scrum Team. **Pourquoi, quoi, comment**. Produit le Sprint Backlog.                        | **8 h max.**              |
-| **Daily**         | Developers. Inspecter la progression vers le Sprint Goal et adapter le plan. Format libre. | **15 min** par jour ouvré |
-| **Review**        | Scrum Team + parties prenantes. Inspecter le **résultat produit** et ajuster la suite.     | **4 h max.**              |
-| **Retrospective** | Scrum Team. Améliorer **la façon de travailler**. Clôt le Sprint.                          | **3 h max.**              |
+| Événement                | Participants                    | But et résultat                                                                                                          | Durée                     |
+| ------------------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------- |
+| **Sprint**               | Scrum Team                      | Conteneur des quatre autres événements. Un ou plusieurs Increments utilisables. Sprint suivant immédiat.                 | Fixe, **≤ 1 mois**        |
+| **Sprint Planning**      | Scrum Team, invités possibles   | **Pourquoi** → objectif. **Quoi** → éléments choisis par les Developers. **Comment** → plan. Résultat → Sprint Backlog.  | **8 h max.**              |
+| **Daily Scrum**          | Developers                      | Progression vers le Sprint Goal → adaptation du plan.                                                                    | **15 min** par jour ouvré |
+| **Sprint Review**        | Scrum Team et parties prenantes | Inspection du résultat, du contexte et de la progression vers le Product Goal → adaptation du backlog et des prévisions. | **4 h max.**              |
+| **Sprint Retrospective** | Scrum Team                      | Inspection des interactions, processus, outils et DoD → améliorations de qualité et d’efficacité. Clôture du Sprint.     | **3 h max.**              |
 
-- **Timeboxes** — Les maxima de Planning, Review et Retrospective valent pour un Sprint d’un mois.
-- **Daily** — Le PO et le Scrum Master y participent comme Developers s’ils travaillent sur des éléments du Sprint Backlog.
+- **Timeboxes** — Maxima pour un Sprint d’un mois. Repères à deux semaines (Planning **4 h**, Review **2 h**, Retrospective **1 h 30**).
+- **Entrées du Planning** — Backlog ordonné, dernier Increment, capacité, résultats passés, DoD. Tâches souvent **≤ 1 jour**.
+- **Daily** — Même heure, même lieu, format libre. PO et SM présents comme Developers s’ils travaillent sur le Sprint Backlog. Discussions détaillées après.
+- **Changement** — Nouvelles demandes → PO. Périmètre ajustable avec les Developers, Sprint Goal et qualité préservés.
+- **Annulation** — Sprint Goal obsolète → décision du **PO seul**.
 
 ### Artefacts et engagements
 
-| Artefact            | Engagement                   | Contenu                                                            |
-| ------------------- | ---------------------------- | ------------------------------------------------------------------ |
-| **Product Backlog** | **Product Goal**             | Source unique du travail de l’équipe. Liste ordonnée et évolutive. |
-| **Sprint Backlog**  | **Sprint Goal**              | Objectif unique + éléments sélectionnés + plan.                    |
-| **Increment**       | **Definition of Done (DoD)** | Résultat utilisable, compatible avec les Increments précédents.    |
+| Artefact            | Engagement                   | À retenir                                                                                                                                                                                                               |
+| ------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Product Backlog** | **Product Goal**             | Source unique du travail de l’équipe. Liste ordonnée et émergente (fonctionnalités, corrections, exigences non fonctionnelles, dette, explorations). Atteindre ou abandonner l’objectif avant d’en poursuivre un autre. |
+| **Sprint Backlog**  | **Sprint Goal**              | Objectif métier unique, mesurable et atteignable + éléments sélectionnés + plan. Mise à jour par les Developers.                                                                                                        |
+| **Increment**       | **DoD — Definition of Done** | Progrès utilisable vers le Product Goal. Compatible avec les Increments précédents. Plusieurs possibles par Sprint. Livraison possible avant la Review.                                                                 |
 
-- **Definition of Done (DoD)** — Niveau de qualité commun.
-- **Critères d’acceptation** — Conditions propres à une story.
-- **Definition of Ready (DoR)** — Aide facultative pour préparer le travail.
+- **DoD — Definition of Done** — Qualité commune obligatoire, standard de l’organisation s’il existe. Élément non conforme → retour au Product Backlog, hors Increment, **0 point de vélocité**.
+- **DoR — Definition of Ready** — Aide facultative à l’affinage. Clarté, taille, critères, estimation, dépendances.
+- **Critères d’acceptation** — Conditions vérifiables propres à une story.
+- **Now / Next / Future** — DoD actuelle → améliorations proches → investissements. Suivi en rétrospective.
+- **Refinement** — Clarifier → découper → estimer → ordonner. Activité continue. PO → besoin et arbitrage. Developers → taille. Repères **1–2 h par semaine** ou **≈ 10 % de la capacité**.
 
-### Adapter le Sprint
+[Diapositives Scrum · p. 27 à 54](docs/AG-Slides-du-cours-complet.pdf#page=27)
 
-- **Renégocier le périmètre** — Les Developers et le PO peuvent l’ajuster en protégeant le Sprint Goal et la qualité.
-- **Annuler le Sprint** — Seul le PO peut le faire si le Sprint Goal devient obsolète.
-- **Story non conforme à la DoD** — Retour au Product Backlog et **0 point** de vélocité. Elle reste hors de l’Increment présenté ou livré.
-- **Livrer l’Increment** — Un Increment utilisable peut être livré avant la Review.
+## Product Backlog
 
-## Backlog
+### Vision et apprentissage
 
-### Vision et MVP
+- **Vision** — Cap à long terme. *Elevator pitch* → cible, problème, solution, bénéfice, différenciation. Outils → Product Vision Board, Lean Canvas, Impact Mapping.
+- **Product Goal** — Étape mesurable vers la vision.
+- **MVP — Minimum Viable Product** — Version minimale pour tester une hypothèse et apprendre.
+- **Lean Startup** — Construire → mesurer (usage, conversion) → apprendre → persévérer ou pivoter.
+- **Hiérarchie** — Vision et objectif → epics → features → stories → tâches. Thèmes, epics et features = conventions. Story sélectionnée → taille compatible avec le Sprint.
 
-- **Vision** — Direction du produit.
-- **Product Goal** — Cible mesurable.
-- **MVP** — Plus petite version qui permet d’apprendre. Boucle **construire → mesurer → apprendre**.
+### Rédaction et découpage
 
-### Rédiger et découper
+| Notion                                      | Repère                                                                                                                                                              |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **User Story**                              | Rôle → action → bénéfice.                                                                                                                                           |
+| **3 C — Carte, Conversation, Confirmation** | Rappel du besoin → échange → vérification.                                                                                                                          |
+| **Gherkin**                                 | Soit (contexte) → Quand (action) → Alors (résultat vérifiable). Critères rédigés avec Developers et testeurs avant ou pendant le Planning. Automatisation possible. |
+| **INVEST**                                  | **I**ndependent, **N**egotiable, **V**aluable, **E**stimable, **S**mall, **T**estable.                                                                              |
+| **DEEP**                                    | **D**etailed appropriately, **E**stimated, **E**mergent, **P**rioritized. Plus de détail en haut du backlog.                                                        |
+| **Découpage vertical**                      | Toutes les couches nécessaires à un comportement utilisable et testable. Repère **1 à 3 jours de travail pour l’équipe**.                                           |
+| **SPIDR**                                   | **S**pike (exploration), **P**aths (scénarios), **I**nterfaces, **D**ata (données), **R**ules (règles).                                                             |
+| **Story Mapping**                           | Horizontal → parcours. Vertical → priorité. Première tranche horizontale → MVP.                                                                                     |
 
-- **User Story** — « En tant que [rôle], je veux [action] afin de [bénéfice]. »
-- **3 C** — Carte, conversation, confirmation.
-- **INVEST** — Une story est indépendante, négociable, porteuse de valeur, estimable, petite (*Small*) et testable.
-- **DEEP** — Le backlog est détaillé au bon niveau, estimé, émergent et priorisé.
-- **Découpage vertical** — Livrer un comportement vérifiable de bout en bout.
-- **SPIDR** — Exploration (*Spike*), scénario (*Paths*), interface, données, règles.
-- **Story Mapping** — Parcours en horizontal, priorité en vertical. La première tranche donne le MVP.
+### Estimation
 
-**Exemple Gherkin**
+- **Story points** — Effort + complexité + incertitude. Comparaison à une story de référence. Estimation par les Developers.
+- **Fibonacci modifiée** — 0, ½, 1, 2, 3, 5, 8, 13, 20, 40, 100. Intervalle croissant avec la taille. Au-delà de 13 ou 20 → envisager de découper. « ? » → information manquante. Tasse → pause.
+- **Planning Poker** — Présentation par le PO → vote secret → révélation simultanée → explication des extrêmes → discussion → nouveau vote. Effet d’ancrage limité. Repère **2 à 3 tours**.
+- **T-shirt sizing** — Extra Small (XS) à Extra Large (XL). Epics et roadmap.
+- **Affinity Estimation** — Regrouper par taille proche → estimer les groupes.
+- **Magic Estimation** — Placement et déplacement silencieux → repérer les cartes souvent déplacées → discussion avec le PO.
+- **#NoEstimates** — Éléments de taille comparable → prévision par le débit.
 
-- **Soit** une salle déjà réservée de 14 h à 16 h.
-- **Quand** je demande le créneau de 15 h à 17 h.
-- **Alors** la demande est refusée.
+### Priorisation
 
-### Estimer et prioriser
+- **MoSCoW — Must have, Should have, Could have, Won’t have this time**
+  - Must → indispensable. Should → important avec contournement. Could → si capacité. Won’t → hors de cette release.
+  - Repère **Must ≤ 60 % de l’effort de la release**. Ordre à définir dans chaque catégorie.
+- **Valeur / effort** — Valeur estimée par le PO et les parties prenantes. Effort estimé par les Developers.
+  - Valeur forte, effort faible → *quick win*. Valeur forte, effort fort → planifier ou découper.
+  - Valeur faible, effort faible → capacité restante. Valeur faible, effort fort → réexaminer ou écarter.
+- **WSJF — Weighted Shortest Job First**
+  - `Coût du retard = valeur métier + criticité temporelle + réduction du risque ou opportunité`
+  - `WSJF = coût du retard ÷ taille`
+  - Échelles relatives comparables. Score décroissant.
+- **Kano** — Basique (déception si absent), performance (satisfaction croissante), enchantement (surprise qui peut devenir un attendu).
+- **Buy a Feature** — Prix selon l’effort → budget fictif limité → achats seuls ou collectifs → discussion des arbitrages.
+- **Contrat agile** — Budget et délai fixes, périmètre ajustable selon priorités et retours.
 
-- **Refinement** — Activité continue. Le PO clarifie les éléments et les Developers les dimensionnent.
-- **Story points** — Effort, complexité et incertitude, comparés à une story de référence. Échelle relative (1, 2, 3, 5, 8, 13, 20…).
-- **Planning Poker** — Vote secret → révélation simultanée → explication des extrêmes → nouveau vote.
+[Diapositives Product Backlog · p. 67 à 92](docs/AG-Slides-du-cours-complet.pdf#page=67)
 
-| Méthode             | À retenir                                                                                                                                                                          |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **MoSCoW**          | Must indispensable, Should important, Could si capacité, Won’t hors de cette release. Repère **Must ≤ 60 %** de l’effort de la release.                                            |
-| **Valeur / effort** | Prioriser les *quick wins* (valeur forte, effort faible). Découper les gros sujets utiles.                                                                                         |
-| **WSJF**            | `(valeur métier + criticité temporelle + réduction du risque ou opportunité) ÷ taille`. Exemple `(5 + 3 + 2) ÷ 2 = 5`. Trier par score décroissant, puis vérifier les dépendances. |
-| **Kano**            | Classe l’effet sur la satisfaction (basique, performance, enchantement).                                                                                                           |
-| **Buy a Feature**   | Révèle les arbitrages avec un budget fictif.                                                                                                                                       |
+## Pilotage et amélioration continue
 
-## Calculs et pilotage
+### Suivi
 
-### Vélocité et capacité
+- **Tableau Scrum** — Sprint Backlog visible. Mise à jour par les Developers.
+- **Burndown** — Travail **restant** en points ou tâches.
+  - Au-dessus de la tendance → retard possible. En dessous → avance possible. Vérifier au Daily.
+  - Plateau ou chute tardive → blocage, stories trop grosses ou tests tardifs. Découper, limiter le travail simultané, tester en continu.
+  - Remontée → vérifier les ajouts avec le PO, protéger le Sprint Goal.
+  - Zéro atteint tôt → capacité sous-estimée ou stories surestimées à vérifier.
+- **Burnup** — **Terminé cumulé** et **périmètre total**. Évolution du périmètre visible. Intersection → périmètre achevé.
 
-- **Vélocité** — Points des stories conformes à la DoD par Sprint.
-- **Points terminés d’après le burndown** — Avec des ajouts et des achèvements seulement, `terminé = initial + ajouté − restant`. Exemple `40 + 7 − 8 = 39`.
-- **Prévision de release** — Pour 120 points à une vélocité de 18 à 22 points par Sprint, arrondir `120 ÷ 22` et `120 ÷ 18` au supérieur → **6 à 7 Sprints**.
-- **Capacité** — Disponibilité en jours-personnes. Pour la même équipe dans des conditions comparables, `volume prévu = vélocité historique × capacité future ÷ capacité historique`.
-- **Goodhart** — Une vélocité transformée en cible peut faire gonfler les points. Utiliser les données d’une même équipe pour prévoir et réviser la fourchette.
+### Prévision
 
-### Lire les graphiques
+- **Vélocité** — Somme des points conformes à la DoD par Sprint. Éléments partiels → **0 point**.
+- **Nombre de Sprints** — `points restants ÷ vélocité haute` (optimiste) à `points restants ÷ vélocité basse` (prudente). Arrondi au supérieur.
+- **Délai** — `nombre de Sprints × durée d’un Sprint`.
+- **Cône d’incertitude** — Jusqu’à un facteur quatre dans les deux sens au départ. Révision en Review. Fourchette ou probabilité.
+- **Goodhart** — Vélocité comme cible → risque d’inflation des points. Prévoir et examiner les variations au sein de la même équipe.
 
-- **Burndown** — Travail **restant**. Un plateau invite à examiner les blocages, la taille des stories ou les tests tardifs. Une remontée invite à vérifier les ajouts.
-- **Burnup** — **Terminé cumulé** et **périmètre total**. Les changements de portée sont visibles.
+### Rétrospective et dette
 
-### Amélioration continue
+1. **Ouvrir** — Climat de confiance.
+2. **Collecter** — Faits et ressentis.
+3. **Comprendre** — Causes systémiques. **5 pourquoi** → remonter du symptôme à une cause actionnable. Nombre indicatif.
+4. **Décider** — **1 à 3 actions SMART**. **S**pécifiques, **M**esurables, **A**tteignables, **R**éalistes, **T**emporellement définies.
+5. **Clore** — Retour sur la rétrospective et suivi au prochain Sprint.
 
-- **Rétrospective** — Ouvrir → collecter → comprendre (*5 pourquoi*) → décider **1 à 3 actions SMART** → clore et suivre.
-- **Formats**
-  - **Starfish** — Keep, More, Less, Stop, Start.
-  - **Sailboat** — Aides, freins, risques, but.
-  - **4L** — Aimé, appris, manqué, souhaité.
-- **Dette technique** — Les intérêts d’un raccourci ralentissent les changements. Rendre la dette visible, renforcer la DoD et refactorer.
-- **Zombie Scrum** — Peu de retour utilisateur, peu de livraisons, rétrospectives sans effets, décisions imposées.
+| Format                                      | Repère                                                                    |
+| ------------------------------------------- | ------------------------------------------------------------------------- |
+| **Start / Stop / Continue**                 | Commencer, arrêter, continuer.                                            |
+| **Starfish**                                | Keep, More, Less, Stop, Start. Réflexion → regroupement → vote → actions. |
+| **Sailboat**                                | Vent → aides. Ancres → freins. Rochers → risques. Île → objectif.         |
+| **4L — Liked, Learned, Lacked, Longed for** | Aimé, appris, manqué, souhaité.                                           |
+
+- **Dette technique** — Raccourci → travail caché et changements plus lents.
+- **Maîtrise** — DoD exigeante, dette visible et mesurée, discussion en rétrospective. Refactoring continu + règle du boy-scout (laisser le code plus propre).
+
+[Diapositives Pilotage · p. 93 à 102](docs/AG-Slides-du-cours-complet.pdf#page=93)
 
 ## Fondements agiles
 
-### Choisir une approche
+### Choix d’approche
 
-- **Stacey** — Simple → procédure. Compliqué → expertise. Complexe → essai et adaptation. Chaotique → stabilisation d’abord.
-- **Cascade** — Périmètre fixé, coût et délai estimés, retour tardif.
-- **Cycle en V** — Chaque niveau de conception prépare ses tests.
-- **Adaptatif** — Équipe et cadence stables, périmètre révisé.
-- **Incrémental** — Ajouter une capacité utilisable.
-- **Itératif** — Affiner à partir des retours.
+- **Logiciel** — Immatériel, changeant, complexe, créatif. Défaut tardif → correction plus chère. Maintenance importante → livrer tôt, tester tôt, garder le code modifiable.
+- **SDLC — Software Development Life Cycle** — Besoins → conception → implémentation → tests → déploiement → maintenance.
 
-### Piliers et valeurs
+| Approche         | Repère                                                                                                                             |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Cascade**      | Phases successives et validées. Besoins et technique stables. Périmètre fixe, coût et délai estimés. Retour tardif → effet tunnel. |
+| **Cycle en V**   | Besoins ↔ acceptation. Spécifications ↔ tests système. Conception générale ↔ intégration. Conception détaillée ↔ tests unitaires.  |
+| **Adaptative**   | Équipe et cadence stables. Coût et délai maîtrisés, périmètre révisable, qualité préservée.                                        |
+| **Incrémentale** | Ajout progressif de capacités utilisables.                                                                                         |
+| **Itérative**    | Raffinement par cycles et retours.                                                                                                 |
 
-- **Empirisme** — Transparence (rendre visible) → inspection (observer l’écart) → adaptation (ajuster).
-- **Valeurs Scrum (CFORE)** — Courage, focus, ouverture, respect, engagement.
+**Matrice de Stacey** — Accord sur les exigences × certitude technique.
+
+| Situation      | Réponse                          |
+| -------------- | -------------------------------- |
+| **Simple**     | Procédure.                       |
+| **Compliquée** | Analyse par des experts.         |
+| **Complexe**   | Essai → inspection → adaptation. |
+| **Chaotique**  | Stabilisation d’abord.           |
+
+### Empirisme et état d’esprit
+
+- **Processus défini** — Entrées comparables → résultats prévisibles.
+- **Empirisme** — Décisions à partir de l’expérience.
+  - **Transparence** → travail et résultats visibles.
+  - **Inspection** → repérage des écarts.
+  - **Adaptation** → ajustement rapide.
+- **Oignon agile** — Outils → pratiques → processus → principes → valeurs → état d’esprit.
+- **État d’esprit** — Fixe → capacités vues comme innées. Croissance → capacités développables, erreurs utiles pour apprendre.
 
 ### Manifeste agile
 
-| Priorité du Manifeste        | Autre élément utile       |
-| ---------------------------- | ------------------------- |
-| Individus et interactions    | Processus et outils       |
-| Logiciel opérationnel        | Documentation exhaustive  |
-| Collaboration avec le client | Négociation contractuelle |
-| Adaptation au changement     | Suivi d’un plan           |
+| Priorité                  | Autre élément utile       |
+| ------------------------- | ------------------------- |
+| Individus et interactions | Processus et outils       |
+| Logiciel opérationnel     | Documentation exhaustive  |
+| Collaboration client      | Négociation contractuelle |
+| Adaptation au changement  | Suivi d’un plan           |
 
-**Les 12 principes en quatre groupes**
+1. Valeur utile, tôt et régulièrement.
+2. Changements bienvenus, même tardifs.
+3. Livraisons fréquentes, cycles courts.
+4. Collaboration métier et développement chaque jour.
+5. Confiance et soutien aux personnes motivées.
+6. Conversation directe.
+7. Logiciel opérationnel comme mesure d’avancement.
+8. Rythme soutenable.
+9. Excellence technique et bonne conception.
+10. Simplicité et travail inutile évité.
+11. Conception et exigences issues d’équipes auto-organisées.
+12. Réflexion et adaptation régulières.
 
-- Livrer tôt, accueillir le changement, livrer souvent.
-- Collaborer chaque jour, soutenir les personnes, parler directement.
-- Mesurer par le logiciel opérationnel, tenir un rythme soutenable, soigner la technique.
-- Simplifier, laisser l’équipe s’organiser, réfléchir et s’adapter régulièrement.
+### Autres approches
+
+| Approche                                      | Accent principal                                        |
+| --------------------------------------------- | ------------------------------------------------------- |
+| **XP — Extreme Programming**                  | Tests, binôme, intégration continue, qualité technique. |
+| **DSDM — Dynamic Systems Development Method** | Coût et délai fixés, timeboxes, MoSCoW.                 |
+| **FDD — Feature-Driven Development**          | Fonctionnalités métier.                                 |
+| **Crystal**                                   | Pratiques adaptées à la taille et à la criticité.       |
+| **Lean Software Development**                 | Valeur, réduction du gaspillage.                        |
+| **Kanban**                                    | Flux visible et régulé.                                 |
+
+[Diapositives Fondements · p. 6 à 26](docs/AG-Slides-du-cours-complet.pdf#page=6)
 
 ## Personnes et équipes
 
-- **Autogestion** — L’équipe décide qui fait quoi, quand et comment.
-- **Équipe feature** — Capacité de livrer de bout en bout.
-- **Profil en T** — Spécialité profonde et compétences transversales.
-- **Motivation** — Autonomie, maîtrise, sens.
-- **Sécurité psychologique** — Pouvoir signaler un problème, poser une question ou contredire sans humiliation.
-- **Délégation** — Dire, vendre, consulter, s’accorder, conseiller, s’enquérir, déléguer.
-- **Accompagnement** — Le coach aide à trouver une solution. Le mentor partage son expérience. Le facilitateur structure l’échange.
-- **Tuckman** — Formation, tension, normalisation, performance, dissolution.
-- **Lencioni** — Manque de confiance → peur du conflit → manque d’engagement → évitement des responsabilités → inattention aux résultats.
-- **Speed Leas** — Problème → désaccord → compétition → croisade → guerre totale. Dès la compétition, faciliter ou médier en revenant aux faits et au but commun.
+### Organisation et motivation
 
-Pour approfondir une notion ou refaire des exercices. [Fiche de révision](FICHE-DE-REVISION.md) · [Guide approfondi](GUIDE-APPROFONDI.md)
+- **Autogestion** — Management → cap et contraintes. Équipe → qui, quoi, quand, comment.
+- **Équipe feature** — Livraison de bout en bout. **Équipe composant** — Une couche, transferts entre couches.
+- **Profil en T** — Expertise approfondie + compétences transversales.
+- **Motivation** — Autonomie, maîtrise, sens. Récompenses externes → surtout tâches mécaniques.
+- **Multitâche** — Changements de contexte → moins de temps par projet. Équipe stable et objectif commun → meilleur focus.
+- **Rythme soutenable** — Heures supplémentaires prolongées → fatigue et défauts. Repère XP → 40 h par semaine, éviter deux semaines de suite en heures supplémentaires.
+- **Sécurité psychologique** — Poser une question, signaler une erreur, exprimer un désaccord sans humiliation. Favorise la transparence.
+- **Accords de travail** — Définis par l’équipe, revus en rétrospective.
+
+### Délégation et accompagnement
+
+| Niveau            | Décideur                             |
+| ----------------- | ------------------------------------ |
+| **1. Dire**       | Manager, puis annonce.               |
+| **2. Vendre**     | Manager, puis explication.           |
+| **3. Consulter**  | Manager après avis.                  |
+| **4. S’accorder** | Manager et équipe.                   |
+| **5. Conseiller** | Équipe après conseil.                |
+| **6. S’enquérir** | Équipe, puis information du manager. |
+| **7. Déléguer**   | Équipe autonome.                     |
+
+Niveau par domaine de décision, évolutif selon maturité et confiance.
+
+**Postures du Scrum Master**
+
+- **Leader au service** → besoins de l’équipe.
+- **Facilitateur** → échanges productifs.
+- **Coach** → découverte d’une solution par l’équipe.
+- **Enseignant** → transmission des connaissances.
+- **Mentor** → partage d’expérience.
+- **Leveur d’obstacles** → déblocage du travail.
+- **Agent du changement** → évolution de l’organisation.
+- **Manager** → culture et cadre d’autogestion.
+
+### Dynamique et conflits
+
+| Tuckman           | Accompagnement                    |
+| ----------------- | --------------------------------- |
+| **Formation**     | Enseigner, clarifier le but.      |
+| **Tension**       | Coacher, traiter les désaccords.  |
+| **Normalisation** | Faciliter les accords de travail. |
+| **Performance**   | Donner plus d’autonomie.          |
+| **Dissolution**   | Capitaliser, transmettre.         |
+
+- **Stabilité** — Changement de composition → retour possible à la formation.
+- **Lencioni** — Absence de confiance → peur du conflit → manque d’engagement → évitement des responsabilités → inattention aux résultats.
+- **Speed Leas** — Problème → désaccord → compétition → croisade → guerre totale. Niveaux 1–2 → débat productif possible. Dès 3 → faits, intérêt commun, facilitation ou médiation.
+- **Thomas-Kilmann** — Compétition, collaboration, compromis, évitement, accommodation.
+
+[Diapositives Personnes et équipes · p. 55 à 66](docs/AG-Slides-du-cours-complet.pdf#page=55)
