@@ -38,6 +38,7 @@ _skbuild/
 *.db
 *.dmp
 *.bson
+*.safetensors
 *.onnx
 *.pt
 *.tflite
