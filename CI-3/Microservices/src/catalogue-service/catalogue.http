@@ -1,68 +1,83 @@
-### Créer un restaurant -> 201 + en-tête Location
-POST http://localhost:8081/api/v1/restaurants
-Content-Type: application/json
+### LivrEat - service Catalogue (port 8081)
+### Au démarrage, DemoDataLoader crée 2 restaurants et 4 plats :
+###   restaurant 1 Dar Tajine  : plat 1 (75.00), plat 2 (95.00), plat 3 (60.00, indisponible)
+###   restaurant 2 Pizza Atlas : plat 4 (55.00)
 
-{ "name": "Dar Tajine", "city": "Rabat", "cuisine": "marocaine" }
-
-### Lister les restaurants de Rabat -> 200
-GET http://localhost:8081/api/v1/restaurants?city=Rabat
-
-### Restaurant inexistant -> 404
-GET http://localhost:8081/api/v1/restaurants/42
-
-### Restaurant sans nom -> 400, avec le champ "errors"
-POST http://localhost:8081/api/v1/restaurants
-Content-Type: application/json
-
-{ "name": "", "city": "Rabat", "cuisine": "marocaine" }
-
-### Ajouter un plat -> 201
-POST http://localhost:8081/api/v1/restaurants/1/dishes
-Content-Type: application/json
-
-{ "name": "Tajine de poulet", "price": 85.55, "available": true }
-
-### Lister les plats du restaurant -> 200
+### 1. Plats du restaurant 1 -> 200 (3 plats)
 GET http://localhost:8081/api/v1/restaurants/1/dishes
 
-### Consulter le plat créé -> 200
+### 2. Le plat que le service Commande va demander -> 200
 GET http://localhost:8081/api/v1/restaurants/1/dishes/1
 
-### Plat au prix négatif -> 400
-POST http://localhost:8081/api/v1/restaurants/1/dishes
-Content-Type: application/json
+### 3. Plat indisponible -> 200, "available": false
+GET http://localhost:8081/api/v1/restaurants/1/dishes/3
 
-{ "name": "Tajine de poulet", "price": -10, "available": true }
+### 4. Plat d'un autre restaurant -> 404
+GET http://localhost:8081/api/v1/restaurants/1/dishes/4
 
-### Plats d'un restaurant inexistant -> 404
-GET http://localhost:8081/api/v1/restaurants/42/dishes
+### 5. Plat inexistant -> 404
+GET http://localhost:8081/api/v1/restaurants/1/dishes/99
 
-### Créer un autre restaurant -> 201
+### --------------------------------------------------------------------------
+### Requêtes du TP1 (elles créent de nouvelles données : restaurant 3, plat 5)
+
+### 6. Créer un restaurant -> 201 + en-tête Location
 POST http://localhost:8081/api/v1/restaurants
 Content-Type: application/json
 
-{ "name": "Casa Grill", "city": "Casablanca", "cuisine": "grillades" }
+{
+  "name": "Le Comptoir",
+  "city": "Rabat",
+  "cuisine": "française"
+}
 
-### Plat qui n'appartient pas au restaurant demandé -> 404
-GET http://localhost:8081/api/v1/restaurants/2/dishes/1
+### 7. Lister les restaurants de Rabat -> 200
+GET http://localhost:8081/api/v1/restaurants?city=Rabat
 
-### Remplacer un plat -> 200
-PUT http://localhost:8081/api/v1/restaurants/1/dishes/1
+### 8. Restaurant inexistant -> 404 (application/problem+json)
+GET http://localhost:8081/api/v1/restaurants/42
+
+### 9. Restaurant invalide -> 400 avec le détail des champs
+POST http://localhost:8081/api/v1/restaurants
 Content-Type: application/json
 
-{ "name": "Tajine de légumes", "price": 65.50, "available": false }
+{
+  "name": "",
+  "city": "Rabat"
+}
 
-### Remplacer un plat au prix négatif -> 400
-PUT http://localhost:8081/api/v1/restaurants/1/dishes/1
+### 10. Ajouter un plat au restaurant 3 -> 201
+POST http://localhost:8081/api/v1/restaurants/3/dishes
 Content-Type: application/json
 
-{ "name": "Tajine de légumes", "price": -10, "available": true }
+{
+  "name": "Quiche lorraine",
+  "price": 45.00,
+  "available": true
+}
 
-### Supprimer un plat d'un autre restaurant -> 404
-DELETE http://localhost:8081/api/v1/restaurants/2/dishes/1
+### 11. Plat au prix négatif -> 400
+POST http://localhost:8081/api/v1/restaurants/3/dishes
+Content-Type: application/json
 
-### Supprimer un plat -> 204 No Content
-DELETE http://localhost:8081/api/v1/restaurants/1/dishes/1
+{
+  "name": "Thé à la menthe",
+  "price": -5,
+  "available": true
+}
 
-### Consulter le plat supprimé -> 404
-GET http://localhost:8081/api/v1/restaurants/1/dishes/1
+### 12. Remplacer le plat 5 (le déclarer indisponible) -> 200
+PUT http://localhost:8081/api/v1/restaurants/3/dishes/5
+Content-Type: application/json
+
+{
+  "name": "Quiche lorraine",
+  "price": 45.00,
+  "available": false
+}
+
+### 13. Supprimer le plat 5 -> 204 No Content
+DELETE http://localhost:8081/api/v1/restaurants/3/dishes/5
+
+### 14. Identifiant non numérique -> 400 (paramètre invalide)
+GET http://localhost:8081/api/v1/restaurants/abc

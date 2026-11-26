@@ -1,0 +1,74 @@
+### LivrEat - service Commande (port 8082)
+### À exécuter dans l'ordre avec le client HTTP d'IntelliJ (icône ▶ dans la marge)
+
+### 1. Valider une commande -> 201 Created, statut VALIDATED
+POST http://localhost:8082/api/v1/orders
+Content-Type: application/json
+
+{
+  "restaurantId": 1,
+  "customerName": "Salma Bennani",
+  "deliveryAddress": "12 avenue Mohammed V, Rabat",
+  "lines": [
+    { "dishId": 1, "quantity": 2, "unitPrice": 75.00 },
+    { "dishId": 2, "quantity": 1, "unitPrice": 95.00 }
+  ]
+}
+
+### 2. Consulter la commande -> 200 (total = 245.00)
+GET http://localhost:8082/api/v1/orders/1
+
+### 3. Commande sans ligne -> 400
+POST http://localhost:8082/api/v1/orders
+Content-Type: application/json
+
+{
+  "restaurantId": 1,
+  "customerName": "Salma Bennani",
+  "deliveryAddress": "12 avenue Mohammed V, Rabat",
+  "lines": []
+}
+
+### 4. Ligne avec une quantité nulle -> 400 (erreur sur lines[0].quantity)
+POST http://localhost:8082/api/v1/orders
+Content-Type: application/json
+
+{
+  "restaurantId": 1,
+  "customerName": "Salma Bennani",
+  "deliveryAddress": "12 avenue Mohammed V, Rabat",
+  "lines": [ { "dishId": 1, "quantity": 0, "unitPrice": 75.00 } ]
+}
+
+### 5. Le restaurant accepte la commande -> 200, statut ACCEPTED
+PUT http://localhost:8082/api/v1/orders/1/status
+Content-Type: application/json
+
+{ "status": "ACCEPTED" }
+
+### 6. Renvoyer la même requête (retry) -> 200, rien ne change : PUT est idempotent
+PUT http://localhost:8082/api/v1/orders/1/status
+Content-Type: application/json
+
+{ "status": "ACCEPTED" }
+
+### 7. Sauter une étape : livrer directement -> 409 Conflict
+PUT http://localhost:8082/api/v1/orders/1/status
+Content-Type: application/json
+
+{ "status": "DELIVERED" }
+
+### 8. Statut inconnu -> 400
+PUT http://localhost:8082/api/v1/orders/1/status
+Content-Type: application/json
+
+{ "status": "EN_ROUTE" }
+
+### 9. Lister les commandes acceptées -> 200
+GET http://localhost:8082/api/v1/orders?status=ACCEPTED
+
+### 10. Commande inexistante -> 404
+GET http://localhost:8082/api/v1/orders/42
+
+### 11. Filtre de statut inconnu -> 400 (paramètre invalide)
+GET http://localhost:8082/api/v1/orders?status=EN_ROUTE
