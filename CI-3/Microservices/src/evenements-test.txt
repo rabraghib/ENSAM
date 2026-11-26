@@ -1,5 +1,9 @@
-# Ligne à coller dans kafka-console-producer (une ligne = un message), à envoyer DEUX fois, telle quelle :
+# Lignes à coller dans kafka-console-producer (une ligne = un message) :
 # docker exec -it kafka /opt/kafka/bin/kafka-console-producer.sh --bootstrap-server localhost:9092 \
 #     --topic commandes.creees
+#
+# Partie 5, test de doublon : coller DEUX fois la ligne suivante, telle quelle.
+{"messageId":"m-101","orderId":60,"restaurantId":1,"customerName":"Test Livraison","deliveryAddress":"5 rue Hassan, Casablanca","total":100.00}
 
-{"messageId":"m-001","orderId":50,"restaurantId":1,"customerName":"Test Doublon","total":100.00}
+# Ancien format (TP3, sans deliveryAddress) : le service Livraison doit l'accepter.
+{"messageId":"m-102","orderId":61,"restaurantId":1,"customerName":"Test Ancien Format","total":50.00}
