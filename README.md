@@ -4,13 +4,13 @@ Labs, projects and course notes from my preparatory years (API) and engineering 
 
 ## Coursework
 
-| Year            | Semesters | Highlights                                            |
-| --------------- | --------- | ----------------------------------------------------- |
-| [API-1](API-1/) | S1 & S2   | Arduino, Proteus and CATIA                            |
-| [API-2](API-2/) | S3 & S4   | C, Python, MATLAB and numerical analysis              |
-| [CI-1](CI-1/)   | S5 & S6   | Algorithms, data structures, Java and web development |
-| [CI-2](CI-2/)   | S7 & S8   | JEE, machine learning, mobile development and IoT     |
-| [CI-3](CI-3/)   | S9        | Computer vision, generative AI and DevOps             |
+| Year            | Semesters | Highlights                                               |
+| --------------- | --------- | -------------------------------------------------------- |
+| [API-1](API-1/) | S1 & S2   | Arduino, Proteus and CATIA                               |
+| [API-2](API-2/) | S3 & S4   | C, Python, MATLAB and numerical analysis                 |
+| [CI-1](CI-1/)   | S5 & S6   | Algorithms, data structures, Java and web development    |
+| [CI-2](CI-2/)   | S7 & S8   | JEE, machine learning, mobile development and IoT        |
+| [CI-3](CI-3/)   | S9        | Computer vision, generative AI, microservices and DevOps |
 
 ## Projects
 

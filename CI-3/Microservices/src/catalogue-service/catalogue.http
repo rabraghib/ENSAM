@@ -1,0 +1,68 @@
+### Créer un restaurant -> 201 + en-tête Location
+POST http://localhost:8081/api/v1/restaurants
+Content-Type: application/json
+
+{ "name": "Dar Tajine", "city": "Rabat", "cuisine": "marocaine" }
+
+### Lister les restaurants de Rabat -> 200
+GET http://localhost:8081/api/v1/restaurants?city=Rabat
+
+### Restaurant inexistant -> 404
+GET http://localhost:8081/api/v1/restaurants/42
+
+### Restaurant sans nom -> 400, avec le champ "errors"
+POST http://localhost:8081/api/v1/restaurants
+Content-Type: application/json
+
+{ "name": "", "city": "Rabat", "cuisine": "marocaine" }
+
+### Ajouter un plat -> 201
+POST http://localhost:8081/api/v1/restaurants/1/dishes
+Content-Type: application/json
+
+{ "name": "Tajine de poulet", "price": 85.55, "available": true }
+
+### Lister les plats du restaurant -> 200
+GET http://localhost:8081/api/v1/restaurants/1/dishes
+
+### Consulter le plat créé -> 200
+GET http://localhost:8081/api/v1/restaurants/1/dishes/1
+
+### Plat au prix négatif -> 400
+POST http://localhost:8081/api/v1/restaurants/1/dishes
+Content-Type: application/json
+
+{ "name": "Tajine de poulet", "price": -10, "available": true }
+
+### Plats d'un restaurant inexistant -> 404
+GET http://localhost:8081/api/v1/restaurants/42/dishes
+
+### Créer un autre restaurant -> 201
+POST http://localhost:8081/api/v1/restaurants
+Content-Type: application/json
+
+{ "name": "Casa Grill", "city": "Casablanca", "cuisine": "grillades" }
+
+### Plat qui n'appartient pas au restaurant demandé -> 404
+GET http://localhost:8081/api/v1/restaurants/2/dishes/1
+
+### Remplacer un plat -> 200
+PUT http://localhost:8081/api/v1/restaurants/1/dishes/1
+Content-Type: application/json
+
+{ "name": "Tajine de légumes", "price": 65.50, "available": false }
+
+### Remplacer un plat au prix négatif -> 400
+PUT http://localhost:8081/api/v1/restaurants/1/dishes/1
+Content-Type: application/json
+
+{ "name": "Tajine de légumes", "price": -10, "available": true }
+
+### Supprimer un plat d'un autre restaurant -> 404
+DELETE http://localhost:8081/api/v1/restaurants/2/dishes/1
+
+### Supprimer un plat -> 204 No Content
+DELETE http://localhost:8081/api/v1/restaurants/1/dishes/1
+
+### Consulter le plat supprimé -> 404
+GET http://localhost:8081/api/v1/restaurants/1/dishes/1
