@@ -2,6 +2,7 @@ package ma.livreat.commande.client;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
@@ -18,7 +19,7 @@ public class LivraisonClient {
 
     private final RestClient restClient;
 
-    public LivraisonClient(RestClient livraisonRestClient) {
+    public LivraisonClient(@Qualifier("livraisonRestClient") RestClient livraisonRestClient) {
         this.restClient = livraisonRestClient;
     }
 
@@ -28,7 +29,16 @@ public class LivraisonClient {
      * ou répond une erreur, on renvoie Optional.empty() et la commande est créée sans estimation.
      */
     public Optional<DeliveryEstimate> estimate(String deliveryAddress, int itemCount) {
-        // À COMPLÉTER
-        return Optional.empty();
+        try {
+            DeliveryEstimate estimate = restClient.post()
+                    .uri("/api/v1/estimations")
+                    .body(new EstimationRequest(deliveryAddress, itemCount))
+                    .retrieve()
+                    .body(DeliveryEstimate.class);
+            return Optional.ofNullable(estimate);
+        } catch (RestClientException ex) {
+            log.warn("Estimation de livraison indisponible : {}", ex.getClass().getSimpleName());
+            return Optional.empty();
+        }
     }
 }

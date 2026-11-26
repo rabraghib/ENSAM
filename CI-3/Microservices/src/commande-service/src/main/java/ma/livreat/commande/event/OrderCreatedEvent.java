@@ -18,11 +18,13 @@ public record OrderCreatedEvent(
         Long orderId,
         Long restaurantId,
         String customerName,
+        String deliveryAddress,
         BigDecimal total,
         Instant occurredAt) {
 
     public static OrderCreatedEvent of(Order order) {
         return new OrderCreatedEvent(UUID.randomUUID().toString(), order.getId(),
-                order.getRestaurantId(), order.getCustomerName(), order.getTotal(), Instant.now());
+                order.getRestaurantId(), order.getCustomerName(), order.getDeliveryAddress(),
+                order.getTotal(), Instant.now());
     }
 }

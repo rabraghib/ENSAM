@@ -2,6 +2,7 @@ package ma.livreat.commande.service;
 
 import ma.livreat.commande.client.CatalogueClient;
 import ma.livreat.commande.client.CatalogueDish;
+import ma.livreat.commande.client.LivraisonClient;
 import ma.livreat.commande.dto.OrderLineRequest;
 import ma.livreat.commande.dto.OrderRequest;
 import ma.livreat.commande.dto.OrderResponse;
@@ -27,13 +28,16 @@ public class OrderService {
 
     private final OrderRepository orderRepository;
     private final CatalogueClient catalogueClient;
+    private final LivraisonClient livraisonClient;
     private final OrderEventPublisher orderEventPublisher;
     private final ConcurrentHashMap<String, Long> orderIdsByKey = new ConcurrentHashMap<>();
 
     public OrderService(OrderRepository orderRepository, CatalogueClient catalogueClient,
+                        LivraisonClient livraisonClient,
                         OrderEventPublisher orderEventPublisher) {
         this.orderRepository = orderRepository;
         this.catalogueClient = catalogueClient;
+        this.livraisonClient = livraisonClient;
         this.orderEventPublisher = orderEventPublisher;
     }
 
@@ -54,6 +58,9 @@ public class OrderService {
                 .toList();
         Order order = new Order(request.restaurantId(), request.customerName(),
                 request.deliveryAddress(), lines);
+        int itemCount = request.lines().stream().mapToInt(OrderLineRequest::quantity).sum();
+        livraisonClient.estimate(request.deliveryAddress(), itemCount)
+                .ifPresent(estimate -> order.setDeliveryEstimate(estimate.estimatedMinutes(), estimate.deliveryFee()));
         Order saved = orderRepository.save(order);
         orderEventPublisher.publish(OrderCreatedEvent.of(saved));
         return OrderResponse.from(saved);

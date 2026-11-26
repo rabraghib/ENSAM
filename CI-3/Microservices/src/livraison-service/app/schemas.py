@@ -15,16 +15,16 @@ class CamelModel(BaseModel):
 # --- Partie 3 : estimation de livraison (appel synchrone de Commande) ---------------------------
 
 class EstimationRequest(CamelModel):
-    # À COMPLÉTER : delivery_address (str, au moins 5 caractères) et item_count (int, au moins 1)
-    pass
+    delivery_address: str = Field(min_length=5)
+    item_count: int = Field(ge=1)
 
 
 class EstimationResponse(CamelModel):
-    # À COMPLÉTER : estimated_minutes (int) et delivery_fee (int)
-    pass
+    estimated_minutes: int
+    delivery_fee: int
 
 
-# --- Partie 4 : consultation d'une livraison planifiée (fourni) -----------------------------------
+# --- Partie 5 : consultation d'une livraison planifiée (fourni) -----------------------------------
 
 class DeliveryResponse(CamelModel):
     order_id: int
@@ -40,6 +40,7 @@ class DeliveryResponse(CamelModel):
 
 class OrderCreatedEvent(CamelModel):
     """L'événement tel que CE service le lit : seuls les champs utiles, les autres sont ignorés."""
-    # À COMPLÉTER : message_id (str), order_id (int), customer_name (str),
-    # delivery_address (str, facultatif : valeur par défaut None)
-    pass
+    message_id: str
+    order_id: int
+    customer_name: str
+    delivery_address: str | None = None

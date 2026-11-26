@@ -16,6 +16,8 @@ public class Order {
     private final List<OrderLine> lines;
     private OrderStatus status;
     private final Instant createdAt;
+    private Integer estimatedMinutes;
+    private Integer deliveryFee;
 
     public Order(Long restaurantId, String customerName, String deliveryAddress, List<OrderLine> lines) {
         this.restaurantId = restaurantId;
@@ -44,4 +46,11 @@ public class Order {
     public void setStatus(OrderStatus status) { this.status = status; }
 
     public Instant getCreatedAt() { return createdAt; }
+    public Integer getEstimatedMinutes() { return estimatedMinutes; }
+    public Integer getDeliveryFee() { return deliveryFee; }
+
+    public void setDeliveryEstimate(int estimatedMinutes, int deliveryFee) {
+        this.estimatedMinutes = estimatedMinutes;
+        this.deliveryFee = deliveryFee;
+    }
 }

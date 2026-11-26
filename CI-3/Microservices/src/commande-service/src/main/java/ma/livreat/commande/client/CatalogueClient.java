@@ -3,6 +3,7 @@ package ma.livreat.commande.client;
 import ma.livreat.commande.exception.CatalogueUnavailableException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.resilience.annotation.Retryable;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpClientErrorException;
@@ -19,7 +20,7 @@ public class CatalogueClient {
 
     private final RestClient restClient;
 
-    public CatalogueClient(RestClient catalogueRestClient) {
+    public CatalogueClient(@Qualifier("catalogueRestClient") RestClient catalogueRestClient) {
         this.restClient = catalogueRestClient;
     }
 

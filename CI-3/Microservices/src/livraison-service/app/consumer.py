@@ -18,7 +18,20 @@ BOOTSTRAP_SERVERS = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
 
 def handle_message(raw: bytes, store: DeliveryStore) -> None:
     """Traite un message du topic. Appelée une fois par message reçu."""
-    # À COMPLÉTER
+    try:
+        event = OrderCreatedEvent.model_validate_json(raw)
+    except ValidationError:
+        log.warning("Message illisible ignoré")
+        return
+
+    if store.already_processed(event.message_id):
+        log.info("Doublon ignoré : %s", event.message_id)
+        return
+
+    delivery = store.plan(event)
+    store.mark_processed(event.message_id)
+    log.info("Livraison planifiée pour la commande %s : %s, trajet de %s min",
+             delivery.order_id, delivery.courier, delivery.travel_minutes)
 
 
 async def run_consumer(store: DeliveryStore) -> None:

@@ -18,7 +18,9 @@ public record OrderResponse(
         List<OrderLineResponse> lines,
         BigDecimal total,
         OrderStatus status,
-        Instant createdAt) {
+        Instant createdAt,
+        Integer estimatedMinutes,
+        Integer deliveryFee) {
 
     public static OrderResponse from(Order order) {
         return new OrderResponse(
@@ -29,6 +31,8 @@ public record OrderResponse(
                 order.getLines().stream().map(OrderLineResponse::from).toList(),
                 order.getTotal(),
                 order.getStatus(),
-                order.getCreatedAt());
+                order.getCreatedAt(),
+                order.getEstimatedMinutes(),
+                order.getDeliveryFee());
     }
 }

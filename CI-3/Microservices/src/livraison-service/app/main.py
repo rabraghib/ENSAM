@@ -12,8 +12,8 @@ from app.store import DeliveryStore
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
 
-# Partie 5 : passer à True pour que le service consomme le topic « commandes.creees »
-KAFKA_ENABLED = False
+# Partie 5 : consommation du topic « commandes.creees »
+KAFKA_ENABLED = True
 
 store = DeliveryStore()
 
@@ -41,8 +41,16 @@ def health() -> dict:
 
 
 # Partie 3 : estimation de livraison
-# À COMPLÉTER : route POST /api/v1/estimations, qui reçoit une EstimationRequest et renvoie une EstimationResponse
+@app.post("/api/v1/estimations", response_model=EstimationResponse)
+def create_estimation(request: EstimationRequest) -> EstimationResponse:
+    estimated_minutes, delivery_fee = estimate(request.delivery_address, request.item_count)
+    return EstimationResponse(estimated_minutes=estimated_minutes, delivery_fee=delivery_fee)
 
 
-# Partie 4 : livraison planifiée pour une commande
-# À COMPLÉTER : route GET /api/v1/livraisons/{order_id}, qui renvoie une DeliveryResponse, ou 404 si absente
+# Partie 5 : livraison planifiée pour une commande
+@app.get("/api/v1/livraisons/{order_id}", response_model=DeliveryResponse)
+def get_delivery(order_id: int) -> DeliveryResponse:
+    delivery = store.get(order_id)
+    if delivery is None:
+        raise HTTPException(status_code=404, detail=f"Aucune livraison pour la commande {order_id}")
+    return delivery
