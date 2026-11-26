@@ -23,6 +23,24 @@ public class GlobalExceptionHandler {
 
     private static final String ERRORS_BASE_URI = "https://api.livreat.ma/errors/";
 
+    @ExceptionHandler(InvalidOrderLineException.class)
+    public ProblemDetail handleInvalidOrderLine(InvalidOrderLineException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNPROCESSABLE_CONTENT, ex.getMessage());
+        problem.setType(URI.create(ERRORS_BASE_URI + "invalid-order-line"));
+        problem.setTitle("Ligne de commande refusée");
+        return problem;
+    }
+
+    @ExceptionHandler(CatalogueUnavailableException.class)
+    public ProblemDetail handleCatalogueUnavailable(CatalogueUnavailableException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());
+        problem.setType(URI.create(ERRORS_BASE_URI + "dependency-unavailable"));
+        problem.setTitle("Service dépendant indisponible");
+        return problem;
+    }
+
     // Ressource absente -> 404 Not Found
     @ExceptionHandler(ResourceNotFoundException.class)
     public ProblemDetail handleNotFound(ResourceNotFoundException ex) {

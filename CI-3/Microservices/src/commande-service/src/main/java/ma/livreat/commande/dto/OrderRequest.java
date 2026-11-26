@@ -16,5 +16,5 @@ public record OrderRequest(
         @NotBlank(message = "le nom du client est obligatoire") String customerName,
         @NotBlank(message = "l'adresse de livraison est obligatoire") String deliveryAddress,
         @NotEmpty(message = "la commande doit contenir au moins une ligne")
-        List<@Valid OrderLineRequest> lines) {
+        List<@NotNull(message = "la ligne est obligatoire") @Valid OrderLineRequest> lines) {
 }

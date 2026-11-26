@@ -1,7 +1,11 @@
 package ma.livreat.commande.service;
 
+import ma.livreat.commande.client.CatalogueClient;
+import ma.livreat.commande.client.CatalogueDish;
+import ma.livreat.commande.dto.OrderLineRequest;
 import ma.livreat.commande.dto.OrderRequest;
 import ma.livreat.commande.dto.OrderResponse;
+import ma.livreat.commande.exception.InvalidOrderLineException;
 import ma.livreat.commande.exception.InvalidStatusTransitionException;
 import ma.livreat.commande.exception.ResourceNotFoundException;
 import ma.livreat.commande.model.Order;
@@ -11,6 +15,7 @@ import ma.livreat.commande.repository.OrderRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Règles métier du cycle de vie d'une commande.
@@ -19,9 +24,12 @@ import java.util.List;
 public class OrderService {
 
     private final OrderRepository orderRepository;
+    private final CatalogueClient catalogueClient;
+    private final ConcurrentHashMap<String, Long> orderIdsByKey = new ConcurrentHashMap<>();
 
-    public OrderService(OrderRepository orderRepository) {
+    public OrderService(OrderRepository orderRepository, CatalogueClient catalogueClient) {
         this.orderRepository = orderRepository;
+        this.catalogueClient = catalogueClient;
     }
 
     public List<OrderResponse> findAll(OrderStatus status) {
@@ -37,11 +45,31 @@ public class OrderService {
 
     public OrderResponse create(OrderRequest request) {
         List<OrderLine> lines = request.lines().stream()
-                .map(l -> new OrderLine(l.dishId(), l.quantity(), l.unitPrice()))
+                .map(line -> toOrderLine(request.restaurantId(), line))
                 .toList();
         Order order = new Order(request.restaurantId(), request.customerName(),
                 request.deliveryAddress(), lines);
         return OrderResponse.from(orderRepository.save(order));
+    }
+
+    public OrderResponse create(OrderRequest request, String idempotencyKey) {
+        if (idempotencyKey == null || idempotencyKey.isBlank()) {
+            return create(request);
+        }
+        Long orderId = orderIdsByKey.computeIfAbsent(idempotencyKey, key -> create(request).id());
+        return findById(orderId);
+    }
+
+    private OrderLine toOrderLine(Long restaurantId, OrderLineRequest line) {
+        Long dishId = line.dishId();
+        CatalogueDish dish = catalogueClient.findDish(restaurantId, dishId)
+                .orElseThrow(() -> new InvalidOrderLineException(
+                        "Le plat " + dishId + " n'existe pas dans le restaurant " + restaurantId));
+        if (!dish.available()) {
+            throw new InvalidOrderLineException(
+                    "Le plat " + dishId + " (" + dish.name() + ") n'est pas disponible");
+        }
+        return new OrderLine(dishId, line.quantity(), dish.price());
     }
 
     public OrderResponse updateStatus(Long id, OrderStatus newStatus) {
