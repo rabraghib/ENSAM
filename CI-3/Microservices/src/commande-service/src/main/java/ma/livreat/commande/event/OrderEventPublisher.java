@@ -22,7 +22,13 @@ public class OrderEventPublisher {
     }
 
     public void publish(OrderCreatedEvent event) {
-        // À COMPLÉTER : envoyer l'événement dans le topic TOPIC, avec l'identifiant de la commande
-        // comme clé, et journaliser le résultat (partition et offset, ou l'erreur) dans whenComplete.
+        kafka.send(TOPIC, String.valueOf(event.orderId()), event).whenComplete((result, error) -> {
+            if (error != null) {
+                log.error("Échec de publication de l'événement {}", event.messageId(), error);
+                return;
+            }
+            log.info("Événement publié pour la commande {}, partition {}, offset {}",
+                    event.orderId(), result.getRecordMetadata().partition(), result.getRecordMetadata().offset());
+        });
     }
 }

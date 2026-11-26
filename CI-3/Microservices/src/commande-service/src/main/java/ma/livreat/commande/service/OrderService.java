@@ -5,6 +5,8 @@ import ma.livreat.commande.client.CatalogueDish;
 import ma.livreat.commande.dto.OrderLineRequest;
 import ma.livreat.commande.dto.OrderRequest;
 import ma.livreat.commande.dto.OrderResponse;
+import ma.livreat.commande.event.OrderCreatedEvent;
+import ma.livreat.commande.event.OrderEventPublisher;
 import ma.livreat.commande.exception.InvalidOrderLineException;
 import ma.livreat.commande.exception.InvalidStatusTransitionException;
 import ma.livreat.commande.exception.ResourceNotFoundException;
@@ -25,11 +27,14 @@ public class OrderService {
 
     private final OrderRepository orderRepository;
     private final CatalogueClient catalogueClient;
+    private final OrderEventPublisher orderEventPublisher;
     private final ConcurrentHashMap<String, Long> orderIdsByKey = new ConcurrentHashMap<>();
 
-    public OrderService(OrderRepository orderRepository, CatalogueClient catalogueClient) {
+    public OrderService(OrderRepository orderRepository, CatalogueClient catalogueClient,
+                        OrderEventPublisher orderEventPublisher) {
         this.orderRepository = orderRepository;
         this.catalogueClient = catalogueClient;
+        this.orderEventPublisher = orderEventPublisher;
     }
 
     public List<OrderResponse> findAll(OrderStatus status) {
@@ -49,7 +54,9 @@ public class OrderService {
                 .toList();
         Order order = new Order(request.restaurantId(), request.customerName(),
                 request.deliveryAddress(), lines);
-        return OrderResponse.from(orderRepository.save(order));
+        Order saved = orderRepository.save(order);
+        orderEventPublisher.publish(OrderCreatedEvent.of(saved));
+        return OrderResponse.from(saved);
     }
 
     public OrderResponse create(OrderRequest request, String idempotencyKey) {
