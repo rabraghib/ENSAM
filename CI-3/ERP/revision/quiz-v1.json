@@ -1,0 +1,779 @@
+{
+  "title": "QCM de révision · ERP, BPMN et Odoo",
+  "description": "Concepts des chapitres C01 à C04 et notions générales des TP. Les questions [Sélection multiple] ont plusieurs bonnes réponses.",
+  "questions": [
+    {
+      "text": "Quel est le rôle principal d’un diagramme BPMN ?",
+      "options": [
+        "Définir les tables qui stockent les objets métier",
+        "Mesurer le coût de chaque service de l’entreprise",
+        "Représenter le déroulement d’un processus métier",
+        "Inventorier les modules d’un progiciel"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Un diagramme BPMN montre comment un processus se déclenche, progresse et se termine."
+    },
+    {
+      "text": "[Sélection multiple] Quels énoncés décrivent la notation des événements utilisée dans le cours ?",
+      "options": [
+        "Le cercle fin représente le début.",
+        "Le losange vide représente un événement intermédiaire.",
+        "Le cercle épais représente la fin.",
+        "Le double cercle représente un événement intermédiaire."
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "Le cercle fin marque le déclenchement.\nLe cercle épais marque une issue du processus.\nLe double cercle marque un événement en cours de processus."
+    },
+    {
+      "text": "Quel libellé convient à une tâche qui vérifie la validité d’un dossier ?",
+      "options": [
+        "Dossier vérifié",
+        "Dossier valide ?",
+        "Vérifier le dossier",
+        "Dossier de contrôle"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Une tâche est une action nommée par un verbe, comme « Vérifier le dossier »."
+    },
+    {
+      "text": "Un programme applique automatiquement une règle à chaque demande. Quel type de tâche le représente ?",
+      "options": [
+        "Tâche utilisateur, avec le symbole de la personne",
+        "Tâche de service, avec le symbole de l’engrenage",
+        "Tâche manuelle, avec le symbole de la main",
+        "Sous-processus replié, avec le symbole +"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "L’engrenage représente une tâche de service exécutée automatiquement."
+    },
+    {
+      "text": "Un agent saisit des données à l’écran puis range un dossier papier sans application. Comment classifier ces deux tâches ?",
+      "options": [
+        "Tâche utilisateur pour la saisie, puis tâche manuelle pour le rangement",
+        "Tâche de service pour la saisie, puis tâche manuelle pour le rangement",
+        "Tâche manuelle pour la saisie, puis tâche utilisateur pour le rangement",
+        "Tâche utilisateur pour la saisie, puis tâche de service pour le rangement"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La saisie assistée par l’application est une tâche utilisateur.\nLe rangement effectué sans application est une tâche manuelle."
+    },
+    {
+      "text": "Que signifie le petit + dans le rectangle arrondi d’une activité ?",
+      "options": [
+        "Toutes les branches du processus commencent.",
+        "L’activité exécute une action automatique.",
+        "L’activité attend une entrée de chaque branche.",
+        "Le détail du sous-processus est masqué."
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Le petit + signale que le sous-processus peut être déplié pour montrer ses activités internes."
+    },
+    {
+      "text": "Un établissement veut montrer le travail de ses services et les messages d’un partenaire dont le processus interne est hors périmètre. Comment placer ces participants ?",
+      "options": [
+        "Deux pools ouverts, un pour chaque participant",
+        "Un pool ouvert pour l’établissement, avec une lane pour le partenaire",
+        "Un pool ouvert pour l’établissement et un pool fermé pour le partenaire",
+        "Un pool par service de l’établissement et une lane pour le partenaire"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le pool ouvert montre les activités internes de l’établissement.\nLe pool fermé représente le partenaire par sa frontière et ses échanges."
+    },
+    {
+      "text": "[Sélection multiple] Quels liens sont corrects dans un diagramme BPMN ?",
+      "options": [
+        "Un flux de message entre deux lanes du même pool",
+        "Un flux de séquence entre deux lanes du même pool",
+        "Un flux de message entre une tâche et un pool externe fermé",
+        "Un flux de séquence entre deux pools"
+      ],
+      "correctAnswersIdx": [1, 2],
+      "explanation": "Le flux de séquence peut franchir une lane à l’intérieur du même pool.\nLe flux de message relie deux participants et peut se terminer au bord d’un pool fermé."
+    },
+    {
+      "text": "Une tâche prépare un document qui sera consulté par une autre tâche. Quel élément indique le rôle de ce document ?",
+      "options": [
+        "Un objet de données relié par une association pointillée",
+        "Un événement message relié par un flux en tirets",
+        "Un objet de données relié par un flux de séquence",
+        "Un sous-processus relié par un flux de message"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "L’objet de données représente le document lu ou produit par la tâche."
+    },
+    {
+      "text": "Un responsable évalue un dossier avant qu’il soit accepté ou refusé. Où placer le XOR ?",
+      "options": [
+        "Avant la tâche d’évaluation",
+        "À la place de la tâche d’évaluation",
+        "Après les deux événements de fin",
+        "Après la tâche d’évaluation"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "La tâche établit le résultat que le XOR utilise pour choisir une seule sortie."
+    },
+    {
+      "text": "Un montant exige une approbation dès 5 000 DH. Quelles conditions couvrent tous les montants avec une seule branche applicable ?",
+      "options": [
+        "Approbation si > 5 000 DH et suite directe si < 5 000 DH",
+        "Approbation si ≥ 5 000 DH et suite directe si < 5 000 DH",
+        "Approbation si > 5 000 DH et suite directe si ≤ 5 000 DH",
+        "Approbation si ≥ 5 000 DH et suite directe si ≤ 5 000 DH"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Les conditions ≥ 5 000 DH et < 5 000 DH placent le seuil exact uniquement dans la branche soumise à approbation."
+    },
+    {
+      "text": "À quoi sert la sortie par défaut d’un XOR ?",
+      "options": [
+        "À lancer une seconde branche après la branche sélectionnée",
+        "À traiter le cas où plusieurs branches conditionnelles sont vraies",
+        "À traiter le cas où toutes les autres conditions sont fausses",
+        "À synchroniser les chemins qui précèdent la décision"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La sortie par défaut s’applique lorsqu’aucune autre condition de sortie n’est satisfaite."
+    },
+    {
+      "text": "Deux chemins mutuellement exclusifs doivent continuer vers la même tâche. Quelle réunion convient ?",
+      "options": [
+        "Un XOR, qui transmet chaque arrivée immédiatement",
+        "Un AND, qui attend une arrivée sur chaque entrée",
+        "Une passerelle événementielle, qui attend le premier message",
+        "Un événement de fin, qui redirige vers la tâche suivante"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Une réunion XOR laisse passer la seule branche activée sans attendre l’autre."
+    },
+    {
+      "text": "Deux vérifications indépendantes doivent toutes deux finir avant une notification. Quel montage convient ?",
+      "options": [
+        "Ouverture XOR puis réunion AND",
+        "Ouverture AND puis réunion XOR",
+        "Ouverture XOR puis réunion XOR",
+        "Ouverture AND puis réunion AND"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "L’ouverture AND lance les deux vérifications.\nLa réunion AND retient la notification jusqu’à la fin des deux vérifications."
+    },
+    {
+      "text": "Dans un processus, un XOR lance une seule branche. Les deux branches se rejoignent ensuite dans un AND. Que se passe-t-il à cette réunion ?",
+      "options": [
+        "La réunion attend que le XOR réévalue les conditions.",
+        "La réunion reste bloquée en attendant la branche jamais lancée.",
+        "La réunion continue à la première arrivée.",
+        "La réunion déclenche elle-même la branche manquante."
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La réunion AND attend une arrivée sur chacune de ses entrées."
+    },
+    {
+      "text": "Un dossier attend un message de confirmation pendant 48 heures. Quelle construction fait dépendre la suite du premier événement qui survient ?",
+      "options": [
+        "Un XOR suivi d’une tâche de confirmation et d’une tâche de clôture",
+        "Un AND suivi de la réception du message et du timer",
+        "Une passerelle événementielle suivie d’une réception de message et d’un timer",
+        "Une réunion XOR qui reçoit un flux de message et un flux de séquence"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La passerelle événementielle laisse la confirmation ou l’échéance déclencher sa branche si elle survient en premier."
+    },
+    {
+      "text": "Une tâche déjà commencée doit s’arrêter si son délai expire. Quel symbole déclenche ce chemin d’exception ?",
+      "options": [
+        "Un timer à contour continu attaché au bord de la tâche",
+        "Un timer intermédiaire placé dans la séquence après la tâche",
+        "Un événement de fin attaché au bord de la tâche",
+        "Un XOR placé après la tâche avec une sortie « Délai dépassé »"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le timer interruptif attaché à la tâche met fin à son exécution lorsqu’il se déclenche."
+    },
+    {
+      "text": "[Sélection multiple] Quels cas faut-il simuler pour vérifier un BPMN qui comporte un refus, un seuil et une synchronisation ?",
+      "options": [
+        "Un flux de séquence qui traverse la frontière d’un pool",
+        "Un dossier exactement au seuil pour vérifier l’unicité de la sortie",
+        "Un refus pour vérifier que le chemin atteint une fin",
+        "Une branche parallèle plus lente pour vérifier l’attente à la réunion"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "Un montant au seuil vérifie la couverture et l’exclusivité des conditions.\nLe chemin du refus doit aboutir à une issue explicite.\nUne branche lente permet de vérifier que le travail suivant attend la réunion AND."
+    },
+    {
+      "text": "Quel principe fait d’un ERP un progiciel de gestion intégré ?",
+      "options": [
+        "Une base indépendante pour chaque fonction métier",
+        "Des modules métier qui s’appuient sur une base de données commune",
+        "Une application de gestion limitée à la comptabilité",
+        "Des échanges périodiques de fichiers entre services"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La base commune permet aux modules d’échanger des données sans ressaisir les mêmes informations."
+    },
+    {
+      "text": "Un système d’information doit échanger des données avec une application spécialisée conservée par l’entreprise. Quelle solution soutient cette évolution ?",
+      "options": [
+        "Créer une copie de la base ERP pour chaque équipe",
+        "Regrouper tous les utilisateurs dans le même rôle",
+        "Enregistrer les entrées de l’application dans un rapport imprimé",
+        "Utiliser une interface d’intégration entre l’ERP et l’application"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Une interface d’intégration permet à une application existante de coopérer avec l’ERP."
+    },
+    {
+      "text": "[Sélection multiple] Quels effets sont attendus du partage de données dans un ERP ?",
+      "options": [
+        "Réduire les ressaisies entre services",
+        "Supprimer les règles d’autorisation propres aux métiers",
+        "Coordonner les services à partir des mêmes informations",
+        "Construire des indicateurs à partir des données communes"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "La réutilisation des données réduit les ressaisies.\nLes équipes se coordonnent sur des informations communes.\nLes indicateurs issus de ces données aident à la décision."
+    },
+    {
+      "text": "Une entreprise veut d’abord adapter les approbations aux rôles, puis savoir qui a approuvé un dossier. Quels mécanismes mobilise-t-elle ?",
+      "options": [
+        "La traçabilité, puis le paramétrage",
+        "La modularité, puis le rapport de stock",
+        "Le paramétrage, puis la traçabilité",
+        "L’intégration, puis le calcul du ROI"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le paramétrage adapte les règles et les accès aux rôles.\nLa traçabilité permet de retrouver l’auteur d’une opération."
+    },
+    {
+      "text": "Quelles données comparer pour estimer le retour sur investissement d’un ERP sur trois ans ?",
+      "options": [
+        "Les gains estimés et l’ensemble des coûts sur les trois ans",
+        "Les gains sur trois ans et le seul coût d’installation",
+        "Le chiffre d’affaires et le coût des licences sur la première année",
+        "Le nombre de modules installés et le nombre d’utilisateurs actifs"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le retour sur investissement compare les gains et les coûts de la même période.\nLes coûts pertinents incluent notamment l’installation, les licences, la formation et le support."
+    },
+    {
+      "text": "Quel outil sert à suivre une opportunité par étape, commercial et prochaine activité ?",
+      "options": [
+        "Le WMS",
+        "Le SRM",
+        "Le pipeline du CRM",
+        "Le tableau de bord du MES"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le pipeline du CRM suit la progression des opportunités et les actions commerciales prévues."
+    },
+    {
+      "text": "Quel ordre correspond au flux de vente étudié de la proposition initiale au règlement ?",
+      "options": [
+        "Devis → livraison → commande confirmée → facture → paiement",
+        "Devis → commande confirmée → livraison → facture → paiement",
+        "Commande confirmée → devis → livraison → paiement → facture",
+        "Devis → commande confirmée → paiement → livraison → facture"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le devis devient une commande confirmée avant la livraison, la facturation et le paiement.\nLa livraison déclenche le mouvement de stock.\nLe rapprochement associe le paiement à l’écriture comptable correspondante."
+    },
+    {
+      "text": "Quel ordre correspond au flux d’achat étudié après approbation de la demande ?",
+      "options": [
+        "Réception → commande fournisseur → contrôle de la facture → comptabilisation",
+        "Contrôle de la facture → réception → commande fournisseur → comptabilisation",
+        "Commande fournisseur → comptabilisation → réception → contrôle de la facture",
+        "Commande fournisseur → réception → contrôle de la facture → comptabilisation"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "La commande est transmise au fournisseur avant la réception et le contrôle de la facture."
+    },
+    {
+      "text": "[Sélection multiple] Quels rapprochements entre outil et fonction sont exacts ?",
+      "options": [
+        "SRM et suivi de la relation fournisseur",
+        "WMS et opérations de l’entrepôt",
+        "CRM et calcul des besoins en composants",
+        "MES et suivi des opportunités commerciales"
+      ],
+      "correctAnswersIdx": [0, 1],
+      "explanation": "Le SRM gère la relation fournisseur.\nLe WMS organise les opérations de l’entrepôt."
+    },
+    {
+      "text": "Un client commande 10 produits finis. Chaque produit nécessite 3 composants identiques et 8 composants sont déjà disponibles. Que donne le MRP pour cette commande en l’absence d’autres contraintes ?",
+      "options": [
+        "Un besoin dépendant brut de 10 composants et un besoin net de 2",
+        "Un besoin dépendant brut de 30 composants et un besoin net de 38",
+        "Un besoin indépendant brut de 30 composants et un besoin net de 22",
+        "Un besoin dépendant brut de 30 composants et un besoin net de 22"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "La commande de produits finis est la demande indépendante.\nLa nomenclature donne un besoin brut dépendant de 10 × 3 = 30 composants.\nLe stock de 8 composants ramène le besoin net à 22."
+    },
+    {
+      "text": "[Sélection multiple] Quelles affirmations distinguent le MRP, le CRP et le MRP II ?",
+      "options": [
+        "Le CRP suit les incidents constatés en atelier.",
+        "Le MRP calcule les besoins en articles à approvisionner ou fabriquer.",
+        "Le CRP confronte la charge aux capacités des ressources.",
+        "Le MRP II étend la planification à l’ensemble des ressources de fabrication."
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "Le MRP calcule les besoins en articles à partir de la demande, du stock et de la nomenclature.\nLe CRP vérifie l’adéquation entre la charge et les capacités.\nLe MRP II couvre un ensemble plus large de ressources de fabrication."
+    },
+    {
+      "text": "Quel échange relie la planification d’un ordre de fabrication à son exécution réelle ?",
+      "options": [
+        "Le MES planifie l’ordre, puis le CRM transmet les incidents à l’atelier.",
+        "L’ERP transmet l’ordre de fabrication et le MES remonte les résultats réels.",
+        "Le MES transmet l’ordre de fabrication et l’ERP saisit les résultats en atelier.",
+        "L’ERP transmet le résultat réel et le MES calcule la demande client."
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "L’ERP transmet l’ordre de fabrication planifié.\nLe MES suit les quantités, les temps, les incidents et les résultats qualité en atelier."
+    },
+    {
+      "text": "Dans une cartographie des flux de données, une mesure est saisie à la main sur papier avant d’être transférée vers un ERP. Quel élément indique l’impact attendu de la digitalisation ?",
+      "options": [
+        "Le nom de la mesure relevée",
+        "La saisie manuelle avant le changement",
+        "La réduction des erreurs de ressaisie",
+        "Le registre papier actuellement utilisé"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "L’impact attendu exprime le résultat recherché, ici la réduction des erreurs de ressaisie."
+    },
+    {
+      "text": "Quel trajet suit une opération Odoo qui lit des données à la demande d’un utilisateur ?",
+      "options": [
+        "Client web → PostgreSQL → serveur Python → navigateur",
+        "Client web → serveur Python → ORM → PostgreSQL",
+        "ORM → client web → serveur Python → PostgreSQL",
+        "Client web → ORM → PostgreSQL → serveur Python"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le client envoie sa requête au serveur Python.\nLe serveur applique la logique métier et passe par l’ORM pour accéder à PostgreSQL."
+    },
+    {
+      "text": "[Sélection multiple] Quels énoncés décrivent les éditions et les hébergements Odoo présentés dans le cours ?",
+      "options": [
+        "Community fournit le socle libre.",
+        "Studio est une application de l’édition Enterprise.",
+        "Odoo.sh peut déployer des modules Python personnalisés depuis Git.",
+        "Odoo Online permet d’installer directement un module Python personnalisé."
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "Community fournit le socle libre.\nStudio fait partie des applications Enterprise.\nOdoo.sh est une plateforme gérée reliée à Git pour héberger des modules personnalisés."
+    },
+    {
+      "text": "Où sont enregistrées les personnalisations créées dans Studio avant leur export ?",
+      "options": [
+        "Dans le dépôt Git du service Odoo.sh",
+        "Dans les fichiers Python du module standard",
+        "Dans la base de données Odoo",
+        "Dans la configuration locale du navigateur"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Studio enregistre les personnalisations en base et permet de les exporter pour les transférer."
+    },
+    {
+      "text": "Une organisation héberge Odoo Enterprise sur ses propres serveurs. Elle veut tester des règles complexes et laisser les équipes ajuster la présentation. Quelle approche convient ?",
+      "options": [
+        "Odoo Online avec des règles codées dans le navigateur",
+        "Studio pour les règles complexes et le module Python pour la présentation",
+        "Un module Python pour les règles et Studio pour les ajustements de présentation",
+        "Des modifications directes du module standard pour les règles et la présentation"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Un module Python convient aux règles métier complexes qui doivent être testées et versionnées.\nStudio convient aux ajustements visuels dans une édition compatible."
+    },
+    {
+      "text": "Lors du passage de Studio à un module, comment conserver les valeurs d’un champ remplacé ?",
+      "options": [
+        "Créer le nouveau champ et relancer le serveur.",
+        "Inventorier le champ Studio et transférer les valeurs vers le nouveau champ.",
+        "Supprimer le champ Studio puis exporter les vues.",
+        "Créer une règle d’approbation pour synchroniser les libellés."
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "L’inventaire donne la correspondance entre champs.\nUne migration transfère les valeurs existantes vers les champs du module."
+    },
+    {
+      "text": "Quel est le rôle de l’action lancée par un menu ?",
+      "options": [
+        "Définir le modèle à ouvrir et les vues proposées",
+        "Déterminer les enregistrements autorisés pour chaque utilisateur",
+        "Stocker les champs du modèle dans PostgreSQL",
+        "Exécuter les contrôles d’une contrainte de saisie"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le menu lance une action qui précise notamment le modèle et les vues à ouvrir."
+    },
+    {
+      "text": "[Sélection multiple] Quelles vues conviennent pour consulter ou comparer des fiches ?",
+      "options": [
+        "Formulaire pour consulter une fiche",
+        "Kanban pour agréger des mesures dans un tableau croisé",
+        "Liste pour comparer les lignes",
+        "Calendrier pour afficher des cartes d’un pipeline",
+        "Kanban pour suivre des fiches sous forme de cartes"
+      ],
+      "correctAnswersIdx": [0, 2, 4],
+      "explanation": "Le formulaire affiche le détail d’une fiche.\nLa liste présente plusieurs enregistrements ligne par ligne.\nLe Kanban dispose les fiches en cartes."
+    },
+    {
+      "text": "[Sélection multiple] Quelles vues conviennent pour visualiser le temps ou des mesures agrégées ?",
+      "options": [
+        "Gantt pour afficher des fiches sous forme de tableau croisé",
+        "Calendrier pour situer des événements à une date",
+        "Gantt pour visualiser le chevauchement des périodes",
+        "Pivot pour modifier le détail d’une fiche",
+        "Pivot pour agréger des mesures dans un tableau"
+      ],
+      "correctAnswersIdx": [1, 2, 4],
+      "explanation": "Le calendrier situe les événements dans le temps.\nLe Gantt permet de lire les durées et les chevauchements.\nLe pivot agrège les mesures dans un tableau."
+    },
+    {
+      "text": "Dans une vue de recherche, on veut afficher les fiches actives puis les répartir par responsable. Que configurer ?",
+      "options": [
+        "Un regroupement par état et un filtre sur le responsable",
+        "Un widget sur le responsable et une vue Gantt",
+        "Une règle d’enregistrement sur l’état et une action contextuelle",
+        "Un filtre sur l’état et un regroupement par responsable"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Le filtre garde les fiches actives.\nLe regroupement classe les fiches conservées par responsable."
+    },
+    {
+      "text": "[Sélection multiple] Quels rapprochements sont exacts ?",
+      "options": [
+        "Widget et présentation d’un champ",
+        "Mode développeur et inspection du nom technique d’un champ",
+        "Chatter et sélection des champs affichés dans une vue",
+        "QWeb et gabarit d’un rapport imprimable"
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "Le widget adapte l’affichage ou la saisie d’un champ.\nLe mode développeur expose les informations techniques du modèle et des vues.\nUn rapport imprimable utilise un gabarit QWeb."
+    },
+    {
+      "text": "Une relance doit partir à la date d’échéance d’une fiche encore ouverte. Quelle configuration convient ?",
+      "options": [
+        "Déclencheur à l’ouverture d’une fiche, condition sur la date, puis relance",
+        "Déclencheur temporel à l’échéance, condition « ouverte », puis relance",
+        "Déclencheur au changement d’état, condition « ouverte », puis clôture",
+        "Déclencheur temporel à l’échéance, condition « fermée », puis relance"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le déclencheur temporel lance la règle à l’échéance.\nLa condition retient les fiches ouvertes.\nL’action envoie la relance."
+    },
+    {
+      "text": "[Sélection multiple] Quelles associations sont exactes ?",
+      "options": [
+        "Chatter et génération automatique d’une référence unique",
+        "Action contextuelle et traitement des fiches sélectionnées",
+        "Approbation et validation avant l’exécution d’un bouton",
+        "Chatter et suivi des messages, activités et modifications"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "L’action contextuelle s’applique à la sélection.\nL’approbation conditionne l’exécution du bouton à une validation.\nLe chatter regroupe les échanges et les changements suivis."
+    },
+    {
+      "text": "[Sélection multiple] Quels énoncés décrivent la structure d’un module Odoo ?",
+      "options": [
+        "Le fichier d’initialisation déclare l’ordre de chargement des vues.",
+        "Le manifeste déclare les dépendances et les fichiers à charger.",
+        "Le fichier d’initialisation importe le code Python.",
+        "Le manifeste définit directement les méthodes métier."
+      ],
+      "correctAnswersIdx": [1, 2],
+      "explanation": "Le manifeste déclare les modules requis et les fichiers de données.\nLes fichiers d’initialisation chargent les modèles Python par import."
+    },
+    {
+      "text": "Un menu référence une action et les droits référencent un groupe. Quel ordre respecte ces deux dépendances ?",
+      "options": [
+        "Menu avant action et groupe avant droits",
+        "Action avant menu et groupe avant droits",
+        "Menu avant action et droits avant groupe",
+        "Action avant menu et droits avant groupe"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "L’action doit exister avant le menu qui la référence.\nLe groupe doit exister avant les droits qui lui sont associés."
+    },
+    {
+      "text": "À quoi sert un identifiant externe de la forme module.identifiant ?",
+      "options": [
+        "À référencer un objet d’un module entre plusieurs fichiers ou modules",
+        "À attribuer un numéro différent à chaque mise à niveau",
+        "À identifier l’utilisateur connecté dans un contexte",
+        "À calculer la clé d’une table de liaison"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "L’identifiant externe permet de retrouver le même objet déclaré lors d’une référence ou d’une mise à niveau."
+    },
+    {
+      "text": "[Sélection multiple] Quelles affirmations décrivent les modèles et l’environnement Odoo ?",
+      "options": [
+        "Un recordset regroupe des enregistrements de modèles différents.",
+        "Un modèle définit les champs et le comportement d’un objet métier.",
+        "Un recordset peut être vide.",
+        "L’environnement donne accès aux modèles, à l’utilisateur et au contexte."
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "Le modèle définit la structure et le comportement des fiches.\nUn recordset contient zéro, un ou plusieurs enregistrements du même modèle.\nL’environnement fournit les éléments nécessaires à l’exécution d’une opération."
+    },
+    {
+      "text": "[Sélection multiple] Quels usages des opérations ORM sont corrects ?",
+      "options": [
+        "create pour créer un enregistrement",
+        "browse pour chercher des enregistrements selon un domaine",
+        "search pour chercher des enregistrements selon un domaine",
+        "unlink pour modifier les champs d’un recordset",
+        "write pour modifier des enregistrements"
+      ],
+      "correctAnswersIdx": [0, 2, 4],
+      "explanation": "create crée des fiches.\nsearch cherche par critères.\nbrowse cible des identifiants.\nwrite modifie des fiches.\nunlink supprime des fiches."
+    },
+    {
+      "text": "On veut rechercher les dossiers dont la priorité est élevée et transmettre une valeur par défaut à un formulaire. Quels mécanismes utiliser ?",
+      "options": [
+        "Deux valeurs de contexte, une pour chaque objectif",
+        "Un contexte pour la recherche et un domaine pour la valeur par défaut",
+        "Deux domaines, un pour chaque objectif",
+        "Un domaine pour la recherche et un contexte pour la valeur par défaut"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Le domaine exprime un critère sous la forme champ, opérateur, valeur.\nLe contexte transmet des paramètres d’exécution comme une valeur par défaut."
+    },
+    {
+      "text": "Une fiche appartient à une seule catégorie. Où placer la relation et son inverse ?",
+      "options": [
+        "One2many sur la fiche et Many2one sur la catégorie",
+        "Many2one sur la fiche et One2many sur la catégorie",
+        "Many2many sur la fiche et Many2one sur la catégorie",
+        "Many2one des deux côtés de la relation"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La clé étrangère du Many2one est portée par la fiche.\nLe One2many de la catégorie renvoie les fiches qui pointent vers elle."
+    },
+    {
+      "text": "Quel mécanisme représente des liens multiples entre des fiches et des étiquettes partageables ?",
+      "options": [
+        "Un Many2one sur chaque côté",
+        "Un One2many stocké dans une colonne texte",
+        "Un Many2many stocké dans une table de liaison",
+        "Un champ lié qui récupère les étiquettes de la dernière fiche"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Un Many2many permet plusieurs liens de chaque côté et les enregistre dans une table de liaison."
+    },
+    {
+      "text": "[Sélection multiple] Quels effets correspondent aux politiques de suppression d’une cible Many2one ?",
+      "options": [
+        "restrict bloque la suppression d’une cible référencée.",
+        "set null supprime la fiche qui référence la cible.",
+        "cascade supprime les fiches qui référencent la cible.",
+        "set null vide la référence si le champ peut rester vide."
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "restrict protège la cible tant qu’elle est référencée.\ncascade supprime les fiches qui pointaient vers la cible.\nset null efface la référence lorsque l’absence de cible est permise."
+    },
+    {
+      "text": "On veut afficher le pays extrait de la société liée et calculer un montant total à partir de deux champs. Quels champs utiliser ?",
+      "options": [
+        "Deux champs liés",
+        "Un champ calculé pour le pays et un champ lié pour le total",
+        "Un champ lié pour le pays et un champ calculé pour le total",
+        "Un onchange pour le pays et une contrainte pour le total"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Un champ lié suit la relation vers le pays de la société.\nUn champ calculé dérive le total et doit déclarer ses dépendances."
+    },
+    {
+      "text": "Un champ calculé doit servir à regrouper les fiches dans une vue. Quelle propriété répond à ce besoin ?",
+      "options": [
+        "Le rendre modifiable dans le formulaire",
+        "Stocker le résultat calculé en base",
+        "Utiliser un onchange pour proposer sa valeur",
+        "Ajouter un widget au champ"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le stockage en base rend la valeur calculée disponible pour le regroupement."
+    },
+    {
+      "text": "Le formulaire doit suggérer une date modifiable et toute écriture portant sur les dates doit refuser une fin antérieure au début. Que combiner ?",
+      "options": [
+        "Une valeur par défaut pour la suggestion et un widget pour la validation",
+        "Un seul onchange pour les deux besoins",
+        "Un champ lié pour la suggestion et un filtre de vue pour la validation",
+        "Un onchange pour la suggestion et une contrainte serveur pour la validation"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "L’onchange propose la date pendant la saisie du formulaire.\nLa contrainte serveur bloque une écriture ORM invalide sur les champs surveillés, y compris lors d’un import."
+    },
+    {
+      "text": "Deux utilisateurs peuvent créer en même temps une fiche portant la même référence. Quelle protection garantit l’unicité ?",
+      "options": [
+        "Une contrainte d’unicité SQL",
+        "Un message d’avertissement dans le formulaire",
+        "Une vérification de doublon avant la création",
+        "Une règle d’enregistrement sur le champ référence"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La contrainte SQL impose l’unicité en base même lors d’écritures concurrentes."
+    },
+    {
+      "text": "[Sélection multiple] Quels types d’erreur correspondent aux situations indiquées ?",
+      "options": [
+        "UserError pour signaler la réussite d’une transition.",
+        "ValidationError pour signaler qu’une donnée enfreint une contrainte.",
+        "ValidationError pour proposer une date modifiable pendant la saisie.",
+        "UserError pour signaler qu’une action est impossible dans l’état courant."
+      ],
+      "correctAnswersIdx": [1, 3],
+      "explanation": "ValidationError signale une donnée invalide et empêche l’écriture.\nUserError explique pourquoi l’action demandée est impossible."
+    },
+    {
+      "text": "Un bouton valide une fiche. Où faut-il vérifier que la fiche est à l’étape autorisée et que ses prérequis sont satisfaits ?",
+      "options": [
+        "Dans le widget qui affiche la barre d’état",
+        "Dans le filtre proposé par la vue de recherche",
+        "Dans la méthode serveur appelée par le bouton",
+        "Dans le libellé du bouton pour informer l’utilisateur"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La méthode serveur contrôle l’état de départ et les prérequis avant d’exécuter la transition.\nLa barre d’état affiche l’étape courante."
+    },
+    {
+      "text": "[Sélection multiple] Quels énoncés décrivent les mécanismes d’héritage de modèle ?",
+      "options": [
+        "_inherit seul étend un modèle en place.",
+        "_inherits modifie directement les fichiers du module parent.",
+        "_inherit avec un nouveau _name crée un modèle distinct.",
+        "_inherits délègue l’accès aux champs d’un modèle lié."
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "_inherit seul complète un modèle existant.\nAvec un nouveau _name, _inherit donne un autre modèle qui reprend le comportement hérité.\n_inherits expose les champs du modèle lié par délégation."
+    },
+    {
+      "text": "[Sélection multiple] Quelles pratiques permettent d’étendre un module existant ?",
+      "options": [
+        "Modifier directement le fichier XML du module parent.",
+        "Déclarer le module parent parmi les dépendances.",
+        "Appeler super() pour réutiliser le comportement d’une méthode parente.",
+        "Utiliser inherit_id pour sélectionner la vue de base et XPath pour cibler un élément."
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "La dépendance assure la disponibilité du module étendu.\nsuper() réutilise le comportement de la méthode parente.\ninherit_id choisit la vue de base.\nXPath cible l’élément à modifier."
+    },
+    {
+      "text": "Un groupe accorde la lecture d’un modèle. Un autre groupe accorde l’écriture sur le même modèle. Quels droits modèle obtient un utilisateur membre des deux groupes sans autre droit applicable ?",
+      "options": [
+        "Écriture seule",
+        "Lecture seule",
+        "Les quatre opérations CRUD",
+        "Lecture et écriture"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Les droits accordés par les ACL des différents groupes s’additionnent."
+    },
+    {
+      "text": "Un agent a le droit de lire un modèle. Une règle globale limite l’accès à sa société. Deux règles de groupe applicables autorisent les fiches qu’il possède ou celles qu’il supervise. Quelles fiches restent visibles ?",
+      "options": [
+        "Celles qu’il possède et supervise dans sa société",
+        "Celles qu’il possède ou supervise, quelle que soit la société",
+        "Celles de sa société qu’il possède ou supervise",
+        "Toutes celles de sa société, quel que soit son rôle sur la fiche"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La règle globale impose la société.\nUne seule des règles de groupe applicables doit être satisfaite après ce contrôle."
+    },
+    {
+      "text": "On veut empêcher un rôle de lire un champ sensible même hors du formulaire. Quel réglage convient ?",
+      "options": [
+        "Retirer le champ de la vue formulaire.",
+        "Restreindre le champ aux groupes autorisés dans le modèle.",
+        "Masquer le menu qui ouvre la vue principale.",
+        "Appliquer un filtre de recherche aux utilisateurs concernés."
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La restriction de groupe au niveau du champ est contrôlée par le serveur.\nLe masquage dans une vue agit sur la présentation."
+    },
+    {
+      "text": "Une règle autorise un agent à voir certaines lignes, mais aucune ACL applicable ne lui accorde la lecture du modèle. Que se passe-t-il ?",
+      "options": [
+        "Le serveur refuse la lecture du modèle.",
+        "Le serveur affiche les lignes permises par la règle.",
+        "Le serveur autorise la lecture si le menu est visible.",
+        "Le serveur autorise la lecture du premier enregistrement."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Une règle d’enregistrement filtre les lignes après que l’ACL a autorisé l’opération sur le modèle."
+    },
+    {
+      "text": "[Sélection multiple] Que faut-il associer aux composants d’un environnement Docker Compose Odoo ?",
+      "options": [
+        "Image et logiciel prêt à exécuter",
+        "Conteneur et persistance des données après son remplacement",
+        "Volume et persistance des données",
+        "Montage du dossier des modules et accès au code local depuis le conteneur"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "Une image fournit le logiciel exécutable.\nLe volume préserve les données indépendamment du conteneur.\nLe montage rend le dossier local accessible dans le conteneur."
+    },
+    {
+      "text": "Un développeur ajoute un champ Python et modifie une vue XML. Que faire pour appliquer les deux changements ?",
+      "options": [
+        "Redémarrer Odoo uniquement.",
+        "Mettre à niveau le module sans redémarrer le processus qui exécute l’ancien Python.",
+        "Redémarrer Odoo puis mettre à niveau le module.",
+        "Redémarrer PostgreSQL et actualiser le navigateur."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le redémarrage recharge le code Python.\nLa mise à niveau applique le changement de schéma et recharge la vue déclarée."
+    },
+    {
+      "text": "[Sélection multiple] Quels outils Odoo correspondent aux besoins indiqués ?",
+      "options": [
+        "Assistant pour guider une saisie temporaire",
+        "Tâche planifiée pour exécuter un traitement périodique",
+        "Contrôleur HTTP pour générer les références des fiches",
+        "Séquence pour générer des références"
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "Un assistant porte la saisie temporaire.\nUne tâche planifiée lance régulièrement un traitement.\nUne séquence produit des références."
+    },
+    {
+      "text": "Une intégration doit exposer une route au système partenaire. Quel composant remplit ce rôle ?",
+      "options": [
+        "Un assistant",
+        "Une tâche planifiée",
+        "Un composant OWL",
+        "Un contrôleur HTTP"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Un contrôleur HTTP expose une route.\nOWL sert à créer ou personnaliser des composants de l’interface web."
+    },
+    {
+      "text": "[Sélection multiple] Quelles pratiques améliorent la fiabilité d’un module avant sa mise en production ?",
+      "options": [
+        "Exécuter tous les tests d’autorisation avec le compte administrateur.",
+        "Tester les règles métier avec les différents rôles.",
+        "Traiter un ensemble de fiches par lot quand l’opération le permet.",
+        "Tester la mise à niveau sur une copie de la base."
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "Les tests par rôle vérifient les accès réellement accordés.\nLe traitement par lot peut réduire le nombre de requêtes.\nUne copie permet de vérifier la migration avant de modifier la base de production."
+    },
+    {
+      "text": "Que faut-il restaurer ensemble pour retrouver les données Odoo et leurs pièces jointes ?",
+      "options": [
+        "Le manifeste et les vues XML",
+        "La base PostgreSQL et le filestore",
+        "Le dépôt Git et les images Docker",
+        "Le journal du serveur et les exports de Studio"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La base contient les enregistrements et le filestore conserve les fichiers joints."
+    }
+  ]
+}
