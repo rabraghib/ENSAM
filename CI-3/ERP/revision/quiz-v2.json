@@ -1,0 +1,303 @@
+{
+  "title": "QCM express · ERP, BPMN et Odoo",
+  "description": "27 questions sur les concepts essentiels et les choix de modélisation BPMN. Les questions [Sélection multiple] ont plusieurs bonnes réponses.",
+  "questions": [
+    {
+      "text": "[Sélection multiple] Quels énoncés décrivent la notation des événements utilisée dans le cours ?",
+      "options": [
+        "Le cercle fin représente le début.",
+        "Le losange vide représente un événement intermédiaire.",
+        "Le cercle épais représente la fin.",
+        "Le double cercle représente un événement intermédiaire."
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "Le cercle fin marque le déclenchement.\nLe cercle épais marque une issue du processus.\nLe double cercle marque un événement en cours de processus."
+    },
+    {
+      "text": "Un établissement veut montrer le travail de ses services et les messages d’un partenaire dont le processus interne est hors périmètre. Comment placer ces participants ?",
+      "options": [
+        "Deux pools ouverts, un pour chaque participant",
+        "Un pool ouvert pour l’établissement, avec une lane pour le partenaire",
+        "Un pool ouvert pour l’établissement et un pool fermé pour le partenaire",
+        "Un pool par service de l’établissement et une lane pour le partenaire"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le pool ouvert montre les activités internes de l’établissement.\nLe pool fermé représente le partenaire par sa frontière et ses échanges."
+    },
+    {
+      "text": "[Sélection multiple] Quels liens sont corrects dans un diagramme BPMN ?",
+      "options": [
+        "Un flux de message entre deux lanes du même pool",
+        "Un flux de séquence entre deux lanes du même pool",
+        "Un flux de message entre une tâche et un pool externe fermé",
+        "Un flux de séquence entre deux pools"
+      ],
+      "correctAnswersIdx": [1, 2],
+      "explanation": "Le flux de séquence peut franchir une lane à l’intérieur du même pool.\nLe flux de message relie deux participants et peut se terminer au bord d’un pool fermé."
+    },
+    {
+      "text": "Un montant exige une approbation dès 5 000 DH. Quelles conditions couvrent tous les montants avec une seule branche applicable ?",
+      "options": [
+        "Approbation si > 5 000 DH et suite directe si < 5 000 DH",
+        "Approbation si ≥ 5 000 DH et suite directe si < 5 000 DH",
+        "Approbation si > 5 000 DH et suite directe si ≤ 5 000 DH",
+        "Approbation si ≥ 5 000 DH et suite directe si ≤ 5 000 DH"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Les conditions ≥ 5 000 DH et < 5 000 DH placent le seuil exact uniquement dans la branche soumise à approbation."
+    },
+    {
+      "text": "Deux chemins mutuellement exclusifs doivent continuer vers la même tâche. Quelle réunion convient ?",
+      "options": [
+        "Un XOR, qui transmet chaque arrivée immédiatement",
+        "Un AND, qui attend une arrivée sur chaque entrée",
+        "Une passerelle événementielle, qui attend le premier message",
+        "Un événement de fin, qui redirige vers la tâche suivante"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Une réunion XOR laisse passer la seule branche activée sans attendre l’autre."
+    },
+    {
+      "text": "Deux vérifications indépendantes doivent toutes deux finir avant une notification. Quel montage convient ?",
+      "options": [
+        "Ouverture XOR puis réunion AND",
+        "Ouverture AND puis réunion XOR",
+        "Ouverture XOR puis réunion XOR",
+        "Ouverture AND puis réunion AND"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "L’ouverture AND lance les deux vérifications.\nLa réunion AND retient la notification jusqu’à la fin des deux vérifications."
+    },
+    {
+      "text": "Un dossier attend un message de confirmation pendant 48 heures. Quelle construction fait dépendre la suite du premier événement qui survient ?",
+      "options": [
+        "Un XOR suivi d’une tâche de confirmation et d’une tâche de clôture",
+        "Un AND suivi de la réception du message et du timer",
+        "Une passerelle événementielle suivie d’une réception de message et d’un timer",
+        "Une réunion XOR qui reçoit un flux de message et un flux de séquence"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La passerelle événementielle laisse la confirmation ou l’échéance déclencher sa branche si elle survient en premier."
+    },
+    {
+      "text": "Une tâche déjà commencée doit s’arrêter si son délai expire. Quel symbole déclenche ce chemin d’exception ?",
+      "options": [
+        "Un timer à contour continu attaché au bord de la tâche",
+        "Un timer intermédiaire placé dans la séquence après la tâche",
+        "Un événement de fin attaché au bord de la tâche",
+        "Un XOR placé après la tâche avec une sortie « Délai dépassé »"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le timer interruptif attaché à la tâche met fin à son exécution lorsqu’il se déclenche."
+    },
+    {
+      "text": "[Sélection multiple] Quels effets sont attendus du partage de données dans un ERP ?",
+      "options": [
+        "Réduire les ressaisies entre services",
+        "Supprimer les règles d’autorisation propres aux métiers",
+        "Coordonner les services à partir des mêmes informations",
+        "Construire des indicateurs à partir des données communes"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "La réutilisation des données réduit les ressaisies.\nLes équipes se coordonnent sur des informations communes.\nLes indicateurs issus de ces données aident à la décision."
+    },
+    {
+      "text": "Une entreprise veut d’abord adapter les approbations aux rôles, puis savoir qui a approuvé un dossier. Quels mécanismes mobilise-t-elle ?",
+      "options": [
+        "La traçabilité, puis le paramétrage",
+        "La modularité, puis le rapport de stock",
+        "Le paramétrage, puis la traçabilité",
+        "L’intégration, puis le calcul du ROI"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le paramétrage adapte les règles et les accès aux rôles.\nLa traçabilité permet de retrouver l’auteur d’une opération."
+    },
+    {
+      "text": "Quel outil sert à suivre une opportunité par étape, commercial et prochaine activité ?",
+      "options": [
+        "Le WMS",
+        "Le SRM",
+        "Le pipeline du CRM",
+        "Le tableau de bord du MES"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le pipeline du CRM suit la progression des opportunités et les actions commerciales prévues."
+    },
+    {
+      "text": "Quel ordre correspond au flux de vente étudié de la proposition initiale au règlement ?",
+      "options": [
+        "Devis → livraison → commande confirmée → facture → paiement",
+        "Devis → commande confirmée → livraison → facture → paiement",
+        "Commande confirmée → devis → livraison → paiement → facture",
+        "Devis → commande confirmée → paiement → livraison → facture"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le devis devient une commande confirmée avant la livraison, la facturation et le paiement.\nLa livraison déclenche le mouvement de stock.\nLe rapprochement associe le paiement à l’écriture comptable correspondante."
+    },
+    {
+      "text": "Un client commande 10 produits finis. Chaque produit nécessite 3 composants identiques et 8 composants sont déjà disponibles. Que donne le MRP pour cette commande en l’absence d’autres contraintes ?",
+      "options": [
+        "Un besoin dépendant brut de 10 composants et un besoin net de 2",
+        "Un besoin dépendant brut de 30 composants et un besoin net de 38",
+        "Un besoin indépendant brut de 30 composants et un besoin net de 22",
+        "Un besoin dépendant brut de 30 composants et un besoin net de 22"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "La commande de produits finis est la demande indépendante.\nLa nomenclature donne un besoin brut dépendant de 10 × 3 = 30 composants.\nLe stock de 8 composants ramène le besoin net à 22."
+    },
+    {
+      "text": "Quel échange relie la planification d’un ordre de fabrication à son exécution réelle ?",
+      "options": [
+        "Le MES planifie l’ordre, puis le CRM transmet les incidents à l’atelier.",
+        "L’ERP transmet l’ordre de fabrication et le MES remonte les résultats réels.",
+        "Le MES transmet l’ordre de fabrication et l’ERP saisit les résultats en atelier.",
+        "L’ERP transmet le résultat réel et le MES calcule la demande client."
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "L’ERP transmet l’ordre de fabrication planifié.\nLe MES suit les quantités, les temps, les incidents et les résultats qualité en atelier."
+    },
+    {
+      "text": "Quel trajet suit une opération Odoo qui lit des données à la demande d’un utilisateur ?",
+      "options": [
+        "Client web → PostgreSQL → serveur Python → navigateur",
+        "Client web → serveur Python → ORM → PostgreSQL",
+        "ORM → client web → serveur Python → PostgreSQL",
+        "Client web → ORM → PostgreSQL → serveur Python"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le client envoie sa requête au serveur Python.\nLe serveur applique la logique métier et passe par l’ORM pour accéder à PostgreSQL."
+    },
+    {
+      "text": "Une organisation héberge Odoo Enterprise sur ses propres serveurs. Elle veut tester des règles complexes et laisser les équipes ajuster la présentation. Quelle approche convient ?",
+      "options": [
+        "Odoo Online avec des règles codées dans le navigateur",
+        "Studio pour les règles complexes et le module Python pour la présentation",
+        "Un module Python pour les règles et Studio pour les ajustements de présentation",
+        "Des modifications directes du module standard pour les règles et la présentation"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Un module Python convient aux règles métier complexes qui doivent être testées et versionnées.\nStudio convient aux ajustements visuels dans une édition compatible."
+    },
+    {
+      "text": "Dans une vue de recherche, on veut afficher les fiches actives puis les répartir par responsable. Que configurer ?",
+      "options": [
+        "Un regroupement par état et un filtre sur le responsable",
+        "Un widget sur le responsable et une vue Gantt",
+        "Une règle d’enregistrement sur l’état et une action contextuelle",
+        "Un filtre sur l’état et un regroupement par responsable"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Le filtre garde les fiches actives.\nLe regroupement classe les fiches conservées par responsable."
+    },
+    {
+      "text": "Une relance doit partir à la date d’échéance d’une fiche encore ouverte. Quelle configuration convient ?",
+      "options": [
+        "Déclencheur à l’ouverture d’une fiche, condition sur la date, puis relance",
+        "Déclencheur temporel à l’échéance, condition « ouverte », puis relance",
+        "Déclencheur au changement d’état, condition « ouverte », puis clôture",
+        "Déclencheur temporel à l’échéance, condition « fermée », puis relance"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le déclencheur temporel lance la règle à l’échéance.\nLa condition retient les fiches ouvertes.\nL’action envoie la relance."
+    },
+    {
+      "text": "Une fiche appartient à une seule catégorie. Où placer la relation et son inverse ?",
+      "options": [
+        "One2many sur la fiche et Many2one sur la catégorie",
+        "Many2one sur la fiche et One2many sur la catégorie",
+        "Many2many sur la fiche et Many2one sur la catégorie",
+        "Many2one des deux côtés de la relation"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La clé étrangère du Many2one est portée par la fiche.\nLe One2many de la catégorie renvoie les fiches qui pointent vers elle."
+    },
+    {
+      "text": "Quel mécanisme représente des liens multiples entre des fiches et des étiquettes partageables ?",
+      "options": [
+        "Un Many2one sur chaque côté",
+        "Un One2many stocké dans une colonne texte",
+        "Un Many2many stocké dans une table de liaison",
+        "Un champ lié qui récupère les étiquettes de la dernière fiche"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Un Many2many permet plusieurs liens de chaque côté et les enregistre dans une table de liaison."
+    },
+    {
+      "text": "On veut afficher le pays extrait de la société liée et calculer un montant total à partir de deux champs. Quels champs utiliser ?",
+      "options": [
+        "Deux champs liés",
+        "Un champ calculé pour le pays et un champ lié pour le total",
+        "Un champ lié pour le pays et un champ calculé pour le total",
+        "Un onchange pour le pays et une contrainte pour le total"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Un champ lié suit la relation vers le pays de la société.\nUn champ calculé dérive le total et doit déclarer ses dépendances."
+    },
+    {
+      "text": "Le formulaire doit suggérer une date modifiable et toute écriture portant sur les dates doit refuser une fin antérieure au début. Que combiner ?",
+      "options": [
+        "Une valeur par défaut pour la suggestion et un widget pour la validation",
+        "Un seul onchange pour les deux besoins",
+        "Un champ lié pour la suggestion et un filtre de vue pour la validation",
+        "Un onchange pour la suggestion et une contrainte serveur pour la validation"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "L’onchange propose la date pendant la saisie du formulaire.\nLa contrainte serveur bloque une écriture ORM invalide sur les champs surveillés, y compris lors d’un import."
+    },
+    {
+      "text": "Deux utilisateurs peuvent créer en même temps une fiche portant la même référence. Quelle protection garantit l’unicité ?",
+      "options": [
+        "Une contrainte d’unicité SQL",
+        "Un message d’avertissement dans le formulaire",
+        "Une vérification de doublon avant la création",
+        "Une règle d’enregistrement sur le champ référence"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La contrainte SQL impose l’unicité en base même lors d’écritures concurrentes."
+    },
+    {
+      "text": "Un bouton valide une fiche. Où faut-il vérifier que la fiche est à l’étape autorisée et que ses prérequis sont satisfaits ?",
+      "options": [
+        "Dans le widget qui affiche la barre d’état",
+        "Dans le filtre proposé par la vue de recherche",
+        "Dans la méthode serveur appelée par le bouton",
+        "Dans le libellé du bouton pour informer l’utilisateur"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La méthode serveur contrôle l’état de départ et les prérequis avant d’exécuter la transition.\nLa barre d’état affiche l’étape courante."
+    },
+    {
+      "text": "[Sélection multiple] Quelles pratiques permettent d’étendre un module existant ?",
+      "options": [
+        "Modifier directement le fichier XML du module parent.",
+        "Déclarer le module parent parmi les dépendances.",
+        "Appeler super() pour réutiliser le comportement d’une méthode parente.",
+        "Utiliser inherit_id pour sélectionner la vue de base et XPath pour cibler un élément."
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "La dépendance assure la disponibilité du module étendu.\nsuper() réutilise le comportement de la méthode parente.\ninherit_id choisit la vue de base.\nXPath cible l’élément à modifier."
+    },
+    {
+      "text": "Un agent a le droit de lire un modèle. Une règle globale limite l’accès à sa société. Deux règles de groupe applicables autorisent les fiches qu’il possède ou celles qu’il supervise. Quelles fiches restent visibles ?",
+      "options": [
+        "Celles qu’il possède et supervise dans sa société",
+        "Celles qu’il possède ou supervise, quelle que soit la société",
+        "Celles de sa société qu’il possède ou supervise",
+        "Toutes celles de sa société, quel que soit son rôle sur la fiche"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La règle globale impose la société.\nUne seule des règles de groupe applicables doit être satisfaite après ce contrôle."
+    },
+    {
+      "text": "Une règle autorise un agent à voir certaines lignes, mais aucune ACL applicable ne lui accorde la lecture du modèle. Que se passe-t-il ?",
+      "options": [
+        "Le serveur refuse la lecture du modèle.",
+        "Le serveur affiche les lignes permises par la règle.",
+        "Le serveur autorise la lecture si le menu est visible.",
+        "Le serveur autorise la lecture du premier enregistrement."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Une règle d’enregistrement filtre les lignes après que l’ACL a autorisé l’opération sur le modèle."
+    }
+  ]
+}
