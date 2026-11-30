@@ -1,0 +1,452 @@
+{
+  "title": "Qualité logicielle — Quiz express",
+  "description": "42 questions sur la qualité logicielle, les métriques et les tests, de JUnit 5 et Mockito à JMeter.",
+  "questions": [
+    {
+      "text": "Quel classement convient à un test qui exécute le produit pour vérifier une règle explicite de la spécification ?",
+      "options": [
+        "Contrôle qualité, test dynamique et vérification",
+        "Assurance qualité, test dynamique et validation",
+        "Assurance qualité, analyse statique et vérification",
+        "Contrôle qualité, analyse statique et validation"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Un contrôle qualité dynamique vérifie ici le produit en l’exécutant par rapport à sa spécification."
+    },
+    {
+      "text": "Une spécification est respectée mais les utilisateurs ne peuvent pas accomplir leur tâche réelle. Quelle activité vise directement cet écart ?",
+      "options": [
+        "L’inspection des conventions de nommage",
+        "La vérification par rapport à la spécification",
+        "La validation par rapport aux besoins réels",
+        "La mesure de couverture des branches"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La validation évalue l’adéquation du produit aux besoins de ses utilisateurs."
+    },
+    {
+      "text": "Quel appariement du cycle en V est correct dans l’ordre besoins, spécification, conception générale, conception détaillée ?",
+      "options": [
+        "Système, recette, intégration, unitaire",
+        "Recette, système, intégration, unitaire",
+        "Recette, système, unitaire, intégration",
+        "Recette, intégration, système, unitaire"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le cycle en V associe respectivement la recette aux besoins, les tests système à la spécification, l’intégration à la conception générale et les tests unitaires à la conception détaillée."
+    },
+    {
+      "text": "Un outil doit échanger des dossiers avec un autre logiciel et permettre la navigation au clavier. Quel couple de caractéristiques vise ces exigences, dans cet ordre ?",
+      "options": [
+        "Adéquation fonctionnelle et maintenabilité",
+        "Flexibilité et capacité d’interaction",
+        "Compatibilité et fiabilité",
+        "Compatibilité et capacité d’interaction"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "L’interopérabilité relève de la compatibilité et l’accessibilité relève de la capacité d’interaction."
+    },
+    {
+      "text": "Quelles associations sont correctes selon ISO/IEC 25010:2023 ? (Plusieurs réponses)",
+      "options": [
+        "Tolérance aux pannes → capacité d’interaction",
+        "Testabilité → maintenabilité",
+        "Récupérabilité → fiabilité",
+        "Remplaçabilité → compatibilité",
+        "Confidentialité → sécurité"
+      ],
+      "correctAnswersIdx": [1, 2, 4],
+      "explanation": "La récupération après panne relève de la fiabilité.\nLa confidentialité protège l’accès à l’information.\nLa testabilité relève de la maintenabilité."
+    },
+    {
+      "text": "Quelle exigence contient une grandeur, un seuil et des conditions de mesure ?",
+      "options": [
+        "L’affichage doit rester rapide quand beaucoup d’étudiants se connectent",
+        "Le P95 doit être relevé à chaque campagne de test",
+        "Le P95 de l’affichage doit être inférieur à 2 s sous 300 connexions simultanées",
+        "L’affichage doit être optimisé pour accueillir 300 connexions"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le P95 est la grandeur, 2 s le seuil et 300 connexions simultanées la condition de mesure."
+    },
+    {
+      "text": "Quels noms respectent les conventions Java pour leur rôle ? (Plusieurs réponses)",
+      "options": [
+        "Constante nommée SOLDE_MINIMUM",
+        "Méthode nommée calculerSolde",
+        "Package nommé Gestion_Comptes",
+        "Classe nommée CompteBancaire",
+        "Classe de test de Compte nommée compteTest"
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "Les classes utilisent UpperCamelCase.\nLes méthodes utilisent lowerCamelCase.\nLes constantes utilisent des majuscules avec des soulignements."
+    },
+    {
+      "text": "Quelles corrections répondent directement aux problèmes indiqués ? (Plusieurs réponses)",
+      "options": [
+        "Nombre magique → introduire une constante nommée",
+        "Duplication → extraire le traitement commun",
+        "Classe Dieu → déplacer le code dans une façade conservant toutes les responsabilités",
+        "Méthode longue → extraire des méthodes nommées",
+        "Trop de paramètres → ajouter un commentaire à l’appel"
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "L’extraction de méthodes sépare les intentions d’une méthode longue.\nL’extraction d’un traitement commun supprime la duplication.\nUne constante nommée explicite le rôle d’un nombre magique."
+    },
+    {
+      "text": "Quel ratio de dette obtient-on pour 4 h de remédiation et 100 h de développement estimées ?",
+      "options": ["25 %", "96 %", "0,04 %", "4 %"],
+      "correctAnswersIdx": [3],
+      "explanation": "Le ratio vaut 100 × 4 / 100, soit 4 %."
+    },
+    {
+      "text": "Un graphe de contrôle connexe à sortie unique contient 15 arcs et 12 nœuds. Combien de chemins indépendants donne McCabe ?",
+      "options": ["3", "4", "5", "6"],
+      "correctAnswersIdx": [2],
+      "explanation": "La formule E − N + 2 donne 15 − 12 + 2 = 5."
+    },
+    {
+      "text": "Quel énoncé respecte les limites du test ? (Plusieurs réponses)",
+      "options": [
+        "Les tests de sécurité et de traitement par lots suivent nécessairement les mêmes priorités",
+        "Les cas se sélectionnent selon les risques quand les entrées sont trop nombreuses",
+        "Une couverture des lignes complète rend les tests exhaustifs",
+        "Une concentration de défauts justifie de renforcer les tests des modules concernés",
+        "Des tests réussis peuvent laisser des défauts non découverts"
+      ],
+      "correctAnswersIdx": [1, 3, 4],
+      "explanation": "Les tests révèlent les défauts qu’ils exercent.\nL’exhaustivité est généralement impraticable.\nLes défauts se concentrent souvent dans une minorité de modules."
+    },
+    {
+      "text": "Un champ accepte les entiers de 0 à 59 inclus, avec un rejet sous 0 ou au-dessus de 59. Quel ensemble contient un représentant des trois partitions ?",
+      "options": ["0, 59, 60", "−1, 0, 59", "−5, 30, 70", "0, 30, 59"],
+      "correctAnswersIdx": [2],
+      "explanation": "Les valeurs −5, 30 et 70 représentent les classes sous la borne basse, valide et au-dessus de la borne haute."
+    },
+    {
+      "text": "Quelles valeurs couvrent les deux bornes entières de [0, 59] et leurs voisins immédiats ?",
+      "options": [
+        "0, 1, 2, 57, 58, 59",
+        "−1, 0, 30, 59, 60, 61",
+        "−1, 0, 1, 58, 59, 60",
+        "−2, −1, 0, 59, 60, 61"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Chaque borne est testée à la valeur précédente, à la borne et à la valeur suivante."
+    },
+    {
+      "text": "Un compte inactif est toujours refusé, que le coupon soit valide ou non. Quand peut-on fusionner ces deux colonnes de la table de décision ?",
+      "options": [
+        "Quand on déclare que le coupon est invalide dans la règle fusionnée",
+        "Quand on supprime le verdict attendu de la règle fusionnée",
+        "Quand on indique que la validité du coupon est indifférente dans cette règle",
+        "Quand on ignore la condition sur l’activité du compte dans la règle fusionnée"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La fusion est correcte parce que les deux valeurs du coupon produisent la même action dans ce contexte."
+    },
+    {
+      "text": "Une commande livrée ne peut plus être annulée. Quel cas couvre directement la transition interdite ?",
+      "options": [
+        "Partir de Livrée, demander l’annulation et vérifier le refus avec maintien de l’état Livrée",
+        "Partir d’Annulée, consulter l’historique et vérifier la date d’annulation",
+        "Partir de Payée, demander l’annulation et vérifier le passage à Annulée",
+        "Partir de Livrée, confirmer la livraison et vérifier la présence du reçu"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le cas fixe l’état initial, envoie l’événement interdit et vérifie la réaction et l’état final."
+    },
+    {
+      "text": "Une méthode contient if (A && B). Quels cas sont nécessaires à la couverture des deux valeurs de chaque condition avec court-circuit ?",
+      "options": [
+        "A faux, A vrai et B faux, A vrai et B vrai",
+        "A faux et B vrai, A faux et B faux",
+        "A vrai et B faux, A vrai et B vrai",
+        "A faux, A vrai et B vrai"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "A faux saute B, donc les deux évaluations de B doivent être exercées avec A vrai."
+    },
+    {
+      "text": "Une suite couvre 18 des 24 issues de décision mesurées. Quelle est sa couverture des branches ?",
+      "options": ["25 %", "75 %", "80 %", "66,7 %"],
+      "correctAnswersIdx": [1],
+      "explanation": "La couverture vaut 100 × 18 / 24, soit 75 %."
+    },
+    {
+      "text": "Quels choix appliquent les critères F.I.R.S.T. indiqués ? (Plusieurs réponses)",
+      "options": [
+        "Thorough → couvrir les cas positifs, négatifs et limites",
+        "Repeatable → contrôler l’horloge utilisée par le test",
+        "Self-validating → utiliser une assertion pour déterminer le verdict",
+        "Fast → insérer une attente fixe de plusieurs secondes dans chaque test",
+        "Isolated → partager un état mutable qui dépend de l’ordre des tests"
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "Une horloge contrôlée rend le test reproductible.\nL’assertion établit automatiquement le verdict.\nLes cas positifs, négatifs et limites approfondissent la vérification."
+    },
+    {
+      "text": "En TDD, un nouveau test vient d’échouer pour le comportement attendu. Quelle étape suit ?",
+      "options": [
+        "Neutraliser provisoirement l’assertion qui échoue",
+        "Refactoriser avant d’obtenir un test vert",
+        "Élargir le test pour couvrir plusieurs comportements futurs",
+        "Écrire le code minimal qui fait passer le test"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "La phase verte introduit le comportement minimal avant le refactoring."
+    },
+    {
+      "text": "Une classe a trois invocations de test et utilise le cycle de vie JUnit 5 par défaut. Que se passe-t-il ?",
+      "options": [
+        "@BeforeAll s’exécute une fois et @AfterAll trois fois",
+        "@BeforeAll et @AfterAll s’exécutent trois fois chacun, et @BeforeEach et @AfterEach une fois chacun",
+        "Les quatre méthodes de cycle de vie s’exécutent une fois chacune",
+        "@BeforeAll et @AfterAll s’exécutent une fois chacun, et @BeforeEach et @AfterEach trois fois chacun"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Les annotations All encadrent la classe et les annotations Each encadrent chaque invocation."
+    },
+    {
+      "text": "Deux objets Compte sont distincts mais equals renvoie true. Quelles assertions passent ? (Plusieurs réponses)",
+      "options": [
+        "assertSame(a, b)",
+        "assertNotSame(a, b)",
+        "assertEquals(a, b)",
+        "assertNotEquals(a, b)"
+      ],
+      "correctAnswersIdx": [1, 2],
+      "explanation": "assertEquals utilise l’égalité définie par equals.\nassertNotSame vérifie que les références sont distinctes."
+    },
+    {
+      "text": "Quelle assertion vérifie que la construction d’une durée de 60 secondes lève une IllegalArgumentException ?",
+      "options": [
+        "assertThrows(AssertionError.class, () -> new Duree(0, 0, 60))",
+        "assertDoesNotThrow(() -> new Duree(0, 0, 60))",
+        "assertNull(new Duree(0, 0, 60))",
+        "assertThrows(IllegalArgumentException.class, () -> new Duree(0, 0, 60))"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "La lambda laisse assertThrows exécuter le constructeur et observer l’exception attendue."
+    },
+    {
+      "text": "Un même test doit contrôler séparément chacun des entiers 0 à 59. Quel mécanisme crée une invocation par entier fourni ?",
+      "options": [
+        "@ParameterizedTest avec @ValueSource",
+        "@ParameterizedTest avec @EmptySource",
+        "@RepeatedTest(60) sans utiliser le numéro de répétition",
+        "@Test avec @DisplayName"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "ValueSource produit une invocation par littéral fourni."
+    },
+    {
+      "text": "Quel choix associe chaque test de formatage à quatre colonnes h, m, s, attendu définies dans l’annotation ?",
+      "options": ["@CsvSource", "@ValueSource", "@RepeatedTest", "@NullSource"],
+      "correctAnswersIdx": [0],
+      "explanation": "Chaque ligne de CsvSource fournit les quatre arguments d’une invocation."
+    },
+    {
+      "text": "Le fichier duree_comparer_tests.csv est dans src/test/resources et sa première ligne est un en-tête. Quel réglage convient ?",
+      "options": [
+        "@ValueSource(strings = {\"duree_comparer_tests.csv\"})",
+        "@CsvFileSource(resources = \"/duree_comparer_tests.csv\", numLinesToSkip = 0)",
+        "@CsvFileSource(resources = \"/duree_comparer_tests.csv\", numLinesToSkip = 1)",
+        "@CsvSource({\"duree_comparer_tests.csv\"})"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "CsvFileSource lit le fichier du classpath et numLinesToSkip = 1 ignore l’en-tête."
+    },
+    {
+      "text": "Quel choix fournit directement à chaque invocation deux objets Duree ?",
+      "options": [
+        "@MethodSource avec une fabrique static Stream<Arguments>",
+        "@ValueSource avec un tableau de Duree",
+        "@EmptySource avec une liste de Duree",
+        "@EnumSource avec la classe Duree"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "MethodSource peut construire les objets et les passer ensemble dans Arguments."
+    },
+    {
+      "text": "Quel comportement révèle le défaut de report dans le code de départ de Duree ?",
+      "options": [
+        "formatDuree() sur 00:00:59 déclenche le report à la minute suivante",
+        "nextMinute() sur 00:58:00 lève une exception au lieu d’obtenir 00:59:00",
+        "nextSeconde() sur 00:00:58 lève une exception au lieu d’obtenir 00:00:59",
+        "nextSeconde() sur 00:00:59 lève une exception au lieu d’obtenir 00:01:00"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Le code appelle le setter avec 60 avant d’appliquer le report, donc la validation refuse la valeur."
+    },
+    {
+      "text": "Quelles associations sur les doubles de test sont correctes ? (Plusieurs réponses)",
+      "options": [
+        "Stub → fournir une réponse prédéfinie",
+        "Fake → ignorer tous les appels sans implémenter le comportement",
+        "Spy → observer les appels d’un objet réel",
+        "Mock → exécuter systématiquement l’implémentation réelle",
+        "Dummy → remplir un argument que le scénario n’utilise pas"
+      ],
+      "correctAnswersIdx": [0, 2, 4],
+      "explanation": "Le dummy complète la signature.\nLe stub apporte une réponse préparée.\nLe spy observe les appels d’un objet réel."
+    },
+    {
+      "text": "Les formes réelles totalisent 20,56 et un carré simulé doit ajouter 4,0. Quels contrôles répondent à l’exercice ? (Plusieurs réponses)",
+      "options": [
+        "Programmer when(carre.aire()).thenReturn(24.56)",
+        "Vérifier verify(carre, times(1)).aire()",
+        "Vérifier assertEquals(24.56, total, 0.01)",
+        "Remplacer l’assertion sur le total par verifyNoInteractions(carre)",
+        "Programmer when(carre.aire()).thenReturn(4.0)"
+      ],
+      "correctAnswersIdx": [1, 2, 4],
+      "explanation": "Le stub fixe l’apport du carré à 4,0.\nL’assertion contrôle la somme avec une tolérance.\nLa vérification contrôle l’unique appel au carré."
+    },
+    {
+      "text": "Le double addition répond 30 à add(10, 20) et calculatrice.calCSomme(10, 20) renvoie 30. Quel contrôle détecte une calculatrice qui renvoie 30 en dur sans déléguer ?",
+      "options": [
+        "verify(addition, never()).add(10, 20)",
+        "assertEquals(30, resultat)",
+        "verify(addition).add(10, 20)",
+        "when(addition.add(10, 20)).thenReturn(30)"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "verify exige l’appel attendu à la dépendance, même si le résultat seul est correct."
+    },
+    {
+      "text": "Comment programmer un échec pour depot.supprimer(id), qui retourne void ?",
+      "options": [
+        "verify(depot, never()).supprimer(id)",
+        "doThrow(ex).when(depot).supprimer(id)",
+        "when(depot.supprimer(id)).thenThrow(ex)",
+        "doThrow(ex).verify(depot).supprimer(id)"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "doThrow programme l’exception pour un appel void, qui ne peut pas être passé comme valeur à when."
+    },
+    {
+      "text": "Quelle écriture programme add avec n’importe quel premier entier et exactement 20 comme second ?",
+      "options": [
+        "when(addition.add(anyInt(), eq(20))).thenReturn(30)",
+        "when(addition.add(anyInt(), 20)).thenReturn(30)",
+        "when(addition.add(anyInt(), anyInt())).thenReturn(30)",
+        "when(addition.add(eq(20), anyInt())).thenReturn(30)"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Dès qu’un argument utilise un matcher, chaque argument en utilise un, et eq(20) contraint le second."
+    },
+    {
+      "text": "Comment vérifier le montant d’un paiement construit dans la méthode testée puis transmis à une dépendance ?",
+      "options": [
+        "Appeler verifyNoInteractions sur la dépendance, puis lire le montant",
+        "Remplacer la vérification du montant par any(Paiement.class)",
+        "Lire getValue() sans appel préalable à capture()",
+        "Capturer l’argument dans verify, puis vérifier son montant via getValue()"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Le captor récupère le paiement réellement transmis, dont l’assertion contrôle le montant."
+    },
+    {
+      "text": "Quels usages de JaCoCo sont corrects ? (Plusieurs réponses)",
+      "options": [
+        "Une ligne jaune → toutes ses branches sont couvertes",
+        "prepare-agent → instrumenter le bytecode à l’exécution",
+        "target/site/jacoco/index.html → consulter la couverture dans le navigateur",
+        "target/site/jacoco/jacoco.xml → transmettre les mesures à SonarQube",
+        "report → remplacer les assertions JUnit par des calculs de couverture"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "L’agent recueille les données pendant les tests.\nLe rapport HTML sert à la consultation.\nLe rapport XML sert à l’import."
+    },
+    {
+      "text": "Quelle différence sépare le profil qualité de la Quality Gate dans SonarQube ?",
+      "options": [
+        "Le profil collecte la couverture et la porte instrumente le bytecode",
+        "Le profil est le rapport de build et la porte affiche seulement les sévérités",
+        "Le profil fixe les seuils de déploiement et la porte sélectionne les règles par langage",
+        "Le profil définit les règles d’analyse par langage et la porte rend un verdict selon des conditions"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Le profil sélectionne les règles actives.\nLa porte compare les mesures aux seuils configurés."
+    },
+    {
+      "text": "La porte SchoolQualityGates exige couverture ≥ 80 %, complexité ≤ 50, conditions non couvertes ≤ 2 et conditions à couvrir ≤ 4. L’analyse indique respectivement 100 %, 33, 0 et 16. Quel dépassement explique l’échec ?",
+      "options": [
+        "Le nombre de conditions à couvrir",
+        "Le seuil minimal de couverture",
+        "La complexité cyclomatique",
+        "Le nombre de conditions non couvertes"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Les 16 conditions à couvrir dépassent le plafond de 4, même si chacune d’elles est couverte."
+    },
+    {
+      "text": "Un clic déclenche une redirection qui se termine à des moments variables. Quel contrôle est le plus adapté juste après le clic ?",
+      "options": [
+        "Lire immédiatement l’URL avec getCurrentUrl et comparer",
+        "Chercher de nouveau le bouton de départ avant de lire l’URL",
+        "Attendre la nouvelle URL avec WebDriverWait et urlToBe",
+        "Attendre un délai fixe court identique sur toutes les machines"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "L’attente explicite se termine lorsque la redirection attendue est observée ou que le délai maximal expire."
+    },
+    {
+      "text": "Quelle répartition correspond au modèle Page Object ?",
+      "options": [
+        "Le test contient tous les sélecteurs et la classe de page contient les verdicts métier",
+        "La classe de page exécute Maven et le test détermine la capacité du serveur",
+        "La classe de page encapsule les éléments et actions, et le test vérifie le résultat du parcours",
+        "Chaque test redéfinit les localisateurs que les autres parcours partagent"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Les Page Objects centralisent les détails d’interface et laissent les vérifications de scénario dans le test."
+    },
+    {
+      "text": "Quel triplet associe correctement charge nominale, dépassement volontaire de capacité et montée brutale ?",
+      "options": [
+        "Charge, stress, pic",
+        "Stress, charge, endurance",
+        "Charge, endurance, stress",
+        "Endurance, pic, charge"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La charge nominale caractérise le test de charge, le dépassement de capacité le stress et la montée brutale le pic."
+    },
+    {
+      "text": "Que signifie un P95 de 1 170 ms mesuré sur les temps de réponse ?",
+      "options": [
+        "95 % des durées observées sont supérieures ou égales à 1 170 ms",
+        "La durée moyenne vaut 1 170 ms et le taux d’erreur vaut 5 %",
+        "La réponse la plus lente vaut 1 170 ms, quel que soit le nombre de requêtes",
+        "Environ 95 % des durées observées sont inférieures ou égales à 1 170 ms"
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Le P95 situe le seuil en dessous duquel se trouvent environ 95 % des durées observées, valeur du seuil comprise."
+    },
+    {
+      "text": "Quelles associations entre composants JMeter et rôles sont correctes ? (Plusieurs réponses)",
+      "options": [
+        "Sampler HTTP → requête au serveur",
+        "Timer → sélectionner les lignes du fichier CSV",
+        "Thread Group → utilisateurs, rampe et itérations",
+        "Listener → introduire une pause entre deux requêtes",
+        "Assertion → contrôle du résultat ou de la durée"
+      ],
+      "correctAnswersIdx": [0, 2, 4],
+      "explanation": "Le groupe fixe le profil d’exécution.\nLe sampler envoie la requête.\nL’assertion décide si la réponse satisfait le critère."
+    },
+    {
+      "text": "Le profil A donne 48,50 req/s, un P95 de 92 ms et 0 % d’échecs. Le profil B donne 174,43 req/s, un P95 de 1 170 ms et 87,75 % d’échecs. Quelle conclusion est la plus solide ?",
+      "options": [
+        "Le profil B est meilleur puisque son débit total est plus élevé",
+        "Le débit total monte alors que les durées et les échecs révèlent une saturation sous le profil B",
+        "Le P95 de B permet d’affirmer que 95 % des requêtes satisfont le seuil de 500 ms",
+        "Le taux d’échec permet de conclure que 87,75 % des réponses ont un statut HTTP 500"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le débit inclut les échantillons en échec et peut augmenter pendant que la file d’attente dégrade les temps de réponse."
+    }
+  ]
+}
