@@ -1,21 +1,22 @@
 # Chain-of-Thought Presentation Plan
 
-Our group is **Group 1 — Chain-of-Thought Prompting and Inference**.
+Our group is **Group 22 — Chain-of-Thought at Inference**.
 
 Each group presents independently for **30 minutes**, comprising **23 minutes of presentation and 7 minutes of Q&A**.
 
-## Group 1 — Chain-of-Thought Prompting and Inference
+## Group 22 — Chain-of-Thought at Inference
 
-- Introduction to CoT with a worked example — **2 min**
-- Direct prompting, zero-shot CoT, and few-shot CoT — **4 min**
-- Why intermediate steps can help, including the scratchpad mechanism — **3 min**
-- Research evidence and benchmark results — **3 min**
-- Self-consistency and inference-time computation — **4 min**
-- Demo comparing prompting methods on the same model and problems — **5 min**
-- Trade-offs between accuracy, response time, and cost — **2 min**
-- Questions and discussion — **7 min**
+- Chain-of-Thought Foundations — **2 min**
+- Direct Prompting, Zero-Shot CoT, and Few-Shot CoT — **4 min**
+- Intermediate Reasoning Steps and Failure Modes — **3 min**
+- Research Findings and Benchmark Results — **3 min**
+- Self-Consistency and Inference-Time Computation — **4 min**
+- Demo Different Prompting Methods — **5 min**
+- Trade-offs: Accuracy, Latency, and Cost — **2 min**
 
-## Group 2 — Training Reasoning Models and Verifying Their Outputs
+**Q&A** — 7 min
+
+## Group 09 — Reasoning Model Training and Output Verification
 
 - Brief CoT recap and the distinction between prompting and training — **2 min**
 - Supervised fine-tuning using worked solutions — **3 min**
