@@ -2,19 +2,21 @@
 
 Our group is **Group 22 — Chain-of-Thought at Inference**.
 
-Each group presents independently for **30 minutes**, comprising **23 minutes of presentation and 7 minutes of Q&A**.
+Group 22 has **40 minutes of presentation and 5 minutes of Q&A**, for **45 minutes total**.
 
 ## Group 22 — Chain-of-Thought at Inference
 
-- Chain-of-Thought Foundations — **2 min**
-- Direct Prompting, Zero-Shot CoT, and Few-Shot CoT — **4 min**
-- Intermediate Reasoning Steps and Failure Modes — **3 min**
-- Research Findings and Benchmark Results — **3 min**
-- Self-Consistency and Inference-Time Computation — **4 min**
-- Demo Different Prompting Methods — **5 min**
-- Trade-offs: Accuracy, Latency, and Cost — **2 min**
+Proposed section timings
 
-**Q&A** — 7 min
+- Chain-of-Thought Foundations — **3 min**
+- Direct Prompting, Zero-Shot CoT, and Few-Shot CoT — **6 min**
+- Intermediate Reasoning Steps and Failure Modes — **6 min**
+- Research Findings and Benchmark Results — **6 min**
+- Self-Consistency and Inference-Time Computation — **7 min**
+- Demo Different Prompting Methods — **8 min**
+- Trade-offs: Accuracy, Latency, and Cost — **4 min**
+
+**Q&A** — 5 min
 
 ## Group 09 — Reasoning Model Training and Output Verification
 
@@ -27,4 +29,4 @@ Each group presents independently for **30 minutes**, comprising **23 minutes of
 - Answer accuracy, step validity, and faithfulness — **2 min**
 - Questions and discussion — **7 min**
 
-**Total for each group — 30 minutes, including Q&A.**
+**Previous allocation for Group 09 — 30 minutes, including Q&A.**
