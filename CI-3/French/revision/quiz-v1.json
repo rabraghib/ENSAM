@@ -1,0 +1,692 @@
+{
+  "title": "Communication professionnelle de l’ingénieur",
+  "description": "Pitch de trois minutes, simulation d’entretien, prise de parole en public et synthèse du support de révision.",
+  "questions": [
+    {
+      "text": "Quels repères du cours conviennent à un pitch de trois minutes ?",
+      "options": [
+        "100 à 120 mots/min, environ 300 à 360 mots et 3 à 5 diapositives",
+        "130 à 150 mots/min, environ 400 à 450 mots et 3 à 5 diapositives",
+        "130 à 150 mots/min, environ 400 à 450 mots et 6 à 8 diapositives",
+        "150 à 170 mots/min, environ 450 à 510 mots et 3 à 5 diapositives"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le repère est un débit naturel de 130 à 150 mots/min, un texte d’environ 400 à 450 mots et un support limité à 3 à 5 diapositives."
+    },
+    {
+      "text": "Une équipe veut obtenir l’accord d’un industriel pour un pilote. Quel fil directeur doit organiser son pitch ?",
+      "options": [
+        "Les étapes du projet, de l’état de l’art aux résultats",
+        "La liste des fonctionnalités, de la plus simple à la plus complexe",
+        "La répartition des tâches entre les membres de l’équipe",
+        "Les éléments qui aident l’industriel à décider s’il s’engage"
+      ],
+      "correctAnswersIdx": [
+        3
+      ],
+      "explanation": "Un pitch est un exercice de sélection orienté vers la décision attendue. Le problème, le bénéfice, la preuve et la demande doivent justifier l’engagement proposé."
+    },
+    {
+      "text": "Quel ordre correspond aux six temps du pitch ?",
+      "options": [
+        "Accroche → problème → solution → valeur et marché → équipe et preuves → appel à l’action",
+        "Accroche → solution → problème → équipe et preuves → valeur et marché → appel à l’action",
+        "Accroche → problème → équipe et preuves → solution → appel à l’action → valeur et marché",
+        "Accroche → valeur et marché → problème → solution → appel à l’action → équipe et preuves"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "L’accroche ouvre sur le problème. La solution permet d’expliquer la valeur et le marché, puis l’équipe et les preuves donnent du poids à la demande finale."
+    },
+    {
+      "text": "Quel découpage est le plus proche des durées indicatives du support, en secondes ?",
+      "options": [
+        "Accroche et problème 60, solution 30, valeur, marché et preuves 50, équipe et demande 30",
+        "Accroche et problème 30, solution 30, valeur, marché et preuves 60, équipe et demande 50",
+        "Accroche et problème 30, solution 60, valeur, marché et preuves 50, équipe et demande 30",
+        "Accroche et problème 50, solution 60, valeur, marché et preuves 30, équipe et demande 30"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le support propose environ 30 s pour l’accroche et le problème, 60 s pour la solution, 50 s pour la valeur, le marché et les preuves, puis 30 s pour l’équipe et la demande. Ces durées sont indicatives."
+    },
+    {
+      "text": "Dans un pitch de trois minutes, quel repère de progression et quelle réaction au retard vont ensemble ?",
+      "options": [
+        "Aborder la preuve à 1 min et garder la dernière minute pour détailler le marché",
+        "Avoir lancé la solution à 1 min, être sur la preuve à 2 min et couper les détails secondaires en cas de retard",
+        "Avoir lancé la solution à 1 min, être sur la preuve à 2 min et accélérer pour conserver tout le texte",
+        "Terminer le contexte à 1 min, lancer la solution à 2 min et reporter la demande aux questions"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le problème est posé et la solution lancée vers 1 min. Vers 2 min, on est sur la preuve. En cas de retard, on coupe les détails secondaires tout en préservant la solution, la preuve et l’appel à l’action."
+    },
+    {
+      "text": "Que présente un elevator pitch et que développe en plus le pitch de trois minutes ?",
+      "options": [
+        "L’elevator pitch expose le problème, la solution et la valeur en 30 à 60 s. Le format de trois minutes développe aussi la preuve et l’appel à l’action.",
+        "L’elevator pitch expose le problème et la preuve en 30 à 60 s. Le format de trois minutes introduit ensuite la solution et la valeur.",
+        "L’elevator pitch expose la solution et l’équipe en 60 à 90 s. Le format de trois minutes ajoute le problème et la valeur.",
+        "L’elevator pitch développe surtout la preuve et la demande en 30 à 60 s. Le format de trois minutes approfondit surtout l’état de l’art."
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "L’elevator pitch doit donner envie d’en savoir plus en présentant le problème, la solution et la proposition de valeur. Le pitch de trois minutes laisse le temps de développer les éléments probants et la demande."
+    },
+    {
+      "text": "Une équipe a 15 secondes pour ouvrir son pitch sur les pannes d’une ligne de production. Quelle accroche rend le problème le plus concret ?",
+      "options": [
+        "« Notre projet suit une méthode en trois volets que nous allons détailler. »",
+        "« Nous allons aborder la maintenance, un enjeu important dans l’industrie. »",
+        "« Sur la ligne étudiée, une heure de panne coûte 200 000 dirhams. Et si l’on pouvait l’anticiper de deux jours ? »",
+        "« Notre prototype combine une architecture logicielle et une chaîne de traitement. »"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Une accroche de 10 à 20 s peut associer un chiffre marquant à une question. Le coût par heure situe l’enjeu et la question ouvre sur la solution."
+    },
+    {
+      "text": "[Choix multiples] Quels éléments permettent de caractériser le problème avant de présenter la solution ?",
+      "options": [
+        "Les personnes ou organisations touchées",
+        "La fréquence à laquelle le problème se produit",
+        "Les compétences présentes dans l’équipe",
+        "Le coût ou l’impact du problème"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Le problème se caractérise par la cible touchée, la fréquence et le coût ou l’impact. Les compétences de l’équipe servent ensuite à établir sa légitimité."
+    },
+    {
+      "text": "Quelle phrase exprime la proposition de valeur la plus complète ?",
+      "options": [
+        "« Notre outil de maintenance combine collecte de données, traitement et visualisation. »",
+        "« Sur notre site pilote, notre outil a réduit les arrêts imprévus, ce qui confirme l’intérêt de l’approche. »",
+        "« Nous proposons aux responsables maintenance une nouvelle manière de suivre les arrêts de ligne. »",
+        "« Pour les responsables maintenance confrontés aux arrêts imprévus, notre outil alerte avant la panne et a réduit de 20 % les arrêts imprévus sur le site pilote par rapport aux contrôles manuels. »"
+      ],
+      "correctAnswersIdx": [
+        3
+      ],
+      "explanation": "La proposition situe une cible et son problème, explique le mécanisme utile, chiffre le bénéfice observé et précise l’alternative de comparaison."
+    },
+    {
+      "text": "[Choix multiples] Comment raconter le cas d’un client en donnant du poids à une économie annoncée de 1 200 000 dirhams ?",
+      "options": [
+        "Préciser la source du montant et la période sur laquelle il a été mesuré",
+        "Donner le montant seul pour laisser l’auditoire en apprécier l’ampleur",
+        "Ajouter un équivalent concret si la comparaison est justifiable",
+        "Relier l’économie à la situation vécue par le client tout en conservant les données"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Une source et une période rendent le chiffre interprétable. Un équivalent justifié donne un ordre de grandeur, et le récit rend l’enjeu mémorable tout en s’appuyant sur ces données."
+    },
+    {
+      "text": "Devant un jury mixte, comment présenter un mécanisme technique essentiel au projet ?",
+      "options": [
+        "Réserver toute explication du mécanisme aux questions.",
+        "L’expliquer en une phrase accessible, appuyée si besoin par une analogie ou un schéma simple.",
+        "Définir chaque terme avec la terminologie du domaine avant de présenter le problème.",
+        "Remplacer le mécanisme par une liste de bénéfices commerciaux."
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Une explication courte et accessible conserve la technique utile à la compréhension. Une analogie, un exemple ou un schéma rend le mécanisme concret pour les non-spécialistes."
+    },
+    {
+      "text": "Quel appel à l’action une équipe qui veut mesurer l’effet de son prototype doit-elle formuler avant de conclure ?",
+      "options": [
+        "« Nous recherchons des personnes intéressées pour échanger après la présentation. »",
+        "« Nous souhaitons développer des partenariats autour de la maintenance. »",
+        "« Nous sollicitons un site partenaire pour un pilote de trois mois afin de mesurer la réduction des arrêts de ligne. »",
+        "« Merci de votre attention. Nous pourrons parler du pilote durant les questions. »"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le pilote de trois mois précise l’engagement demandé et son objectif, la mesure de la réduction des arrêts. La demande est formulée explicitement avant les questions."
+    },
+    {
+      "text": "Comment appliquer la règle 10-20-30 de Guy Kawasaki à un pitch de trois minutes ?",
+      "options": [
+        "Retenir la sobriété du support. La règle d’origine vise 10 diapositives, 20 minutes et une police d’au moins 30 points.",
+        "Appliquer les trois valeurs d’origine même si la présentation dure trois minutes.",
+        "Ramener le support à 3 diapositives, avec 20 mots chacune et une police d’au moins 30 points.",
+        "Conserver les 10 diapositives de la règle et les répartir uniformément sur trois minutes."
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La règle 10-20-30 vient d’un format investisseur long. Pour trois minutes, son principe de lisibilité s’applique avec le repère du cours de 3 à 5 diapositives et une idée principale par diapositive."
+    },
+    {
+      "text": "Une diapositive montre une évolution annuelle du marché de 18 %. Quel titre joue le rôle de titre-message ?",
+      "options": [
+        "« Évolution du marché »",
+        "« Quelle dynamique pour le marché ? »",
+        "« Taille et perspectives du marché »",
+        "« Le marché croît de 18 % par an »"
+      ],
+      "correctAnswersIdx": [
+        3
+      ],
+      "explanation": "Le titre-message énonce la conclusion que le public doit retenir. Le taux de croissance et sa période donnent directement cette conclusion."
+    },
+    {
+      "text": "[Choix multiples] Quelles associations entre un public et ses priorités respectent le support ?",
+      "options": [
+        "Jury académique → traction, montée en échelle et modèle économique",
+        "Industriels → faisabilité, intégration, retour sur investissement et délais",
+        "Investisseurs → taille du marché, traction, modèle économique, montée en échelle et équipe",
+        "Jury académique → rigueur méthodologique, originalité scientifique et validité des résultats"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Les industriels apprécient les conditions de mise en œuvre et le retour attendu, les investisseurs le potentiel économique et la capacité de croissance, et le jury académique la valeur scientifique et la solidité des résultats."
+    },
+    {
+      "text": "[Choix multiples] Lors d’un pitch industriel, une équipe dispose d’un prototype testé mais l’intégration reste incertaine. Que doit-elle présenter ?",
+      "options": [
+        "Les résultats vérifiables des tests et le niveau de maturité qu’ils établissent",
+        "Un engagement de déploiement complet fondé sur la seule disponibilité du prototype",
+        "Le risque d’intégration et un moyen de l’atténuer, par exemple en le vérifiant pendant un pilote",
+        "Le catalogue de tous les risques du projet pour remplacer les résultats des tests"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2
+      ],
+      "explanation": "Les tests indiquent ce que le prototype a effectivement démontré. Nommer le risque d’intégration et expliquer comment un pilote le réduirait répond aux priorités d’un industriel. Le pitch retient les risques principaux, qu’ils soient techniques, commerciaux ou réglementaires."
+    },
+    {
+      "text": "[Choix multiples] Un prototype a fonctionné en laboratoire et deux entreprises ont accepté de discuter d’un pilote. Que peut présenter l’équipe à des investisseurs ?",
+      "options": [
+        "Un début d’intérêt commercial, en précisant que les deux entreprises ont accepté une discussion.",
+        "Une validation en milieu industriel, sur la base du fonctionnement en laboratoire.",
+        "La traction constituée par deux clients payants, sur la base des discussions de pilote.",
+        "Les résultats du prototype en laboratoire, la taille du marché et les hypothèses du modèle économique.",
+        "Les compétences de l’équipe et les prochaines étapes pour vérifier la possibilité d’un déploiement à plus grande échelle."
+      ],
+      "correctAnswersIdx": [
+        0,
+        3,
+        4
+      ],
+      "explanation": "Les discussions constituent un signal d’intérêt à qualifier. Les résultats de laboratoire établissent la maturité à ce stade. Le marché, le modèle économique, l’équipe et la capacité de montée en échelle éclairent la décision des investisseurs. La validation industrielle et la vente exigent chacune une preuve supplémentaire."
+    },
+    {
+      "text": "[Choix multiples] Quels sont les trois piliers de la préparation à l’entretien ?",
+      "options": [
+        "Étudier les missions, les compétences demandées et le contexte du service",
+        "Apprendre par cœur l’ordre des rubriques de son curriculum vitæ (CV)",
+        "Se renseigner sur les marchés, les produits, l’actualité, les valeurs et les enjeux de l’entreprise",
+        "Préparer un exemple précis pour défendre chaque ligne de son CV"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "La préparation porte sur le poste, l’entreprise et son propre parcours. Les exemples précis permettent de défendre les compétences et les expériences mentionnées."
+    },
+    {
+      "text": "Quelle structure convient à « Parlez-moi de vous » ?",
+      "options": [
+        "Présenter le poste souhaité, détailler chaque année d’études et finir avec ses loisirs en 2 à 3 min.",
+        "Résumer la formation et le parcours, montrer des compétences et des réalisations, puis expliquer sa motivation pour le poste en 1 à 2 min.",
+        "Décrire l’entreprise, parcourir les rubriques du CV dans leur ordre et terminer sur ses disponibilités en 1 à 2 min.",
+        "Raconter un conflit d’équipe et son résultat en 1 min 30 à 2 min."
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "En 1 à 2 min, la présentation va de l’identité professionnelle aux compétences et réalisations, puis à la raison de candidater à ce poste."
+    },
+    {
+      "text": "Un candidat postule dans une entreprise qui déploie des systèmes de contrôle qualité sur des lignes anciennes. Quelle réponse motive précisément son choix ?",
+      "options": [
+        "« Votre entreprise offre le cadre d’un grand groupe et de bonnes perspectives d’évolution. »",
+        "« J’ai étudié l’automatisation et j’aimerais rejoindre une entreprise industrielle. »",
+        "« Votre site décrit vos produits et votre stratégie de modernisation, des sujets que je trouve intéressants. »",
+        "« Vous intégrez le contrôle qualité à des lignes existantes. Mon projet de fin d’études portait sur le raccordement de capteurs à une installation ancienne, une expérience que je voudrais appliquer à cet enjeu. »"
+      ],
+      "correctAnswersIdx": [
+        3
+      ],
+      "explanation": "La réponse relie un enjeu précis de l’entreprise à une expérience et à une contribution possibles. Cette relation rend la motivation propre à l’employeur et au poste."
+    },
+    {
+      "text": "Pourquoi un recruteur demande-t-il « Racontez-moi une situation où vous avez pris une initiative » ?",
+      "options": [
+        "Pour recueillir des faits sur un comportement passé qui renseigne sur le comportement futur.",
+        "Pour vérifier si le candidat connaît une définition de l’initiative.",
+        "Pour évaluer uniquement les résultats chiffrés de l’équipe.",
+        "Pour obtenir un exposé général sur les qualités du candidat."
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "L’entretien comportemental s’appuie sur l’idée que le comportement passé aide à anticiper le comportement futur. La réponse doit s’ancrer dans des faits vérifiables."
+    },
+    {
+      "text": "Quel ordre développe correctement la méthode STAR et sur quelle partie faut-il insister ?",
+      "options": [
+        "Situation → Tâche → Action → Résultat, avec un développement plus long de la situation",
+        "Situation → Action → Tâche → Résultat, avec un développement plus long des actions",
+        "Situation → Tâche → Action → Résultat, avec un développement plus long des actions personnelles",
+        "Situation → Tâche → Résultat → Action, avec un développement plus long des résultats"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "STAR signifie Situation, Tâche, Action, Résultat. Le contexte et la responsabilité sont brefs. L’action personnelle se détaille étape par étape et le résultat présente précisément l’effet obtenu et l’apprentissage."
+    },
+    {
+      "text": "Lors d’un projet, un lot était en retard de deux jours et vous étiez chargé de relancer la validation. Quelle phrase correspond à l’Action en STAR ?",
+      "options": [
+        "« Notre lot accusait deux jours de retard avant la validation finale. »",
+        "« J’ai repéré les deux tests bloquants, réattribué les vérifications et organisé un point de suivi. »",
+        "« J’étais responsable de la relance du processus de validation. »",
+        "« Nous avons validé le lot dans le délai révisé et j’ai retenu l’intérêt d’identifier les dépendances plus tôt. »"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "L’identification des tests bloquants, la réattribution des vérifications et le point de suivi décrivent des actions personnelles. Le retard donne le contexte, la relance est la responsabilité et la validation obtenue est le résultat."
+    },
+    {
+      "text": "Quels repères le support donne-t-il pour préparer les réponses STAR ?",
+      "options": [
+        "Préparer 5 à 6 histoires réutilisables et viser environ 1 min 30 à 2 min par réponse.",
+        "Préparer 2 à 3 histoires réutilisables et viser environ 1 min 30 à 2 min par réponse.",
+        "Préparer 5 à 6 histoires réutilisables et viser environ 30 à 60 s par réponse.",
+        "Préparer une histoire de réussite et l’utiliser pour des réponses d’environ 3 min."
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le support recommande 5 à 6 histoires, par exemple une réussite technique, un échec, un conflit, du leadership, une initiative et un travail sous pression. Une réponse STAR dure environ 1 min 30 à 2 min."
+    },
+    {
+      "text": "Pour un poste de conception sans responsabilité d’animation, quelle réponse à « Quelle est votre principale faiblesse ? » suit le mieux le cours ?",
+      "options": [
+        "« Je suis perfectionniste, surtout lorsque je dois remettre un livrable. »",
+        "« Je n’ai pas identifié de faiblesse qui mérite d’être mentionnée. »",
+        "« Je suis mal à l’aise pour animer de grands groupes. Avec davantage d’expérience, cela devrait s’améliorer. »",
+        "« J’hésite encore à prendre la parole devant un grand groupe. Je présente désormais régulièrement un point en réunion et je demande un retour ciblé. »"
+      ],
+      "correctAnswersIdx": [
+        3
+      ],
+      "explanation": "L’aisance devant un grand groupe est ici une faiblesse compatible avec le poste. La prise de parole régulière et la demande de retour montrent des actions concrètes de progression."
+    },
+    {
+      "text": "Comment répondre à une question sur les prétentions salariales ?",
+      "options": [
+        "Donner un montant unique fondé sur son budget personnel.",
+        "Reporter systématiquement toute discussion à la réception d’une offre.",
+        "Donner une fourchette fondée sur des enquêtes ou grilles pertinentes et l’ajuster au périmètre du poste.",
+        "Demander la rémunération maximale, puis adopter ce montant comme prétention."
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Une fourchette étayée par des références de marché donne une base argumentée. Elle peut être ajustée selon les missions et le niveau de responsabilité."
+    },
+    {
+      "text": "[Choix multiples] Que doit contenir une réponse sur un conflit d’équipe ?",
+      "options": [
+        "Des faits brefs pour situer le désaccord",
+        "L’évaluation de la personne qui a provoqué le problème",
+        "Les démarches personnelles entreprises pour résoudre le conflit",
+        "Les enseignements tirés après la résolution"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Une réponse crédible expose les faits, les actions personnelles et les enseignements. La désignation d’un coupable détourne la réponse de la démarche de résolution."
+    },
+    {
+      "text": "Quelle trajectoire convient à « Où vous voyez-vous dans cinq ans ? » pour un poste d’ingénieur méthodes ?",
+      "options": [
+        "Accéder le plus vite possible à la direction de l’usine, quel que soit le parcours.",
+        "Approfondir les méthodes du service, puis piloter progressivement des améliorations plus transversales dans l’entreprise.",
+        "Utiliser le poste pour se reconvertir rapidement dans un domaine qui ne relève pas de l’entreprise.",
+        "Attendre les opportunités, sans définir de compétences à développer."
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "L’approfondissement des méthodes puis la prise de responsabilités décrivent une progression réaliste et liée aux missions ainsi qu’au contexte de l’entreprise."
+    },
+    {
+      "text": "Le recruteur pose une question sur la vie privée. Quelle réponse suit la stratégie du cours ?",
+      "options": [
+        "Rappeler poliment le cadre de l’évaluation professionnelle et recentrer l’échange sur ses aptitudes pour le poste.",
+        "Répondre en détail pour montrer sa transparence, puis revenir à l’entretien.",
+        "Éviter de répondre et attendre la question suivante en silence.",
+        "Demander au recruteur de répondre à la même question avant de poursuivre."
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le recentrage courtois rappelle que l’entretien porte sur les aptitudes professionnelles et permet de poursuivre l’échange sur les éléments pertinents pour le poste."
+    },
+    {
+      "text": "En fin d’entretien, quelle question privilégier en premier ?",
+      "options": [
+        "« À partir de quand puis-je poser mes premiers congés ? »",
+        "« Pouvez-vous me rappeler les avantages indicatifs déjà décrits dans l’annonce ? »",
+        "« Combien de candidats sont encore en lice ? »",
+        "« Quels seront les principaux défis du poste pendant les six premiers mois ? »"
+      ],
+      "correctAnswersIdx": [
+        3
+      ],
+      "explanation": "Une question sur les défis des six premiers mois prépare à comprendre les enjeux réels du poste. Les congés et avantages peuvent être abordés dans un second temps."
+    },
+    {
+      "text": "Dans un cas technique, vous ignorez une valeur indispensable à la décision. Comment répondez-vous ?",
+      "options": [
+        "Choisir une valeur plausible sans préciser l’incertitude pour terminer le calcul.",
+        "Dire que le problème est impossible et attendre que le recruteur change de sujet.",
+        "Reconnaître la donnée manquante, expliquer comment l’obtenir ou vérifier une hypothèse, puis décrire la suite du raisonnement.",
+        "Présenter une solution connue à un problème proche sans traiter la donnée manquante."
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Reconnaître la limite permet de rester honnête. Exposer les données à recueillir, les hypothèses à tester et les étapes suivantes montre la démarche technique."
+    },
+    {
+      "text": "[Choix multiples] Quelles pratiques de communication non verbale conviennent à un entretien ?",
+      "options": [
+        "En présentiel, se tenir droit, adopter une posture ouverte et garder un regard stable.",
+        "En présentiel, manipuler un objet pour rythmer ses réponses.",
+        "En visioconférence, tester le son, placer la caméra à hauteur des yeux et regarder l’objectif aux moments clés.",
+        "En visioconférence, prévoir une lumière de face et un fond neutre.",
+        "Prendre quelques secondes pour organiser une réponse difficile."
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "explanation": "La posture ouverte et les gestes modérés facilitent l’échange. En visioconférence, le cadrage, le regard vers l’objectif, la lumière, le fond et le son réduisent les distractions. Une courte pause aide à structurer la réponse."
+    },
+    {
+      "text": "Quel suivi choisir après un entretien ?",
+      "options": [
+        "Attendre une semaine puis envoyer chaque jour la même demande de nouvelles.",
+        "Envoyer sous 24 à 48 h un remerciement qui rappelle sa motivation et un point marquant de l’échange.",
+        "Envoyer sous 24 à 48 h un remerciement générique par le compte personnel du recruteur.",
+        "Attendre la décision, puis envoyer un message récapitulant tout le CV."
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Sous 24 à 48 h, un remerciement personnalisé rappelle la motivation et un point de l’échange. Les relances quotidiennes et le recours aux réseaux personnels sont à éviter."
+    },
+    {
+      "text": "Sur votre curriculum vitæ (CV), une technologie découverte lors d’un atelier est indiquée comme « maîtrisée ». Le recruteur demande un exemple de projet. Quelle réponse convient ?",
+      "options": [
+        "Décrire le projet d’un camarade en parlant au nom de l’équipe.",
+        "Préciser que son expérience se limite à l’atelier, décrire sa contribution réelle et proposer un exemple pertinent tiré d’un autre projet si possible.",
+        "Défendre le niveau annoncé en récitant les principales fonctions du produit.",
+        "Expliquer que l’atelier était mal encadré, puis revenir à une compétence mieux maîtrisée."
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le CV doit pouvoir être défendu par des exemples précis. Corriger le niveau annoncé, décrire ce qu’on a réellement fait et proposer une preuve pertinente montrent de l’authenticité et de la maîtrise de son parcours."
+    },
+    {
+      "text": "[Choix multiples] Quelles informations rechercher avant de préparer une prise de parole en public ?",
+      "options": [
+        "L’effectif comme seul indicateur des attentes",
+        "Le niveau de connaissance du sujet et les attentes du public",
+        "Les enjeux que le sujet soulève pour l’auditoire",
+        "Le lieu, la durée, le degré de formalité et l’effectif"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le niveau, les attentes et les enjeux guident le contenu et le vocabulaire. Le lieu, la durée, la formalité et l’effectif renseignent sur le contexte de présentation."
+    },
+    {
+      "text": "Que doit accomplir l’ouverture, en particulier pendant les 30 premières secondes ?",
+      "options": [
+        "Présenter le plan complet et annoncer les supports disponibles à la fin.",
+        "Remercier en détail les personnes présentes et présenter les conditions de préparation.",
+        "Expliquer d’où vient son trac, puis annoncer le périmètre du discours.",
+        "Capter l’attention et installer sa crédibilité en introduisant un enjeu pertinent."
+      ],
+      "correctAnswersIdx": [
+        3
+      ],
+      "explanation": "Les 30 premières secondes servent à engager l’auditoire et à établir la crédibilité de l’orateur. Une ouverture ancrée dans l’enjeu y contribue directement."
+    },
+    {
+      "text": "Un exposé doit faire retenir trois mesures à appliquer sur un site. Quelle organisation convient le mieux ?",
+      "options": [
+        "Ouvrir sur l’enjeu, développer trois mesures avec des transitions, puis résumer et préciser l’action attendue.",
+        "Présenter les mesures dans l’ordre de leur conception, puis finir sur le détail le plus récent.",
+        "Annoncer les trois mesures, développer uniquement leur contexte, puis laisser la dernière diapositive ouverte.",
+        "Commencer par les détails d’application, puis présenter l’enjeu à la fin avant les questions."
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "L’ouverture donne du sens, le développement balisé applique la règle de trois et la conclusion ramène aux mesures clés et à l’action attendue."
+    },
+    {
+      "text": "[Choix multiples] Quelles pratiques aident à rendre la voix intelligible et expressive ?",
+      "options": [
+        "Respirer lentement avec le diaphragme avant et pendant la prise de parole",
+        "Projeter sans crier et varier le volume, le débit et l’intonation selon le propos",
+        "Accélérer après les idées importantes pour éviter un blanc",
+        "Articuler les consonnes et les finales",
+        "Faire une pause de 1 à 2 s après une idée clé"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "La respiration diaphragmatique soutient la voix. La projection, les variations et l’articulation rendent le discours intelligible et expressif. Une pause de 1 à 2 s permet au public d’assimiler une idée clé."
+    },
+    {
+      "text": "Comment répartir le regard dans une salle ?",
+      "options": [
+        "Fixer le fond de la salle pour donner une impression de regard collectif.",
+        "Regarder chaque zone moins d’une seconde pour couvrir toute la salle.",
+        "Balayer l’auditoire et s’arrêter 3 à 5 s par personne ou par zone.",
+        "Prendre un interlocuteur attentif comme point fixe pendant tout le discours."
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le balayage avec des arrêts de 3 à 5 s donne aux personnes ou aux zones le temps de se sentir concernées. Fixer l’écran, le fond de la salle ou un seul interlocuteur réduit ce contact."
+    },
+    {
+      "text": "Quel usage des gestes et des déplacements soutient le discours ?",
+      "options": [
+        "Garder les mains visibles, marcher régulièrement et s’arrêter uniquement à la conclusion.",
+        "Faire des gestes ouverts liés au propos, se déplacer à une transition et retrouver un appui stable.",
+        "Garder les mains dans les poches pendant les explications et les sortir pour changer de sujet.",
+        "Manipuler un stylo pour rythmer chaque argument et rester au même endroit."
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les mains visibles et les gestes ouverts renforcent le propos. Un déplacement intentionnel marque la transition et l’ancrage stabilise la posture."
+    },
+    {
+      "text": "[Choix multiples] Quelles décisions améliorent un support visuel de prise de parole ?",
+      "options": [
+        "Mettre une idée principale par diapositive.",
+        "Utiliser un fort contraste, une grande police et peu de texte.",
+        "Afficher un paragraphe complet pour pouvoir le lire à chaque étape.",
+        "Préparer des diapositives de réserve pour les questions.",
+        "Animer chaque élément pour maintenir l’attention."
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Une idée par diapositive, un contraste net, une grande police et peu de texte améliorent la lisibilité. Les diapositives de réserve gardent les détails à portée de main pour l’échange."
+    },
+    {
+      "text": "[Choix multiples] Quelles pratiques aident à canaliser le trac ?",
+      "options": [
+        "Répéter le discours à voix haute avant l’intervention.",
+        "Augmenter la consommation d’excitants pour garder de l’énergie.",
+        "Respirer lentement par l’abdomen et prendre appui sur ses pieds.",
+        "Accélérer le début du discours pour traverser rapidement le moment difficile.",
+        "Visualiser positivement le déroulement de l’intervention."
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "La préparation et la répétition familiarisent avec le déroulement. La respiration abdominale, l’ancrage physique et la visualisation positive aident à canaliser un trac normal."
+    },
+    {
+      "text": "Vous dites « euh » à chaque transition. Quel entraînement est recommandé ?",
+      "options": [
+        "Écrire toutes les transitions et les lire à voix haute pendant l’exposé.",
+        "S’enregistrer pour repérer le tic et s’entraîner à le remplacer par un court silence.",
+        "Apprendre la durée de chaque transition et augmenter son débit pour la respecter.",
+        "Ajouter une formule de liaison standard à chaque changement de diapositive."
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "L’enregistrement permet d’identifier les occurrences du tic. Une courte pause silencieuse remplace le mot automatique et donne du relief aux transitions."
+    },
+    {
+      "text": "Après une idée clé, vous perdez le fil. Dans quel ordre réagir ?",
+      "options": [
+        "Lire intégralement ses notes, reprendre la phrase, puis marquer une pause.",
+        "Changer immédiatement de sujet, puis s’excuser à la fin.",
+        "Expliquer le trou de mémoire, chercher dans ses notes et reprendre depuis le début.",
+        "Faire une pause, respirer, reprendre la dernière phrase ou l’idée clé, puis poursuivre."
+      ],
+      "correctAnswersIdx": [
+        3
+      ],
+      "explanation": "La pause et la respiration aident à retrouver le fil. Repartir de la dernière phrase ou de l’idée clé permet à l’auditoire de suivre la reprise."
+    },
+    {
+      "text": "Comment préparer et conduire une séance de questions-réponses ?",
+      "options": [
+        "Anticiper les questions et préparer des diapositives de réserve, écouter chaque question jusqu’au bout, la reformuler au besoin, répondre brièvement avec des faits et recentrer le message.",
+        "Préparer des réponses longues, les donner dès le début de la question et terminer en ajoutant de nouveaux arguments.",
+        "Préparer les questions probables, répondre par un exemple dès qu’un mot clé est reconnu et ouvrir une discussion sur l’ensemble du sujet.",
+        "Réserver les principales preuves à la séance, puis afficher toutes les diapositives supplémentaires avant de prendre les questions."
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "L’anticipation prépare des preuves consultables. L’écoute et la reformulation permettent de répondre à la bonne question. La brièveté et le retour au message clé préservent le fil."
+    },
+    {
+      "text": "Un auditeur conteste agressivement vos résultats et demande un chiffre que vous n’avez pas. Quelle réponse convient ?",
+      "options": [
+        "Défendre immédiatement l’ensemble de l’étude et avancer une estimation pour répondre sur-le-champ.",
+        "Passer à la question suivante, puis revenir au sujet seulement si le public insiste.",
+        "Reformuler calmement l’objection, donner les faits établis, reconnaître le chiffre manquant et proposer un suivi.",
+        "Reformuler la question, puis répéter le résultat clé comme s’il répondait au chiffre demandé."
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La reformulation et le calme permettent de traiter une question hostile sur les faits. Reconnaître la donnée manquante et proposer un suivi évite d’avancer un chiffre incertain."
+    },
+    {
+      "text": "Quel entraînement permet de repérer à la fois un dépassement de temps et des problèmes de présence ?",
+      "options": [
+        "Relire plusieurs fois le discours en silence avec un chronomètre.",
+        "Répéter plusieurs fois à voix haute et chronométrer, avec un public test ou un enregistrement.",
+        "Faire une seule répétition à voix haute la veille, puis corriger le texte.",
+        "Chronométrer les changements de diapositives sans prononcer le discours."
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Répéter à voix haute reproduit la situation orale. Le chronomètre mesure la durée réelle, et un public test ou un enregistrement aide à observer le regard, la voix et les gestes."
+    },
+    {
+      "text": "[Choix multiples] Quelles associations entre exercice, format et objectif correspondent à la synthèse du support ?",
+      "options": [
+        "Pitch de trois minutes → monologue chronométré pour obtenir un engagement",
+        "Entretien → exposé avec ou sans échange pour informer ou mobiliser",
+        "Prise de parole en public → exposé avec ou sans échange pour informer, convaincre ou mobiliser",
+        "Entretien → dialogue évalué pour démontrer l’adéquation au poste"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Le pitch est organisé autour d’un engagement à obtenir. L’entretien évalue l’adéquation au poste par un dialogue. La prise de parole en public peut informer, convaincre ou mobiliser, avec ou sans échange."
+    },
+    {
+      "text": "Une ingénieure présente les mêmes travaux en pitch, en entretien et devant un public général. Quelle adaptation des preuves est cohérente ?",
+      "options": [
+        "Utiliser dans les trois cas la même démonstration technique détaillée.",
+        "Mettre une histoire personnelle au centre du pitch, présenter le marché en entretien et réserver les données au dossier écrit.",
+        "Présenter le prototype et la traction dans les trois situations, puis modifier seulement le temps de parole.",
+        "Montrer le prototype et le bénéfice dans le pitch, préciser ses actions et leurs résultats en entretien, puis relier données et récit devant le public général."
+      ],
+      "correctAnswersIdx": [
+        3
+      ],
+      "explanation": "Le prototype et le bénéfice appuient la décision attendue dans le pitch. Les actes et résultats personnels démontrent l’adéquation en entretien. Les données et le récit soutiennent le message devant le public général."
+    },
+    {
+      "text": "[Choix multiples] Quelles pratiques appliquent les principes communs du cours aux trois exercices ?",
+      "options": [
+        "Adapter le vocabulaire et le niveau de détail au public et à l’objectif.",
+        "Donner un début accrocheur, un fil clair et une fin orientée vers le message ou l’action attendue.",
+        "Prévoir assez d’informations pour détailler systématiquement tout le travail effectué.",
+        "Appuyer les affirmations sur des preuves vérifiables et reconnaître les limites.",
+        "Répéter à voix haute avec un retour extérieur et rechercher la cohérence entre propos, voix et corps."
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explanation": "L’adaptation et la sélection tiennent compte du public et de l’objectif. La structure guide l’auditoire. Les preuves et l’aveu d’une limite préservent la crédibilité, tandis que la répétition et la cohérence de la voix, du corps et du propos renforcent la présence."
+    }
+  ]
+}
