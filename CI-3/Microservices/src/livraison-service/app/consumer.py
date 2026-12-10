@@ -4,10 +4,13 @@ import logging
 import os
 
 from aiokafka import AIOKafkaConsumer
+from opentelemetry import trace
+from opentelemetry.trace import SpanKind
 from pydantic import ValidationError
 
 from app.schemas import OrderCreatedEvent
 from app.store import DeliveryStore
+from app.telemetry import context_from_headers
 
 log = logging.getLogger("livraison.consumer")
 
@@ -39,6 +42,7 @@ async def run_consumer(store: DeliveryStore) -> None:
 
     Si Kafka n'est pas joignable, on réessaie toutes les 5 secondes au lieu de faire tomber le service.
     """
+    tracer = trace.get_tracer("livraison.consumer")
     while True:
         consumer = AIOKafkaConsumer(
             TOPIC,
@@ -51,7 +55,12 @@ async def run_consumer(store: DeliveryStore) -> None:
             log.info("Consommateur connecté à %s, groupe %s", BOOTSTRAP_SERVERS, GROUP_ID)
             async for message in consumer:
                 try:
-                    handle_message(message.value, store)
+                    with tracer.start_as_current_span(
+                        "commandes.creees process",
+                        kind=SpanKind.CONSUMER,
+                        context=context_from_headers(message.headers),
+                    ):
+                        handle_message(message.value, store)
                 except Exception:
                     # Un message qui provoque une erreur ne doit pas bloquer tous les suivants
                     log.exception("Erreur au traitement du message (offset %s)", message.offset)

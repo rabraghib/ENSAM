@@ -350,7 +350,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(rate(http_server_requests_seconds_count{job=\"commande-service\", status=~\"5..\", uri!~\"/actuator.*\"}[1m])) / sum(rate(http_server_requests_seconds_count{job=\"commande-service\", uri!~\"/actuator.*\"}[1m]))",
+          "expr": "(sum(rate(http_server_requests_seconds_count{job=\"commande-service\", status=~\"5..\", uri!~\"/actuator.*\"}[1m])) or 0 * sum(rate(http_server_requests_seconds_count{job=\"commande-service\", uri!~\"/actuator.*\"}[1m]))) / sum(rate(http_server_requests_seconds_count{job=\"commande-service\", uri!~\"/actuator.*\"}[1m]))",
           "legendFormat": "Commande"
         },
         {
@@ -359,7 +359,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(rate(http_requests_total{job=\"livraison-service\", status=\"5xx\"}[1m])) / sum(rate(http_requests_total{job=\"livraison-service\"}[1m]))",
+          "expr": "(sum(rate(http_requests_total{job=\"livraison-service\", status=\"5xx\"}[1m])) or 0 * sum(rate(http_requests_total{job=\"livraison-service\"}[1m]))) / sum(rate(http_requests_total{job=\"livraison-service\"}[1m]))",
           "legendFormat": "Livraison"
         }
       ],
@@ -505,7 +505,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(increase(livreat_orders_created_total[1m]))",
+          "expr": "sum(increase(livreat_orders_total[1m]))",
           "legendFormat": "commandes créées"
         },
         {

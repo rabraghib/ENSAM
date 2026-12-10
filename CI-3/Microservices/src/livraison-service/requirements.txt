@@ -4,3 +4,8 @@ fastapi>=0.115
 uvicorn[standard]>=0.30
 # Client Kafka asynchrone (partie 5)
 aiokafka>=0.12
+# Métriques et traces du TP5
+prometheus-fastapi-instrumentator>=7.0
+opentelemetry-sdk>=1.27
+opentelemetry-exporter-otlp-proto-http>=1.27
+opentelemetry-instrumentation-fastapi>=0.48b0

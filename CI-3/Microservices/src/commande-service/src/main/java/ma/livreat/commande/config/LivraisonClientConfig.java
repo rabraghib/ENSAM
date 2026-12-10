@@ -1,5 +1,6 @@
 package ma.livreat.commande.config;
 
+import io.micrometer.observation.ObservationRegistry;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -20,7 +21,8 @@ public class LivraisonClientConfig {
     public RestClient livraisonRestClient(
             @Value("${livreat.livraison.base-url}") String baseUrl,
             @Value("${livreat.livraison.connect-timeout-ms}") long connectTimeoutMs,
-            @Value("${livreat.livraison.read-timeout-ms}") long readTimeoutMs) {
+            @Value("${livreat.livraison.read-timeout-ms}") long readTimeoutMs,
+            ObservationRegistry observationRegistry) {
 
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(Duration.ofMillis(connectTimeoutMs));
@@ -29,6 +31,7 @@ public class LivraisonClientConfig {
         return RestClient.builder()
                 .baseUrl(baseUrl)
                 .requestFactory(factory)
+                .observationRegistry(observationRegistry)
                 .build();
     }
 }

@@ -3,14 +3,20 @@ import asyncio
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from prometheus_fastapi_instrumentator import Instrumentator
 
+from app import admin
 from app.consumer import run_consumer
 from app.estimation import estimate
 from app.schemas import DeliveryResponse, EstimationRequest, EstimationResponse
 from app.store import DeliveryStore
+from app.telemetry import setup_telemetry
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
+log = logging.getLogger("livraison.api")
 
 # Partie 5 : consommation du topic « commandes.creees »
 KAFKA_ENABLED = True
@@ -33,6 +39,28 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="LivrEat - service Livraison", version="0.1.0", lifespan=lifespan)
+app.include_router(admin.router)
+Instrumentator(excluded_handlers=["/metrics", "/health", "/admin/.*"]).instrument(app).expose(
+    app, include_in_schema=False
+)
+setup_telemetry(app)
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
+    errors = {str(error["loc"][-1]): error["msg"] for error in exc.errors()}
+    return JSONResponse(
+        status_code=422,
+        media_type="application/problem+json",
+        content={
+            "type": "https://api.livreat.ma/errors/validation-error",
+            "title": "Données invalides",
+            "status": 422,
+            "detail": "La requête contient des données invalides",
+            "instance": request.url.path,
+            "errors": errors,
+        },
+    )
 
 
 @app.get("/health")
@@ -43,7 +71,10 @@ def health() -> dict:
 # Partie 3 : estimation de livraison
 @app.post("/api/v1/estimations", response_model=EstimationResponse)
 def create_estimation(request: EstimationRequest) -> EstimationResponse:
+    admin.simulate_latency()
     estimated_minutes, delivery_fee = estimate(request.delivery_address, request.item_count)
+    log.info("Estimation pour %s, %s article(s) : %s min",
+             request.delivery_address, request.item_count, estimated_minutes)
     return EstimationResponse(estimated_minutes=estimated_minutes, delivery_fee=delivery_fee)
 
 

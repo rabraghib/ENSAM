@@ -1,5 +1,7 @@
 package ma.livreat.commande.service;
 
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
 import ma.livreat.commande.client.CatalogueClient;
 import ma.livreat.commande.client.CatalogueDish;
 import ma.livreat.commande.client.LivraisonClient;
@@ -15,6 +17,8 @@ import ma.livreat.commande.model.Order;
 import ma.livreat.commande.model.OrderLine;
 import ma.livreat.commande.model.OrderStatus;
 import ma.livreat.commande.repository.OrderRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -26,19 +30,25 @@ import java.util.concurrent.ConcurrentHashMap;
 @Service
 public class OrderService {
 
+    private static final Logger log = LoggerFactory.getLogger(OrderService.class);
+
     private final OrderRepository orderRepository;
     private final CatalogueClient catalogueClient;
     private final LivraisonClient livraisonClient;
     private final OrderEventPublisher orderEventPublisher;
+    private final Counter ordersCreated;
     private final ConcurrentHashMap<String, Long> orderIdsByKey = new ConcurrentHashMap<>();
 
     public OrderService(OrderRepository orderRepository, CatalogueClient catalogueClient,
                         LivraisonClient livraisonClient,
-                        OrderEventPublisher orderEventPublisher) {
+                        OrderEventPublisher orderEventPublisher, MeterRegistry meterRegistry) {
         this.orderRepository = orderRepository;
         this.catalogueClient = catalogueClient;
         this.livraisonClient = livraisonClient;
         this.orderEventPublisher = orderEventPublisher;
+        this.ordersCreated = Counter.builder("livreat.orders.created")
+                .description("Commandes enregistrées")
+                .register(meterRegistry);
     }
 
     public List<OrderResponse> findAll(OrderStatus status) {
@@ -62,6 +72,9 @@ public class OrderService {
         livraisonClient.estimate(request.deliveryAddress(), itemCount)
                 .ifPresent(estimate -> order.setDeliveryEstimate(estimate.estimatedMinutes(), estimate.deliveryFee()));
         Order saved = orderRepository.save(order);
+        ordersCreated.increment();
+        log.info("Commande {} créée (estimation disponible : {})",
+                saved.getId(), saved.getEstimatedMinutes() != null);
         orderEventPublisher.publish(OrderCreatedEvent.of(saved));
         return OrderResponse.from(saved);
     }

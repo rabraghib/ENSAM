@@ -66,5 +66,9 @@ def context_from_headers(headers):
 
     Avec aiokafka, `message.headers` est une liste de couples (nom, valeur en octets).
     """
-    carrier = {name: value.decode() for name, value in (headers or [])}
+    carrier = {
+        name: value.decode("utf-8", errors="replace")
+        for name, value in (headers or [])
+        if name in {"traceparent", "tracestate", "baggage"} and value is not None
+    }
     return propagate.extract(carrier)

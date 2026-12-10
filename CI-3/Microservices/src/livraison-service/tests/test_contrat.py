@@ -15,13 +15,16 @@ CONTRAT = json.loads((Path(__file__).parents[2] / "contrats" / "estimation-v1.js
 
 
 @pytest.fixture
-def client():
-    main.KAFKA_ENABLED = False
+def client(monkeypatch):
+    monkeypatch.setattr(main, "KAFKA_ENABLED", False)
     with TestClient(main.app) as c:
         yield c
 
 
 def test_livraison_respecte_le_contrat_estimation(client):
-    # À COMPLÉTER : envoyer au chemin CONTRAT["requete"]["chemin"] le corps CONTRAT["requete"]["corps"],
-    # puis vérifier le code de réponse et le corps attendus dans CONTRAT["reponse"]
-    pass
+    requete = CONTRAT["requete"]
+    attendu = CONTRAT["reponse"]
+    reponse = client.post(requete["chemin"], json=requete["corps"])
+
+    assert reponse.status_code == attendu["statut"]
+    assert reponse.json() == attendu["corps"]

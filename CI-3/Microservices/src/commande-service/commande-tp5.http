@@ -53,3 +53,6 @@ GET http://localhost:8082/actuator/prometheus
 
 ### 10. Métriques de Livraison au format Prometheus
 GET http://localhost:8083/metrics
+
+### Diagnostic A. Ralentir Livraison sous le timeout, sans perdre l'estimation
+PUT http://localhost:8083/admin/latence/900
