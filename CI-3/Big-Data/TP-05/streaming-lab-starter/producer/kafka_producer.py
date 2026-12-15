@@ -22,7 +22,11 @@ PAGES = ["home", "search", "product", "cart", "checkout"]
 #   - bootstrap_servers = "kafka:29092"
 #   - key_serializer   : turn the key into bytes   -> str(k).encode("utf-8")
 #   - value_serializer : turn a dict into JSON bytes -> json.dumps(v).encode("utf-8")
-producer = None
+producer = KafkaProducer(
+    bootstrap_servers="kafka:29092",
+    key_serializer=lambda key: str(key).encode("utf-8"),
+    value_serializer=lambda value: json.dumps(value).encode("utf-8"),
+)
 
 print(f"Sending events to topic '{TOPIC}' (Ctrl+C to stop)...")
 try:
@@ -39,10 +43,15 @@ try:
         #   "action"     : random.choices(ACTIONS, weights=WEIGHTS)[0]
         #   "page"       : random choice in PAGES
         #   "event_time" : the variable event_time computed above
-        event = None
+        event = {
+            "user_id": random.randint(1, 5),
+            "action": random.choices(ACTIONS, weights=WEIGHTS)[0],
+            "page": random.choice(PAGES),
+            "event_time": event_time,
+        }
 
         # TODO C: send the event to TOPIC, using the user_id as the key
-        #   producer.send(TOPIC, key=..., value=...)
+        producer.send(TOPIC, key=event["user_id"], value=event)
 
         print("Sent:", event, tag)
         time.sleep(1 / EVENTS_PER_SECOND)

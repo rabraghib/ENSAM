@@ -28,7 +28,9 @@ spark.sparkContext.setLogLevel("WARN")
 #   user_id: integer | action: string | page: string | event_time: long
 EVENT_SCHEMA = StructType([
     StructField("user_id", IntegerType()),
-    # ...
+    StructField("action", StringType()),
+    StructField("page", StringType()),
+    StructField("event_time", LongType()),
 ])
 
 
@@ -39,9 +41,14 @@ def read_kafka():
     # TODO 1: read the topic as a stream
     #   format "kafka", options: kafka.bootstrap.servers, subscribe,
     #   startingOffsets = "latest"
-    return (spark.readStream
-            # ...
-            .load())
+    return (
+        spark.readStream
+        .format("kafka")
+        .option("kafka.bootstrap.servers", KAFKA_BOOTSTRAP)
+        .option("subscribe", TOPIC)
+        .option("startingOffsets", "latest")
+        .load()
+    )
 
 
 def parse_events():
@@ -49,7 +56,12 @@ def parse_events():
     # TODO 4: 1) cast "value" to string, 2) parse it with from_json and
     #         EVENT_SCHEMA (alias "e"), 3) flatten with select("e.*"),
     #         4) cast "event_time" (seconds) to a timestamp
-    return read_kafka()
+    return (
+        read_kafka()
+        .select(from_json(col("value").cast("string"), EVENT_SCHEMA).alias("e"))
+        .select("e.*")
+        .withColumn("event_time", col("event_time").cast("timestamp"))
+    )
 
 
 # ----------------------------------------------------------
@@ -59,8 +71,14 @@ def step1_raw():
     raw = read_kafka()
     raw.printSchema()
     # TODO 2: key and value are binary -> CAST them AS STRING
-    records = raw.selectExpr("key", "value",
-                             "topic", "partition", "offset", "timestamp")
+    records = raw.selectExpr(
+        "CAST(key AS STRING) AS key",
+        "CAST(value AS STRING) AS value",
+        "topic",
+        "partition",
+        "offset",
+        "timestamp",
+    )
     return (records.writeStream
             .format("console")
             .outputMode("append")
@@ -76,7 +94,11 @@ def step2_parse():
     events = parse_events()
     # TODO 5: keep only the events whose action is NOT "view" and select
     #         event_time, user_id, action, page
-    interesting = events
+    interesting = (
+        events
+        .filter(col("action") != "view")
+        .select("event_time", "user_id", "action", "page")
+    )
     return (interesting.writeStream
             .format("console")
             .outputMode("append")
@@ -91,7 +113,13 @@ def step2_parse():
 def step3_count():
     events = parse_events()
     # TODO 6: count the events per action, sorted by count (descending)
-    counts = events
+    counts = (
+        events
+            # .groupBy("action")
+            .groupBy("user_id", "action")
+            .count()
+            .orderBy(col("count").desc())
+    )
     return (counts.writeStream
             .format("console")
             .outputMode("complete")
@@ -107,10 +135,21 @@ def step4_windows():
     # TODO 7: 1) watermark of 30 seconds on event_time
     #         2) group by a 30-second tumbling window AND action, count
     #         3) select window.start, window.end, action, count
-    windowed = events
+    windowed = (
+        events
+            .withWatermark("event_time", "30 seconds")
+            .groupBy(window(col("event_time"), "30 seconds"), col("action"))
+            .count()
+            .select(
+                col("window.start").alias("window_start"),
+                col("window.end").alias("window_end"),
+                "action",
+                "count",
+            )
+    )
     return (windowed.writeStream
             .format("console")
-            .outputMode("update")
+            .outputMode("append")
             .option("truncate", False)
             .trigger(processingTime="5 seconds")
             .start())
@@ -123,7 +162,15 @@ def step5_sink():
     events = parse_events()
     # TODO 8: write the events as Parquet files into OUTPUT_DIR, with a
     #         checkpointLocation, in append mode, every 10 seconds
-    return None
+    return (
+        events.writeStream
+        .format("parquet")
+        .option("path", OUTPUT_DIR)
+        .option("checkpointLocation", CHECKPOINT_DIR)
+        .outputMode("append")
+        .trigger(processingTime="10 seconds")
+        .start()
+    )
 
 
 def read_output():
