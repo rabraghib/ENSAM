@@ -1,0 +1,13 @@
+ENSAM Casablanca — Liste des programmes
+Le catalogue fourni recense le cycle préparatoire et sept filières d’ingénieur.
+
+- API — Années Préparatoires Intégrées
+- CS2C — Cybersécurité et Cloud Computing
+- GEM — Génie Electromécanique
+- GM2A — Génie Mécatronique pour l'Automobile et l'Aéronautique
+- GSI — Génie des Systèmes Industriels
+- GSMI — Génie des Systèmes Mécaniques Industriels
+- IAGI — Intelligence Artificielle et Génie Informatique
+- MSEI — Management des Systèmes Electriques Intelligents
+
+Les fiches par programme détaillent les semestres, les options, les modules et les cours recensés.

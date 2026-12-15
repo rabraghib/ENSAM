@@ -1,0 +1,133 @@
+ENSAM Casablanca — GEM — Génie Electromécanique
+
+GEM — Semestre 1 (S1)
+- GEM S1 | Module — Outils d'Aide à la Décision
+  - Recherche Opérationnelle
+  - Statistiques Inférentielles
+- GEM S1 | Module — Mécanique des Fluides & Simulation Numérique
+  - Simulation Numérique (MDF)
+  - Mécanique des Fluides
+- GEM S1 | Module — Programmation Embarquée
+  - Programmation Embarquée
+- GEM S1 | Module — Régulation Industrielle
+  - Régulation Industrielle
+- GEM S1 | Module — Electrotechnique
+  - Électrotechnique
+- GEM S1 | Module — Algorithmique & Programmation en Python
+  - Algorithmique
+  - Programmation Python
+- GEM S1 | Module — Langues Étrangères
+  - Français
+  - English
+
+GEM — Semestre 2 (S2)
+- GEM S2 | Module — Systèmes Embarques
+  - Systèmes à Microprocesseurs
+  - Composants Logiques Programmables
+- GEM S2 | Module — Machines Électriques
+  - Base de l’Électrotechnique et Machines Électriques
+- GEM S2 | Module — Automatique Avancée
+  - Commandes Non Linéaires
+  - Commande Numérique
+- GEM S2 | Module — Automation Industrielle
+  - Automatismes Industriels
+- GEM S2 | Module — Environnement Économique et Juridique
+  - Economie et Comptabilité
+  - Entreprenariat et Innovation
+- GEM S2 | Module — Compétence Artistique et Culturelle
+  - Art, Patrimoine Culturel et Innovation
+  - Histoire et Développement du Maroc
+  - Environnement Economique
+- GEM S2 | Module — Langues Étrangères
+  - Français
+  - English
+
+GEM — Semestre 3 (S3)
+- GEM S3 | Module — Hydraulique et Pneumatique Industrielles
+  - Pneumatique Industrielle
+  - Hydraulique Industrielle
+- GEM S3 | Module — Électronique de Puissance
+  - Électronique de Puissance
+- GEM S3 | Module — Conception Mécanique CAO et Prototypage
+  - Conception des Systèmes Mécaniques
+  - Prototypage et Maquettage
+- GEM S3 | Module — Capteurs Intelligents et IIoT
+  - IIoT
+  - Capteurs Intelligents
+- GEM S3 | Module — Ingénierie de la Production
+  - Outils de Gestion de la Production
+  - Lean Manufacturing
+- GEM S3 | Module — Intelligence Artificielle
+  - Intelligence Artificielle
+- GEM S3 | Module — Langues Étrangères
+  - Français
+  - English
+
+GEM — Semestre 4 (S4)
+- GEM S4 | Module — Procèdes et Processus d'Industrialisation des Produits
+  - Procèdes de Fabrication
+  - FAO
+  - Processus d'Industrialisation
+- GEM S4 | Module — Intelligence Artificielle & TinyML
+  - TinyML
+  - Intelligence Artificielle
+- GEM S4 | Module — Maintenance Industrielle et Maintenance 4.0
+  - Maintenance 4.0
+  - Maintenance Industrielle
+- GEM S4 | Module — Installations Électriques et Sécurité Électrique
+  - Installations Électriques
+  - Sécurité Électrique
+- GEM S4 | Module — Gestion de Projets et d'Entreprises
+  - Marketing Industriel
+  - Management de Projet
+- GEM S4 | Module — Projets Métiers et Séminaires
+  - Projets Métiers et Séminaires
+- GEM S4 | Module — Langues Étrangères
+  - Français
+  - English
+
+GEM — Semestre 5 - Option: Electromécanique Industrielle et Digitalisation (S5-EID)
+- GEM S5-EID | Module — Ingénierie Numérique et Collaborative
+  - Ingénierie Numérique et Collaborative
+- GEM S5-EID | Module — Usine Digitale et Connectivite
+  - Réseaux Locaux Industriels
+  - Usine Digitale
+- GEM S5-EID | Module — Commande des Systèmes Électromécaniques Industriels
+  - Commande des Systèmes Électromécaniques Industriels
+- GEM S5-EID | Module — Robots Industriels et Systèmes Mécatroniques
+  - Commande des Systèmes Mécatroniques
+  - Robotique Industrielle
+- GEM S5-EID | Module — Employment Skills
+  - Employment Skills
+- GEM S5-EID | Module — Finance d'Entreprises, GRH et Droit des Affaires
+  - Finances d'Entreprises
+  - Droit des Affaires
+  - Gestion des RH
+- GEM S5-EID | Module — Langues Étrangères
+  - Français
+  - English
+
+GEM — Semestre 5 - Option: Systèmes Intelligents et Robotique Industrielle (S5-SIRI)
+- GEM S5-SIRI | Module — Robotique Mobile et Computer Vision
+  - Vision par Ordinateur
+  - Robotique Mobile et Programmation
+- GEM S5-SIRI | Module — Modélisation des Systèmes Robotiques et Estimation d'État
+  - Modélisation des Systèmes Robotiques et Estimation d'État
+- GEM S5-SIRI | Module — Commande des Systèmes Électromécaniques Industriels
+  - Commande des Systèmes Électromécaniques Industriels
+- GEM S5-SIRI | Module — Robots Industriels et Systèmes Mécatroniques
+  - Commande des Systèmes Mécatroniques
+  - Robotique Industrielle
+- GEM S5-SIRI | Module — Employment Skills
+  - Employment Skills
+- GEM S5-SIRI | Module — Finance d'Entreprises, GRH et Droit des Affaires
+  - Finances d'Entreprises
+  - Droit des Affaires
+  - Gestion des RH
+- GEM S5-SIRI | Module — Langues Étrangères
+  - Français
+  - English
+
+GEM — Semestre 6 (S6)
+- GEM S6 | Module — Projet de Fin d'Études
+  - Stage

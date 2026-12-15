@@ -1,0 +1,141 @@
+ENSAM Casablanca — GM2A — Génie Mécatronique pour l'Automobile et l'Aéronautique
+
+GM2A — Semestre 1 (S1)
+- GM2A S1 | Module — Outils Mathématique pour Ingénieur
+  - Calcul Scientifique
+  - Recherche Opérationnelle
+- GM2A S1 | Module — Ingénierie des Systèmes et Conception Électroniques
+  - Ingénierie des Systèmes
+  - Schématisation & Conception des Systèmes et EDA
+- GM2A S1 | Module — Mécanique des Milieux Déformables
+  - Mécanique des Milieux Continus
+  - Mécanique des Fluides
+- GM2A S1 | Module — Matériaux Eco Innovants et Mécanique de Structures
+  - Matériaux Ecoinnovants
+  - Mécanique de Structures
+- GM2A S1 | Module — Conception des Systèmes Mécaniques
+  - Transmissions Mécanique
+  - Conception des Systèmes Mécaniques
+- GM2A S1 | Module — Algorithmique & Programmation en Python
+  - Algorithmique
+  - Programmation Python
+- GM2A S1 | Module — Langues Étrangères
+  - Français
+  - English
+
+GM2A — Semestre 2 (S2)
+- GM2A S2 | Module — Procédés de Fabrication
+  - Usinage
+  - Procédés d'Obtention de Brut
+- GM2A S2 | Module — Transfert et Machines Thermiques
+  - Transfert Thermique
+  - Machines Thermiques
+- GM2A S2 | Module — Association Convertisseurs Machine
+  - Base de l’Électrotechnique et Machines Électriques
+  - Électronique de Puissance
+- GM2A S2 | Module — Métrologie et Instrumentation
+  - Métrologie
+  - Capteurs et Instrumentation
+- GM2A S2 | Module — Environnement Économique et Entreprenariat
+  - Management de l'Innovation et Propriété Intellectuelle
+  - Economie et Comptabilité
+  - Entreprenariat et Innovation
+- GM2A S2 | Module — Compétence Artistique et Culturelle
+  - Art, Patrimoine Culturel et Innovation
+  - Histoire et Développement du Maroc
+- GM2A S2 | Module — Langues Étrangères
+  - Français
+  - English
+
+GM2A — Semestre 3 (S3)
+- GM2A S3 | Module — Automatisme et Robotique Industrielle
+  - Pneumatique Industrielle
+  - Robotique Industrielle
+  - Hydraulique Industrielle
+  - Automatismes Industriels
+- GM2A S3 | Module — Dynamique des Systèmes et Acoustique Industrielle
+  - Dynamique des Systèmes
+  - Surveillance de Machine
+  - Acoustique Industrielle
+- GM2A S3 | Module — Fabrication Intelligente
+  - Digital Twins et Technologies Immersives
+  - Industrie 4.0 et Internet
+- GM2A S3 | Module — Choix des Matériaux et Contrôle non Destructif (CND)
+  - Contrôle non Destructif
+  - Choix des Matériaux en Conception
+- GM2A S3 | Module — Mécanique des Solides Déformables
+  - Endommagement et Rupture
+  - Rhéologie des Matériaux
+- GM2A S3 | Module — Intelligence Artificielle
+  - Intelligence Artificielle
+- GM2A S3 | Module — Langues Étrangères
+  - Français
+  - English
+
+GM2A — Semestre 4 (S4)
+- GM2A S4 | Module — Commande et Contrôle des Systèmes
+  - Électronique Embarquée
+  - Automatique
+- GM2A S4 | Module — Modélisation Numérique des Systèmes Complexes
+  - Projet de Modélisation
+  - Modélisation Numérique des Produits et des Structures
+  - Logiciels Métiers
+- GM2A S4 | Module — Matériaux Composites et Plasturgie
+  - Plasturgie
+  - Matériaux Composites
+- GM2A S4 | Module — Conception Avancée des Systèmes Mécanique
+  - CAO des Systèmes Industriels
+  - Conception Avancée des Systèmes Mécaniques
+- GM2A S4 | Module — Gestion de Projets et d'Entreprises
+  - Marketing Industriel
+  - Management de Projet
+- GM2A S4 | Module — Projets Métiers et Séminaires
+  - Stage
+  - Projets Métiers et Séminaires
+- GM2A S4 | Module — Langues Étrangères
+  - Français
+  - English
+
+GM2A — Semestre 5 - Option: Avionique et Systèmes Aéronautiques (S5-ASA)
+- GM2A S5-ASA | Module — Technologies des Systèmes Électroniques d'Aéronefs (Avioniques)
+  Détail des cours indisponible.
+- GM2A S5-ASA | Module — Conception des Systèmes Aéronautiques
+  Détail des cours indisponible.
+- GM2A S5-ASA | Module — Technologies des Systèmes Aéronautiques
+  Détail des cours indisponible.
+- GM2A S5-ASA | Module — Rétro Ingénierie et Prototypage
+  - Fabrication Additive et Maquettage
+  - Rétro-Ingénierie et Maquette Numérique
+- GM2A S5-ASA | Module — Compétences Professionnelles
+  - ERP
+  - Employment Skills
+- GM2A S5-ASA | Module — Finance d'Entreprises, GRH et Droit des Affaires
+  - Finances d'Entreprises
+  - Droit des Affaires
+- GM2A S5-ASA | Module — Langues Étrangères
+  - Français
+  - English
+
+GM2A — Semestre 5 - Option: Mécatronique pour Automobile (S5-MA)
+- GM2A S5-MA | Module — Technologies des Systèmes Automobiles
+  Détail des cours indisponible.
+- GM2A S5-MA | Module — Systèmes Embarqués pour l'Automobile
+  Détail des cours indisponible.
+- GM2A S5-MA | Module — Conception des Systèmes Automobiles
+  Détail des cours indisponible.
+- GM2A S5-MA | Module — Rétro Ingénierie et Prototypage
+  - Fabrication Additive et Maquettage
+  - Rétro-Ingénierie et Maquette Numérique
+- GM2A S5-MA | Module — Compétences Professionnelles
+  - ERP
+  - Employment Skills
+- GM2A S5-MA | Module — Finance d'Entreprises, GRH et Droit des Affaires
+  - Finances d'Entreprises
+  - Droit des Affaires
+- GM2A S5-MA | Module — Langues Étrangères
+  - Français
+  - English
+
+GM2A — Semestre 6 (S6)
+- GM2A S6 | Module — Projet de Fin d'Études
+  - Stage

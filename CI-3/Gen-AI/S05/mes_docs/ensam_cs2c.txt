@@ -1,0 +1,123 @@
+ENSAM Casablanca — CS2C — Cybersécurité et Cloud Computing
+
+CS2C — Semestre 1 (S1)
+- CS2C S1 | Module — Outils d'Aide à la Décision
+  - Recherche Opérationnelle
+  - Statistiques Inférentielles
+- CS2C S1 | Module — Réseaux Informatique et Cybersécurité
+  - Réseaux Informatiques
+  - Cybersécurité
+- CS2C S1 | Module — Système d'Exploitation Linux
+  - Système d'Exploitation Linux
+- CS2C S1 | Module — Ingénierie des Systèmes d'Information
+  - Systèmes d'Information
+  - Bases de Données
+- CS2C S1 | Module — Structure de Données et Algorithmique Avancée
+  - Algorithme Avancé
+  - Structure des Données
+- CS2C S1 | Module — Python pour Tous
+  - Programmation Python
+- CS2C S1 | Module — Langues Étrangères
+  - Français
+  - English
+
+CS2C — Semestre 2 (S2)
+- CS2C S2 | Module — Mathématiques pour Informatiques
+  - Mathématiques pour Informatiques
+- CS2C S2 | Module — Ingénierie de l'Objet et Technologie Java
+  - Modélisation UML
+  - POO Java
+- CS2C S2 | Module — Développement Web
+  - Programmation Web Statique
+  - Programmation Web Dynamique
+- CS2C S2 | Module — Cryptographie et PKI
+  - Infrastructure à Clé Publique
+  - Cryptographie
+- CS2C S2 | Module — Sécurité des Réseaux et Virtualisation des Systèmes
+  - Cloud Computing
+  - Sécurité Réseaux
+- CS2C S2 | Module — Compétence Artistique et Culturelle
+  - Art, Patrimoine Culturel et Innovation
+  - Histoire et Développement du Maroc
+  - Environnement Economique
+- CS2C S2 | Module — Langues Étrangères
+  - Français
+  - English
+
+CS2C — Semestre 3 (S3)
+- CS2C S3 | Module — Cloud Computing et Infrastructures Modernes
+  - Infrastructures Modernes
+  - Cloud Computing
+- CS2C S3 | Module — Cybersecurity Data Analytics
+  - Cybersecurity Data Analytics
+  - Machine Learning
+- CS2C S3 | Module — DevOps et Conteneurisation
+  - DevOps
+  - Containerization
+- CS2C S3 | Module — Analyse des Malwares
+  - Reverse Engineering
+  - Analyse des Malwares
+- CS2C S3 | Module — Bases de Données Avancées et Sécurisées
+  - Bases de Données NoSQL
+  - Administration des Bases de Données
+- CS2C S3 | Module — Intelligence Artificielle
+  - Intelligence Artificielle
+- CS2C S3 | Module — Langues Étrangères
+  - Français
+  - English
+
+CS2C — Semestre 4 (S4)
+- CS2C S4 | Module — JEE et Sécurité des Applications
+  - Sécurité des Applications
+  - JEE
+- CS2C S4 | Module — Sécurité dans le Cloud
+  - Sécurité de la Virtualisation
+  - Sécurité Cloud Computing
+- CS2C S4 | Module — Sécurité et Filtrage dans les Applications Web
+  - Technologies de Filtrage Web (WAF)
+  - Sécurité Web
+- CS2C S4 | Module — Sécurité OT (Operational Technology) & Smart Grid
+  - Réseaux Électriques et Smart Grid
+  - Capteurs et Instrumentation
+  - Sécurité OT
+- CS2C S4 | Module — Gestion de Projets et d'Entreprises
+  - Marketing Industriel
+  - Management de Projet
+  - Gestion des RH
+- CS2C S4 | Module — Projets Métiers et Séminaires
+  - Stage
+  - Entreprenariat et Innovation
+  - Projets Métiers et Séminaires
+- CS2C S4 | Module — Langues Étrangères
+  - Français
+  - English
+
+CS2C — Semestre 5 (S5)
+- CS2C S5 | Module — Forensique Numérique et Gestion des Incidents
+  - Enquête Numérique et Récupération de Données
+  - Plan de Réponse et Outils de Gestion des Incidents
+- CS2C S5 | Module — Analyse des Risques et Audit de Sécurité
+  - Méthodologies d'Analyse et de Gestion des Risques
+  - Techniques et Outils d'Audit et Conformité
+- CS2C S5 | Module — Cyberdefense et Résilience des Infrastructures
+  - Gestion de Capacité des Installations Data Center
+  - Configurations des Datacenters et Typologie Matérielle
+- CS2C S5 | Module — Text Mining and Deep Learning
+  - Text Mining
+  - Deep Learning
+- CS2C S5 | Module — Gestion Avancée des Environnements Cloud et Virtualisés
+  - Cloud Computing Avancé
+  - Virtualisation Avancée
+- CS2C S5 | Module — Employment Skills
+  - Employment Skills
+- CS2C S5 | Module — Finance d'Entreprises, GRH et Droit des Affaires
+  - Finances d'Entreprises
+  - Droit des Affaires
+  - Gestion des RH
+- CS2C S5 | Module — Langues Étrangères
+  - Français
+  - English
+
+CS2C — Semestre 6 (S6)
+- CS2C S6 | Module — Projet de Fin d'Études
+  - Stage

@@ -1,0 +1,119 @@
+ENSAM Casablanca — GSI — Génie des Systèmes Industriels
+
+GSI — Semestre 1 (S1)
+- GSI S1 | Module — Outils d'Aide à la Décision
+  - Recherche Opérationnelle
+  - Statistiques Inférentielles
+- GSI S1 | Module — Modélisation et Programmation Objet
+  - Modélisation Informatique
+- GSI S1 | Module — Conception & CAO des Systèmes Industriels
+  - CAO des Systèmes Industriels
+  - Conception des Systèmes Industriels
+- GSI S1 | Module — Métrologie Industrielle Conventionnelle et Tridimensionnelle
+  - Métrologie Ind. Convent. et Tridi.
+- GSI S1 | Module — Association Convertisseurs Machine
+  - Base de l’Électrotechnique et Machines Électriques
+  - Électronique de Puissance
+- GSI S1 | Module — Algorithmique & Programmation en Python
+  - Algorithmique
+  - Programmation Python
+- GSI S1 | Module — Langues Étrangères
+  - Français
+  - English
+
+GSI — Semestre 2 (S2)
+- GSI S2 | Module — Outils Mathématique pour Ingénieur
+  - Calcul Scientifique
+  - Recherche Opérationnelle
+  - Statistiques Inférentielles
+- GSI S2 | Module — Contrôle et Commande
+  - Électronique Embarquée
+  - Automatismes Industriels
+  - Automatique
+- GSI S2 | Module — Bases de Données & Gestion des Applications de Production
+  - Gestion des Applications de Production
+  - Bases de Données
+- GSI S2 | Module — Gestion de la Production et de la Qualité
+  - Outils de la Qualité
+  - Outils de Gestion de la Production
+- GSI S2 | Module — Environnement Économique et Juridique
+  - Economie et Comptabilité
+  - Entreprenariat et Innovation
+- GSI S2 | Module — Compétence Artistique et Culturelle
+  - Art, Patrimoine Culturel et Innovation
+  - Histoire et Développement du Maroc
+  - Environnement Economique
+- GSI S2 | Module — Langues Étrangères
+  - Français
+  - English
+
+GSI — Semestre 3 (S3)
+- GSI S3 | Module — Maitrise Statistiques des Procèdes et Conception Robuste
+  - Maîtrise Statistique des Procédés
+  - Conception Robuste
+- GSI S3 | Module — Gestion de la Maintenance et Surveillance de Machine
+  - Surveillance de Machine
+  - Gestion de la Maintenance
+- GSI S3 | Module — Procèdes de Fabrication et Processus d'Industrialisation
+  - Procèdes de Fabrication
+  - Processus d'Industrialisation
+- GSI S3 | Module — ERP & Business Intelligence
+  - ERP
+  - Business Intelligence
+- GSI S3 | Module — Matériaux Composites et Plasturgie
+  - Plasturgie
+  - Matériaux Composites
+- GSI S3 | Module — Intelligence Artificielle
+  - Intelligence Artificielle
+- GSI S3 | Module — Langues Étrangères
+  - Français
+  - English
+
+GSI — Semestre 4 (S4)
+- GSI S4 | Module — Logistique Industrielle Digitalisée, Achat et Approvisionnement
+  - Achat et Approvisionnement
+  - Logistique Industrielle Digitalisée
+- GSI S4 | Module — Modélisation, Simulation & Ordonnancement des Systèmes de Production
+  - Ordonnancement des Systèmes de Production
+  - Modélisation et Simulation des Systèmes de Production
+- GSI S4 | Module — Sureté de Fonctionnement et Risque Industriel
+  - Risques Industriels
+  - Sûreté de Fonctionnement
+- GSI S4 | Module — Manufacturing Exécution System (MES) et Fabrication Assistée par Ordinateur (FAO)
+  - MES et Digitalisation des Opérations
+  - FAO
+- GSI S4 | Module — Gestion de Projets et d'Entreprises
+  - Marketing Industriel
+  - Management de Projet
+- GSI S4 | Module — Projets Métiers et Séminaires
+  - Projets Métiers et Séminaires
+- GSI S4 | Module — Langues Étrangères
+  - Français
+  - English
+
+GSI — Semestre 5 - Option: Ingénierie et Management des Systèmes Industriels (S5-IMSI)
+- GSI S5-IMSI | Module — Système de Management de la Qualité, de l'Environnement et de la Sécurité
+  - Système de Management de la Qualité
+  - Management de l'Environnement et de la Sécurité
+- GSI S5-IMSI | Module — Supply Chain Management et Systèmes de Production Complexes
+  - Management de la Chaîne Logistique
+  - Systèmes de Production Complexes
+- GSI S5-IMSI | Module — Gestion Lean et Six Sigma
+  - Démarche Six Sigma DMAIC
+  - Lean Manufacturing
+- GSI S5-IMSI | Module — Conception Avancée des Postes de Travail et Optimisation de Flux des Systèmes Industriels
+  - Conception Avancée et Ergonomie des Postes de Travail
+  - Optimisation Avancée des Flux Industriels
+- GSI S5-IMSI | Module — Employment Skills
+  - Employment Skills
+- GSI S5-IMSI | Module — Finance d'Entreprises, GRH et Droit des Affaires
+  - Finances d'Entreprises
+  - Droit des Affaires
+  - Gestion des RH
+- GSI S5-IMSI | Module — Langues Étrangères
+  - Français
+  - English
+
+GSI — Semestre 6 (S6)
+- GSI S6 | Module — Projet de Fin d'Études
+  - Stage

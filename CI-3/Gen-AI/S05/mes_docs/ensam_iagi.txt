@@ -1,0 +1,120 @@
+ENSAM Casablanca — IAGI — Intelligence Artificielle et Génie Informatique
+
+IAGI — Semestre 1 (S1)
+- IAGI S1 | Module — Outils d'Aide à la Décision
+  - Recherche Opérationnelle
+  - Statistiques Inférentielles
+- IAGI S1 | Module — Réseaux Informatique et Cybersécurité
+  - Réseaux Informatiques
+  - Cybersécurité
+- IAGI S1 | Module — Système d'Exploitation et POO avec Python
+  - Système d'Exploitation Linux
+  - Python Avancé
+- IAGI S1 | Module — Ingénierie des Systèmes d'Information
+  - Systèmes d'Information
+  - Bases de Données
+- IAGI S1 | Module — Structure de Données et Algorithmique Avancée
+  - Algorithme Avancé
+  - Structure des Données
+- IAGI S1 | Module — Algorithmique & Programmation en Python
+  - Algorithmique
+  - Programmation Python
+- IAGI S1 | Module — Langues Étrangères
+  - Français
+  - English
+
+IAGI — Semestre 2 (S2)
+- IAGI S2 | Module — Mathématiques pour Informatiques
+  - Mathématiques pour Informatiques
+- IAGI S2 | Module — Ingénierie de l'Objet et Technologie Java
+  - Modélisation UML
+  - POO Java
+- IAGI S2 | Module — Développement Web
+  - Programmation Web Statique
+  - Programmation Web Dynamique
+- IAGI S2 | Module — Développement Full Stack
+  - Développement Front End
+  - Développement Back End
+- IAGI S2 | Module — Automatismes Industriels & Acquisition de l'Information
+  - Acquisition de l'Information
+  - Automatismes Industriels
+- IAGI S2 | Module — Compétence Artistique et Culturelle
+  - Art, Patrimoine Culturel et Innovation
+  - Histoire et Développement du Maroc
+  - Environnement Economique
+- IAGI S2 | Module — Langues Étrangères
+  - Français
+  - English
+
+IAGI — Semestre 3 (S3)
+- IAGI S3 | Module — Conception et Développement d'Applications d'Entreprise Java
+  - JEE
+  - Design Patterns
+- IAGI S3 | Module — Cloud Computing et Virtualisation
+  - Cloud Computing
+  - Virtualisation
+- IAGI S3 | Module — Bases de Données Avancées et Sécurisées
+  - Bases de Données NoSQL
+  - Administration des Bases de Données
+- IAGI S3 | Module — Analyse et Fouille de Données
+  - Analyse et Fouille de Données
+- IAGI S3 | Module — Ingénierie de Réalité Augmentée
+  - Web GL
+  - Ingénierie de Réalité Augmentée
+- IAGI S3 | Module — Intelligence Artificielle
+  - Intelligence Artificielle
+- IAGI S3 | Module — Langues Étrangères
+  - Français
+  - English
+
+IAGI — Semestre 4 (S4)
+- IAGI S4 | Module — Reinforcement Learning
+  - Deep Reinforcement Learning
+  - Processus Stochastiques
+- IAGI S4 | Module — Business Intelligence et Deep Learning
+  - Business Intelligence
+  - Deep Learning
+- IAGI S4 | Module — Developpement Mobile et IoT
+  - Dev Mobile et IoT
+- IAGI S4 | Module — Machine Learning et Text Mining
+  - Text Mining
+  - Machine Learning
+- IAGI S4 | Module — Gestion de Projets et d'Entreprises
+  - Marketing Industriel
+  - Management de Projet
+  - Gestion des RH
+- IAGI S4 | Module — Projets Métiers et Séminaires
+  - Entreprenariat et Innovation
+  - Projets Métiers et Séminaires
+- IAGI S4 | Module — Langues Étrangères
+  - Français
+  - English
+
+IAGI — Semestre 5 - Option 1: Ingénierie Informatique (S5-II)
+- IAGI S5-II | Module — Vision par Ordinateur et IA Générative
+  - Vision par Ordinateur
+  - IA Générative
+- IAGI S5-II | Module — Architecture des Composants d'Entreprises
+  - Architecture Microservices
+  - System Design
+- IAGI S5-II | Module — Big Data et DevOps
+  - DevOps
+  - MLOps
+  - Big Data
+- IAGI S5-II | Module — Méthodes Agiles et Qualité Logicielle
+  - Qualité Logicielle
+  - Méthodes Agiles
+- IAGI S5-II | Module — Compétences Professionnelles
+  - ERP
+  - Employment Skills
+- IAGI S5-II | Module — Finance d'Entreprises, GRH et Droit des Affaires
+  - Finances d'Entreprises
+  - Droit des Affaires
+  - Gestion des RH
+- IAGI S5-II | Module — Langues Étrangères
+  - Français
+  - English
+
+IAGI — Semestre 6 (S6)
+- IAGI S6 | Module — Projet de Fin d'Études
+  - Stage

@@ -1,0 +1,78 @@
+ENSAM Casablanca — API — Années Préparatoires Intégrées
+
+API — Semestre 1 (S1)
+- API S1 | Module — Algèbre 1
+  - Algèbre 1
+- API S1 | Module — Analyse 1
+  - Analyse 1
+- API S1 | Module — Mécanique du Point Matériel
+  - Mécanique du Point
+- API S1 | Module — Chimie Générale
+  - Chimie Générale
+- API S1 | Module — Informatique 1
+  - Algorithmique
+  - Langage C
+- API S1 | Module — Méthodologie de Travail Universitaire
+  - Méthodologie de Travail Universitaire
+- API S1 | Module — Langues Étrangères
+  - Français
+  - English
+
+API — Semestre 2 (S2)
+- API S2 | Module — Algèbre 2
+  - Algèbre 2
+- API S2 | Module — Analyse 2
+  - Analyse 2
+- API S2 | Module — Construction Mécanique
+  - Dessin Technique & CAO
+  - Eléments de Machines
+- API S2 | Module — Thermodynamique et Statique des Fluides
+  - Thermodynamique
+  - Statique des Fluides
+- API S2 | Module — Electrostatique & Magnétostatique
+  - Electrostatique
+  - Magnétostatique
+- API S2 | Module — Culture Digitale
+  - Culture Digitale
+  - Sport
+- API S2 | Module — Langues Étrangères
+  - Français
+  - English
+
+API — Semestre 3 (S3)
+- API S3 | Module — Algèbre 3
+  - Algèbre 3
+- API S3 | Module — Analyse 3
+  - Analyse 3
+- API S3 | Module — Mécanique Industrielle
+  - Mécanique Industrielle
+- API S3 | Module — Electrocinétique 1 & 2
+  - Electrocinétique
+- API S3 | Module — Électronique Numérique
+  - Electronique Numérique
+- API S3 | Module — Mécanique du Solide
+  - Mécanique du Solide
+- API S3 | Module — Langues Étrangères
+  - Français
+  - English
+
+API — Semestre 4 (S4)
+- API S4 | Module — Analyse 4
+  - Analyse 4
+- API S4 | Module — Analyse Numérique et Probabilités
+  - Analyse Numérique
+  - Probabilités
+- API S4 | Module — Optique et RDM
+  - RDM
+  - Optique
+- API S4 | Module — Électronique Analogique
+  - Electronique Analogique
+- API S4 | Module — Électromagnétisme et Physique des Ondes
+  - Électromagnétisme
+  - Physique des Ondes
+- API S4 | Module — Développement Personnel
+  - Développement Personnel
+  - Sport
+- API S4 | Module — Langues Étrangères
+  - Français
+  - English

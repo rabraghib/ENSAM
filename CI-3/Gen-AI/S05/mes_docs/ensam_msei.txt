@@ -1,0 +1,132 @@
+ENSAM Casablanca — MSEI — Management des Systèmes Electriques Intelligents
+
+MSEI — Semestre 1 (S1)
+- MSEI S1 | Module — Systèmes Electroniques et Traitement du Signal
+  - Systèmes Electroniques
+  - Traitement du Signal
+- MSEI S1 | Module — Outils d'Aide à la Décision
+  - Recherche Opérationnelle
+  - Statistiques Inférentielles
+- MSEI S1 | Module — Programmation Embarquée
+  - Programmation Embarquée
+- MSEI S1 | Module — Régulation Industrielle
+  - Régulation Industrielle
+- MSEI S1 | Module — Algorithmique & Programmation en Python
+  - Algorithmique
+  - Programmation Python
+- MSEI S1 | Module — Electrotechnique
+  - Électrotechnique
+- MSEI S1 | Module — Langues Étrangères
+  - Français
+  - English
+
+MSEI — Semestre 2 (S2)
+- MSEI S2 | Module — Systèmes Embarques
+  - Systèmes à Microprocesseurs
+  - Composants Logiques Programmables
+- MSEI S2 | Module — Machines Électriques
+  - Base de l’Électrotechnique et Machines Électriques
+- MSEI S2 | Module — Environnement Économique et Juridique
+  - Economie et Comptabilité
+  - Entreprenariat et Innovation
+- MSEI S2 | Module — Automatique Avancée
+  - Commandes Non Linéaires
+  - Commande Numérique
+- MSEI S2 | Module — Automation Industrielle
+  - Automatismes Industriels
+- MSEI S2 | Module — Compétence Artistique et Culturelle
+  - Art, Patrimoine Culturel et Innovation
+  - Histoire et Développement du Maroc
+  - Environnement Economique
+- MSEI S2 | Module — Langues Étrangères
+  - Français
+  - English
+
+MSEI — Semestre 3 (S3)
+- MSEI S3 | Module — Réseaux de Communication
+  - Réseaux Informatiques
+  - Réseaux Locaux Industriels
+- MSEI S3 | Module — Électronique de Puissance
+  - Électronique de Puissance
+- MSEI S3 | Module — Intelligence Artificielle
+  - Intelligence Artificielle
+- MSEI S3 | Module — Conception Mécanique CAO et Prototypage
+  - Conception des Systèmes Mécaniques
+  - Prototypage et Maquettage
+- MSEI S3 | Module — Capteurs Intelligents et IIoT
+  - IIoT
+  - Capteurs Intelligents
+- MSEI S3 | Module — Ingénierie de la Production
+  - Outils de Gestion de la Production
+  - Lean Manufacturing
+- MSEI S3 | Module — Langues Étrangères
+  - Français
+  - English
+
+MSEI — Semestre 4 (S4)
+- MSEI S4 | Module — TinyML
+  - TinyML
+- MSEI S4 | Module — Réalité Virtuelle et Réalité Augmentée
+  - Ingénierie de Réalité Augmentée
+  - Ingénierie de Réalité Virtuelle
+- MSEI S4 | Module — Projets Métiers et Séminaires
+  - Projets Métiers et Séminaires
+- MSEI S4 | Module — Gestion de Projets et d'Entreprises
+  - Marketing Industriel
+  - Management de Projet
+- MSEI S4 | Module — Maintenance Industrielle et Maintenance 4.0
+  - Maintenance 4.0
+  - Maintenance Industrielle
+- MSEI S4 | Module — Installations Électriques et Sécurité Électrique
+  - Installations Électriques
+  - Sécurité Électrique
+- MSEI S4 | Module — Langues Étrangères
+  - Français
+  - English
+
+MSEI — Semestre 5 - Option 1: Systèmes Industriels Connectés (S5-SIC)
+- MSEI S5-SIC | Module — Usine du Future et Connectivité
+  - Bus de Terrain et Réseaux sans Fil
+  - Usine Digitale
+- MSEI S5-SIC | Module — Intelligence Artificielle et Modèles de Langage pour l Industrie 4.0
+  - IA et Modèles de Langage pour l'Industrie 4.0
+- MSEI S5-SIC | Module — Systèmes Automatisés de Production
+  - Projet d'Expertise
+  - Systèmes Automatisés de Production
+- MSEI S5-SIC | Module — Employment Skills
+  - Employment Skills
+- MSEI S5-SIC | Module — Robots Industriels et Systèmes Mécatroniques
+  - Commande des Systèmes Mécatroniques
+  - Robotique Industrielle
+- MSEI S5-SIC | Module — Finance d'Entreprises, GRH et Droit des Affaires
+  - Finances d'Entreprises
+  - Droit des Affaires
+  - Gestion des RH
+- MSEI S5-SIC | Module — Langues Étrangères
+  - Français
+  - English
+
+MSEI — Semestre 5 - Option 2: Systèmes de Management de l'Energie (S5-SME)
+- MSEI S5-SME | Module — Énergies Renouvelables et Power to X
+  - Énergies Renouvelables
+  - Power to X
+- MSEI S5-SME | Module — Entraînements à Vitesse Variable
+  - Entraînements à Vitesse Variable
+- MSEI S5-SME | Module — Réseaux Électriques & Smart Grid
+  - Réseaux Électriques et Smart Grid
+- MSEI S5-SME | Module — Système de Management de l'Energie ISO 50001
+  - Projet d'Expertise
+  - Audit et Management de l'Énergie
+- MSEI S5-SME | Module — Employment Skills
+  - Employment Skills
+- MSEI S5-SME | Module — Finance d'Entreprises, GRH et Droit des Affaires
+  - Finances d'Entreprises
+  - Droit des Affaires
+  - Gestion des RH
+- MSEI S5-SME | Module — Langues Étrangères
+  - Français
+  - English
+
+MSEI — Semestre 6 (S6)
+- MSEI S6 | Module — Projet de Fin d'Études
+  - Stage

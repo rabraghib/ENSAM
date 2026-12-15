@@ -1,0 +1,117 @@
+ENSAM Casablanca — GSMI — Génie des Systèmes Mécaniques Industriels
+
+GSMI — Semestre 1 (S1)
+- GSMI S1 | Module — Outils Mathématique pour Ingénieur
+  - Calcul Scientifique
+  - Recherche Opérationnelle
+- GSMI S1 | Module — Mécanique des Milieux Déformables
+  - Mécanique des Milieux Continus
+  - Mécanique des Fluides
+- GSMI S1 | Module — Matériaux Eco Innovants et Mécanique de Structures
+  - Matériaux Ecoinnovants
+  - Mécanique de Structures
+- GSMI S1 | Module — Conception des Systèmes Mécaniques
+  - Transmissions Mécanique
+  - Conception des Systèmes Mécaniques
+- GSMI S1 | Module — Gestion de la Production et de la Qualité
+  - Outils de la Qualité
+  - Outils de Gestion de la Production
+- GSMI S1 | Module — Algorithmique & Programmation en Python
+  - Algorithmique
+  - Programmation Python
+- GSMI S1 | Module — Langues Étrangères
+  - Français
+  - English
+
+GSMI — Semestre 2 (S2)
+- GSMI S2 | Module — Procédés de Fabrication
+  - Procèdes de Fabrication
+  - Théorie de Coupe
+- GSMI S2 | Module — Métrologie et Instrumentation
+  - Métrologie
+  - Capteurs et Instrumentation
+- GSMI S2 | Module — Transfert et Machines Thermiques
+  - Transfert Thermique
+  - Machines Thermiques
+- GSMI S2 | Module — Association Convertisseurs Machine
+  - Base de l’Électrotechnique et Machines Électriques
+  - Électronique de Puissance
+- GSMI S2 | Module — Environnement Économique et Juridique
+  - Economie et Comptabilité
+  - Entreprenariat et Innovation
+- GSMI S2 | Module — Compétence Artistique et Culturelle
+  - Art, Patrimoine Culturel et Innovation
+  - Histoire et Développement du Maroc
+- GSMI S2 | Module — Langues Étrangères
+  - Français
+  - English
+
+GSMI — Semestre 3 (S3)
+- GSMI S3 | Module — Gestion de la Maintenance et Sûreté de Fonctionnement
+  - Tribologie et Traitement de Surface
+  - Surveillance de Machine
+  - Lubrification Industrielle
+- GSMI S3 | Module — Automatisme et Robotique Industrielle
+  - Robotique Industrielle
+  - Automatismes Industriels
+- GSMI S3 | Module — Dynamique des Systèmes et Acoustique Industrielle
+  - Vibration Mécanique
+  - Acoustique Industrielle
+- GSMI S3 | Module — Mécanique des Solides Déformables
+  - Endommagement et Rupture
+  - Rhéologie des Matériaux
+- GSMI S3 | Module — Choix des Matériaux et Contrôle non Destructif (CND)
+  - Contrôle non Destructif
+  - Choix des Matériaux en Conception
+- GSMI S3 | Module — Intelligence Artificielle
+  - Intelligence Artificielle
+- GSMI S3 | Module — Langues Étrangères
+  - Français
+  - English
+
+GSMI — Semestre 4 (S4)
+- GSMI S4 | Module — Tribologie et Lubrification Industrielle
+  Détail des cours indisponible.
+- GSMI S4 | Module — Bureau des Méthodes et FAO
+  - FAO
+  - Bureau des Méthodes
+- GSMI S4 | Module — Matériaux Composites et Plasturgie
+  - Plasturgie
+  - Matériaux Composites
+- GSMI S4 | Module — Conception Avancée des Systèmes Mécanique
+  - CAO des Systèmes Industriels
+  - Conception Avancée des Systèmes Mécaniques
+- GSMI S4 | Module — Gestion de Projets et d'Entreprises
+  - Marketing Industriel
+  - Management de Projet
+- GSMI S4 | Module — Projets Métiers et Séminaires
+  - Projets Métiers et Séminaires
+- GSMI S4 | Module — Langues Étrangères
+  - Français
+  - English
+
+GSMI — Semestre 5 - Option: Conception de Produits Nouveaux (S5-CPN)
+- GSMI S5-CPN | Module — Ingénierie Simultanée en Conception Mécanique et Ergonomie
+  - PLM et Ingénierie Simultanée en Conception Mécanique
+  - Conception Avancée et Ergonomie des Postes de Travail
+- GSMI S5-CPN | Module — Modélisation Numérique des Systèmes Complexes
+  - Modélisation Numérique des Systèmes Complexes
+- GSMI S5-CPN | Module — Technologie et Calcul des Structures Automobiles et Aéronautiques
+  - Construction Automobile
+  - Construction Aéronautique
+- GSMI S5-CPN | Module — Rétro Ingénierie et Prototypage
+  - Fabrication Additive et Maquettage
+  - Rétro-Ingénierie et Maquette Numérique
+- GSMI S5-CPN | Module — Employment Skills
+  - Employment Skills
+- GSMI S5-CPN | Module — Finance d'Entreprises, GRH et Droit des Affaires
+  - Finances d'Entreprises
+  - Droit des Affaires
+  - Gestion des RH
+- GSMI S5-CPN | Module — Langues Étrangères
+  - Français
+  - English
+
+GSMI — Semestre 6 (S6)
+- GSMI S6 | Module — Projet de Fin d'Études
+  - Stage
