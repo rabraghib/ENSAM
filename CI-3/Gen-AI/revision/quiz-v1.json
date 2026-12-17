@@ -1,0 +1,1372 @@
+{
+  "title": "IA générative · QCM de révision",
+  "description": "C01, C02 et TP 01 à 05. Une réponse sauf mention contraire. En complément de l’épreuve écrite.",
+  "questions": [
+    {
+      "text": "Quelle tâche correspond à une segmentation sémantique ?",
+      "options": [
+        "Produire un seul label par image",
+        "Échantillonner un vecteur gaussien",
+        "Attribuer une classe à chaque pixel"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La sortie conserve une décision spatiale pour chaque pixel."
+    },
+    {
+      "text": "Sur 32 pixels, quel triplet (noyau, pas, padding) donne 16 sorties à dilation 1 ?",
+      "options": [
+        "4, 2, 1",
+        "3, 1, 1",
+        "3, 2, 0"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La formule donne (32 + 2 − 4)/2 + 1 = 16."
+    },
+    {
+      "text": "Combien de paramètres pour 16 filtres 3 × 3 sur 3 canaux avec biais ?",
+      "options": [
+        "448",
+        "160",
+        "432"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Chaque filtre comporte 27 poids et un biais, soit 16 × 28."
+    },
+    {
+      "text": "Comment reproduire F.conv2d avec des boucles ?",
+      "options": [
+        "Multiplier uniquement les pixels centraux",
+        "Faire glisser le noyau sans le retourner",
+        "Retourner le noyau sur les deux axes"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "PyTorch effectue une corrélation croisée, que les routines optimisées vectorisent."
+    },
+    {
+      "text": "Pour une convolution transposée PyTorch de 8 vers 3 canaux, noyau 4 et un groupe, quelle forme prennent les poids ?",
+      "options": [
+        "8 × 4 × 4 × 3",
+        "8 × 3 × 4 × 4",
+        "3 × 8 × 4 × 4"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La transposée place les canaux entrants avant les sortants, contrairement à Conv2d."
+    },
+    {
+      "text": "Que garantit l’adjonction pour A sans biais ?",
+      "options": [
+        "⟨Ax,y⟩ = ⟨x,Aᵀy⟩",
+        "AᵀA = I",
+        "AAᵀ = I"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "L’identité des produits scalaires définit l’adjointe même si le rang est insuffisant pour inverser A."
+    },
+    {
+      "text": "Quel retour donne une transposée sur 7 pixels avec k = 3, s = 2, p = 1 et o = 1 ?",
+      "options": [
+        "13",
+        "15",
+        "14"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le calcul est (7 − 1) × 2 − 2 + 3 + 1 = 14."
+    },
+    {
+      "text": "[Plusieurs réponses] Comment limiter un damier dû au recouvrement irrégulier ?",
+      "options": [
+        "Utiliser k = 4 avec s = 2",
+        "Choisir k = 3 avec s = 2 pour uniformiser la couverture",
+        "Augmenter uniquement le biais",
+        "Interpoler puis convoluer à pas 1"
+      ],
+      "correctAnswersIdx": [
+        0,
+        3
+      ],
+      "explanation": "La divisibilité du noyau par le pas uniformise les recouvrements intérieurs et l’interpolation sépare agrandissement et filtrage."
+    },
+    {
+      "text": "Quel est le rôle des connexions entre niveaux homologues du U-Net ?",
+      "options": [
+        "Réintroduire des détails spatiaux de l’encodeur",
+        "Imposer une distribution normale au latent",
+        "Réduire chaque carte à un scalaire"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La concaténation transfère des détails locaux utiles à la reconstruction des contours."
+    },
+    {
+      "text": "Avec une BCE sommée de 2 400 sur 32 images, quelle valeur rapporte le TP 01 par image ?",
+      "options": [
+        "75",
+        "2 400",
+        "0,096"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "On divise la somme sur tous les pixels par 32, sans division supplémentaire par 784."
+    },
+    {
+      "text": "Un AE reconstruit bien mais génère mal depuis une normale. Pourquoi ?",
+      "options": [
+        "Le prior peut visiter des zones peu couvertes par les codes",
+        "Le décodeur reçoit obligatoirement un label",
+        "La BCE force une distribution uniforme des codes"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "L’objectif de reconstruction contraint surtout les codes produits par l’encodeur."
+    },
+    {
+      "text": "Quel test explore la continuité entre deux codes ?",
+      "options": [
+        "Moyenner uniquement les deux images décodées",
+        "Décoder (1 − u)z₁ + uz₂ pour u entre 0 et 1",
+        "Trier les étiquettes des deux images"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le segment latent explore le comportement du décodeur entre les exemples."
+    },
+    {
+      "text": "Si logvar = ln(9), μ = 1 et ε = −1, quel z obtient-on ?",
+      "options": [
+        "−2",
+        "4",
+        "−8"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "L’écart-type est exp(ln(9)/2) = 3, donc z = 1 − 3."
+    },
+    {
+      "text": "Quel bénéfice apporte la reparamétrisation ?",
+      "options": [
+        "Dériver par rapport à μ et σ avec un bruit indépendant",
+        "Rendre la KL toujours nulle",
+        "Supprimer la nécessité du décodeur"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le tirage aléatoire est isolé dans ε et la transformation de ε est différentiable."
+    },
+    {
+      "text": "Quand la KL diagonale vers N(0,I) est-elle nulle ?",
+      "options": [
+        "μ = 1 et variance = 1 partout",
+        "μ = 0 et logvar = 1 partout",
+        "μ = 0 et logvar = 0 partout"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les deux distributions coïncident lorsque toutes les moyennes valent zéro et les variances un."
+    },
+    {
+      "text": "[Plusieurs réponses] Une hausse excessive de β dans un VAE peut provoquer quels effets ?",
+      "options": [
+        "Suppression mécanique du bruit",
+        "Reconstruction dégradée",
+        "Hausse obligatoire de la KL",
+        "Codes moins informatifs"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "Une forte pression vers le même prior peut rendre le latent peu dépendant de l’entrée."
+    },
+    {
+      "text": "Quelle comparaison AE et VAE est équitable pour reconstruire ?",
+      "options": [
+        "BCE AE contre BCE + KL VAE",
+        "KL du VAE contre MSE de l’AE",
+        "Même BCE par image sur le même test"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Une métrique et une réduction communes isolent la qualité de reconstruction."
+    },
+    {
+      "text": "Quel entraînement correspond au DAE ?",
+      "options": [
+        "Bruit indépendant vers étiquette uniquement",
+        "Image corrompue vers elle-même",
+        "Image corrompue vers image propre associée"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La cible propre pénalise les perturbations reproduites."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles précautions améliorent l’évaluation du débruitage ?",
+      "options": [
+        "Réutiliser les mêmes corruptions pour les modèles",
+        "Choisir l’époque sur validation",
+        "Choisir le meilleur modèle sur test",
+        "Mélanger séparément les entrées et les cibles"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1
+      ],
+      "explanation": "Les corruptions communes permettent une comparaison appariée et la validation préserve le test."
+    },
+    {
+      "text": "Quel bruit du notebook Keras est multiplicatif ?",
+      "options": [
+        "Speckle",
+        "Sel et poivre",
+        "Gaussien additif"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le speckle dépend de l’intensité du signal, tandis que le sel et poivre remplace certains pixels par des extrêmes."
+    },
+    {
+      "text": "Quelle architecture Keras permet les deux branches du classifieur avancé ?",
+      "options": [
+        "Chaîne séquentielle stricte sans bifurcation",
+        "Deux décodeurs sans tête de classe",
+        "Graphe fonctionnel concaténant caractéristiques bruitées et débruitées"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’API fonctionnelle relie plusieurs branches et accepte une perte par sortie."
+    },
+    {
+      "text": "[Plusieurs réponses] Comment intégrer une perte VAE en Keras dans les ressources ?",
+      "options": [
+        "Déclarer add_loss dans une couche",
+        "Redéfinir compute_loss dans un modèle",
+        "Calculer la perte uniquement après le test",
+        "Remplacer la KL par la précision de classification"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1
+      ],
+      "explanation": "Ces deux méthodes intègrent reconstruction et KL dans la boucle d’optimisation."
+    },
+    {
+      "text": "Que représente un point proche d’un sommet dans la vue en simplexe ?",
+      "options": [
+        "Une preuve de classification parfaite",
+        "Une composante latente dominante après softmax",
+        "La première composante principale nécessairement"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le barycentre dépend des proportions issues du softmax et ne constitue pas une évaluation de classe."
+    },
+    {
+      "text": "Pourquoi un GAN est-il qualifié d’implicite ?",
+      "options": [
+        "Il échantillonne via G sans évaluer directement une densité normalisée",
+        "Il exige une densité exacte pour chaque pixel",
+        "Il reconstruit obligatoirement chaque entrée"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le bruit envoyé dans G définit une distribution par échantillonnage."
+    },
+    {
+      "text": "Si p_r(x) = 3p_g(x) > 0, combien vaut D optimal en x ?",
+      "options": [
+        "0,25",
+        "0,75",
+        "0,5"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le rapport p_r/(p_r + p_g) donne 3/4."
+    },
+    {
+      "text": "Quelle est la valeur minimax théorique lorsque les distributions coïncident et D est optimal ?",
+      "options": [
+        "0",
+        "ln(2)",
+        "−ln(4)"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les deux termes valent ln(1/2) et la divergence de Jensen-Shannon est nulle."
+    },
+    {
+      "text": "Quelle perte non saturante G minimise-t-il avec D exprimé en probabilité ?",
+      "options": [
+        "−E log(1 − D(G(z)))",
+        "−E log D(G(z))",
+        "E log D(G(z))"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La cible réelle donne un fort signal au générateur lorsque D reconnaît facilement les faux."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles opérations conviennent au GAN du TP avec BCEWithLogitsLoss ?",
+      "options": [
+        "Ajouter une sigmoïde avant la perte",
+        "Laisser les vraies images dans [0,1] face à Tanh",
+        "Donner des logits bruts à la perte",
+        "Ramener les images réelles dans [−1,1]"
+      ],
+      "correctAnswersIdx": [
+        2,
+        3
+      ],
+      "explanation": "La perte intègre la sigmoïde et la normalisation empêche une distinction triviale par plage de valeurs."
+    },
+    {
+      "text": "G ne reçoit plus de gradient pendant sa propre étape. Quelle ligne peut expliquer ce problème ?",
+      "options": [
+        "D(fake)",
+        "G.zero_grad() avant le passage avant",
+        "D(fake.detach())"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le détachement coupe la dépendance de la perte aux paramètres de G."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels choix caractérisent le DCGAN du TP ?",
+      "options": [
+        "Convolutions transposées dans G",
+        "Softmax sur dix classes obligatoire",
+        "Aplatissement initial de l’image dans D",
+        "LeakyReLU dans D"
+      ],
+      "correctAnswersIdx": [
+        0,
+        3
+      ],
+      "explanation": "Les filtres exploitent la structure spatiale et LeakyReLU maintient une pente pour les entrées négatives."
+    },
+    {
+      "text": "Quel test isole la diversité de style d’un cGAN pour le chiffre 7 ?",
+      "options": [
+        "Fixer à la fois z et y en évaluation",
+        "Fixer z et parcourir toutes les classes",
+        "Fixer y = 7 et varier z"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le label maintient le contenu demandé et les variations de bruit explorent la diversité conditionnelle."
+    },
+    {
+      "text": "Que prédit le discriminateur d’un AC-GAN ?",
+      "options": [
+        "La source et la classe",
+        "Le bruit initial et sa variance",
+        "La seule distance de Wasserstein"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La tête auxiliaire de classification complète la décision réel ou faux."
+    },
+    {
+      "text": "Des images nettes représentent presque toutes un 3. Quel diagnostic privilégier ?",
+      "options": [
+        "Effondrement de modes",
+        "Sous-échantillonnage spatial obligatoire",
+        "Convergence prouvée par la netteté"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La netteté locale ne garantit aucune couverture des classes."
+    },
+    {
+      "text": "Deux masses unitaires concentrées en 2 et 7 sur une droite ont quelle distance de Wasserstein-1 avec coût absolu ?",
+      "options": [
+        "5",
+        "1",
+        "25"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Déplacer une unité de masse sur cinq unités de distance coûte 5."
+    },
+    {
+      "text": "Quel fait explique l’intérêt de Wasserstein lorsque les supports restent disjoints ?",
+      "options": [
+        "La divergence JS devient négative",
+        "Le coût de transport varie encore avec leur écart",
+        "Le critique renvoie une probabilité calibrée"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le transport tient compte de la géométrie là où la JS peut saturer."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles affirmations décrivent WGAN-GP ?",
+      "options": [
+        "La pénalité porte sur les gradients par rapport aux entrées interpolées",
+        "Le critique termine par un softmax",
+        "La GP garantit la borne partout",
+        "Le critique émet un score libre"
+      ],
+      "correctAnswersIdx": [
+        0,
+        3
+      ],
+      "explanation": "La pénalité ne teste que des interpolations échantillonnées et le critère compare des scores moyens."
+    },
+    {
+      "text": "Pourquoi utiliser create_graph=True pour la pénalité ?",
+      "options": [
+        "Pour détacher le critique du graphe",
+        "Pour rendre les étiquettes aléatoires",
+        "Pour différencier la norme du gradient par rapport aux poids du critique"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La mise à jour du critique exige une dérivation à travers le calcul du premier gradient."
+    },
+    {
+      "text": "Avec λ = 10 et une norme de gradient de 0,6, quelle est la pénalité pondérée pour ce point ?",
+      "options": [
+        "1,6",
+        "4",
+        "3,6"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "On calcule 10 × (0,6 − 1)²."
+    },
+    {
+      "text": "Sur huit amas, six ont chacun 25 voisins dans le rayon et deux en ont 12. Avec un seuil de 20, quelle couverture annoncer ?",
+      "options": [
+        "6 sur 8 pour cette exécution",
+        "2 sur 8",
+        "8 sur 8 car chaque amas a des voisins"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Seuls six centres atteignent le seuil et il faut répéter les graines pour étudier la stabilité."
+    },
+    {
+      "text": "[Plusieurs réponses] Que peut indiquer une forte moyenne absolue du Laplacien ?",
+      "options": [
+        "Une faible distance FID garantie",
+        "Du bruit haute fréquence",
+        "Des contours nets",
+        "Une couverture de toutes les classes"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2
+      ],
+      "explanation": "Le Laplacien réagit aux variations locales quelle que soit leur origine."
+    },
+    {
+      "text": "Quand le mini-IS peut-il approcher 10 malgré une très faible diversité intra-classe ?",
+      "options": [
+        "Un prototype très reconnaissable par classe, classes équilibrées",
+        "Un même chiffre certain pour toutes les images",
+        "Des probabilités uniformes pour chaque image"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La confiance et la diversité marginale suffisent à maximiser ce score."
+    },
+    {
+      "text": "Pourquoi compléter le mini-IS par le FID ?",
+      "options": [
+        "Pour mesurer le nombre de paramètres de G",
+        "Pour prouver qu’aucun exemple n’est copié",
+        "Pour comparer les statistiques de caractéristiques aux vraies images"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le FID compare les deux distributions via leurs moyennes et covariances dans un espace de caractéristiques."
+    },
+    {
+      "text": "Deux premiers β valent 0,1 et 0,2. Combien vaut ᾱ₂ ?",
+      "options": [
+        "0,7",
+        "0,02",
+        "0,72"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le produit cumulé des facteurs de conservation vaut 0,9 × 0,8."
+    },
+    {
+      "text": "Pour ᾱ = 0,81, quel couple multiplie image propre et bruit ?",
+      "options": [
+        "0,9 et 0,1",
+        "0,81 et 0,19",
+        "0,9 et √0,19"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les coefficients sont des racines carrées et la somme de leurs carrés vaut 1."
+    },
+    {
+      "text": "Pourquoi peut-on entraîner un DDPM sans parcourir tous les pas pour chaque image ?",
+      "options": [
+        "Le même bruit doit obligatoirement être réutilisé à chaque transition",
+        "Les temps intermédiaires ne contribuent pas à la perte",
+        "La loi marginale permet un tirage direct au temps choisi"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La gaussienne cumulée utilise ᾱ_t et un seul tirage standard pour construire x_t."
+    },
+    {
+      "text": "Quelle MSE par composante attend-on si le réseau prédit zéro pour un bruit normal standard ?",
+      "options": [
+        "1",
+        "0,5",
+        "0"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le second moment du bruit centré de variance 1 est 1."
+    },
+    {
+      "text": "Dans le pas inverse DDPM du TP, que faire au dernier pas ?",
+      "options": [
+        "Conserver la moyenne estimée sans bruit supplémentaire",
+        "Ajouter un bruit de variance 1",
+        "Sauter aussi le débruitage"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le dernier retour produit l’image finale et le terme aléatoire y est annulé."
+    },
+    {
+      "text": "À quoi sert la moyenne mobile exponentielle des poids ?",
+      "options": [
+        "Lisser les fluctuations des paramètres pour générer",
+        "Normaliser les étiquettes",
+        "Remplacer le calendrier des variances"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La moyenne pondère davantage les versions récentes et atténue les oscillations du modèle."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles propriétés décrit le DDIM déterministe ?",
+      "options": [
+        "Il réutilise le prédicteur DDPM",
+        "Il autorise une grille de temps espacés",
+        "Il requiert un nouveau bruit indépendant à chaque pas",
+        "Il garantit une qualité identique pour tout nombre de pas"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1
+      ],
+      "explanation": "À η = 0, le même bruit prédit sert à estimer l’image puis à la recombiner au temps choisi."
+    },
+    {
+      "text": "Pourquoi DDIM ressemble-t-il à Euler dans les variables u = x/√ᾱ et r = √((1 − ᾱ)/ᾱ) ?",
+      "options": [
+        "u_s = u_t + (r_s − r_t)ε̂",
+        "u_s = u_t × r_s",
+        "u_s = ε̂ indépendamment de u_t"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Après changement d’échelle, le déplacement est une différence de temps multipliée par la pente prédite."
+    },
+    {
+      "text": "Pourquoi remplacer 10 % des labels par 10 pour MNIST ?",
+      "options": [
+        "Supprimer les images difficiles",
+        "Ajouter un onzième chiffre à générer",
+        "Entraîner une branche inconditionnelle dans le même réseau"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le label hors des classes 0 à 9 sert à représenter une condition vide."
+    },
+    {
+      "text": "Si f_vide = 2 et f_classe = 5, que donne le CFG pour w = 3 ?",
+      "options": [
+        "11",
+        "15",
+        "9"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La prédiction guidée vaut 2 + 3 × (5 − 2), une extrapolation qui peut réduire la variété."
+    },
+    {
+      "text": "Quel coût pour 30 pas avec guidage w = 4 puis 20 pas avec w = 1 selon le TP ?",
+      "options": [
+        "50 évaluations",
+        "100 évaluations",
+        "80 évaluations"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Il faut deux prédictions pour chacun des 30 pas guidés puis une pour chacun des 20 autres."
+    },
+    {
+      "text": "Un latent 64 × 64 × 4 remplace une image 512 × 512 × 3. Par combien le nombre de valeurs est-il divisé ?",
+      "options": [
+        "48",
+        "8",
+        "64"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le rapport des surfaces vaut 64 et celui des canaux 3/4, soit 48."
+    },
+    {
+      "text": "Quelle différence de convention sépare le DDPM et le CFM du TP ?",
+      "options": [
+        "x₀ est propre en DDPM et bruité en CFM",
+        "x₀ représente le bruit dans les deux",
+        "x₁ représente toujours une image propre en DDPM"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La diffusion directe dégrade une image tandis que le transport du CFM part du bruit."
+    },
+    {
+      "text": "Avec x₀ = 2 et x₁ = −2, que valent x_t et v cible à t = 0,25 en CFM linéaire ?",
+      "options": [
+        "1 et −1",
+        "−1 et 4",
+        "1 et −4"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La position vaut 0,75 × 2 − 0,25 × 2 et la vitesse est arrivée moins départ."
+    },
+    {
+      "text": "Avec quatre pas d’Euler et une vitesse actuelle de 6, quelle est la prochaine position depuis 2 ?",
+      "options": [
+        "8",
+        "2,25",
+        "3,5"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La durée du pas est 1/4 et la mise à jour ajoute 6/4."
+    },
+    {
+      "text": "Pourquoi un seul pas de CFM sur paires indépendantes concentre-t-il les deux lunes ?",
+      "options": [
+        "La perte utilise un discriminateur saturé",
+        "La vitesse initiale moyenne pointe vers le barycentre des données",
+        "Le bruit initial connaît déjà sa destination exacte"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le prédicteur quadratique estime E[x₁] − x₀ à t = 0, donc un grand pas efface les différences."
+    },
+    {
+      "text": "Qu’est-ce qui change directement lors du reflow ?",
+      "options": [
+        "Le champ devient nécessairement aléatoire",
+        "La MSE devient une BCE",
+        "Le couplage entre chaque bruit et son arrivée"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le premier modèle génère les extrémités associées aux bruits, puis la même régression est réapprise."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles observations soutiennent l’effet recherché du reflow ?",
+      "options": [
+        "Diminution de l’écart à la corde",
+        "Hausse obligatoire du nombre de pas requis",
+        "Preuve automatique de réalisme",
+        "Baisse de S"
+      ],
+      "correctAnswersIdx": [
+        0,
+        3
+      ],
+      "explanation": "La première mesure compare les vitesses et la seconde les positions au trajet rectiligne uniforme."
+    },
+    {
+      "text": "À t = 0,02, quel facteur amplifie en valeur absolue l’erreur sur le bruit dans x₁ = (x_t − (1 − t)ε̂)/t ?",
+      "options": [
+        "50",
+        "49",
+        "0,98"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le coefficient du bruit a pour module 0,98/0,02, d’où l’intérêt de la vitesse près du départ."
+    },
+    {
+      "text": "Un juge reconnaît 99 % des classes demandées. Que sait-on directement ?",
+      "options": [
+        "La fidélité aux étiquettes selon ce juge est élevée",
+        "Les images ne sont pas recopiées",
+        "Le classifieur final gagne 99 points"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le juge teste l’accord de classe, sans mesurer la nouveauté ni le gain sur données réelles."
+    },
+    {
+      "text": "Pourquoi inclure un train réel dupliqué dans le devoir ?",
+      "options": [
+        "Remplacer le test réel",
+        "Estimer la KL du VAE",
+        "Contrôler l’effet d’un nombre accru d’exemples présentés"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La duplication permet de distinguer un gain lié à la répétition d’un gain dû au contenu synthétique."
+    },
+    {
+      "text": "La distance moyenne de référence vaut 8 et les distances synthétiques sont 2, 4 et 6. Quels sont le ratio et la part de quasi-copies avec seuil strict à la moitié de la référence ?",
+      "options": [
+        "2 et 1/3",
+        "0,5 et 1/3",
+        "0,5 et 2/3"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La moyenne vaut 4, donc 4/8 = 0,5 et seule la distance 2 est strictement inférieure à 4."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles précautions permettent de juger une augmentation ?",
+      "options": [
+        "Comparer le gain à la variabilité entre graines",
+        "Garder un test réel intact",
+        "Assimiler grande distance et utilité",
+        "Retenir uniquement le meilleur essai"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1
+      ],
+      "explanation": "L’évaluation sur réel mesure le transfert et les répétitions renseignent sur la robustesse du gain."
+    },
+    {
+      "text": "Pourquoi le gradient d’un RNN peut-il devenir négligeable à grande distance ?",
+      "options": [
+        "Addition des encodages sinusoïdaux",
+        "Multiplication répétée de dérivées contractantes",
+        "Normalisation du vocabulaire par BPE"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La propagation traverse chaque pas récurrent et des contractions successives réduisent le signal."
+    },
+    {
+      "text": "Que peut-on conclure d’un échec du LSTM à 400 mises à jour ?",
+      "options": [
+        "Un budget supérieur garantit le succès",
+        "Le budget testé ne suffit pas à démontrer une réussite",
+        "Aucun LSTM ne peut apprendre cette tâche"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La capacité, les réglages et le nombre d’itérations doivent être distingués."
+    },
+    {
+      "text": "Pourquoi l’attention peut-elle être rapide sur GPU en entraînement ?",
+      "options": [
+        "Les positions connues sont traitées en parallèle",
+        "Le calcul des paires est toujours linéaire en longueur",
+        "La génération autorégressive produit tous les tokens en un passage"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le traitement matriciel parallèle réduit la dépendance séquentielle malgré le nombre quadratique de scores."
+    },
+    {
+      "text": "Quel vecteur distingue deux sens du même token « souris » dans une phrase ?",
+      "options": [
+        "Son identifiant fixe",
+        "Son one-hot isolé",
+        "Sa représentation après contextualisation"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’attention incorpore les autres tokens alors que l’entrée lexicale seule reste identique."
+    },
+    {
+      "text": "Avec Q = K = X, quelle propriété est garantie avant masque ?",
+      "options": [
+        "Les poids après softmax par ligne sont toujours symétriques",
+        "Toutes les valeurs sont nulles",
+        "Les scores bruts sont symétriques"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "XXᵀ est symétrique mais les dénominateurs du softmax peuvent différer."
+    },
+    {
+      "text": "Que signifie un grand poids A[elle,souris] ?",
+      "options": [
+        "La sortie de « elle » utilise fortement la valeur de « souris »",
+        "Le prochain mot sera obligatoirement « souris »",
+        "La sortie de « souris » copie la requête de « elle »"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La ligne représente la requête et la colonne la valeur pondérée par la clé correspondante."
+    },
+    {
+      "text": "Si d_k = 64 avec composantes indépendantes centrées de variance 1, quel diviseur stabilise les scores ?",
+      "options": [
+        "4",
+        "8",
+        "64"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "L’écart-type du produit scalaire vaut √64 et la division limite la saturation du softmax."
+    },
+    {
+      "text": "Où placer le masque causal ?",
+      "options": [
+        "À −∞ sur les scores j > i avant softmax",
+        "À −∞ sur les scores j ≤ i",
+        "À zéro sur les scores j > i avant softmax"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Une exponentielle de −∞ vaut zéro, alors qu’un score nul conserve une masse positive."
+    },
+    {
+      "text": "Un modèle de dimension 384 utilise 6 têtes égales. Quelle est la dimension par tête et comment recombiner ?",
+      "options": [
+        "384 puis suppression de cinq têtes",
+        "64 puis moyenne obligatoire",
+        "64 puis concaténation et projection"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les six blocs de 64 composantes reconstituent la largeur 384 avant projection de sortie."
+    },
+    {
+      "text": "À 50 000 tokens et deux octets par score, combien occupe la matrice explicite d’une tête en Go décimaux ?",
+      "options": [
+        "5",
+        "10",
+        "2,5"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "50 000² × 2 = 5 milliards d’octets."
+    },
+    {
+      "text": "[Plusieurs réponses] Pourquoi ajouter des positions dans une attention bidirectionnelle ?",
+      "options": [
+        "Pour distinguer l’ordre des tokens",
+        "Pour supprimer la dépendance aux clés",
+        "Pour fournir un signal appris ou sinusoïdal",
+        "Pour réduire le vocabulaire"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2
+      ],
+      "explanation": "Sans information de position, permuter les entrées permute simplement les sorties de cette attention."
+    },
+    {
+      "text": "Quelle est la cible décalée pour le contexte « BON » extrait de « BONJ » ?",
+      "options": [
+        "BON",
+        "NJB",
+        "ONJ"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Chaque position doit prédire le caractère immédiatement suivant, y compris J en dernière position."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles propriétés correspondent au bloc pré-normalisé du mini-GPT ?",
+      "options": [
+        "LayerNorm agit par token",
+        "Le FFN mélange directement les positions",
+        "Les résidus facilitent la propagation du gradient",
+        "BatchNorm remplace le masque"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2
+      ],
+      "explanation": "La normalisation porte sur les composantes du token et les additions offrent un chemin direct aux dérivées."
+    },
+    {
+      "text": "Hors biais et normalisations, quelle fraction des poids du bloc revient au FFN d → 4d → d face à quatre projections d × d ?",
+      "options": [
+        "Un tiers",
+        "Un demi",
+        "Deux tiers"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le FFN contient 8d² poids sur 12d² au total."
+    },
+    {
+      "text": "À quel moment suspecter un surapprentissage ?",
+      "options": [
+        "La perte train baisse et la perte validation remonte durablement",
+        "La validation est évaluée hors gradient",
+        "Les deux pertes baissent ensemble"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La divergence durable des courbes indique une généralisation qui se détériore."
+    },
+    {
+      "text": "Que fait une température positive très élevée sur des logits finis sans filtrage ?",
+      "options": [
+        "Elle sélectionne toujours le maximum",
+        "Elle rapproche la distribution de l’uniforme",
+        "Elle conserve les probabilités inchangées"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La division par une grande température rapproche les logits de zéro."
+    },
+    {
+      "text": "Avec les probabilités 0,70, 0,18, 0,08 et 0,04, combien de tokens garde top-p à 0,9 ?",
+      "options": [
+        "3",
+        "2",
+        "4"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La masse des deux premiers est 0,88 et celle des trois premiers 0,96."
+    },
+    {
+      "text": "Quelle étape suit la fusion d’une paire fréquente en BPE ?",
+      "options": [
+        "Recompter les paires adjacentes sur le corpus modifié",
+        "Trier alphabétiquement toutes les lettres",
+        "Réinitialiser le vocabulaire aux caractères"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La fusion change les voisinages et les fréquences qui déterminent la prochaine opération."
+    },
+    {
+      "text": "Si BPE réduit une séquence de 400 à 100 tokens, par combien baisse le nombre de scores par tête ?",
+      "options": [
+        "8",
+        "4",
+        "16"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La matrice est quadratique et (400/100)² vaut 16."
+    },
+    {
+      "text": "Quelle différence sépare un bigramme de caractères du mini-GPT du TP ?",
+      "options": [
+        "Le mini-GPT peut exploiter jusqu’à 128 caractères précédents",
+        "Le bigramme regarde 128 caractères",
+        "Le mini-GPT connaît obligatoirement les documents privés"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le contexte plus large permet des motifs longs sans garantir la vérité factuelle."
+    },
+    {
+      "text": "Un DiT reçoit un latent 32 × 32 et des patchs non chevauchants de côté 4. Combien de tokens et quel masque ?",
+      "options": [
+        "256, avec masque causal",
+        "64, avec masque causal",
+        "64, sans masque causal"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Huit patchs par axe donnent 64 tokens qui peuvent tous communiquer pour débruiter l’image."
+    },
+    {
+      "text": "Un modèle invente une garantie pour un produit fictif. Quelle première mesure est adaptée ?",
+      "options": [
+        "Considérer une réponse fluide comme vérifiée",
+        "Augmenter uniquement la température",
+        "Fournir une preuve vérifiable et autoriser l’abstention"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Une hallucination peut être plausible et la vérification doit porter sur la source."
+    },
+    {
+      "text": "Qu’est-ce qui distingue le few-shot du SFT ?",
+      "options": [
+        "Le SFT ne modifie aucun paramètre",
+        "Des exemples sont placés dans le contexte sans mise à jour des poids",
+        "Le few-shot exige un optimiseur"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le few-shot agit à l’inférence alors que le SFT ajuste des paramètres sur des réponses cibles."
+    },
+    {
+      "text": "Un ticket de panne sans situation pressante est rendu en JSON valide mais classé haute urgence. Quelle mesure échoue chez Zéphyr ?",
+      "options": [
+        "La validité syntaxique du JSON",
+        "L’exactitude métier",
+        "La longueur du contexte nécessairement"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La convention attend une urgence basse et le format peut être correct malgré une erreur de décision."
+    },
+    {
+      "text": "Pour connaître le statut actuel d’une commande, quelle ressource faut-il privilégier ?",
+      "options": [
+        "Un entraînement sur une ancienne notice",
+        "Un exemple générique de réponse dans le prompt",
+        "Un outil interrogeant la base de commandes"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La donnée évolutive doit être lue dans le système qui détient l’état courant."
+    },
+    {
+      "text": "Pour des chunks de 120 mots et un chevauchement de 30 mots, quel pas appliquer ?",
+      "options": [
+        "150",
+        "90",
+        "120"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le prochain fragment reprend les 30 derniers mots du précédent."
+    },
+    {
+      "text": "Pourquoi de grandes tailles de chunks peuvent-elles donner le même recall sur les notices du TP ?",
+      "options": [
+        "Le rappel ne dépend jamais du découpage",
+        "Les vecteurs deviennent tous identiques",
+        "Chaque notice courte tient déjà dans un seul fragment"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Si les tailles dépassent la longueur des fiches, les unités indexées restent les mêmes."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles associations sont pertinentes pour la recherche documentaire ?",
+      "options": [
+        "TF-IDF garantit le rapprochement des synonymes sans mot commun",
+        "Le dense conserve nécessairement chaque chiffre d’un code",
+        "Recherche dense pour une paraphrase",
+        "TF-IDF pour un identifiant rare"
+      ],
+      "correctAnswersIdx": [
+        2,
+        3
+      ],
+      "explanation": "La fréquence inverse valorise les mots distinctifs et les représentations denses peuvent rapprocher le sens."
+    },
+    {
+      "text": "Une requête (3,4) est comparée à (0,2). Quel cosinus obtient-on ?",
+      "options": [
+        "0,6",
+        "0,8",
+        "8"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le produit vaut 8 et le produit des normes vaut 5 × 2 = 10."
+    },
+    {
+      "text": "Que faut-il normaliser pour reproduire exactement le cosinus avec un index FAISS à produit scalaire ?",
+      "options": [
+        "Chaque vecteur documentaire et la requête en norme L2",
+        "La longueur de chaque document en caractères",
+        "Uniquement le nombre de fragments"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Pour deux vecteurs unitaires, le produit scalaire est égal au cosinus."
+    },
+    {
+      "text": "En RRF avec c = 60, A est classé 1er puis absent et B est classé 4e dans les deux listes. Qui est devant ?",
+      "options": [
+        "B",
+        "Ils sont à égalité",
+        "A"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "B obtient 2/64, supérieur à 1/61 pour A. La fusion additionne les contributions des rangs présents."
+    },
+    {
+      "text": "Sur 20 questions avec une source attendue chacune, 15 ont au moins un bon passage dans le top-3. Quel est le recall@3 du TP ?",
+      "options": [
+        "25 %",
+        "75 %",
+        "5 %"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Chaque question compte au plus une fois, soit 15/20."
+    },
+    {
+      "text": "Quand le document attendu est classé premier mais le fragment ne contient pas la phrase utile, que vérifier ?",
+      "options": [
+        "Uniquement les poids LoRA",
+        "Uniquement le format de sortie",
+        "Le découpage et la présence réelle de la preuve"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le recall du TP vérifie la source et peut masquer un extrait incomplet."
+    },
+    {
+      "text": "[Plusieurs réponses] Une question sans réponse obtient trois passages hors sujet. Quelles mesures sont utiles ?",
+      "options": [
+        "Forcer la citation du premier voisin comme preuve",
+        "Tester le refus sur des questions sans réponse",
+        "Augmenter systématiquement k jusqu’à obtenir une affirmation",
+        "Exiger que la réponse soit appuyée par les extraits"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "Le classement fournit des voisins même sans preuve et la fidélité doit être évaluée séparément."
+    },
+    {
+      "text": "Le tarif de la sonde change. Que faire avec un RAG ?",
+      "options": [
+        "Remplacer le passage et réindexer sa nouvelle version",
+        "Conserver les deux tarifs sans date dans l’index",
+        "Entraîner un nouvel adaptateur pour chaque prix"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Actualiser la source et son index évite les contradictions et permet de citer la version courante."
+    },
+    {
+      "text": "Quelle analogie relie attention et recherche dense ?",
+      "options": [
+        "Question comme Q, vecteurs indexés comme K, textes comme V",
+        "Question comme V, textes comme Q, rang comme K",
+        "Top-k et softmax pondéré sont identiques"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La correspondance requête-clés sélectionne du contenu, mais le RAG extrait des passages discrets."
+    },
+    {
+      "text": "Pour une matrice 1 024 × 512 et un rang 8, combien de poids LoRA entraîne-t-on hors biais ?",
+      "options": [
+        "12 288",
+        "8 192",
+        "524 288"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les deux facteurs ajoutent 8 × (1 024 + 512) poids."
+    },
+    {
+      "text": "Si α = 16 et r = 8, quelle matrice fusionnée utiliser ?",
+      "options": [
+        "2W₀ + BA",
+        "W₀ + 0,5BA",
+        "W₀ + 2BA"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le facteur α/r s’applique uniquement à la correction. Après fusion il faut éviter de la compter deux fois."
+    },
+    {
+      "text": "Avec A aléatoire et B nul, quel facteur peut généralement recevoir un gradient non nul au premier pas ?",
+      "options": [
+        "Aucun des deux",
+        "B seulement",
+        "A seulement"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le gradient de B contient A, alors que celui de A contient encore B nul."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles opérations correspondent à l’injection LoRA du TP ?",
+      "options": [
+        "Remplacer les embeddings par le prompt",
+        "Geler la base",
+        "Envelopper q_proj et v_proj",
+        "Entraîner tous les poids de la base"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2
+      ],
+      "explanation": "Le TP n’ajuste que les matrices de faible rang ajoutées aux projections choisies."
+    },
+    {
+      "text": "Pour 7 milliards de poids en 4 bits gelés et 1 % d’adaptateurs à 16 octets par poids entraîné, quel budget hors activations ?",
+      "options": [
+        "15,12 Go",
+        "3,5 Go",
+        "4,62 Go"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La base demande 3,5 Go et les adaptateurs avec leurs états 1,12 Go."
+    },
+    {
+      "text": "Pourquoi une estimation LoRA de 15,12 Go ne garantit-elle pas un entraînement sur 16 Go ?",
+      "options": [
+        "La mémoire de la carte est indépendante de la longueur de séquence",
+        "Les activations et espaces temporaires restent à compter",
+        "Les poids gelés prennent toujours 16 octets chacun"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La marge de 0,88 Go peut être insuffisante pour les tenseurs intermédiaires."
+    },
+    {
+      "text": "Que fait un label −100 dans le SFT du TP ?",
+      "options": [
+        "Il retire le token de la séquence d’entrée",
+        "Il remplace le token par la classe vide 10",
+        "Il exclut cette cible de la perte directe en gardant le texte en contexte"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La valeur ignorée affecte l’entropie croisée, indépendamment de la visibilité du contexte."
+    },
+    {
+      "text": "[Plusieurs réponses] Comment vérifier qu’un adaptateur apprend au-delà des gabarits ?",
+      "options": [
+        "Mesurer seulement la taille du fichier",
+        "Comparer les performances générales avec et sans adaptateur",
+        "Tester des formulations inédites",
+        "Évaluer exclusivement sur les exemples répétés du train"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2
+      ],
+      "explanation": "Les reformulations testent le transfert et les questions générales révèlent une éventuelle régression."
+    },
+    {
+      "text": "Quel avantage procure une seule base gelée et dix adaptateurs séparés ?",
+      "options": [
+        "Dupliquer dix fois le modèle complet",
+        "Mutualiser la base et distribuer seulement les corrections propres aux clients",
+        "Garantir que tous les clients reçoivent la même sortie"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les petits facteurs A et B peuvent être stockés séparément et activés selon le besoin."
+    },
+    {
+      "text": "Quelle distinction décrit DPO et RLHF classique ?",
+      "options": [
+        "RLHF classique se limite à masquer les prompts",
+        "DPO nécessite uniquement les documents du RAG",
+        "DPO exploite directement les paires de préférences, RLHF classique apprend une récompense puis optimise par renforcement"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les deux visent les préférences, mais DPO évite une étape explicite séparée de modèle de récompense."
+    }
+  ]
+}
