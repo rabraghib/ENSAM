@@ -1,6 +1,6 @@
 {
   "title": "Technologies Big Data",
-  "description": "Cours, TD MapReduce et TP 01 à 05. Une réponse sauf mention contraire.",
+  "description": "Big Data, Hadoop, HBase, Spark et Kafka. Une réponse sauf mention contraire.",
   "questions": [
     {
       "text": "Une banque doit détecter une fraude en deux secondes malgré un volume modeste. Quel V impose ici la contrainte technique ?",
@@ -230,7 +230,7 @@
       "explanation": "Sept blocs pleins occupent 56 Mo et le dernier 4 Mo. La réplication double les 60 Mo."
     },
     {
-      "text": "[Plusieurs réponses] Quels éléments servent à reconstruire l’espace de noms après redémarrage ?",
+      "text": "[Plusieurs réponses] Au redémarrage du NameNode HDFS, quels éléments permettent de restaurer l’espace de noms ?",
       "options": [
         "EditLog",
         "Les compteurs des reducers",
@@ -244,7 +244,7 @@
       "explanation": "FsImage fournit un état de base et EditLog les modifications ultérieures."
     },
     {
-      "text": "Quel service fusionne périodiquement l’image des métadonnées et le journal des éditions ?",
+      "text": "Dans un cluster HDFS sans haute disponibilité, quel service auxiliaire fusionne périodiquement l’image des métadonnées et le journal des éditions ?",
       "options": [
         "RegionServer",
         "NodeManager",
@@ -292,7 +292,7 @@
       "explanation": "La cible de réplication est déjà satisfaite. Ajouter une machine ne déclenche pas un équilibrage complet."
     },
     {
-      "text": "Avec vérification toutes les 10 s et heartbeat toutes les 3 s, quel délai donne la règle HDFS du TP ?",
+      "text": "Dans HDFS, le seuil d’expiration d’un DataNode vaut deux intervalles de vérification plus dix intervalles de heartbeat. Le NameNode vérifie les nœuds toutes les 10 s et chaque DataNode envoie un heartbeat toutes les 3 s. Quel est le seuil d’expiration ?",
       "options": [
         "30 s",
         "50 s",
@@ -301,7 +301,7 @@
       "correctAnswersIdx": [
         1
       ],
-      "explanation": "La règle donne 2 × 10 + 10 × 3 = 50 secondes. Elle limite les déclarations de panne prématurées."
+      "explanation": "Le seuil vaut 2 × 10 + 10 × 3 = 50 s. La détection effective peut attendre la vérification suivante."
     },
     {
       "text": "Quelle commande affiche les nœuds qui hébergent chaque bloc de /in ?",
@@ -330,7 +330,7 @@
       "explanation": "put envoie le fichier local et get récupère le fichier distribué. cat affiche son contenu."
     },
     {
-      "text": "Après redémarrage, les lectures reviennent mais les écritures restent temporairement bloquées. Quel contrôle effectuer ?",
+      "text": "Après le redémarrage du NameNode HDFS, les lectures fonctionnent mais les écritures restent temporairement bloquées. Quel contrôle effectuer ?",
       "options": [
         "hdfs dfsadmin -safemode get",
         "yarn application -list",
@@ -342,7 +342,7 @@
       "explanation": "Le NameNode peut attendre les rapports de blocs en mode sûr."
     },
     {
-      "text": "[Plusieurs réponses] Quelles affirmations décrivent le déploiement Docker du TP 01 ?",
+      "text": "[Plusieurs réponses] Un projet Docker Compose lance un NameNode, un ResourceManager et deux paires de services DataNode–NodeManager. Une troisième paire porte la propriété `profiles: [ft]`. Les volumes nommés sont internes au projet. Quelles affirmations sont exactes avec les ports web par défaut de Hadoop 3 ?",
       "options": [
         "Les six services initiaux incluent deux DataNodes",
         "Le profil ft ajoute un DataNode et un NodeManager",
@@ -353,10 +353,10 @@
         0,
         1
       ],
-      "explanation": "Le profil ajoute deux services aux six initiaux. Le NameNode écoute sur 9870 et le ResourceManager sur 8088."
+      "explanation": "Sans profil, on démarre 2 + 2 × 2 = 6 services. Le profil ft active la troisième paire. Le port 9870 correspond au NameNode et 8088 au ResourceManager. L’option -v de down supprime les volumes nommés internes."
     },
     {
-      "text": "Un job WordCount échoue au second lancement avec le même chemin de sortie déjà présent. Que faire pour garder le premier résultat ?",
+      "text": "Un job Hadoop WordCount utilise FileOutputFormat et échoue au second lancement car le chemin de sortie existe déjà. Comment conserver le premier résultat et relancer le job ?",
       "options": [
         "Changer seulement le nombre de reducers",
         "Créer à l’avance le même répertoire",
@@ -368,7 +368,7 @@
       "explanation": "Le format de sortie standard protège les résultats existants contre l’écrasement."
     },
     {
-      "text": "[Plusieurs réponses] Quels contrôles valident un WordCount sur deux millions de lignes de cinq mots avec plusieurs reducers ?",
+      "text": "[Plusieurs réponses] Un job Hadoop WordCount doit compter tous les mots de deux millions de lignes de cinq mots. Il utilise plusieurs reducers et le marqueur de succès standard est activé. Quels contrôles vérifient la réussite du job et le total des occurrences ?",
       "options": [
         "Attendre dix millions de clés distinctes",
         "Sommer les comptes de tous les fichiers part-r-* et obtenir dix millions",
@@ -382,7 +382,7 @@
       "explanation": "Le marqueur indique la réussite du job et la somme des fréquences vérifie le nombre total de mots."
     },
     {
-      "text": "Avec 1 024 Mo, un split par bloc de 128 Mo, trois répliques et deux reducers, combien de tâches Map sont prévues ?",
+      "text": "Un seul fichier de 1 024 Mo est traité par Hadoop MapReduce avec un split par bloc de 128 Mo, trois répliques et deux reducers. Combien de tâches Map sont prévues ?",
       "options": [
         "2",
         "10",
@@ -434,7 +434,7 @@
       "explanation": "Le partitionnement par clé rassemble les valeurs de Casa dans un groupe unique même si plusieurs reducers existent."
     },
     {
-      "text": "Dans le TD, /news.php?id=4 et /news.php?id=5 doivent compter pour une seule page. Que doit émettre le mapper par accès ?",
+      "text": "Dans un comptage MapReduce des accès par chemin Web, /news.php?id=4 et /news.php?id=5 doivent alimenter le même compteur. Quelle paire doit émettre le mapper pour chaque accès ?",
       "options": [
         "L’adresse complète avec 1",
         "(/news.php, 1)",
@@ -484,7 +484,7 @@
       "explanation": "Les sommes partielles restent additives même si le combiner intervient plusieurs fois ou jamais."
     },
     {
-      "text": "[Plusieurs réponses] Pour enrichir chaque commande avec le nom et la ville, quelles décisions sont correctes ?",
+      "text": "[Plusieurs réponses] Une jointure MapReduce côté reducer lit deux fichiers, clients(clientID, nom, ville) et commandes(clientID, commandeID, montant). On veut produire (commandeID, nom, ville, montant) pour chaque commande correspondante, sans tri secondaire. Quels choix de conception conviennent ?",
       "options": [
         "Supposer que la fiche client arrive toujours en premier",
         "Étiqueter la valeur selon le fichier source",
@@ -499,7 +499,7 @@
       "explanation": "La clé rapproche les deux sources et les étiquettes permettent de reconstruire chaque commande indépendamment de l’ordre."
     },
     {
-      "text": "C01 possède trois commandes, C02 deux et C03 aucune. Chaque client possède une fiche unique. Combien de lignes donne la jointure interne détaillée ?",
+      "text": "On joint les tables clients et commandes sur clientID. Les seuls clients sont C01, C02 et C03, avec une fiche chacun et respectivement trois, deux et zéro commandes. Combien de lignes produit une jointure interne sans agrégation ?",
       "options": [
         "5",
         "6",
@@ -511,7 +511,7 @@
       "explanation": "Les deux clients ayant des commandes contribuent 3 + 2 lignes et le troisième aucune."
     },
     {
-      "text": "Un utilisateur U a quatre amis distincts. Combien de paires non ordonnées émet-il pour le calcul des amis communs ?",
+      "text": "Pour compter les amis communs, un mapper émet une fois chaque paire non ordonnée d’amis distincts d’un utilisateur U. Combien de paires émet-il si U a quatre amis ?",
       "options": [
         "6",
         "12",
@@ -523,7 +523,7 @@
       "explanation": "Chaque paire d’amis partage U. Il y a 4 × 3 / 2 paires et la clé triée évite les inversions."
     },
     {
-      "text": "A et E ont chacun pour amis B, C et D sans être amis entre eux. Que donne la méthode qui émet les paires d’amis de chaque utilisateur ?",
+      "text": "Dans un graphe non orienté, A et E ont chacun exactement trois amis, B, C et D. Chaque utilisateur émet son identifiant pour chaque paire non ordonnée de ses amis. Quel résultat obtient-on en comptant les identifiants distincts pour (A, E) ?",
       "options": [
         "Trois amis communs pour (A,E)",
         "Aucune sortie car A et E ne sont pas voisins",
@@ -585,7 +585,7 @@
       "explanation": "Les 1 024 Mo disponibles permettent deux conteneurs de 512 Mo."
     },
     {
-      "text": "[Plusieurs réponses] Un worker hébergeant un DataNode et un NodeManager tombe. Quels mécanismes permettent au job de continuer si une copie de chaque bloc existe ailleurs ?",
+      "text": "[Plusieurs réponses] Un worker hébergeant un DataNode et un NodeManager tombe pendant un job MapReduce sur YARN. L’ApplicationMaster reste actif, des ressources sont disponibles ailleurs et chaque bloc a une copie accessible. Quels mécanismes permettent de poursuivre le job ?",
       "options": [
         "Le RM détecte le NM perdu et l’AM relance les tâches",
         "Le client doit reconstruire tous les blocs",
@@ -599,7 +599,7 @@
       "explanation": "La réplication protège les entrées et la replanification protège le calcul."
     },
     {
-      "text": "La première tentative d’AM échoue avec un maximum de deux tentatives. Qui peut lancer combien de nouvelles tentatives ?",
+      "text": "Sous YARN, la première tentative de l’ApplicationMaster (AM) échoue à la suite d’une erreur imputée au quota de deux tentatives. Qui peut relancer l’AM et combien de fois au maximum ?",
       "options": [
         "Le client peut en lancer deux automatiquement",
         "Le NM peut en lancer deux",
@@ -674,7 +674,7 @@
       "explanation": "Les octets sont comparés lexicographiquement. Le caractère 1 précède 2."
     },
     {
-      "text": "[Plusieurs réponses] Quels éléments désignent une version précise d’une valeur HBase ?",
+      "text": "[Plusieurs réponses] Dans une table HBase donnée, quels éléments identifient une version précise d’une cellule ?",
       "options": [
         "Nom du RegionServer",
         "Famille et qualificatif",
@@ -701,7 +701,7 @@
       "explanation": "Une famille fait partie du schéma et ses qualificatifs peuvent varier entre lignes."
     },
     {
-      "text": "Qui attribue les régions et qui traite normalement les lectures ?",
+      "text": "Dans HBase, quel composant attribue les régions et quels serveurs traitent normalement les lectures des clients ?",
       "options": [
         "ZooKeeper puis HMaster",
         "NameNode puis ZooKeeper",
@@ -725,10 +725,10 @@
       "explanation": "Le journal persistant précède la mise en mémoire et permet de rejouer les changements non vidés."
     },
     {
-      "text": "Quelle séquence crée et vérifie les familles de la bibliothèque ?",
+      "text": "Dans le shell HBase, quelle séquence crée la table bibliotheque avec les familles auteur et livre puis vérifie la définition de ces familles ?",
       "options": [
-        "create 'bibliotheque', 'auteur:nom' puis get 'livre'",
-        "put 'bibliotheque', 'auteur', 'livre' puis list",
+        "create 'bibliotheque', 'auteur', 'livre' puis list",
+        "create 'bibliotheque', 'auteur' puis describe 'bibliotheque'",
         "create 'bibliotheque', 'auteur', 'livre' puis describe 'bibliotheque'"
       ],
       "correctAnswersIdx": [
@@ -737,19 +737,19 @@
       "explanation": "create déclare les familles et describe affiche leur définition."
     },
     {
-      "text": "Quelle commande lit uniquement l’éditeur de jverne ?",
+      "text": "Dans la table HBase bibliotheque, la clé de ligne jverne identifie un auteur. La famille livre contient les qualificatifs titre et editeur. Quelle commande du shell lit uniquement l’éditeur de cet auteur ?",
       "options": [
         "get 'bibliotheque', 'jverne', 'livre:editeur'",
         "get 'bibliotheque', 'livre:editeur', 'jverne'",
-        "scan 'bibliotheque'"
+        "get 'bibliotheque', 'jverne', 'livre'"
       ],
       "correctAnswersIdx": [
         0
       ],
-      "explanation": "get attend la table, la clé de ligne puis la colonne ciblée."
+      "explanation": "La commande get prend la table, la clé de ligne puis la colonne famille:qualificatif. Demander toute la famille livre renverrait aussi le titre."
     },
     {
-      "text": "Deux put successifs écrivent Hago puis Hugo à des dates croissantes pour vhugo et auteur:nom. Que renvoie un get standard ?",
+      "text": "Dans HBase, deux put écrivent successivement Hago puis Hugo dans la colonne auteur:nom de la ligne vhugo, avec des horodatages croissants. Que renvoie un get standard ciblant cette cellule ?",
       "options": [
         "Hago",
         "Hugo",
@@ -761,7 +761,7 @@
       "explanation": "La lecture standard retourne la dernière version visible. VERSIONS règle le nombre de versions à conserver."
     },
     {
-      "text": "[Plusieurs réponses] Quelles opérations respectent la portée de suppression voulue ?",
+      "text": "[Plusieurs réponses] Dans le shell HBase, quelles commandes ont bien la portée de suppression indiquée pour la table t, la ligne r et la colonne f:q ?",
       "options": [
         "drop 't' pour vider une seule ligne",
         "disable 't' puis drop 't' pour retirer la table",
@@ -776,7 +776,7 @@
       "explanation": "delete cible la colonne indiquée, deleteall avec la clé cible la ligne et drop retire la table désactivée."
     },
     {
-      "text": "Pour importer 300 lignes de données comportant chacune une clé, un nom et une ville, combien de put simples faut-il à raison d’un par cellule renseignée ?",
+      "text": "On importe dans HBase 300 lignes complètes de la forme (clé de ligne, nom, ville). On écrit un put par cellule de données. Combien de put faut-il ?",
       "options": [
         "300",
         "900",
@@ -815,35 +815,35 @@
       "explanation": "GraphX, MLlib et Spark SQL ciblent ces traitements. Le gestionnaire de cluster alloue les ressources."
     },
     {
-      "text": "Dans le TP 04 lancé depuis Jupyter, où s’exécutent le programme principal et les tâches distribuées ?",
+      "text": "Un client lance une application PySpark en mode client avec `spark-submit --master spark://spark-master:7077 --deploy-mode client app.py`. Le cluster comporte un master et deux workers distants. Où s’exécutent le programme principal et les tâches distribuées ?",
       "options": [
-        "Driver sur chaque worker et tâches dans Jupyter",
-        "Driver sur le master et calcul exclusivement dans le navigateur",
-        "Driver dans Jupyter et executors sur les workers"
+        "Driver sur le master et tâches sur les workers",
+        "Driver sur le client et toutes les tâches sur le master",
+        "Driver sur le client et tâches dans les executors des workers"
       ],
       "correctAnswersIdx": [
         2
       ],
-      "explanation": "Le notebook héberge le driver qui planifie le travail des executors."
+      "explanation": "En mode client, le driver reste sur la machine de soumission. Le master attribue les ressources et les executors des workers exécutent les tâches."
     },
     {
-      "text": "Pourquoi /work/texte.txt doit-il être partagé en mode cluster client ?",
+      "text": "Un programme PySpark exécuté sur plusieurs workers appelle `sc.textFile('file:///work/texte.txt')`. Pourquoi le fichier doit-il être accessible au même chemin sur chaque worker susceptible de le lire ?",
       "options": [
-        "Le driver lit seul tous les fichiers pour collect",
-        "Le master transfère automatiquement tout le disque du driver",
-        "Les executors peuvent ouvrir ce chemin sur plusieurs workers"
+        "Le driver lit seul le fichier avant de distribuer les lignes",
+        "Le master compare les fichiers locaux pour déterminer le nombre de partitions",
+        "Les executors ouvrent le chemin local pour lire les partitions qui leur sont attribuées"
       ],
       "correctAnswersIdx": [
         2
       ],
-      "explanation": "Une tâche de lecture peut être affectée à chaque worker. Le même chemin doit y être accessible."
+      "explanation": "Le schéma file désigne le système de fichiers local de la machine qui ouvre le fichier. Chaque worker doit donc disposer du même contenu à cet emplacement, par copie ou montage partagé."
     },
     {
-      "text": "Que désignent local[*], spark://spark-master:7077 et le port 4040 dans le TP ?",
+      "text": "Dans Apache Spark, que désignent respectivement `local[*]`, `spark://spark-master:7077` et le port web 4040 par défaut ?",
       "options": [
-        "Tous les workers, driver Jupyter, historique HDFS",
-        "Un seul cœur, interface web du master, premier worker",
-        "Cœurs locaux, gestionnaire standalone, interface de l’application active"
+        "Tous les workers, adresse du driver, historique des applications",
+        "Un seul cœur local, interface web du master, interface du premier worker",
+        "Cœurs locaux disponibles, adresse du master standalone, interface de l’application active"
       ],
       "correctAnswersIdx": [
         2
@@ -866,7 +866,7 @@
       "explanation": "Les transformations définissent de nouveaux RDD et leurs dépendances permettent de recalculer une partition perdue."
     },
     {
-      "text": "Quelle distinction faire entre parallelize(liste, 8) et textFile(chemin, 8) ?",
+      "text": "Dans PySpark, quelle distinction faire entre `sc.parallelize(liste, 8)` et `sc.textFile(chemin, 8)` ?",
       "options": [
         "Les deux garantissent huit fichiers physiques",
         "Le second fixe huit executors",
@@ -878,7 +878,7 @@
       "explanation": "La liste peut être répartie directement alors que le découpage du fichier dépend aussi du format et des splits."
     },
     {
-      "text": "Sur les phrases « big data » et « spark », que donnent map(str.split) et flatMap(str.split) avant tout dédoublonnage ?",
+      "text": "Un RDD PySpark contient deux chaînes, « big data » et « spark ». Que donnent respectivement `map(str.split)` et `flatMap(str.split)` ?",
       "options": [
         "Deux listes et deux listes",
         "Trois mots et deux listes",
@@ -890,7 +890,7 @@
       "explanation": "map préserve un résultat par ligne et flatMap aplatit les séquences de mots."
     },
     {
-      "text": "[Plusieurs réponses] Avec A = [1,2,2] et B = [2,3], quels résultats sont corrects ?",
+      "text": "[Plusieurs réponses] On crée deux RDD PySpark avec `A = sc.parallelize([1, 2, 2])` et `B = sc.parallelize([2, 3])`. Quels résultats sont corrects ?",
       "options": [
         "A.intersection(B).count() vaut 1",
         "A.union(B).count() vaut 5",
@@ -932,7 +932,7 @@
       "explanation": "Les trois actions demandent un résultat ou une écriture. filter ajoute une transformation au graphe."
     },
     {
-      "text": "Pourquoi une erreur de lecture peut-elle apparaître seulement à count() ?",
+      "text": "En PySpark, `r = sc.textFile(chemin).map(str.strip)` ne signale aucune erreur, mais `r.count()` échoue en lisant un fichier inaccessible. Pourquoi ?",
       "options": [
         "count modifie le chemin d’entrée",
         "Le cache masque les erreurs jusqu’à la fin du programme",
@@ -941,7 +941,7 @@
       "correctAnswersIdx": [
         2
       ],
-      "explanation": "L’évaluation paresseuse reporte la lecture effective jusqu’à une action."
+      "explanation": "Spark décrit d’abord la lecture et la transformation. L’action count demande le calcul des partitions et peut alors révéler l’erreur d’accès."
     },
     {
       "text": "Quelle méthode inspecte quelques lignes sans rapatrier tout un grand RDD vers le driver ?",
@@ -1079,7 +1079,7 @@
       "explanation": "La coordination et la distribution ont un coût fixe sensible sur de petits volumes."
     },
     {
-      "text": "Pourquoi deux agrégations équivalentes en DataFrame et SQL peuvent-elles partager un plan physique ?",
+      "text": "Dans Spark SQL, pourquoi deux agrégations équivalentes écrites avec l’API DataFrame et en SQL peuvent-elles partager un plan physique ?",
       "options": [
         "Le moteur ignore les types et les prédicats",
         "Catalyst exploite les mêmes expressions et le même schéma",
@@ -1091,7 +1091,7 @@
       "explanation": "Les deux écritures produisent des opérations relationnelles que Catalyst peut optimiser de la même manière."
     },
     {
-      "text": "[Plusieurs réponses] Une lecture CSV avec inferSchema lance un job avant l’agrégation. Quelles décisions améliorent cette lecture pour des identifiants pouvant dépasser 2 147 483 647 ?",
+      "text": "[Plusieurs réponses] Dans Spark, une lecture CSV avec inferSchema lance un job avant l’agrégation. Quels choix évitent cette passe d’inférence et permettent de traiter des identifiants entiers allant jusqu’à 5 milliards ?",
       "options": [
         "Multiplier les partitions de shuffle pour éviter l’inférence",
         "Convertir les identifiants en entier signé 32 bits",
@@ -1153,7 +1153,7 @@
       "explanation": "Une tâche contribue dans chaque répertoire visité. Le produit 4 × 24 donne 96 fichiers."
     },
     {
-      "text": "Pourquoi éviter partitionBy sur un identifiant presque unique ?",
+      "text": "Lors d’une écriture Parquet avec Spark, pourquoi éviter `df.write.partitionBy('id')` si chaque identifiant est presque unique ?",
       "options": [
         "Il supprime automatiquement les identifiants répétés",
         "Il rend impossible toute projection",
@@ -1165,7 +1165,7 @@
       "explanation": "Une forte cardinalité fragmente le stockage et alourdit la découverte et l’ouverture des fichiers."
     },
     {
-      "text": "[Plusieurs réponses] Quelles affirmations distinguent repartition et coalesce ?",
+      "text": "[Plusieurs réponses] Dans Spark, quelles affirmations distinguent `df.repartition(n)` et `df.coalesce(n)` pour un DataFrame ?",
       "options": [
         "coalesce augmente les partitions sans shuffle à volonté",
         "repartition peut augmenter le nombre de partitions par redistribution",
@@ -1191,9 +1191,9 @@
       "explanation": "Les échanges alignent les partitions des deux côtés pour joindre localement les clés triées."
     },
     {
-      "text": "[Plusieurs réponses] Une table clients filtrée est très petite face aux transactions. Quels signes indiquent une diffusion pertinente ?",
+      "text": "[Plusieurs réponses] Dans Spark SQL, on joint par égalité sur client_id une grande table de transactions et une petite table de clients filtrée. Quels éléments permettent de vérifier que la diffusion des clients est réalisable en mémoire et que le plan utilise une jointure par diffusion ?",
       "options": [
-        "Le plan contient BroadcastHashJoin",
+        "Le plan contient BroadcastHashJoin avec les clients comme côté diffusé",
         "La table transactions doit être copiée intégralement sur chaque executor",
         "Le résultat ne peut plus contenir de doublons",
         "La table clients tient en mémoire sur chaque executor"
@@ -1202,10 +1202,10 @@
         0,
         3
       ],
-      "explanation": "La petite table est diffusée pour sonder localement ses clés depuis la grande table et éviter sa redistribution pour cette jointure."
+      "explanation": "Chaque executor doit pouvoir stocker la petite table. BroadcastHashJoin indique une jointure par diffusion, qui permet de parcourir les transactions localement sans les redistribuer pour cette jointure."
     },
     {
-      "text": "Que signifie spark.sql.autoBroadcastJoinThreshold réglé à -1 dans la comparaison du TP 04 ?",
+      "text": "Dans Spark SQL, avec l’exécution adaptative désactivée, quel est l’effet de `spark.sql.autoBroadcastJoinThreshold = -1` sur le choix d’une jointure ?",
       "options": [
         "Le seuil devient illimité",
         "Chaque table est diffusée à un seul executor",
@@ -1280,7 +1280,7 @@
       "explanation": "La demande de cache est paresseuse. Les actions mesurées et le plan permettent de confirmer sa matérialisation et son bénéfice."
     },
     {
-      "text": "Le producteur envoie des événements pendant un arrêt de Spark. Pourquoi une reprise peut-elle rattraper le retard ?",
+      "text": "Un producteur continue d’écrire dans Kafka pendant l’arrêt d’une requête Spark Structured Streaming. Pourquoi la requête peut-elle rattraper son retard en reprenant depuis son dernier checkpoint ?",
       "options": [
         "Le driver reste actif après arrêt de la requête",
         "Le producteur attend toujours le retour de chaque executor",
@@ -1330,7 +1330,7 @@
       "explanation": "L’offset est local à la partition. Le triplet topic, partition et offset identifie la position."
     },
     {
-      "text": "Le topic a trois partitions et spark.sql.shuffle.partitions vaut 2. Quel parallélisme attendre par défaut sans adaptation ni réglage supplémentaire ?",
+      "text": "Spark Structured Streaming lit un topic Kafka de trois partitions puis regroupe les événements par clé avec un shuffle SQL. Avec `spark.sql.shuffle.partitions = 2` et les réglages de lecture par défaut, combien de partitions sont prévues à chaque étape ?",
       "options": [
         "Deux partitions de lecture puis trois après redistribution",
         "Trois partitions de lecture puis deux après redistribution SQL",
@@ -1342,7 +1342,7 @@
       "explanation": "Le découpage Kafka détermine normalement les entrées et le réglage SQL contrôle le shuffle."
     },
     {
-      "text": "Comment lire l’historique encore disponible lors du premier démarrage d’une requête Kafka sans checkpoint ?",
+      "text": "Dans Spark Structured Streaming, quelle option permet de lire l’historique Kafka encore disponible lors du premier lancement d’une requête sans checkpoint ?",
       "options": [
         "startingOffsets = latest",
         "startingOffsets = earliest",
@@ -1354,7 +1354,7 @@
       "explanation": "earliest commence aux premiers offsets disponibles. latest démarre à la fin pour une nouvelle requête."
     },
     {
-      "text": "[Plusieurs réponses] Quels traitements permettent de récupérer les champs typés de value dans le TP 05 ?",
+      "text": "[Plusieurs réponses] Spark Structured Streaming lit dans la colonne binaire `value` de Kafka un objet JSON encodé en UTF-8, par exemple `{\"user_id\":3,\"action\":\"click\",\"event_time\":1791197788}`. Le champ event_time représente des secondes Unix. Quelles opérations permettent d’obtenir des colonnes typées et de calculer des fenêtres sur l’heure de l’action ?",
       "options": [
         "Convertir event_time exprimé en secondes Unix en timestamp",
         "Convertir les octets en chaîne",
@@ -1366,10 +1366,10 @@
         1,
         3
       ],
-      "explanation": "Le décodage rend le JSON lisible et le schéma extrait les champs. La conversion temporelle permet le fenêtrage."
+      "explanation": "La conversion en chaîne permet à from_json d’extraire les champs selon leur schéma. La conversion des secondes Unix en timestamp prépare le fenêtrage. L’offset repère une position dans une partition."
     },
     {
-      "text": "Après une modification du producteur, des champs essentiels deviennent nuls sans exception. Quel premier contrôle effectuer ?",
+      "text": "Spark décode les messages JSON de Kafka avec `from_json` en mode permissif et un schéma fixe. Après une modification du producteur, certains champs deviennent nuls sans exception. Quel premier contrôle effectuer ?",
       "options": [
         "Passer de update à complete",
         "Comparer les messages bruts au schéma et isoler les rejets",
@@ -1381,7 +1381,7 @@
       "explanation": "Un décodage permissif peut produire des champs nuls si les noms, les types ou le format ont changé."
     },
     {
-      "text": "Une action survient à 10 h 00, Kafka horodate le message à 10 h 02 et Spark le traite à 10 h 03. Quelle heure sert à une fenêtre sur event_time ?",
+      "text": "Une application enregistre dans event_time l’instant d’une action survenue à 10 h 00. Kafka horodate le message à 10 h 02 et Spark le traite à 10 h 03, dans le même fuseau horaire. Quel instant détermine sa fenêtre avec `window('event_time', '30 seconds')` ?",
       "options": [
         "10 h 02",
         "10 h 03",
@@ -1405,12 +1405,12 @@
       "explanation": "Le débit multiplié par l’intervalle donne environ dix événements. Le trigger ne fixe pas la taille des fenêtres."
     },
     {
-      "text": "[Plusieurs réponses] Quelles transformations peuvent traiter chaque événement sans conserver d’état entre micro-lots ?",
+      "text": "[Plusieurs réponses] Un flux Spark Structured Streaming contient les colonnes user_id, action et url. Quelles transformations peuvent traiter chaque événement sans conserver d’état entre micro-lots ?",
       "options": [
         "Compter toutes les actions depuis le démarrage",
         "Filtrer les actions différentes de view",
         "Compter par fenêtre encore ouverte",
-        "Sélectionner user_id et page"
+        "Sélectionner user_id et url"
       ],
       "correctAnswersIdx": [
         1,
@@ -1431,7 +1431,7 @@
       "explanation": "Trois actions restent possibles pour chacun des cinq utilisateurs, soit quinze combinaisons."
     },
     {
-      "text": "Un compteur global par action change à chaque micro-lot. Quel mode affiche seulement les groupes modifiés ?",
+      "text": "Une requête Spark Structured Streaming maintient un compteur cumulatif par type d’action. Quel mode de sortie affiche seulement les groupes modifiés pendant le micro-lot ?",
       "options": [
         "Append",
         "Complete",
@@ -1443,7 +1443,7 @@
       "explanation": "Update publie les lignes mises à jour. Complete réaffiche tous les groupes et append exige des lignes définitives."
     },
     {
-      "text": "Quel mode permet dans le TP de trier et de réafficher tous les comptes par action après chaque micro-lot ?",
+      "text": "Une requête Spark Structured Streaming compte les événements par action depuis le démarrage et écrit sur la console. Quel mode permet de trier les comptes par ordre décroissant et de réafficher tous les groupes après chaque micro-lot ?",
       "options": [
         "Complete",
         "Append",
@@ -1455,7 +1455,7 @@
       "explanation": "Le tri global après agrégation porte ici sur la table complète à chaque déclenchement."
     },
     {
-      "text": "Pourquoi append échoue-t-il pour un comptage cumulatif sans fenêtre alors qu’il fonctionne pour une agrégation temporelle avec watermark ?",
+      "text": "Dans Spark Structured Streaming, pourquoi le mode append échoue-t-il pour un comptage cumulatif par clé mais fonctionne-t-il pour un comptage par fenêtre avec watermark défini avant l’agrégation sur la colonne temporelle de la fenêtre ?",
       "options": [
         "Append accepte seulement les valeurs binaires",
         "Le watermark transforme chaque agrégat en filtre sans état",
@@ -1491,7 +1491,7 @@
       "explanation": "Le rapport entre durée et pas est 30 / 10 = 3. Les trois fenêtres se chevauchent."
     },
     {
-      "text": "[Plusieurs réponses] Après progression du watermark, le maximum observé est 12:01:05 et le retard admis vaut 30 s. Quelles conclusions sont correctes pour une agrégation en append ?",
+      "text": "[Plusieurs réponses] Une requête Spark Structured Streaming en mode append agrège un seul flux par fenêtres fixes de 30 s alignées sur la minute. Le maximum des temps d’événement est 12:01:05 et le retard admis vaut 30 s. Une fois le watermark correspondant appliqué, quelles conclusions sont correctes ?",
       "options": [
         "La fenêtre finissant à 12:00:30 peut être publiée",
         "La fenêtre finissant à 12:01:00 est déjà définitive",
@@ -1505,7 +1505,7 @@
       "explanation": "Le seuil dépend du maximum observé moins 30 s. Seule la première fin de fenêtre est dépassée et le retard mural seul ne décide pas du rejet."
     },
     {
-      "text": "Pourquoi une fenêtre de 30 s avec tolérance de 30 s peut-elle rester ouverte bien plus d’une minute après son début ?",
+      "text": "Dans Spark Structured Streaming, une agrégation en mode append utilise des fenêtres de 30 s et un watermark de 30 s sur le temps d’événement. Pourquoi une fenêtre peut-elle rester ouverte bien plus d’une minute après son début ?",
       "options": [
         "Le temps de traitement augmente automatiquement la tolérance",
         "Le flux est silencieux et le maximum des temps d’événement stagne",
@@ -1517,7 +1517,7 @@
       "explanation": "Le seuil progresse avec le temps d’événement observé. Une minute est une approximation lorsque ce temps suit l’horloge."
     },
     {
-      "text": "Une requête redémarre avec son checkpoint existant et startingOffsets passé de latest à earliest. Où recommence-t-elle ?",
+      "text": "Une requête Spark Structured Streaming lit Kafka. Elle redémarre avec le même checkpoint valide, les offsets nécessaires sont disponibles et startingOffsets passe de latest à earliest. Où reprend-elle la lecture ?",
       "options": [
         "Aux positions enregistrées dans le checkpoint",
         "À la fin actuelle du journal",
@@ -1529,19 +1529,19 @@
       "explanation": "La reprise utilise la progression sauvegardée. startingOffsets ne règle que le premier départ."
     },
     {
-      "text": "[Plusieurs réponses] Quelles conditions soutiennent une écriture exactement une fois dans le scénario Parquet du TP ?",
+      "text": "[Plusieurs réponses] Une requête Spark Structured Streaming lit Kafka par micro-lots, applique des transformations déterministes et écrit en mode append dans un répertoire Parquet. Après une panne, elle redémarre vers la même destination. Quelles conditions permettent une écriture exactement une fois par enregistrement source, pour un lecteur qui respecte le journal de validation du sink fichier ?",
       "options": [
         "Un sink fichier qui suit les validations des micro-lots",
-        "Des offsets Kafka encore rejouables",
-        "Un checkpoint persistant propre à la requête",
-        "Un affichage console en mode complete"
+        "Des messages Kafka encore disponibles aux offsets à rejouer",
+        "Un checkpoint persistant propre à la requête, réutilisé à la reprise",
+        "Un mode de sortie complete pour remplacer les anciens fichiers à chaque micro-lot"
       ],
       "correctAnswersIdx": [
         0,
         1,
         2
       ],
-      "explanation": "La source peut rejouer les données, le checkpoint conserve la progression et le sink suit les lots déjà validés."
+      "explanation": "Kafka doit pouvoir rejouer les offsets nécessaires. Le checkpoint conserve la progression de la requête et le journal du sink fichier identifie les lots déjà validés pour éviter de les publier deux fois."
     },
     {
       "text": "Deux événements métier identiques sont publiés à deux offsets différents. Que garantit à elle seule l’écriture exactement une fois des entrées Kafka ?",
@@ -1556,7 +1556,7 @@
       "explanation": "La garantie concerne la reprise des entrées source. Une déduplication métier exige une clé et un traitement spécifiques."
     },
     {
-      "text": "Quel couple convient pour stocker les nouvelles lignes du flux puis les analyser hors ligne ?",
+      "text": "Dans Spark Structured Streaming, quel couple d’opérations permet de stocker les nouvelles lignes d’un flux sans agrégation dans des fichiers Parquet puis de les analyser en batch ?",
       "options": [
         "writeStream en append vers Parquet puis spark.read.parquet",
         "writeStream en update vers le sink fichier puis collect sur le flux",
