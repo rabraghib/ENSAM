@@ -15,7 +15,7 @@
       "explanation": "Les responsables utilisent les coûts par activité pour décider et contrôler les performances."
     },
     {
-      "text": "[Plusieurs réponses] Quelles caractéristiques le cours attribue-t-il à la comptabilité générale ?",
+      "text": "[Plusieurs réponses] Une entreprise prépare ses comptes annuels destinés aux tiers selon un référentiel comptable commun. Quelles caractéristiques distinguent ces comptes des tableaux de gestion propres à chaque atelier ?",
       "options": [
         "Des techniques librement adaptées à chaque atelier",
         "Une présentation normalisée",
@@ -26,7 +26,7 @@
         1,
         2
       ],
-      "explanation": "La comptabilité générale est obligatoire et normalisée dans le cadre du cours. Elle retrace les opérations passées de l’entreprise entière."
+      "explanation": "Le référentiel commun impose une présentation normalisée. Les comptes annuels retracent les opérations réalisées à l’échelle de l’entreprise, tandis que les prévisions par atelier relèvent de la gestion interne."
     },
     {
       "text": "[Plusieurs réponses] Quelles décisions la comptabilité analytique peut-elle éclairer ?",
@@ -80,7 +80,7 @@
       "explanation": "Un transfert de caisse à banque déplace des ressources sans créer de charge. Une différence entre prix et coût mesure une marge."
     },
     {
-      "text": "[Plusieurs réponses] Un article vendu 150 DH a un coût variable de 82 DH, un coût direct de 96 DH et un coût complet de 125 DH. Quelles marges sont exactes ?",
+      "text": "[Plusieurs réponses] Un article vendu 150 DH a un coût variable de 82 DH, un coût direct de 96 DH et un coût complet de 125 DH. La marge nette désigne ici la marge sur coût complet. Quelles marges unitaires sont exactes ?",
       "options": [
         "Marge nette de 25 DH",
         "Marge sur coût variable de 54 DH",
@@ -193,36 +193,36 @@
       "explanation": "Le rattachement exclusif permet l’affectation directe. La mensualité est indépendante du volume."
     },
     {
-      "text": "[Plusieurs réponses] Quelles charges faut-il écarter selon les conventions du cours ?",
+      "text": "[Plusieurs réponses] Une entreprise calcule le coût de fabrication du mois en ne retenant que les ressources consommées pour la production normale de ce mois. Quelles charges comptables doit-elle écarter ?",
       "options": [
         "Dotation pour dépréciation de créances douteuses",
-        "Salaire courant d’un opérateur",
+        "Salaire du mois d’un opérateur de fabrication",
         "Impôt sur le résultat",
-        "Charge d’un exercice antérieur"
+        "Charge oubliée imputable exclusivement à l’exercice précédent"
       ],
       "correctAnswersIdx": [
         0,
         2,
         3
       ],
-      "explanation": "Les charges de nature fiscale, de dépréciation ou de période antérieure sont exclues du coût courant. Le travail de production reste incorporable."
+      "explanation": "La dépréciation concerne le risque de non-paiement des clients. L’impôt sur le résultat dépend du bénéfice et la charge antérieure relève d’une autre période. Seul le salaire de production correspond ici au travail du mois."
     },
     {
-      "text": "[Plusieurs réponses] Quels éléments sont non incorporables ?",
+      "text": "[Plusieurs réponses] Pour calculer ses coûts complets, une entreprise retient les consommations économiques normales de la période, y compris l’usure des moyens de production. Quels éléments doit-elle exclure ?",
       "options": [
         "Amortissement économique d’une machine productive",
-        "Charge non courante",
-        "Amortissement d’une immobilisation en non-valeurs",
+        "Perte exceptionnelle due à un sinistre sans lien avec l’exploitation normale",
+        "Amortissement de frais de constitution anciens inscrits en non-valeurs",
         "Transport normal sur achat"
       ],
       "correctAnswersIdx": [
         1,
         2
       ],
-      "explanation": "Les non-valeurs et charges non courantes sont exclues. Le transport et l’usure économique participent au coût normal."
+      "explanation": "La perte exceptionnelle ne relève pas de l’activité normale. L’étalement comptable des frais de constitution ne mesure aucune consommation du mois. Le transport sur achat et l’usure de la machine participent au cycle d’exploitation."
     },
     {
-      "text": "Le total de la colonne des charges inclut un bénéfice de 8 000 DH et s’élève à 870 000 DH. Quel est le total des charges comptables, achats inclus ?",
+      "text": "Dans un tableau qui équilibre charges et produits, la colonne des charges totalise 870 000 DH, achats inclus. Ce total comprend un bénéfice de 8 000 DH. Quel est le montant des charges comptables ?",
       "options": [
         "870 000 DH",
         "878 000 DH",
@@ -231,10 +231,10 @@
       "correctAnswersIdx": [
         2
       ],
-      "explanation": "Le bénéfice équilibre le compte de produits et charges. On l’enlève pour isoler les charges de classe 6."
+      "explanation": "Le bénéfice est le solde ajouté pour équilibrer les deux colonnes. Les charges seules valent 870 000 − 8 000 = 862 000 DH."
     },
     {
-      "text": "Pourquoi vérifier si un total de charges exclut les postes 611 et 612 ?",
+      "text": "Une entreprise valorise séparément les sorties de stocks de marchandises et de matières. Pourquoi vérifier si le total des charges à répartir inclut les achats revendus de marchandises (611) et les achats consommés de matières et fournitures (612) ?",
       "options": [
         "Pour éviter de compter deux fois les achats repris séparément",
         "Pour calculer la rémunération des capitaux propres",
@@ -243,7 +243,7 @@
       "correctAnswersIdx": [
         0
       ],
-      "explanation": "Certains exercices isolent les achats revendus et les achats consommés. Les matières réapparaissent dans le calcul par les sorties de stock."
+      "explanation": "Les sorties de stock valorisées comprennent déjà le coût des biens revendus ou consommés. Répartir aussi les mêmes achats entre les centres doublerait cette charge."
     },
     {
       "text": "[Plusieurs réponses] Quels éléments relèvent des charges supplétives ?",
@@ -296,7 +296,7 @@
       "explanation": "Seule la différence (42 000 − 36 000) / 12 s’ajoute à la dotation existante."
     },
     {
-      "text": "Sur six mois, les charges comptables sont de 1 446 500 DH dont 41 000 DH à exclure. L’exploitant est valorisé à 4 000 DH par mois. Quel total analytique obtenir ?",
+      "text": "Sur six mois, les charges comptables atteignent 1 446 500 DH, dont 41 000 DH à exclure. Le travail de l’exploitant, absent des charges comptables, est évalué à 4 000 DH par mois. Sans autre retraitement, quel est le total des charges analytiques ?",
       "options": [
         "1 429 500 DH",
         "1 405 500 DH",
@@ -308,7 +308,7 @@
       "explanation": "Après exclusion, il reste 1 405 500 DH. Ajouter les six mensualités, soit 24 000 DH."
     },
     {
-      "text": "Les charges analytiques annuelles valent 5 614 000 DH, les charges exclues 83 200 DH et les supplétives 276 000 DH. Sans autre correction, quelles sont les charges générales ?",
+      "text": "Les charges analytiques annuelles valent 5 614 000 DH, les charges exclues 83 200 DH et les supplétives 276 000 DH. Sans autre correction, quel est le total des charges de la comptabilité générale ?",
       "options": [
         "5 421 200 DH",
         "5 338 000 DH",
@@ -320,7 +320,7 @@
       "explanation": "On annule les supplétives et on réintègre les exclusions, soit 5 614 000 − 276 000 + 83 200."
     },
     {
-      "text": "Une société a 560 000 DH de ventes produites, une variation de stocks de produits de −11 000 DH, 90 000 DH de production immobilisée et 21 000 DH d’intérêts reçus. Quel montant de produits incorporer selon le cours ?",
+      "text": "Une entreprise limite ses produits analytiques à la production de biens destinés à la vente, écoulés ou stockés. Elle vend des produits finis pour 560 000 DH. La variation de leur stock (stock final − stock initial) est de −11 000 DH. Elle fabrique aussi un équipement de 90 000 DH pour son propre usage et reçoit 21 000 DH d’intérêts. Quel montant de produits doit-elle incorporer ?",
       "options": [
         "639 000 DH",
         "549 000 DH",
@@ -329,7 +329,7 @@
       "correctAnswersIdx": [
         1
       ],
-      "explanation": "Les ventes et la variation signée du poste 713 donnent 560 000 − 11 000. La production immobilisée et les intérêts sont exclus."
+      "explanation": "Le déstockage signifie qu’une partie des ventes provient du stock initial. La production destinée à la vente vaut donc 560 000 + (−11 000) = 549 000 DH. L’équipement est destiné à l’usage interne et les intérêts sont des produits financiers."
     },
     {
       "text": "Les produits comptables totalisent 870 000 DH dont 549 000 incorporés. Quel ajustement ramène le résultat analytique vers le résultat général pour ces seuls produits ?",
@@ -368,7 +368,7 @@
       "explanation": "La répartition primaire distribue les charges par nature entre centres. Le transfert intervient en secondaire et l’imputation concerne les produits."
     },
     {
-      "text": "En avril, les charges comptables valent 4 984 000 DH dont 400 000 exclues et 200 000 de seules charges directes. Les capitaux propres de 23 880 000 DH sont rémunérés à 10 % l’an. Quel total indirect répartir ?",
+      "text": "En avril, les charges comptables atteignent 4 984 000 DH, dont 400 000 DH non incorporables. Parmi les charges retenues, 200 000 DH sont directes. La seule charge supplétive est la rémunération des capitaux propres de 23 880 000 DH au taux annuel de 10 %, répartie entre les centres. Quel montant de charges indirectes faut-il répartir pour avril ?",
       "options": [
         "4 783 000 DH",
         "4 583 000 DH",
@@ -377,7 +377,7 @@
       "correctAnswersIdx": [
         1
       ],
-      "explanation": "La charge supplétive mensuelle vaut 199 000 DH. Le total indirect est 4 984 000 − 400 000 + 199 000 − 200 000."
+      "explanation": "La rémunération mensuelle vaut 23 880 000 × 10 % / 12 = 199 000 DH. Les charges indirectes s’élèvent à 4 984 000 − 400 000 − 200 000 + 199 000 = 4 583 000 DH."
     },
     {
       "text": "Les charges indirectes primaires valent 128 000 DH avant supplétives. Ajouter 3 000 DH mensuels pour l’exploitant et 12 % annuels sur 500 000 DH. Si 40 % des supplétives vont à la distribution, quel supplément mensuel reçoit-elle ?",
@@ -416,7 +416,7 @@
       "explanation": "La somme des parts doit atteindre 100 %. Le complément de 93,75 % vaut 6,25 %."
     },
     {
-      "text": "G dispose de 11 700 DH et donne 20 % à P. P dispose de 30 000 DH et donne 10 % à G. Quelle équation détermine le total de G avant transfert ?",
+      "text": "Après répartition primaire, les centres auxiliaires de gestion et de prestations disposent respectivement de 11 700 DH et 30 000 DH. Leurs totaux à répartir, prestations réciproques comprises, sont notés G et P. La gestion fournit 20 % de ses services aux prestations, qui lui fournissent 10 % des leurs. Quelle équation exprime G en fonction de P ?",
       "options": [
         "G = 11 700 − 0,10 P",
         "G = 11 700 + 0,10 P",
@@ -466,7 +466,7 @@
       "explanation": "Les transferts internes déplacent des charges déjà comprises dans le total. Chaque donneur est crédité de ce qu’il répartit."
     },
     {
-      "text": "Une ligne transfère 15 000 DH d’un auxiliaire à ses bénéficiaires. Que doit-on lire dans la colonne du donneur sur cette ligne ?",
+      "text": "Dans un tableau de répartition secondaire, les montants reçus sont inscrits en positif et chaque ligne de transfert doit avoir un total nul. Un auxiliaire transfère 15 000 DH à ses bénéficiaires. Quel montant inscrire sur cette ligne dans la colonne du donneur ?",
       "options": [
         "+15 000 DH",
         "−15 000 DH",
@@ -475,7 +475,7 @@
       "correctAnswersIdx": [
         1
       ],
-      "explanation": "Le montant négatif compense les parts positives. Le zéro apparaît au solde final du centre."
+      "explanation": "Les montants reçus totalisent +15 000 DH. La colonne du donneur doit donc porter −15 000 DH pour équilibrer la ligne."
     },
     {
       "text": "Le traitement coûte 83 100 DH. On achète 42 000 kg, on traite 55 400 kg et on obtient 80 000 litres. Quel coût par kg traité ?",
@@ -514,7 +514,7 @@
       "explanation": "Le chiffre d’affaires vaut 1 200 000 DH, soit 12 000 UO. Chaque tranche absorbe 48 000 / 12 000 = 4 DH."
     },
     {
-      "text": "Un centre d’approvisionnement a pour assiette 1 DH d’achat et son taux de frais est de 30 %. Pour 840 m à 16 DH, quelle charge imputer ?",
+      "text": "Les frais d’approvisionnement sont imputés au taux de 30 % de la valeur des achats. Pour 840 mètres achetés à 16 DH le mètre, quelle charge imputer ?",
       "options": [
         "40,32 DH",
         "252 DH",
@@ -613,7 +613,7 @@
       "explanation": "Le CMUP est (70 000 + 56 000) / 30 000 = 4,20 DH. On le multiplie par 23 400 kg."
     },
     {
-      "text": "Quelle égalité doit vérifier un compte d’inventaire permanent avant prise en compte des écarts ?",
+      "text": "On note SI le stock initial et SF le stock final. Quelle égalité un compte d’inventaire permanent doit-il vérifier avant prise en compte des écarts ?",
       "options": [
         "SI + entrées = sorties + SF théorique",
         "SI + sorties = entrées + SF théorique",
@@ -726,7 +726,7 @@
       "explanation": "Le stock théorique vaut 160 + 840 − 750 = 250 m. Le réel moins le théorique donne −2 m."
     },
     {
-      "text": "Un produit a un SI de 2 000 pièces à 15 DH et une production de 2 000 pièces à 20 DH. Après 3 000 ventes, on compte 998 pièces. Quel est le mali au CMUP ?",
+      "text": "Le stock initial comprend 2 000 pièces à 15 DH l’unité. L’entreprise fabrique 2 000 pièces à 20 DH l’unité, puis en vend 3 000. L’inventaire physique dénombre 998 pièces. Quel est le montant du mali au coût moyen unitaire pondéré ?",
       "options": [
         "40 DH",
         "35 DH",
@@ -765,7 +765,7 @@
       "explanation": "Les 600 kg sortent au coût complet d’achat de 12,40 DH. Réimputer 2 DH par kg compterait deux fois l’approvisionnement."
     },
     {
-      "text": "Un atelier facture 28 DH par heure de MOD en charges indirectes. Un produit exige 3 150 h payées 32 DH et 12 000 kg de matière à 4 DH. Quel est le coût de 3 000 unités fabriquées par unité ?",
+      "text": "Pour fabriquer 3 000 unités, un atelier consomme 12 000 kg de matière à 4 DH/kg et 3 150 heures de main-d’œuvre directe rémunérées à 32 DH/h. Il impute 28 DH de charges indirectes par heure de main-d’œuvre directe. Quel est le coût de production unitaire ?",
       "options": [
         "45,40 DH",
         "49,60 DH",
@@ -789,7 +789,7 @@
       "explanation": "La moyenne est (43 000 + 237 000) / 3 500 = 80 DH. Les sorties valent 2 500 × 80."
     },
     {
-      "text": "Un produit est vendu à 125 DH pour 1 200 unités. Le coût de production des ventes atteint 126 600 DH. La distribution absorbe 9 DH par 100 DH de CA. Quel résultat obtenir ?",
+      "text": "Une entreprise vend 1 200 unités à 125 DH l’unité. Le coût de production des unités vendues atteint 126 600 DH. La distribution coûte 9 DH par tranche de 100 DH de chiffre d’affaires. Quel est le résultat analytique total ?",
       "options": [
         "9 900 DH",
         "12 600 DH",
@@ -813,7 +813,7 @@
       "explanation": "Les charges de distribution de 15 000 DH représentent 6 DH par unité vendue. Elles s’ajoutent aux 80 DH."
     },
     {
-      "text": "Pour une commande, l’atelier 1 coûte 42 200 DH pour 8 440 kg utilisés et l’atelier 2 coûte 31 680 DH pour 2 640 h de MOD. La commande consomme 600 kg dans le premier atelier et 1 240 h dans le second. Quel total indirect de fabrication imputer ?",
+      "text": "L’atelier 1 répartit 42 200 DH de charges indirectes au prorata des 8 440 kg traités. L’atelier 2 répartit 31 680 DH au prorata des 2 640 heures de main-d’œuvre directe. Une commande mobilise 600 kg dans le premier atelier et 1 240 heures dans le second. Quel total de charges indirectes de fabrication lui imputer ?",
       "options": [
         "17 880 DH",
         "14 880 DH",
@@ -923,7 +923,7 @@
       "explanation": "Avec x pour le coût du kg secondaire, 5 000 × 4x + 2 000x = 440 000. Le sous-produit coûte 2 000 × 20 DH."
     },
     {
-      "text": "Sur 5 000 sous-produits fabriqués sans stock initial, 4 000 sont vendus 30 DH pièce avec 28 000 DH de distribution. À marge nulle et coût unitaire uniforme, quelle part du coût joint de 1 460 000 DH revient au principal ?",
+      "text": "Une fabrication conjointe coûte 1 460 000 DH. Sur 5 000 unités de sous-produit obtenues sans stock initial, 4 000 sont vendues à 30 DH pièce avec 28 000 DH de frais de distribution. Le sous-produit est vendu à son coût de revient et son coût de production unitaire est uniforme. Quelle part du coût joint revient au produit principal ?",
       "options": [
         "1 345 000 DH",
         "1 368 000 DH",
@@ -961,7 +961,7 @@
       "explanation": "Un résidu sans valeur ne réduit aucun coût. Sa destruction payante accroît les charges de fabrication."
     },
     {
-      "text": "Un lot coûte 14 070 DH avant récupération de 300 kg de chutes revendues à 0,50 DH/kg. Les frais de vente représentent 20 % des recettes des chutes. Quel coût reste au produit principal ?",
+      "text": "Un lot coûte 14 070 DH avant récupération de 300 kg de chutes revendues à 0,50 DH/kg. Les frais de vente représentent 20 % des recettes des chutes. L’entreprise valorise les chutes à leur valeur nette de réalisation en diminution du coût joint. Quel coût reste au produit principal ?",
       "options": [
         "14 190 DH",
         "13 920 DH",
@@ -973,7 +973,7 @@
       "explanation": "Les chutes rapportent 150 − 30 = 120 DH nets. Le principal supporte 14 070 − 120 DH."
     },
     {
-      "text": "[Plusieurs réponses] Pour passer du résultat analytique au résultat général, quels éléments faut-il ajouter ?",
+      "text": "[Plusieurs réponses] Le résultat analytique repose sur les stocks théoriques et le résultat de la comptabilité générale sur les stocks physiques. Quels éléments faut-il ajouter au résultat analytique pour retrouver le résultat de la comptabilité générale ?",
       "options": [
         "Charges non incorporables",
         "Produits non incorporés",
@@ -985,7 +985,7 @@
         2,
         3
       ],
-      "explanation": "On neutralise les charges propres à l’analytique et on rétablit les produits omis et les excédents de stock. Les charges exclues se retranchent."
+      "explanation": "Les charges supplétives ont diminué le seul résultat analytique. Les produits non incorporés et le boni de stock augmentent le seul résultat comptable. Ces trois montants s’ajoutent donc au résultat analytique, tandis que les charges non incorporables se retranchent."
     },
     {
       "text": "La comptabilité analytique a retenu 30 000 DH de charge d’usage au lieu de 36 000 DH d’amortissement comptable. Comment retrouver le résultat général ?",
@@ -1000,7 +1000,7 @@
       "explanation": "Le résultat analytique est supérieur de 6 000 DH car la charge y est plus faible. Il faut annuler cet écart."
     },
     {
-      "text": "Les charges d’un centre sont de 10 000 DH mais les coûts imputés après arrondi totalisent 9 970 DH. Quelle correction de concordance appliquer au résultat analytique ?",
+      "text": "Un centre a engagé 10 000 DH de charges comptables. Après arrondi, il n’a imputé que 9 970 DH aux produits, tous vendus. Quelle correction appliquer au résultat analytique pour retrouver le résultat comptable ?",
       "options": [
         "Retrancher 30 DH",
         "Aucune correction",
@@ -1012,7 +1012,7 @@
       "explanation": "Un arrondi par défaut laisse 30 DH de charges hors des coûts. Le résultat analytique est trop élevé de ce montant."
     },
     {
-      "text": "Deux produits dégagent +27 500 et −4 000 DH. On relève 3 000 DH de charges supplétives, 1 200 DH de charges exclues, 800 DH de produits exclus et un mali de 100 DH. Quel est le résultat général ?",
+      "text": "Deux produits dégagent des résultats analytiques de +27 500 DH et −4 000 DH avant écarts d’inventaire. Les seules différences avec la comptabilité générale sont 3 000 DH de charges supplétives, 1 200 DH de charges non incorporables, 800 DH de produits non incorporés et un mali de stock de 100 DH constaté au comptage physique. Quel est le résultat de la comptabilité générale ?",
       "options": [
         "34 000 DH",
         "26 200 DH",
@@ -1024,19 +1024,19 @@
       "explanation": "La somme signée vaut 23 500 DH. Le rapprochement donne 23 500 + 3 000 − 1 200 + 800 − 100 = 26 000 DH."
     },
     {
-      "text": "[Plusieurs réponses] Quelles limites de la méthode des coûts complets sont citées dans le cours ?",
+      "text": "[Plusieurs réponses] Une usine calcule ses coûts complets en répartissant tous les frais indirects d’atelier selon les heures de main-d’œuvre directe. Avec l’automatisation, les réglages deviennent coûteux et leur fréquence varie selon les produits, même à durée de travail identique. Quels risques présente le maintien de cette clé unique ?",
       "options": [
-        "Elle suppose une prépondérance des charges directes",
-        "Elle exclut toutes les charges indirectes",
-        "Une unité d’œuvre peu pertinente peut fausser les coûts",
-        "La méthode s’adapte difficilement à un environnement changeant"
+        "Sous-estimer le coût des produits exigeant de nombreux réglages",
+        "Laisser systématiquement une partie des frais indirects hors du coût complet",
+        "Surestimer le coût des produits nécessitant peu de réglages",
+        "Accroître les erreurs sur les marges par produit si les frais mal répartis augmentent"
       ],
       "correctAnswersIdx": [
         0,
         2,
         3
       ],
-      "explanation": "Le poids des charges indirectes rend le choix des clés sensible. Les différences d’organisation et leurs évolutions compliquent l’emploi de sections homogènes."
+      "explanation": "À durée de travail égale, deux produits reçoivent la même part de frais, même si l’un exige plus de réglages. Le produit complexe peut ainsi être sous-évalué et le produit simple surévalué. Quand les frais indirects augmentent, une clé devenue peu représentative pèse davantage sur les marges calculées."
     },
     {
       "text": "[Plusieurs réponses] Quelles associations entre méthodes et principes sont correctes ?",
