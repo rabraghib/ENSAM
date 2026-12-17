@@ -1,0 +1,1661 @@
+{
+  "title": "System Design · Quiz de révision",
+  "description": "Cours C01 à C04 et TP 01 à 04 de docs/ — répartition de charge, GraphQL, cache, gRPC et filtres de Bloom.",
+  "questions": [
+    {
+      "text": "Quel composant du TP produits identifie la copie qui a répondu ?",
+      "options": [
+        "servedByInstance issu de INSTANCE_ID",
+        "productId issu du chemin",
+        "requestCountOnInstance seul"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La lettre A, B ou C vient de la variable propre au processus. Deux instances peuvent rendre le même compteur."
+    },
+    {
+      "text": "Trois instances viennent de démarrer et chacune traite 10 appels produits concurrents. Que valent leurs compteurs après succès ?",
+      "options": [
+        "10 sur chacune",
+        "30 sur chacune",
+        "10 au total"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "AtomicInteger protège les incréments concurrents dans chaque processus, chacun ayant son propre état."
+    },
+    {
+      "text": "Quel est le rôle de Thread.sleep(50) dans le contrôleur ?",
+      "options": [
+        "Espacer les départs du client",
+        "Fixer un délai maximal de réponse",
+        "Simuler un travail par requête"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Chaque appel occupe son thread pendant environ 50 ms pour représenter par exemple une lecture en base."
+    },
+    {
+      "text": "Quelles opérations préparent deux copies du même service Spring sur la même machine ? (Plusieurs réponses possibles)",
+      "options": [
+        "Recompiler le contrôleur pour chaque port",
+        "Choisir des valeurs distinctes de --server.port",
+        "Construire le JAR avec ./mvnw clean package -DskipTests",
+        "Utiliser INSTANCE_ID pour réserver le port"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2
+      ],
+      "explanation": "Le même paquet peut être relancé sur deux ports libres. INSTANCE_ID sert à distinguer les réponses."
+    },
+    {
+      "text": "Dans Nginx en conteneur, quel couple dirige les demandes vers le groupe de serveurs du TP ?",
+      "options": [
+        "listen 8080 et proxy_pass http://localhost:8080",
+        "listen 8081 et proxy_pass http://localhost:8081",
+        "listen 8080 et proxy_pass http://productservicepool"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le groupe upstream contient les adresses host.docker.internal des services sur l’hôte. Le localhost du conteneur désigne le conteneur."
+    },
+    {
+      "text": "Quel résultat attend-on de 12 requêtes successives en round robin avec trois serveurs sains de même poids et sans autre trafic ?",
+      "options": [
+        "6 sur A et 3 sur chacun des autres",
+        "12 par serveur",
+        "4 par serveur"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Une rotation complète affecte une requête à chaque serveur. Douze requêtes forment quatre rotations."
+    },
+    {
+      "text": "Que signifie la fin de commande « 500 20 » de LoadTestClient ?",
+      "options": [
+        "500 tentatives réparties sur un pool de 20 threads",
+        "500 threads envoyant chacun 20 appels",
+        "500 appels par seconde pendant 20 secondes"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le premier argument numérique fixe le volume total et le second borne la concurrence."
+    },
+    {
+      "text": "Pourquoi appeler latch.countDown() dans finally ?",
+      "options": [
+        "Sérialiser le traitement des 20 threads",
+        "Relancer chaque appel en échec",
+        "Permettre à await() de se terminer même après une exception"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le verrou de synchronisation attend une décrémentation par tentative, succès ou échec."
+    },
+    {
+      "text": "Un test termine 500 appels en 2,5 s avec 25 échecs. Quels résultats sont corrects ? (Plusieurs réponses possibles)",
+      "options": [
+        "200 tentatives/s",
+        "95 tentatives/s",
+        "5 échecs/s",
+        "190 succès/s"
+      ],
+      "correctAnswersIdx": [
+        0,
+        3
+      ],
+      "explanation": "500 / 2,5 donne 200 et 475 / 2,5 donne 190. Il y a 10 échecs par seconde."
+    },
+    {
+      "text": "La somme des durées de 500 appels vaut 30 s et le test concurrent dure 2 s. Quelle latence moyenne affiche le client du TP ?",
+      "options": [
+        "4 ms",
+        "60 ms",
+        "15 ms"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "30 000 ms divisées par 500 donnent 60 ms. La durée murale sert au débit."
+    },
+    {
+      "text": "Avec 20 appels simultanés durant chacun au moins 50 ms, quel plafond idéal explique que trois instances ne triplent pas forcément le débit ?",
+      "options": [
+        "400 appels/s au total",
+        "20 appels/s au total",
+        "1 200 appels/s au total"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Chaque thread achève au mieux 20 appels par seconde. Le client ne fournit que 20 threads pour tout le groupe."
+    },
+    {
+      "text": "Pendant le test de 2 000 appels, B s’arrête. Quelles observations sont justifiées ? (Plusieurs réponses possibles)",
+      "options": [
+        "Exposer /health suffit pour activer les sondes Nginx",
+        "La détection passive peut attendre une erreur de trafic",
+        "Le tiers des appels échouera nécessairement",
+        "Sonder /health plus souvent ajoute de la charge"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "Une erreur peut révéler la panne et les contrôles actifs nécessitent une configuration et des requêtes supplémentaires. Le moment de la panne influence le bilan."
+    },
+    {
+      "text": "Quelle description correspond à GraphQL ?",
+      "options": [
+        "Un moteur de stockage de graphes obligatoire",
+        "Un langage de requêtes pour API et un moteur d’exécution",
+        "Un format binaire pour transmettre des procédures"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le moteur résout les champs du contrat à partir de sources existantes, y compris des bases relationnelles."
+    },
+    {
+      "text": "Quels repères correspondent à l’histoire de GraphQL présentée en cours ?",
+      "options": [
+        "Développement en 2015 et ouverture en 2018",
+        "Développement en 2012 et ouverture en 2015",
+        "Développement en 2012 et ouverture en 2013"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le projet démarre chez Facebook en 2012 et devient public en 2015."
+    },
+    {
+      "text": "Un écran affiche uniquement le titre d’un livre et la note de chaque avis. Quels gains permet une sélection GraphQL imbriquée ? (Plusieurs réponses possibles)",
+      "options": [
+        "Regrouper livre et avis dans une opération client",
+        "Garantir une seule requête SQL",
+        "Rendre tous les champs du schéma obligatoires",
+        "Omettre le texte des avis"
+      ],
+      "correctAnswersIdx": [
+        0,
+        3
+      ],
+      "explanation": "La sélection réduit les données inutiles et les échanges client. Les résolveurs peuvent consulter plusieurs sources."
+    },
+    {
+      "text": "Pour lire, ajouter puis suivre en direct des avis, quel ordre de racines convient ?",
+      "options": [
+        "Query, Subscription, Mutation",
+        "Subscription, Mutation, Query",
+        "Query, Mutation, Subscription"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Query lit, Mutation modifie et Subscription transmet les événements publiés."
+    },
+    {
+      "text": "Que signifie schema { query: MyQuery } ?",
+      "options": [
+        "MyQuery transforme les objets en entrées",
+        "Toute opération doit être nommée MyQuery",
+        "MyQuery porte les champs racines de lecture"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La déclaration associe un rôle racine à un type personnalisé."
+    },
+    {
+      "text": "Book expose title: String, Reviews: [Review] et inventory: Inventory avec qty: Int. Quelles sélections sont valides si Review expose stars: Int ? (Plusieurs réponses possibles)",
+      "options": [
+        "title { length }",
+        "inventory { qty }",
+        "Reviews { stars }",
+        "title",
+        "Reviews"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Un scalaire termine le chemin. Les objets et les listes d’objets demandent des sous-champs."
+    },
+    {
+      "text": "Que renvoie la sélection getBook(uuid:\"A123\") { title inventory { qty } } si les données existent ?",
+      "options": [
+        "Un objet contenant aussi uuid car il sert d’argument",
+        "Un objet avec title et inventory contenant qty",
+        "Une liste plate de quantités et de titres"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La forme de la réponse suit les champs sélectionnés. Les arguments filtrent les données."
+    },
+    {
+      "text": "Comment un résolveur d’avis peut-il connaître le livre si uuid est absent de la sélection de sortie ?",
+      "options": [
+        "Exiger que le client affiche toujours uuid",
+        "Lire l’identifiant dans l’objet parent résolu",
+        "Déduire l’identifiant de la position du champ"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le parent peut contenir des données internes nécessaires aux résolveurs enfants."
+    },
+    {
+      "text": "Quelles valeurs respectent [Video!]! ? (Plusieurs réponses possibles)",
+      "options": [
+        "Une liste de deux vidéos non nulles",
+        "null",
+        "Une liste contenant null",
+        "Une liste vide"
+      ],
+      "correctAnswersIdx": [
+        0,
+        3
+      ],
+      "explanation": "Le point d’exclamation extérieur impose la liste et celui de l’intérieur interdit les éléments nuls. Aucune longueur minimale n’est imposée."
+    },
+    {
+      "text": "Quel type impose un choix parmi DRAFT, PUBLIC et PRIVATE ?",
+      "options": [
+        "enum",
+        "ID",
+        "interface"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Une énumération définit les valeurs autorisées. Une interface impose des champs à ses implémentations."
+    },
+    {
+      "text": "Quel ensemble contient uniquement des scalaires GraphQL intégrés ?",
+      "options": [
+        "String, Boolean, Float, ID, Int",
+        "Int, Double, Boolean, UUID, String",
+        "String, Long, Date, ID, Float"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les cinq scalaires intégrés couvrent texte, booléen, réel, identifiant et entier. Long et Date exigent une définition supplémentaire."
+    },
+    {
+      "text": "Comment modéliser plusieurs vidéos pour un même créateur dans les entités du TP ?",
+      "options": [
+        "Video.creator porte @OneToMany(mappedBy=\"videos\")",
+        "Video.creator porte @ManyToOne et Creator.videos porte @OneToMany(mappedBy=\"creator\")",
+        "Les deux attributs portent @OneToMany"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Chaque vidéo référence un créateur et mappedBy désigne le champ propriétaire de la relation."
+    },
+    {
+      "text": "Quelles étapes permettent de tester videoList dans le TP Spring ? (Plusieurs réponses possibles)",
+      "options": [
+        "Placer le schéma dans le dépôt JPA",
+        "Associer la méthode du contrôleur à @QueryMapping",
+        "Déclarer le champ dans un .graphqls sous resources/graphql",
+        "Activer spring.graphql.graphiql.enabled=true pour utiliser /graphiql"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le schéma expose le champ, le contrôleur fournit les données et GraphiQL sert de console de test sur le port 8090."
+    },
+    {
+      "text": "Quel rôle joue @Argument dans creatorById(@Argument Long id) ?",
+      "options": [
+        "Déclarer une mutation implicite",
+        "Générer un identifiant en base",
+        "Lier la valeur fournie à id dans la requête"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’annotation transmet l’argument du champ GraphQL au paramètre Java."
+    },
+    {
+      "text": "Pourquoi ajouter DataFetcherExceptionResolverAdapter si creatorById(22) ne trouve aucun créateur ?",
+      "options": [
+        "Transformer une erreur en abonnement",
+        "Construire une erreur GraphQL explicite via resolveToSingleError",
+        "Déclarer le schéma de la base H2"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le résolveur traduit l’exception métier en erreur GraphQL et peut exposer le message contrôlé « Creator 22 not found »."
+    },
+    {
+      "text": "Quelle déclaration convient pour fournir à saveVideo un objet contenant le nom et les données du créateur ?",
+      "options": [
+        "input VideoRequest { name: String, creator: CreatorRequest } avec CreatorRequest défini en input",
+        "enum VideoRequest { name creator }",
+        "type VideoRequest { name: String, creator: Creator } comme argument structuré"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Un objet d’entrée peut contenir un autre input. Le type Video décrit les champs sélectionnables du résultat."
+    },
+    {
+      "text": "Après saveVideo, le client veut uniquement le nom créé. Quelle opération convient si tous les champs d’entrée sont facultatifs ?",
+      "options": [
+        "mutation { saveVideo(video:{name:\"A\"}) }",
+        "query { saveVideo(video:{name:\"A\"}) { name } }",
+        "mutation { saveVideo(video:{name:\"A\"}) { name } }"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’écriture passe par Mutation et son résultat de type Video exige une sélection."
+    },
+    {
+      "text": "Pourquoi combiner des DTO et ModelMapper avec les JpaRepository ?",
+      "options": [
+        "Remplacer le stockage H2 par un flux",
+        "Dissocier le contrat exposé des entités persistées",
+        "Éliminer les champs racines du schéma"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les dépôts assurent la persistance et les mappers convertissent entre entités et objets de transfert."
+    },
+    {
+      "text": "Quelles pièces réalisent notifyVideoChange dans le TP ? (Plusieurs réponses possibles)",
+      "options": [
+        "Une méthode @MutationMapping renvoyant List<Video>",
+        "spring.graphql.websocket.path=/graphql",
+        "Une connexion à /graphiql comme adresse WebSocket",
+        "Une méthode @SubscriptionMapping renvoyant Flux<Video>"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "Le flux fournit des vidéos successives et WebSocket les transporte sur /graphql. GraphiQL est la console."
+    },
+    {
+      "text": "Le flux vidéo du TP émet environ chaque seconde. Quelle action produit ces événements ?",
+      "options": [
+        "Une relance automatique de videoList par JPA",
+        "Un générateur modifie la vidéo 1 puis émet la vidéo",
+        "Une expiration du cache H2"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le code temporise le générateur, crée un créateur et met à jour la vidéo avant son émission."
+    },
+    {
+      "text": "Quels profils justifient en priorité un cache ? (Plusieurs réponses possibles)",
+      "options": [
+        "Un résultat unique jamais relu",
+        "Une fiche de film très lue et rarement modifiée",
+        "Un calcul coûteux souvent demandé à paramètres identiques",
+        "Une valeur modifiée à chaque accès avec fraîcheur absolue"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2
+      ],
+      "explanation": "La réutilisation amortit le coût de stockage et de chargement, surtout si les lectures sont coûteuses."
+    },
+    {
+      "text": "Pourquoi des relances immédiates peuvent-elles aggraver une saturation de la base ?",
+      "options": [
+        "Chaque relance libère une connexion active",
+        "Les appels supplémentaires allongent la file devant un pool déjà occupé",
+        "Les relances augmentent la capacité du pool"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Quand les requêtes attendent puis expirent, les nouvelles tentatives ajoutent du trafic et favorisent une panne en cascade."
+    },
+    {
+      "text": "Quel ordre va du plus rapide au plus lent dans la hiérarchie du cours ?",
+      "options": [
+        "L3, L2, L1, registres, RAM, SSD, HDD",
+        "Registres, L1, L2, L3, RAM, SSD, HDD",
+        "Registres, RAM, L1, L3, L2, HDD, SSD"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les niveaux proches du processeur sont petits et rapides. La mémoire vive précède les supports persistants."
+    },
+    {
+      "text": "Avec 100 ns en mémoire vive, 100 µs sur SSD et 10 ms sur HDD, quels rapports de latence sont corrects ? (Plusieurs réponses possibles)",
+      "options": [
+        "HDD / SSD ≈ 1 000",
+        "HDD / RAM ≈ 100 000",
+        "SSD / RAM ≈ 1 000",
+        "SSD / RAM ≈ 100"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2
+      ],
+      "explanation": "100 µs valent 100 000 ns et 10 ms valent 10 millions de ns. Le rapport HDD / SSD vaut 100."
+    },
+    {
+      "text": "Quelles propriétés caractérisent les niveaux mémoire du cours ? (Plusieurs réponses possibles)",
+      "options": [
+        "Le L4 est présent sur tout processeur",
+        "La RAM est volatile",
+        "Le SSD dépend de plateaux mobiles",
+        "Le cache L3 est souvent partagé entre cœurs"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "L3 peut être partagé et la mémoire vive perd son contenu hors tension. Le SSD utilise de la mémoire flash et le L4 est facultatif."
+    },
+    {
+      "text": "Après un miss dans le navigateur, une image est absente du serveur périphérique du CDN. Qui détient la version de référence ?",
+      "options": [
+        "Le serveur d’origine",
+        "Le navigateur du visiteur précédent",
+        "Le cache L1 du client"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le serveur périphérique peut récupérer le contenu à l’origine et conserver une copie pour les prochaines lectures."
+    },
+    {
+      "text": "Trois serveurs derrière Nginx ont chacun une HashMap de produits. Que change un Redis commun ? (Plusieurs réponses possibles)",
+      "options": [
+        "Tout accès devient local au processus Java",
+        "Les mises à jour en base invalident automatiquement Redis",
+        "Les trois instances consultent les mêmes entrées",
+        "Une lecture distante ajoute un trajet réseau"
+      ],
+      "correctAnswersIdx": [
+        2,
+        3
+      ],
+      "explanation": "Redis mutualise les copies via le réseau. La politique de mise à jour reste à prévoir."
+    },
+    {
+      "text": "Une requête atteint la base mais le moteur évite le disque en réutilisant une page. Quel cache intervient ?",
+      "options": [
+        "Le cache partagé de l’application",
+        "Le cache interne de la base",
+        "Le cache du navigateur"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le moteur peut conserver des pages en mémoire tout en recevant la requête."
+    },
+    {
+      "text": "Sur 20 000 demandes, 19 000 sont des hits. Quel taux de miss obtient-on ?",
+      "options": [
+        "5,26 %",
+        "5 %",
+        "95 %"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les 1 000 misses se divisent par 20 000 demandes, soit 5 %."
+    },
+    {
+      "text": "Un site reçoit 500 000 lectures/s et la base en supporte 10 000. Quel taux de hit minimal suffit à une lecture par miss ?",
+      "options": [
+        "95 %",
+        "99,9 %",
+        "98 %"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le taux de miss admissible vaut 10 000 / 500 000 = 2 %. Le complément donne 98 %."
+    },
+    {
+      "text": "À 500 000 lectures/s avec un accès base par miss, quelles affirmations sont exactes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Passer de 98 % à 99 % divise la charge en base par deux",
+        "Passer de 98 % à 99 % retire seulement 1 % du trafic résiduel",
+        "À 99,9 %, il reste 500 lectures/s en base",
+        "À 99 %, il reste 500 lectures/s en base"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2
+      ],
+      "explanation": "Les taux résiduels de 2 %, 1 % et 0,1 % donnent respectivement 10 000, 5 000 et 500 lectures/s."
+    },
+    {
+      "text": "Un CDN satisfait 80 % de 100 000 lectures/s et Redis satisfait 90 % de ce qui reste. Combien atteignent la base ?",
+      "options": [
+        "10 000/s",
+        "2 000/s",
+        "20 000/s"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le CDN laisse passer 20 000 demandes et Redis en laisse passer 10 %, soit 2 000."
+    },
+    {
+      "text": "Une page de produits dépend de la catégorie, du tri et de la page. Quelle clé évite les collisions fonctionnelles entre ces résultats ?",
+      "options": [
+        "products:price",
+        "products:shoes:price:2 avec les trois paramètres variables",
+        "products:shoes:2"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les trois dimensions du résultat doivent varier dans la clé. Oublier le tri peut renvoyer le mauvais ordre."
+    },
+    {
+      "text": "Le prix change juste après remplissage et seule une expiration fixe de dix minutes est prévue. Quelle conséquence est possible ?",
+      "options": [
+        "Chaque hit impose une lecture de validation en base",
+        "L’ancien prix reste visible presque dix minutes",
+        "La base propage immédiatement le prix au cache"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le TTL fixe borne la durée de vie de la copie. Une invalidation explicite réduirait cette fenêtre."
+    },
+    {
+      "text": "Des milliers de clés chargées ensemble expirent à la même seconde. Comment limiter le pic de rechargement ?",
+      "options": [
+        "Adopter FIFO en gardant la même expiration",
+        "Ajouter une petite variation aléatoire aux TTL",
+        "Doubler uniformément tous les TTL"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le jitter répartit les échéances. Un décalage identique déplace le pic sans le disperser."
+    },
+    {
+      "text": "En cache-aside, qui traite un miss et dans quel ordre ?",
+      "options": [
+        "L’application lit la base, remplit le cache puis répond",
+        "La base écrit dans le cache avant toute demande",
+        "Le cache lit seul la base grâce à un chargeur interne"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le chargement paresseux est piloté par l’application. Le chargeur interne correspond au read-through."
+    },
+    {
+      "text": "Quelle séquence applique le schéma d’invalidation cache-aside du cours lors d’un changement de prix ?",
+      "options": [
+        "Modifier uniquement le cache puis attendre son expiration",
+        "Supprimer la clé, attendre son rechargement puis modifier la base",
+        "Modifier la base, supprimer la clé puis recharger à la prochaine lecture"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Après la mise à jour durable, la suppression force le prochain miss à récupérer le prix actualisé."
+    },
+    {
+      "text": "Le cache tombe et l’application cache-aside bascule sur la base. Pourquoi le service peut-il tout de même tomber ?",
+      "options": [
+        "La base peut recevoir toute la demande auparavant filtrée",
+        "La base perd ses données si Redis tombe",
+        "Le cache-aside interdit tout accès direct à la base"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le repli dépend de la capacité disponible. À 99 % de hits, la demande en base peut être multipliée par 100."
+    },
+    {
+      "text": "Quelle combinaison délègue au cache le chargement sur miss et attend aussi la persistance de chaque écriture ?",
+      "options": [
+        "Read-through et write-around",
+        "Cache-aside et write-behind",
+        "Read-through et write-through"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Read-through confie le remplissage au cache et write-through attend la mise à jour des deux couches."
+    },
+    {
+      "text": "Une écriture est acquittée immédiatement puis envoyée plus tard à la base par lot. Quels effets attendre ? (Plusieurs réponses possibles)",
+      "options": [
+        "Un risque de perte avant persistance",
+        "Une base nécessairement à jour dès l’acquittement",
+        "Une latence d’acquittement réduite",
+        "Une écriture directe qui contourne le cache"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2
+      ],
+      "explanation": "Write-behind diffère la persistance et permet le regroupement, avec une fenêtre de vulnérabilité aux pannes."
+    },
+    {
+      "text": "Des événements sont inscrits en masse puis rarement relus. Quelle stratégie d’écriture limite la pollution du cache ?",
+      "options": [
+        "Write-around",
+        "Write-through",
+        "Write-behind"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Write-around écrit directement en base sans charger chaque nouvelle valeur dans le cache. Une copie antérieure doit être invalidée."
+    },
+    {
+      "text": "Une entrée encore valide doit partir pour faire de la place. Quel mécanisme est en jeu ?",
+      "options": [
+        "Éviction",
+        "Invalidation métier",
+        "Expiration"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "L’éviction répond à la pression mémoire. L’expiration dépend du temps et l’invalidation métier d’un changement."
+    },
+    {
+      "text": "Un cache LRU de capacité 3 reçoit A, B, C puis des lectures de A et C, puis D. Quelle clé sort ?",
+      "options": [
+        "C",
+        "B",
+        "A"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Du moins récent au plus récent, on passe de A B C à B C A puis B A C. B est la victime."
+    },
+    {
+      "text": "Un cache FIFO de capacité 3 reçoit A, B, C puis deux lectures de A avant l’insertion de D. Quelle clé sort ?",
+      "options": [
+        "C",
+        "A",
+        "B"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "FIFO conserve l’ordre d’entrée malgré les lectures. A a été insérée en premier."
+    },
+    {
+      "text": "A a 30 accès, B en a 2 et C en a 5. B vient d’être lue, A a été lue il y a le plus longtemps. Quelles victimes correspondent à ces états ? (Plusieurs réponses possibles)",
+      "options": [
+        "MRU évince C",
+        "LFU évince A",
+        "LFU évince B",
+        "LRU évince A"
+      ],
+      "correctAnswersIdx": [
+        2,
+        3
+      ],
+      "explanation": "LFU utilise le compteur minimal de B et LRU l’accès le plus ancien de A. MRU choisirait B."
+    },
+    {
+      "text": "Un parcours unique de milliers de clés chasse les objets populaires d’un cache LRU. Quel diagnostic et quel essai sont pertinents ?",
+      "options": [
+        "Défaut de persistance, adopter write-through",
+        "Expiration simultanée, supprimer tout TTL",
+        "Pollution du cache, tester LFU pour les objets durablement populaires"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les entrées du parcours deviennent récentes sans être réutilisées. La fréquence peut protéger les objets populaires."
+    },
+    {
+      "text": "Pourquoi un cache LFU peut-il tarder à s’adapter après un changement durable de popularité ?",
+      "options": [
+        "Les anciens favoris gardent des compteurs élevés",
+        "Chaque lecture remet le compteur à zéro",
+        "Le compteur dépend uniquement de l’ordre d’insertion"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La fréquence cumulée peut conserver la trace d’une popularité passée."
+    },
+    {
+      "text": "Quelle politique retire l’élément tout juste consulté et peut convenir à certains parcours cycliques ?",
+      "options": [
+        "MRU",
+        "Random",
+        "LRU"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Most Recently Used écarte le dernier élément utilisé quand son prochain usage est lointain."
+    },
+    {
+      "text": "Quelles politiques demandent peu de suivi des lectures ? (Plusieurs réponses possibles)",
+      "options": [
+        "LRU",
+        "Random",
+        "LFU",
+        "FIFO"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "FIFO suit les insertions et Random choisit au hasard. LRU et LFU enregistrent la récence ou la fréquence des accès."
+    },
+    {
+      "text": "Pourquoi le TTL seul ne garantit-il pas une place pour une nouvelle entrée ?",
+      "options": [
+        "Chaque insertion réduit les TTL existants",
+        "Le TTL ne s’applique qu’aux données en base",
+        "Le cache peut être plein avant la première expiration"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Toutes les clés peuvent être encore valides lorsque la capacité est atteinte."
+    },
+    {
+      "text": "Un changement de politique augmente les hits globaux mais ralentit la route critique. Que faut-il comparer ? (Plusieurs réponses possibles)",
+      "options": [
+        "Les hits par route et la latence",
+        "Les requêtes résiduelles vers la base",
+        "Uniquement le nombre de clés créées",
+        "Les évictions, les expirations et la mémoire occupée"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Une moyenne globale peut masquer les misses coûteux. La taille des objets et la pression mémoire aident à interpréter la charge réelle."
+    },
+    {
+      "text": "Quelles différences subsistent entre un appel local et un RPC malgré une syntaxe voisine ? (Plusieurs réponses possibles)",
+      "options": [
+        "Le RPC impose le même langage des deux côtés",
+        "Le RPC peut échouer à cause du transport ou dépasser un délai",
+        "Le RPC partage les références mémoire des deux processus",
+        "Le RPC encode les messages pour le réseau"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "Le stub masque le transport et la sérialisation. Le réseau reste une source de délais et d’erreurs."
+    },
+    {
+      "text": "Quel couple joue les rôles de transport et de sérialisation dans les TP gRPC ?",
+      "options": [
+        "Protocol Buffers et HTTP/2",
+        "HTTP/2 et Protocol Buffers",
+        "HTTP/2 et GraphQL"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "HTTP/2 transporte les échanges et Protobuf décrit et encode les messages binaires."
+    },
+    {
+      "text": "Comment un client Python peut-il appeler un service Java avec gRPC ?",
+      "options": [
+        "Compiler le client Python avec Maven comme une entité Java",
+        "Générer les interfaces propres à chaque langage depuis le même contrat .proto",
+        "Partager directement les objets Java en mémoire"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le contrat commun définit les messages et méthodes indépendamment du langage d’implémentation."
+    },
+    {
+      "text": "Dans double amount = 2, que signifie 2 ?",
+      "options": [
+        "Le nombre de décimales",
+        "La valeur par défaut du montant",
+        "Le numéro du champ dans le message"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Protobuf identifie le champ par son numéro lors de l’encodage. Le changer perturbe la compatibilité."
+    },
+    {
+      "text": "Quelles associations Protobuf sont correctes ? (Plusieurs réponses possibles)",
+      "options": [
+        "service regroupe les méthodes rpc",
+        "message décrit une structure de données",
+        "java_package précise le paquet Java généré",
+        "java_multiple_files active le streaming"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La structure, les méthodes et le paquet sont définis séparément. java_multiple_files modifie l’organisation des fichiers générés."
+    },
+    {
+      "text": "Quelle déclaration permet d’utiliser un message prédéfini enveloppant une chaîne ?",
+      "options": [
+        "Déclarer rpc lookup(string) sans message enveloppe",
+        "Importer google/protobuf/wrappers.proto et utiliser java.lang.String",
+        "Importer google/protobuf/wrappers.proto et utiliser google.protobuf.StringValue"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "StringValue fournit un message Protobuf prédéfini utilisable comme paramètre RPC."
+    },
+    {
+      "text": "Quels éléments la compilation de Bank.proto avec le plugin gRPC fournit-elle ? (Plusieurs réponses possibles)",
+      "options": [
+        "Le taux métier de conversion",
+        "Des types de messages dans Bank",
+        "Une instance du serveur déjà en écoute",
+        "BankServiceGrpc avec stub et base serveur"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "La génération fournit les types et interfaces. Le développeur implémente convert et démarre le serveur."
+    },
+    {
+      "text": "Quel contrat décrit un appel unaire de conversion ?",
+      "options": [
+        "rpc convert(Request) returns (Response)",
+        "rpc convert(Request) returns (stream Response)",
+        "rpc convert(stream Request) returns (Response)"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Sans stream, le client envoie un message et reçoit une seule réponse en cas de succès."
+    },
+    {
+      "text": "Un client soumet une paire de devises et reçoit des cotations successives. Quelle méthode Bank convient ?",
+      "options": [
+        "convert(Request) returns (Response)",
+        "getCurrencyStream(Request) returns (stream Response)",
+        "performStream(stream Request) returns (Response)"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La requête est unique et le serveur émet plusieurs messages de réponse."
+    },
+    {
+      "text": "Un client envoie plusieurs montants puis attend un seul bilan. Quel modèle du TP convient ?",
+      "options": [
+        "convert en unary",
+        "performStream en client streaming",
+        "getCurrencyStream en server streaming"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le mot stream se place sur la requête et la réponse reste unique."
+    },
+    {
+      "text": "Quelle propriété caractérise fullCurrencyStream(stream Request) returns (stream Response) ?",
+      "options": [
+        "Chaque requête attend obligatoirement une seule réponse avant la suivante",
+        "Le serveur doit recevoir la fin du flux avant sa première réponse",
+        "Chaque côté peut émettre plusieurs messages indépendamment"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le streaming bidirectionnel autorise deux flux dont les rythmes peuvent différer."
+    },
+    {
+      "text": "Quelle séquence rend le serveur Bank disponible et le maintient en écoute ?",
+      "options": [
+        "forPort(5555), awaitTermination, start, addService",
+        "forAddress, newBlockingStub, convert, shutdown",
+        "forPort(5555), addService, build, start, awaitTermination"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le service est enregistré avant la construction et le démarrage. awaitTermination maintient ensuite le processus actif."
+    },
+    {
+      "text": "Dans BankGrpcService, comment terminer normalement la conversion de 100 au taux fixe 12,14 ?",
+      "options": [
+        "onCompleted puis onNext avec un résultat de 1 214",
+        "onNext avec un résultat de 1 214 puis onCompleted",
+        "onNext avec un résultat de 12,14 puis onError"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le taux multiplie le montant. Le serveur envoie la réponse avant de signaler la fin normale."
+    },
+    {
+      "text": "Quelle classe étendre pour implémenter convert côté serveur Bank ?",
+      "options": [
+        "Bank.ConvertCurrencyRequest",
+        "BankServiceGrpc.BankServiceBlockingStub",
+        "BankServiceGrpc.BankServiceImplBase"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La base générée expose les méthodes à redéfinir. Le stub sert à les appeler côté client."
+    },
+    {
+      "text": "Quelles étapes appartiennent au client bloquant Bank ? (Plusieurs réponses possibles)",
+      "options": [
+        "Fermer le canal à la fin",
+        "Enregistrer BankGrpcService avec addService",
+        "Construire un ManagedChannel vers localhost:5555",
+        "Appeler newBlockingStub puis convert avec le message construit"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Le canal fournit la connexion et le stub attend la réponse. L’enregistrement du service concerne le serveur."
+    },
+    {
+      "text": "Le client gRPC a encodé et envoyé sa requête. Quel enchaînement suit ?",
+      "options": [
+        "Génération du stub côté serveur, compilation du client, décodage",
+        "Traitement serveur des références Java du client puis création du contrat",
+        "Décodage serveur, traitement, encodage de la réponse, décodage client"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les deux extrémités partagent le contrat compilé et échangent des messages sérialisés à chaque appel."
+    },
+    {
+      "text": "Après mvn validate package dans Customer, quels types générés sont attendus ?",
+      "options": [
+        "CustomerGRPCService et GrpcConfig",
+        "CustomerRepository et CustomerMapper",
+        "CustomerServiceGrpc et CustomerServiceOuterClass"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le plugin génère les interfaces RPC et les messages. Le dépôt, le mapper et la configuration restent applicatifs."
+    },
+    {
+      "text": "Comment construire la réponse unaire de getAllCustomers à partir des entités ?",
+      "options": [
+        "Retourner directement le CustomerRepository",
+        "Mapper les entités puis utiliser addAllCustomers dans une seule réponse",
+        "Appeler onNext une fois par entité malgré la signature unaire"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le champ repeated Customer contient plusieurs clients dans un message unique envoyé après conversion."
+    },
+    {
+      "text": "Quelles actions correspondent au service Spring Customer du TP ? (Plusieurs réponses possibles)",
+      "options": [
+        "Créer un ManagedChannel par ligne du dépôt",
+        "Injecter CustomerRepository et CustomerMapper",
+        "Convertir la requête saveCustomer en entité avant sauvegarde",
+        "Annoter l’implémentation avec @GrpcService"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le composant serveur utilise la persistance et les conversions locales. Un canal sert aux appels distants."
+    },
+    {
+      "text": "Quel module Media dépend duquel pour éviter la duplication du contrat ?",
+      "options": [
+        "mediaserver dépend du contrôleur REST de mediaclient",
+        "proto dépend de mediaclient et mediaserver",
+        "mediaclient et mediaserver dépendent tous deux de proto"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le module commun compile schema.proto et fournit aux deux modules les mêmes messages et services."
+    },
+    {
+      "text": "Le contrat indique rpc getCreatorVideos(CreatorIdRequest) returns (VideoStream) avec repeated Video videos = 1 dans VideoStream. Quel échange a lieu ?",
+      "options": [
+        "Une réponse unaire qui contient plusieurs vidéos possibles",
+        "Un flux serveur parce que le nom finit par Stream",
+        "Un flux client parce que videos est repeated"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le nom du message et son champ répété ne changent pas la cardinalité RPC. La signature ne contient aucun mot clé stream."
+    },
+    {
+      "text": "Quelles configurations relient @GrpcClient(\"mediaserver\") au serveur local du TP ? (Plusieurs réponses possibles)",
+      "options": [
+        "spring.graphql.websocket.path=/graphql côté client",
+        "grpc.client.mediaserver.address=static://localhost:9090 côté client",
+        "grpc.client.mediaserver.negotiationType=plaintext pour ce test",
+        "grpc.server.port=9090 côté serveur"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le nom injecté est celui de la configuration client. L’adresse cible le port gRPC et plaintext correspond au test local en clair."
+    },
+    {
+      "text": "Quel parcours suit POST /addVideo dans Media ?",
+      "options": [
+        "Contrôleur, VideoServiceClient, stub uploadVideo, réponse Video, conversion en VideoDto",
+        "Contrôleur, getCreatorVideos, ajout automatique du fichier .proto",
+        "Contrôleur, accès au dépôt distant par mappedBy, retour du stub"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le contrôleur prépare UploadVideoRequest et le client appelle le serveur avant de mapper le résultat."
+    },
+    {
+      "text": "Comment isoler un problème du contrôleur REST lors des essais de Media ?",
+      "options": [
+        "Importer schema.proto dans BloomRPC et appeler directement uploadVideo sur le port 9090",
+        "Compiler uniquement le module client sans serveur",
+        "Tester uniquement le chemin /graphiql du port 8090"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "BloomRPC utilise le contrat et l’adresse du service pour tester le RPC indépendamment de la façade REST."
+    },
+    {
+      "text": "Quel problème résout le filtre proposé par Burton Bloom en 1970 ?",
+      "options": [
+        "Compter exactement la fréquence de chaque clé",
+        "Tester approximativement l’appartenance avec peu de mémoire",
+        "Restituer les enregistrements triés"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le tableau de bits conserve des positions partagées et ne permet pas de reconstruire les éléments."
+    },
+    {
+      "text": "Quelles étapes construisent un filtre de Bloom classique ? (Plusieurs réponses possibles)",
+      "options": [
+        "Utiliser k hachages déterministes et bien répartis",
+        "Positionner à 1 chaque indice calculé lors de l’ajout",
+        "Inverser chaque bit à chaque nouvelle insertion",
+        "Initialiser m bits à zéro"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Les bits restent à 1 après insertion. Les inverser pourrait effacer une trace précédente."
+    },
+    {
+      "text": "A touche {1,4} et B touche {4,6} dans un filtre initialement vide. Seuls A et B ont été insérés. Quelles conclusions sont correctes ? (Plusieurs réponses possibles)",
+      "options": [
+        "C qui touche {1,6} est un faux positif",
+        "D qui touche {2,4} est certainement absent",
+        "C est certainement présent",
+        "D est un faux négatif"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1
+      ],
+      "explanation": "Les bits 1, 4 et 6 sont actifs. C trouve deux bits à 1 malgré son absence et D rencontre le zéro en position 2."
+    },
+    {
+      "text": "Pourquoi le filtre classique ne produit-il aucun faux négatif pour les clés correctement insérées ?",
+      "options": [
+        "Le filtre relit toutes les clés stockées",
+        "Chaque bit requis est resté à 1 et les mêmes hachages retrouvent ces positions",
+        "Les collisions sont impossibles"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les insertions ne font qu’activer des bits. La garantie suppose un filtre complet et les mêmes règles de hachage."
+    },
+    {
+      "text": "Quel est le coût au pire d’un test d’appartenance avec k hachages de coût constant ?",
+      "options": [
+        "O(k)",
+        "O(m) pour m bits",
+        "O(n) pour n insertions"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le test examine au plus k positions et peut s’arrêter dès le premier zéro."
+    },
+    {
+      "text": "A occupe {1,4} et B occupe {4,6}. Que risque-t-on en effaçant les bits de A ?",
+      "options": [
+        "Une duplication certaine de B",
+        "Une hausse du nombre de bits à 1",
+        "Un faux négatif sur B"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le bit partagé 4 retombe à zéro et B échoue au prochain test."
+    },
+    {
+      "text": "Pour vérifier la disponibilité d’un pseudo avec un filtre complet des noms pris, quand faut-il consulter la base pour confirmer l’occupation ?",
+      "options": [
+        "Lorsque l’un des bits calculés vaut 0",
+        "Uniquement lorsque deux hachages donnent le même indice",
+        "Lorsque tous les bits calculés valent 1"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Tous les bits actifs permettent seulement de soupçonner une présence. Un zéro exclut la présence dans l’ensemble représenté."
+    },
+    {
+      "text": "Comment réduire le shuffle d’une jointure Spark entre dix milliards de commandes et une petite liste de clients VIP ?",
+      "options": [
+        "Construire le filtre après la redistribution de toutes les commandes",
+        "Conserver directement chaque commande positive sans jointure",
+        "Diffuser un filtre des identifiants VIP, préfiltrer les commandes puis faire la jointure exacte"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le préfiltrage élimine les non-candidats avant transfert. La jointure exacte retire les faux positifs restants."
+    },
+    {
+      "text": "Quelle approximation donne la probabilité de faux positif pour m bits, n clés et k hachages indépendants uniformes ?",
+      "options": [
+        "(1 − exp(−km/n))^n",
+        "(1 − exp(−kn/m))^k",
+        "exp(−kn/m)"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "exp(−kn/m) estime la probabilité qu’un bit reste à zéro. Les k positions doivent toutes être à 1."
+    },
+    {
+      "text": "Un filtre de 1 000 bits contient 100 clés avec 3 hachages. Si exp(−0,3) ≈ 0,741, quel FPR prévoit le modèle ?",
+      "options": [
+        "Environ 1,74 %",
+        "Environ 74,1 %",
+        "Environ 25,9 %"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La probabilité d’un bit à 1 vaut 0,259 et 0,259 au cube vaut environ 0,0174."
+    },
+    {
+      "text": "Quels changements réduisent en général le FPR d’un Bloom classique sous hachage uniforme ? (Plusieurs réponses possibles)",
+      "options": [
+        "Diminuer m à charge identique",
+        "Réduire n à m et k constants",
+        "Augmenter k indéfiniment",
+        "Augmenter m à n et k constants"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "Plus de bits par clé réduisent la saturation. Au-delà de son optimum, k augmente le remplissage et le coût."
+    },
+    {
+      "text": "Pour n clés et une cible p, quelle expression donne le nombre de bits avant arrondi ?",
+      "options": [
+        "−n ln(2) / (ln p)²",
+        "−ln(p) / n",
+        "−n ln(p) / (ln 2)²"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le budget mémoire croît linéairement avec n et augmente quand la probabilité cible diminue."
+    },
+    {
+      "text": "Avec m = 9 586 bits, n = 1 000 et ln 2 ≈ 0,693, quelles valeurs retenir ? (Plusieurs réponses possibles)",
+      "options": [
+        "10 hachages après arrondi",
+        "1 199 octets pour un tableau compact",
+        "9 586 octets pour le tableau compact",
+        "7 hachages après arrondi"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "Le nombre optimal vaut environ 9,586 × 0,693 = 6,64 et le plafond de 9 586 / 8 vaut 1 199."
+    },
+    {
+      "text": "Pour 10 000 identifiants et une cible de 0,1 %, quelle configuration correspond au dimensionnement du TP ?",
+      "options": [
+        "143 776 bits et 10 hachages",
+        "9 586 bits et 7 hachages",
+        "862 700 bits et 7 hachages"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Avec p = 0,001, le calcul donne environ 14,38 bits par clé et k proche de 10."
+    },
+    {
+      "text": "Pourquoi employer Math.floorMod avec un module m positif et calculer h1 + i × h2 en long ? (Plusieurs réponses possibles)",
+      "options": [
+        "Éliminer tout faux positif",
+        "Garantir l’indépendance parfaite des hachages",
+        "Limiter le risque de débordement des calculs intermédiaires en int",
+        "Obtenir un indice entre 0 et m − 1 même pour une valeur négative"
+      ],
+      "correctAnswersIdx": [
+        2,
+        3
+      ],
+      "explanation": "Le modulo plancher produit un indice valide et le type long élargit le calcul. Les collisions restent possibles."
+    },
+    {
+      "text": "Que se passe-t-il si h2 vaut zéro dans h1 + i × h2 ?",
+      "options": [
+        "Le tableau double automatiquement",
+        "Les positions deviennent toutes négatives",
+        "Toutes les itérations interrogent la même position"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le terme dépendant de i disparaît. Le TP remplace donc un second hachage nul par 1."
+    },
+    {
+      "text": "Quels compromis accompagne un Counting Bloom Filter ? (Plusieurs réponses possibles)",
+      "options": [
+        "Un résultat positif autorise toujours une suppression sûre",
+        "Les compteurs éliminent toutes les collisions",
+        "Les compteurs permettent de retirer une occurrence connue",
+        "Les compteurs occupent plus de mémoire et peuvent déborder"
+      ],
+      "correctAnswersIdx": [
+        2,
+        3
+      ],
+      "explanation": "Des compteurs partagés permettent de décrémenter les contributions réelles. Retirer un absent sur simple suspicion peut endommager les autres traces."
+    },
+    {
+      "text": "Deux éléments se partagent une position de compteur initialement nul. Après leur ajout et le retrait du premier, quelle valeur reste à cette position si chaque élément la touche une fois ?",
+      "options": [
+        "1",
+        "0",
+        "2"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les deux insertions donnent 2 et le retrait d’une seule contribution laisse 1."
+    },
+    {
+      "text": "Que fait un Scalable Bloom Filter lorsque la capacité prévue est atteinte ?",
+      "options": [
+        "Ajoute une couche plus grande avec une cible d’erreur plus stricte et conserve les anciennes",
+        "Interroge exclusivement le filtre le plus récent",
+        "Efface la première couche puis reprend les insertions"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les anciennes clés restent dans les couches précédentes. Toutes les couches doivent répondre négativement pour conclure à l’absence."
+    },
+    {
+      "text": "Deux couches indépendantes ont des taux de faux positifs de 1 % et 2 %. Quel est le taux global si un seul positif suffit ?",
+      "options": [
+        "1,5 %",
+        "2,98 %",
+        "0,02 %"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La probabilité de deux réponses négatives vaut 0,99 × 0,98 = 0,9702. Son complément vaut 0,0298."
+    },
+    {
+      "text": "Que conserve un Cuckoo Filter pour rechercher une clé ?",
+      "options": [
+        "La clé complète dans chacun des deux compartiments",
+        "Une empreinte courte dans l’un des deux compartiments candidats",
+        "Un compteur dans chacun des m bits"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La recherche compare l’empreinte dans les deux compartiments possibles. Une empreinte identique peut provoquer un faux positif."
+    },
+    {
+      "text": "Dans un filtre Cuckoo, une empreinte se trouve dans le compartiment 1 et son hachage vaut 2. Quel est l’autre compartiment selon XOR ?",
+      "options": [
+        "1",
+        "3",
+        "2"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "En binaire, 01 XOR 10 donne 11, soit 3. Le calcul inverse retrouve le premier compartiment."
+    },
+    {
+      "text": "Les compartiments 0 et 1 de 5E sont pleins. On évince 77 de 0, hash(77) vaut 3 et le compartiment 3 a une place. Quelles actions terminent l’insertion ? (Plusieurs réponses possibles)",
+      "options": [
+        "Rechercher la clé d’origine de 77 avant tout déplacement",
+        "Déplacer 77 en 3",
+        "Mettre 5E dans la place libérée en 0",
+        "Effacer 77 définitivement"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2
+      ],
+      "explanation": "La place de 77 reçoit 5E et 0 XOR 3 donne le compartiment alternatif de 77 sans recourir à la clé."
+    },
+    {
+      "text": "Pourquoi limiter le nombre de déplacements en insertion Cuckoo ?",
+      "options": [
+        "Le second compartiment est réservé aux lectures",
+        "Toute empreinte doit être supprimée après deux consultations",
+        "Une forte occupation peut entraîner une suite de déplacements sans place libre accessible"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La limite évite une boucle prolongée et oblige à gérer l’échec d’insertion si aucune place n’est trouvée."
+    },
+    {
+      "text": "Quel critère définit la vérité terrain du jeu incoming.csv fourni ?",
+      "options": [
+        "La première apparition de feature_b seule",
+        "La dernière ligne de chaque groupe après tri",
+        "La première apparition de record_id dans l’ordre des lignes"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le générateur accepte le premier identifiant rencontré et marque toutes les occurrences suivantes comme doublons."
+    },
+    {
+      "text": "Pourquoi fixer la même règle de normalisation avant insertion et recherche ?",
+      "options": [
+        "Pour rendre le filtre persistant",
+        "Pour supprimer les collisions entre identifiants différents",
+        "Pour que deux représentations équivalentes selon la règle métier produisent la même clé"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La stabilité de l’identité évite qu’une variation de forme fasse interroger des positions différentes."
+    },
+    {
+      "text": "Quelle commande génère les huit lignes de démonstration du TP ?",
+      "options": [
+        "python generate_dataset.py --unique 8 --duplicates 0",
+        "python generate_dataset.py --preset sample",
+        "python generate_dataset.py --seed 8"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le préréglage sample reprend les six identifiants et les deux répétitions du tableau de démonstration."
+    },
+    {
+      "text": "Le flux est r001, r002, r003, r002, r004, r005, r001, r006. Sans faux positif, quel bilan obtient-on ?",
+      "options": [
+        "6 acceptés, 6 lectures exactes et 2 évitées",
+        "8 acceptés et aucune lecture exacte",
+        "6 acceptés, 2 lectures exactes et 6 lectures évitées"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les lignes 4 et 7 répètent des identifiants. Elles seules déclenchent contains si le filtre est cohérent et sans faux positif."
+    },
+    {
+      "text": "Avec --unique 10000 et --duplicate-ratio 0.9, combien de répétitions le générateur ajoute-t-il ?",
+      "options": [
+        "9 000",
+        "90 000",
+        "100 000"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les 10 000 identifiants uniques représentent 10 % du flux. Le total atteint 100 000 lignes dont 90 000 répétitions."
+    },
+    {
+      "text": "Le filtre répond « absent ». Quelle opération peut être évitée sans renoncer au contrôle de concurrence ?",
+      "options": [
+        "La lecture contains, en conservant addIfAbsent",
+        "La mise à jour du filtre après acceptation",
+        "L’insertion atomique, en conservant contains"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La lecture préalable coûteuse est évitée et l’insertion conditionnelle décide si l’identifiant peut être accepté."
+    },
+    {
+      "text": "Le filtre répond « possible », contains répond faux et l’insertion atomique réussit. Quels compteurs avancent ? (Plusieurs réponses possibles)",
+      "options": [
+        "Lignes acceptées",
+        "Faux positifs",
+        "Candidats doublons",
+        "Doublons confirmés"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La consultation exacte dément la suspicion et l’insertion réussie autorise à conserver l’exemple."
+    },
+    {
+      "text": "Quel risque présente le rejet de tous les positifs Bloom avant entraînement ?",
+      "options": [
+        "Accepter chaque répétition confirmée",
+        "Perdre des exemples nouveaux et biaiser les données",
+        "Augmenter mécaniquement la taille du jeu retenu"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Des éléments nouveaux peuvent partager toutes leurs positions avec des clés connues. Ils seraient supprimés à tort."
+    },
+    {
+      "text": "Deux travailleurs lisent « absent » simultanément pour la même clé. Quel mécanisme empêche deux acceptations ?",
+      "options": [
+        "Deux appels contains avant deux insertions simples",
+        "Deux filtres locaux avec la même graine",
+        "Une insertion addIfAbsent atomique dans un stockage partagé"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Une seule insertion atomique peut réussir pour cette clé dans le stockage commun."
+    },
+    {
+      "text": "Quelles précautions assurent la reprise après redémarrage ? (Plusieurs réponses possibles)",
+      "options": [
+        "Reconstruire le filtre depuis tous les identifiants acceptés",
+        "Conserver un registre exact durable",
+        "Utiliser uniquement un ConcurrentHashMap local pour la durabilité",
+        "Considérer le boolean[] vide comme un historique complet"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1
+      ],
+      "explanation": "Le registre persistant reste la référence et alimente rebuildFilterFromExactStore. Une structure en mémoire seule disparaît au redémarrage."
+    },
+    {
+      "text": "Que mesure processBaseline dans le TP ?",
+      "options": [
+        "Une écriture en mémoire sans aucun contrôle",
+        "Une lecture exacte pour chaque ligne sans filtre",
+        "Une lecture exacte pour chaque positif Bloom uniquement"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le témoin consulte le stockage sur tout le flux et fournit le point de comparaison pour les lectures évitées."
+    },
+    {
+      "text": "Un flux séquentiel contient 90 000 nouveaux identifiants et 10 000 répétitions. Avec un filtre cohérent et 157 faux positifs, quels résultats attend-on ? (Plusieurs réponses possibles)",
+      "options": [
+        "90 000 acceptations",
+        "89 843 lectures évitées",
+        "89 843 acceptations",
+        "10 157 lectures exactes"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Les répétitions et les faux positifs entraînent des lectures. Les 157 nouvelles clés sont acceptées après vérification."
+    },
+    {
+      "text": "Quel taux de faux positifs pendant le remplissage correspond à 157 faux positifs parmi 90 000 nouveaux identifiants et 10 000 doublons ?",
+      "options": [
+        "Environ 0,174 %",
+        "Environ 0,157 %",
+        "Environ 1,55 %"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le dénominateur inclut seulement les véritables absents. Le taux vaut 100 × 157 / 90 000."
+    },
+    {
+      "text": "Comment mesurer le FPR à charge fixe après avoir inséré n identifiants connus ?",
+      "options": [
+        "Tester les n clés insérées et compter les réponses positives",
+        "Tester 10 000 absents distincts sans les ajouter et diviser les positifs par 10 000",
+        "Insérer chaque candidat avant de le tester"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Des absents connus isolent les faux positifs et l’absence d’insertion maintient la charge constante."
+    },
+    {
+      "text": "Un filtre dimensionné pour 1 % à pleine charge montre 0,174 % sur le flux de remplissage. Pourquoi est-ce plausible ?",
+      "options": [
+        "Le taux théorique est calculé uniquement sur les doublons",
+        "Une cible de 1 % impose exactement 1 % à chaque instant",
+        "Les premiers tests ont lieu lorsque peu de bits sont actifs"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La probabilité augmente avec l’occupation. La moyenne de remplissage peut donc rester inférieure au taux final."
+    },
+    {
+      "text": "Le filtre évite 89 843 lectures simulées à 50 µs chacune. Quel temps brut représente cette économie ?",
+      "options": [
+        "Environ 4,49 s",
+        "Environ 44,92 s",
+        "Environ 0,045 s"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le produit donne 4 492 150 µs, soit 4,49215 s avant le surcoût du filtre."
+    },
+    {
+      "text": "Dans quelles situations le gain temporel du filtre risque-t-il de disparaître ? (Plusieurs réponses possibles)",
+      "options": [
+        "Le délai simulé de contains devient nul",
+        "La lecture distante devient très coûteuse et les clés sont presque toutes nouvelles",
+        "Presque toutes les lignes sont des doublons",
+        "Le stockage permet déjà de décider par une unique insertion atomique peu coûteuse"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Le filtre coûte du temps et de la mémoire. Son intérêt dépend du nombre et du coût des lectures qu’il permet réellement de supprimer."
+    },
+    {
+      "text": "À partir de (m,k,n) = (1000,3,100), quelle expérience isole l’effet de k ?",
+      "options": [
+        "Comparer à (1000,3,300) avec plus de données",
+        "Comparer à (2000,3,100) sur le même flux",
+        "Comparer à (1000,5,100) sur le même flux"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Seul le nombre de fonctions de hachage doit changer pour isoler son effet."
+    },
+    {
+      "text": "Quelles pratiques rendent une comparaison MLOps reproductible et interprétable ? (Plusieurs réponses possibles)",
+      "options": [
+        "Comparer les décisions ligne par ligne sur le même flux avec des états neufs",
+        "Versionner les données ou leur empreinte, la graine et les paramètres",
+        "Réutiliser le registre déjà rempli par le premier essai",
+        "Répéter les essais et exporter FPR, lectures évitées et durée"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Les mêmes conditions permettent de comparer la correction et le coût. Un registre prérempli transformerait les nouveaux identifiants en doublons."
+    },
+    {
+      "text": "Quel dispositif suit les expériences sans exposer les données brutes sensibles ?",
+      "options": [
+        "Conserver uniquement le meilleur temps sans configuration",
+        "Journaliser chaque exemple brut et supprimer les résultats agrégés",
+        "Tests et benchmark en intégration continue, métriques agrégées en CSV ou JSON et suivi optionnel avec MLflow"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les métriques et configurations versionnées permettent la comparaison. Docker peut aussi stabiliser l’environnement d’exécution."
+    }
+  ]
+}
