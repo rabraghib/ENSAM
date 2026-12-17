@@ -1,0 +1,1571 @@
+{
+  "title": "Technologies Big Data",
+  "description": "Cours, TD MapReduce et TP 01 à 05. Une réponse sauf mention contraire.",
+  "questions": [
+    {
+      "text": "Une banque doit détecter une fraude en deux secondes malgré un volume modeste. Quel V impose ici la contrainte technique ?",
+      "options": [
+        "Volume",
+        "Vélocité",
+        "Véracité"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le délai impose de traiter les opérations au rythme de leur arrivée."
+    },
+    {
+      "text": "Des capteurs envoient des mesures contradictoires. Quel V motive leur validation ?",
+      "options": [
+        "Véracité",
+        "Valeur",
+        "Variété"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La véracité concerne la fiabilité des observations."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels exemples relèvent des données semi-structurées ?",
+      "options": [
+        "Des objets JSON aux clés variables",
+        "Des documents XML balisés",
+        "Une table relationnelle à colonnes fixes",
+        "Une piste audio brute"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1
+      ],
+      "explanation": "Les clés JSON et les balises XML décrivent une structure sans imposer le même ensemble de champs à chaque entrée."
+    },
+    {
+      "text": "Quel indicateur mesure directement la valeur métier d’un détecteur de fraude ?",
+      "options": [
+        "La taille des journaux",
+        "Les pertes évitées",
+        "Le débit de messages"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La valeur se mesure par le bénéfice tiré de la décision."
+    },
+    {
+      "text": "Quelle situation illustre la variété ?",
+      "options": [
+        "Rapprocher des tables, des vidéos et des messages JSON",
+        "Accélérer les écritures sur une table",
+        "Doubler le nombre de lignes d’une table"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La variété tient à la coexistence de formats différents."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles affirmations décrivent le rapport entre science des données et Big Data ?",
+      "options": [
+        "Une prédiction peut exploiter un petit jeu de données",
+        "Une forte contrainte sur un seul V peut justifier une architecture distribuée",
+        "Les cinq V doivent dépasser un seuil simultanément",
+        "La science des données impose Hadoop"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1
+      ],
+      "explanation": "La modélisation ne dépend pas d’une taille minimale et une seule limite de la plateforme peut suffire."
+    },
+    {
+      "text": "En unités décimales, combien de téraoctets représentent 2,5 pétaoctets ?",
+      "options": [
+        "2 500",
+        "2 560",
+        "250"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Un pétaoctet représente mille téraoctets en décimal."
+    },
+    {
+      "text": "[Plusieurs réponses] Qu’implique un passage à l’échelle horizontal ?",
+      "options": [
+        "Augmenter uniquement la mémoire du serveur existant",
+        "Gérer les échanges et pannes partielles",
+        "Supprimer le besoin de coordination",
+        "Ajouter des machines"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "La distribution ajoute des ressources mais expose aux délais réseau et aux défaillances individuelles."
+    },
+    {
+      "text": "Quel choix convient aux mises à jour transactionnelles fréquentes de quelques champs avec contraintes relationnelles ?",
+      "options": [
+        "Des fichiers HDFS bruts",
+        "Une base relationnelle",
+        "Une sortie Parquet en append"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La base relationnelle prend en charge les transactions et les modifications ciblées."
+    },
+    {
+      "text": "Quel couple de travaux de Google a inspiré le stockage et le calcul de Hadoop ?",
+      "options": [
+        "Nutch et Spark",
+        "GFS et MapReduce",
+        "HBase et YARN"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "GFS traite le stockage distribué et MapReduce le calcul réparti."
+    },
+    {
+      "text": "Quels rôles appartiennent à Hadoop Common et à YARN respectivement ?",
+      "options": [
+        "Bibliothèques communes et allocation des ressources",
+        "Allocation des ressources et stockage des blocs",
+        "Stockage des blocs et tri des clés"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Common mutualise les outils de base et YARN répartit les ressources."
+    },
+    {
+      "text": "Quel mode Hadoop lance les démons séparément sur une seule machine ?",
+      "options": [
+        "Pseudo-distribué",
+        "Local autonome",
+        "Distribué sur plusieurs hôtes"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le mode pseudo-distribué reproduit les rôles du cluster sur un hôte."
+    },
+    {
+      "text": "Quel avantage offre un stockage objet indépendant des machines de calcul ?",
+      "options": [
+        "Garantir que toute lecture est locale",
+        "Modifier chaque octet comme en mémoire",
+        "Conserver les données après arrêt du cluster"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le stockage a un cycle de vie indépendant des nœuds de calcul."
+    },
+    {
+      "text": "[Plusieurs réponses] Pourquoi des millions de petits fichiers pénalisent-ils HDFS ?",
+      "options": [
+        "Ils multiplient les opérations d’ouverture",
+        "Ils multiplient les métadonnées du NameNode",
+        "Le facteur de réplication augmente avec le nombre de fichiers",
+        "Chaque fichier réserve forcément 128 Mo sur disque"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1
+      ],
+      "explanation": "Chaque fichier requiert une entrée et un accès même lorsque son dernier bloc est peu rempli."
+    },
+    {
+      "text": "[Plusieurs réponses] Qui intervient dans la lecture normale d’un fichier HDFS ?",
+      "options": [
+        "Le Secondary NameNode transmet les octets",
+        "Le client lit les octets depuis les DataNodes",
+        "Le ResourceManager choisit chaque bloc",
+        "Le NameNode fournit les emplacements"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "La consultation des métadonnées précède le transfert direct depuis une réplique."
+    },
+    {
+      "text": "Comment fonctionne une écriture HDFS répliquée ?",
+      "options": [
+        "Chaque reducer transmet une copie au Secondary NameNode",
+        "Le NameNode écrit toutes les copies depuis sa mémoire",
+        "Les DataNodes relaient les paquets puis les accusés reviennent en sens inverse"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le NameNode choisit les cibles et les DataNodes forment une chaîne de transfert."
+    },
+    {
+      "text": "Trois fichiers de 1, 127 et 129 Mo utilisent des blocs de 128 Mo et une réplication de 3. Combien de copies de blocs sont stockées ?",
+      "options": [
+        "15",
+        "12",
+        "4",
+        "9"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les arrondis séparés donnent 1 + 1 + 2 = 4 blocs logiques puis 4 × 3 = 12 copies."
+    },
+    {
+      "text": "Un fichier de 60 Mo utilise des blocs de 8 Mo et deux copies. Quel triplet donne blocs logiques, taille du dernier bloc et volume utile physique ?",
+      "options": [
+        "8, 4 Mo, 120 Mo",
+        "16, 4 Mo, 120 Mo",
+        "8, 8 Mo, 128 Mo"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Sept blocs pleins occupent 56 Mo et le dernier 4 Mo. La réplication double les 60 Mo."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels éléments servent à reconstruire l’espace de noms après redémarrage ?",
+      "options": [
+        "EditLog",
+        "Les compteurs des reducers",
+        "Le journal WAL de HBase",
+        "FsImage"
+      ],
+      "correctAnswersIdx": [
+        0,
+        3
+      ],
+      "explanation": "FsImage fournit un état de base et EditLog les modifications ultérieures."
+    },
+    {
+      "text": "Quel service fusionne périodiquement l’image des métadonnées et le journal des éditions ?",
+      "options": [
+        "RegionServer",
+        "NodeManager",
+        "Secondary NameNode"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le Secondary NameNode produit un checkpoint qui réduit le travail de reprise."
+    },
+    {
+      "text": "Quelle configuration permet une bascule du NameNode en cas de panne ?",
+      "options": [
+        "Un Secondary NameNode isolé",
+        "Un NameNode standby synchronisé et un mécanisme de bascule",
+        "Un facteur de réplication de 5 seul"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La continuité exige un service de métadonnées prêt à prendre le relais avec un état synchronisé."
+    },
+    {
+      "text": "Deux DataNodes portent chacun une copie du même bloc. L’un tombe et il n’existe aucun autre nœud. Quel est le résultat après détection ?",
+      "options": [
+        "Bloc perdu immédiatement",
+        "Deux répliques recréées sur le survivant",
+        "Bloc lisible mais sous-répliqué"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Une copie reste accessible et il manque un autre DataNode pour restaurer la cible de deux."
+    },
+    {
+      "text": "Un troisième DataNode vide rejoint un cluster où chaque bloc possède déjà ses deux copies demandées. Que prévoir ?",
+      "options": [
+        "Il peut rester vide tant qu’aucun placement ou rééquilibrage ne l’utilise",
+        "Tous les blocs sont immédiatement redistribués à parts égales",
+        "Chaque bloc reçoit une troisième copie"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La cible de réplication est déjà satisfaite. Ajouter une machine ne déclenche pas un équilibrage complet."
+    },
+    {
+      "text": "Avec vérification toutes les 10 s et heartbeat toutes les 3 s, quel délai donne la règle HDFS du TP ?",
+      "options": [
+        "30 s",
+        "50 s",
+        "26 s"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La règle donne 2 × 10 + 10 × 3 = 50 secondes. Elle limite les déclarations de panne prématurées."
+    },
+    {
+      "text": "Quelle commande affiche les nœuds qui hébergent chaque bloc de /in ?",
+      "options": [
+        "hdfs fsck /in -files -blocks -locations",
+        "hdfs dfs -du -h /in",
+        "yarn node -list -all"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "fsck détaille les blocs et locations ajoute leurs emplacements."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles commandes transfèrent des fichiers entre le disque local et HDFS dans le sens indiqué ?",
+      "options": [
+        "hdfs dfs -get /in/a b crée une copie locale b",
+        "hdfs dfs -put a /in importe a",
+        "hdfs dfs -cat /in/a importe a",
+        "ls /in liste le répertoire HDFS depuis le shell local"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1
+      ],
+      "explanation": "put envoie le fichier local et get récupère le fichier distribué. cat affiche son contenu."
+    },
+    {
+      "text": "Après redémarrage, les lectures reviennent mais les écritures restent temporairement bloquées. Quel contrôle effectuer ?",
+      "options": [
+        "hdfs dfsadmin -safemode get",
+        "yarn application -list",
+        "hdfs dfs -du -h /"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le NameNode peut attendre les rapports de blocs en mode sûr."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles affirmations décrivent le déploiement Docker du TP 01 ?",
+      "options": [
+        "Les six services initiaux incluent deux DataNodes",
+        "Le profil ft ajoute un DataNode et un NodeManager",
+        "Le port 9870 sert le ResourceManager",
+        "docker compose down -v conserve les volumes nommés du projet"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1
+      ],
+      "explanation": "Le profil ajoute deux services aux six initiaux. Le NameNode écoute sur 9870 et le ResourceManager sur 8088."
+    },
+    {
+      "text": "Un job WordCount échoue au second lancement avec le même chemin de sortie déjà présent. Que faire pour garder le premier résultat ?",
+      "options": [
+        "Changer seulement le nombre de reducers",
+        "Créer à l’avance le même répertoire",
+        "Choisir un nouveau chemin de sortie inexistant"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le format de sortie standard protège les résultats existants contre l’écrasement."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels contrôles valident un WordCount sur deux millions de lignes de cinq mots avec plusieurs reducers ?",
+      "options": [
+        "Attendre dix millions de clés distinctes",
+        "Sommer les comptes de tous les fichiers part-r-* et obtenir dix millions",
+        "Compter les octets du fichier _SUCCESS",
+        "Vérifier le marqueur _SUCCESS"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "Le marqueur indique la réussite du job et la somme des fréquences vérifie le nombre total de mots."
+    },
+    {
+      "text": "Avec 1 024 Mo, un split par bloc de 128 Mo, trois répliques et deux reducers, combien de tâches Map sont prévues ?",
+      "options": [
+        "2",
+        "10",
+        "8",
+        "24"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les huit splits génèrent huit tâches Map. Les copies offrent des emplacements alternatifs."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles propositions décrivent la lecture MapReduce par défaut d’un fichier texte ?",
+      "options": [
+        "InputFormat détermine les splits",
+        "RecordReader fournit les enregistrements du split",
+        "La clé est la position en octets du début de ligne",
+        "La clé est le numéro ordinal de la ligne"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "TextInputFormat découpe logiquement le fichier et son lecteur associe à chaque ligne son décalage en octets."
+    },
+    {
+      "text": "Quel ordre de placement favorise la localité des données ?",
+      "options": [
+        "Autre rack, même rack, même nœud",
+        "Même nœud, même rack, autre rack",
+        "Même rack, autre rack, même nœud"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Lire sur le nœud du bloc évite le transfert. Le même rack constitue le second choix."
+    },
+    {
+      "text": "Deux mappers émettent (Casa, 2) et (Casa, 5). Que garantit le shuffle standard avec trois reducers ?",
+      "options": [
+        "Chaque mapper sélectionne un reducer différent pour Casa",
+        "Les trois reducers reçoivent les deux valeurs",
+        "Les deux valeurs arrivent au même reducer pour Casa"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le partitionnement par clé rassemble les valeurs de Casa dans un groupe unique même si plusieurs reducers existent."
+    },
+    {
+      "text": "Dans le TD, /news.php?id=4 et /news.php?id=5 doivent compter pour une seule page. Que doit émettre le mapper par accès ?",
+      "options": [
+        "L’adresse complète avec 1",
+        "(/news.php, 1)",
+        "Le paramètre id avec 1"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Retirer les paramètres avant émission fournit une clé commune aux deux accès."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles informations faut-il conserver pour calculer par station et par année les températures et précipitations minimales, moyennes et maximales ?",
+      "options": [
+        "La vitesse du vent comme seule clé",
+        "La moyenne locale seule par mesure",
+        "La clé composite (station, année)",
+        "Minimum, maximum, somme et effectif par mesure"
+      ],
+      "correctAnswersIdx": [
+        2,
+        3
+      ],
+      "explanation": "La clé fixe le groupe. Les extrêmes se fusionnent directement et les sommes et effectifs permettent la moyenne pondérée."
+    },
+    {
+      "text": "Deux mappers voient respectivement [2, 4, 6] et [20]. Quelle moyenne doit produire le reducer et comment ?",
+      "options": [
+        "16 en divisant la somme par deux mappers",
+        "8 en fusionnant (12, 3) et (20, 1)",
+        "12 en moyennant 4 et 20"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La somme totale de 32 porte sur quatre observations. Les groupes ont des tailles différentes."
+    },
+    {
+      "text": "Quel calcul peut servir de combiner facultatif sans modifier un comptage ?",
+      "options": [
+        "Additionner les comptes locaux par clé",
+        "Remplacer tous les comptes d’une clé par un seul 1",
+        "Diviser les comptes par le nombre de mappers"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les sommes partielles restent additives même si le combiner intervient plusieurs fois ou jamais."
+    },
+    {
+      "text": "[Plusieurs réponses] Pour enrichir chaque commande avec le nom et la ville, quelles décisions sont correctes ?",
+      "options": [
+        "Supposer que la fiche client arrive toujours en premier",
+        "Étiqueter la valeur selon le fichier source",
+        "Conserver commandeID et montant dans les valeurs des commandes",
+        "Utiliser clientID dans les deux flux comme clé"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "La clé rapproche les deux sources et les étiquettes permettent de reconstruire chaque commande indépendamment de l’ordre."
+    },
+    {
+      "text": "C01 possède trois commandes, C02 deux et C03 aucune. Chaque client possède une fiche unique. Combien de lignes donne la jointure interne détaillée ?",
+      "options": [
+        "5",
+        "6",
+        "3"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les deux clients ayant des commandes contribuent 3 + 2 lignes et le troisième aucune."
+    },
+    {
+      "text": "Un utilisateur U a quatre amis distincts. Combien de paires non ordonnées émet-il pour le calcul des amis communs ?",
+      "options": [
+        "6",
+        "12",
+        "4"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Chaque paire d’amis partage U. Il y a 4 × 3 / 2 paires et la clé triée évite les inversions."
+    },
+    {
+      "text": "A et E ont chacun pour amis B, C et D sans être amis entre eux. Que donne la méthode qui émet les paires d’amis de chaque utilisateur ?",
+      "options": [
+        "Trois amis communs pour (A,E)",
+        "Aucune sortie car A et E ne sont pas voisins",
+        "Six car chaque relation est symétrique"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "B, C et D émettent chacun la paire canonique (A,E) une fois."
+    },
+    {
+      "text": "Quelle limite de MRv1 explique la séparation introduite par YARN ?",
+      "options": [
+        "Chaque application impose son propre NameNode",
+        "Le JobTracker concentre gestion globale et suivi des jobs",
+        "Le TaskTracker conserve les métadonnées HDFS"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le JobTracker devient un goulot d’étranglement et les emplacements Map et Reduce rigides limitent le partage."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles responsabilités appartiennent au ResourceManager ?",
+      "options": [
+        "Relancer directement chaque tâche applicative",
+        "Allouer les ressources via le Scheduler",
+        "Recevoir les soumissions via ApplicationsManager",
+        "Exécuter les tâches localement à la place des NM"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2
+      ],
+      "explanation": "Le RM arbitre les ressources globales et organise le démarrage de l’AM. L’AM suit les tâches."
+    },
+    {
+      "text": "Après le lancement de l’ApplicationMaster, quelle séquence est correcte ?",
+      "options": [
+        "Il demande les blocs au Scheduler puis lance le NameNode",
+        "Il négocie avec le RM puis demande aux NM de lancer les tâches",
+        "Il attribue lui-même les ressources de toutes les applications"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "L’AM coordonne une application, le RM alloue et les NM exécutent."
+    },
+    {
+      "text": "Un NodeManager offre 1 536 Mo. L’AM y occupe 512 Mo et chaque tâche Map exige 512 Mo. Sans limite de cœurs, combien de tâches Map supplémentaires tiennent simultanément ?",
+      "options": [
+        "3",
+        "1",
+        "2"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les 1 024 Mo disponibles permettent deux conteneurs de 512 Mo."
+    },
+    {
+      "text": "[Plusieurs réponses] Un worker hébergeant un DataNode et un NodeManager tombe. Quels mécanismes permettent au job de continuer si une copie de chaque bloc existe ailleurs ?",
+      "options": [
+        "Le RM détecte le NM perdu et l’AM relance les tâches",
+        "Le client doit reconstruire tous les blocs",
+        "HDFS sert les répliques restantes",
+        "Le Secondary NameNode exécute les tâches perdues"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2
+      ],
+      "explanation": "La réplication protège les entrées et la replanification protège le calcul."
+    },
+    {
+      "text": "La première tentative d’AM échoue avec un maximum de deux tentatives. Qui peut lancer combien de nouvelles tentatives ?",
+      "options": [
+        "Le client peut en lancer deux automatiquement",
+        "Le NM peut en lancer deux",
+        "Le RM peut en lancer une"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La limite inclut la tentative initiale. Le ResourceManager peut encore démarrer un AM."
+    },
+    {
+      "text": "Deux équipes exigent 60 % et 40 % de capacité garantie avec prêt du surplus. Quel ordonnanceur choisir ?",
+      "options": [
+        "FIFO",
+        "Fair Scheduler sans files réservées",
+        "Capacity Scheduler"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Capacity définit des files avec capacité garantie et autorise l’utilisation des ressources inoccupées."
+    },
+    {
+      "text": "Un petit job rejoint un gros calcul qui sature le cluster. Quel ordonnanceur vise à partager dynamiquement les ressources entre applications actives ?",
+      "options": [
+        "Le partitionneur MapReduce",
+        "Fair Scheduler",
+        "FIFO strict"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Fair rééquilibre les parts dans le temps tandis que FIFO favorise le premier arrivé."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels modèles NoSQL correspondent aux usages proposés ?",
+      "options": [
+        "Clé-valeur pour retrouver une session par identifiant",
+        "Document pour des profils JSON imbriqués",
+        "Graphe pour parcourir les relations sociales",
+        "Familles de colonnes pour imposer les mêmes qualificatifs à chaque ligne"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les graphes représentent les liens, les documents regroupent les champs imbriqués et une clé suffit pour accéder à une session."
+    },
+    {
+      "text": "Pourquoi choisir HBase pour un catalogue clairsemé consulté par référence ?",
+      "options": [
+        "Tri automatique sur toutes les colonnes",
+        "Obligation de réécrire tout le fichier à chaque changement",
+        "Accès ciblé par RowKey et qualificatifs variables"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "HBase organise les lignes par clé et seules les cellules renseignées doivent être présentes."
+    },
+    {
+      "text": "Dans quel ordre apparaissent les clés texte ASCII 2, 10 et 11 lors d’un scan HBase ordinaire ?",
+      "options": [
+        "11, 10, 2",
+        "10, 11, 2",
+        "2, 10, 11"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les octets sont comparés lexicographiquement. Le caractère 1 précède 2."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels éléments désignent une version précise d’une valeur HBase ?",
+      "options": [
+        "Nom du RegionServer",
+        "Famille et qualificatif",
+        "RowKey",
+        "Horodatage"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "La clé et la colonne localisent la cellule et l’horodatage distingue les versions indépendamment du serveur."
+    },
+    {
+      "text": "Quelle différence existe entre famille et qualificatif dans HBase ?",
+      "options": [
+        "Le qualificatif désigne une région",
+        "Les deux doivent être créés pour chaque ligne avant tout put",
+        "On déclare la famille puis on peut introduire des qualificatifs par put"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Une famille fait partie du schéma et ses qualificatifs peuvent varier entre lignes."
+    },
+    {
+      "text": "Qui attribue les régions et qui traite normalement les lectures ?",
+      "options": [
+        "ZooKeeper puis HMaster",
+        "NameNode puis ZooKeeper",
+        "HMaster puis RegionServers"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "HMaster équilibre les plages de clés. Les RegionServers servent les données avec une coordination assurée par ZooKeeper."
+    },
+    {
+      "text": "Une écriture HBase est journalisée mais le serveur tombe avant le vidage en HFile. Qu’est-ce qui permet sa récupération ?",
+      "options": [
+        "Le MemStore perdu",
+        "Le FsImage seul",
+        "Le WAL"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le journal persistant précède la mise en mémoire et permet de rejouer les changements non vidés."
+    },
+    {
+      "text": "Quelle séquence crée et vérifie les familles de la bibliothèque ?",
+      "options": [
+        "create 'bibliotheque', 'auteur:nom' puis get 'livre'",
+        "put 'bibliotheque', 'auteur', 'livre' puis list",
+        "create 'bibliotheque', 'auteur', 'livre' puis describe 'bibliotheque'"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "create déclare les familles et describe affiche leur définition."
+    },
+    {
+      "text": "Quelle commande lit uniquement l’éditeur de jverne ?",
+      "options": [
+        "get 'bibliotheque', 'jverne', 'livre:editeur'",
+        "get 'bibliotheque', 'livre:editeur', 'jverne'",
+        "scan 'bibliotheque'"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "get attend la table, la clé de ligne puis la colonne ciblée."
+    },
+    {
+      "text": "Deux put successifs écrivent Hago puis Hugo à des dates croissantes pour vhugo et auteur:nom. Que renvoie un get standard ?",
+      "options": [
+        "Hago",
+        "Hugo",
+        "Les deux valeurs concaténées"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La lecture standard retourne la dernière version visible. VERSIONS règle le nombre de versions à conserver."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles opérations respectent la portée de suppression voulue ?",
+      "options": [
+        "drop 't' pour vider une seule ligne",
+        "disable 't' puis drop 't' pour retirer la table",
+        "deleteall 't', 'r' pour supprimer la ligne",
+        "delete 't', 'r', 'f:q' pour cibler une cellule"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "delete cible la colonne indiquée, deleteall avec la clé cible la ligne et drop retire la table désactivée."
+    },
+    {
+      "text": "Pour importer 300 lignes de données comportant chacune une clé, un nom et une ville, combien de put simples faut-il à raison d’un par cellule renseignée ?",
+      "options": [
+        "300",
+        "900",
+        "600"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La clé identifie la ligne. Deux valeurs sont écrites par ligne dans les qualificatifs nom et ville."
+    },
+    {
+      "text": "Pourquoi Spark est-il adapté à des itérations sur les mêmes données ?",
+      "options": [
+        "Il exclut tout accès disque",
+        "Il peut conserver les partitions réutilisées entre calculs",
+        "Il impose un job Hadoop distinct par transformation"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le cache évite des relectures ou recalculs lorsque les partitions restent disponibles."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles associations de modules Spark sont correctes ?",
+      "options": [
+        "MLlib pour l’apprentissage automatique",
+        "Spark SQL pour les tables",
+        "GraphX pour les graphes",
+        "Structured Streaming pour attribuer les ressources du cluster"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "GraphX, MLlib et Spark SQL ciblent ces traitements. Le gestionnaire de cluster alloue les ressources."
+    },
+    {
+      "text": "Dans le TP 04 lancé depuis Jupyter, où s’exécutent le programme principal et les tâches distribuées ?",
+      "options": [
+        "Driver sur chaque worker et tâches dans Jupyter",
+        "Driver sur le master et calcul exclusivement dans le navigateur",
+        "Driver dans Jupyter et executors sur les workers"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le notebook héberge le driver qui planifie le travail des executors."
+    },
+    {
+      "text": "Pourquoi /work/texte.txt doit-il être partagé en mode cluster client ?",
+      "options": [
+        "Le driver lit seul tous les fichiers pour collect",
+        "Le master transfère automatiquement tout le disque du driver",
+        "Les executors peuvent ouvrir ce chemin sur plusieurs workers"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Une tâche de lecture peut être affectée à chaque worker. Le même chemin doit y être accessible."
+    },
+    {
+      "text": "Que désignent local[*], spark://spark-master:7077 et le port 4040 dans le TP ?",
+      "options": [
+        "Tous les workers, driver Jupyter, historique HDFS",
+        "Un seul cœur, interface web du master, premier worker",
+        "Cœurs locaux, gestionnaire standalone, interface de l’application active"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "local[*] emploie les cœurs locaux, 7077 sert à la soumission au master et 4040 expose les jobs et stages actifs."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles propriétés caractérisent un RDD ?",
+      "options": [
+        "Reconstruction par filiation si les sources restent disponibles",
+        "Partitionnement",
+        "Immuabilité",
+        "Chargement intégral en mémoire dès sa création"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les transformations définissent de nouveaux RDD et leurs dépendances permettent de recalculer une partition perdue."
+    },
+    {
+      "text": "Quelle distinction faire entre parallelize(liste, 8) et textFile(chemin, 8) ?",
+      "options": [
+        "Les deux garantissent huit fichiers physiques",
+        "Le second fixe huit executors",
+        "Le premier fixe huit partitions et le second demande un minimum indicatif"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La liste peut être répartie directement alors que le découpage du fichier dépend aussi du format et des splits."
+    },
+    {
+      "text": "Sur les phrases « big data » et « spark », que donnent map(str.split) et flatMap(str.split) avant tout dédoublonnage ?",
+      "options": [
+        "Deux listes et deux listes",
+        "Trois mots et deux listes",
+        "Deux listes et trois mots"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "map préserve un résultat par ligne et flatMap aplatit les séquences de mots."
+    },
+    {
+      "text": "[Plusieurs réponses] Avec A = [1,2,2] et B = [2,3], quels résultats sont corrects ?",
+      "options": [
+        "A.intersection(B).count() vaut 1",
+        "A.union(B).count() vaut 5",
+        "A.union(B).distinct().count() vaut 3",
+        "A.cartesian(B).count() vaut 5"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La concaténation conserve les répétitions, seule la valeur 2 est commune, trois valeurs sont distinctes et le produit donne six paires."
+    },
+    {
+      "text": "Que vaut la somme après filtrage des entiers pairs de 1 à 6 inclus puis élévation au carré ?",
+      "options": [
+        "42",
+        "91",
+        "56"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les nombres retenus sont 2, 4 et 6. Leurs carrés donnent 4 + 16 + 36 = 56."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles opérations Spark déclenchent un calcul sur un RDD ?",
+      "options": [
+        "filter(predicat)",
+        "saveAsTextFile(chemin)",
+        "count()",
+        "take(5)"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Les trois actions demandent un résultat ou une écriture. filter ajoute une transformation au graphe."
+    },
+    {
+      "text": "Pourquoi une erreur de lecture peut-elle apparaître seulement à count() ?",
+      "options": [
+        "count modifie le chemin d’entrée",
+        "Le cache masque les erreurs jusqu’à la fin du programme",
+        "Les transformations précédentes ont décrit le calcul sans encore lire les données"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’évaluation paresseuse reporte la lecture effective jusqu’à une action."
+    },
+    {
+      "text": "Quelle méthode inspecte quelques lignes sans rapatrier tout un grand RDD vers le driver ?",
+      "options": [
+        "glom().collect()[:5]",
+        "take(5)",
+        "collect()[:5]"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "take limite le résultat distribué. Découper après collect intervient après le transfert intégral."
+    },
+    {
+      "text": "Un RDD de 8 partitions subit map, filter, reduceByKey avec shuffle vers 3 partitions puis collect. Sans reprise ni cache, quelle exécution attendre ?",
+      "options": [
+        "Deux stages et onze tâches",
+        "Quatre stages et vingt-quatre tâches",
+        "Un stage et trois tâches"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "map et filter précèdent la redistribution dans huit tâches. Trois tâches traitent les partitions de sortie."
+    },
+    {
+      "text": "Dix partitions de durée égale sont traitées sur deux workers de deux cœurs chacun. Avec un cœur par tâche, combien de vagues au minimum ?",
+      "options": [
+        "3",
+        "2",
+        "5"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Quatre tâches peuvent avancer simultanément. Les vagues traitent 4, 4 et 2 partitions."
+    },
+    {
+      "text": "Pourquoi reduceByKey est-il généralement préférable à groupByKey pour sommer les ventes par ville ?",
+      "options": [
+        "Il trie les montants sans regrouper les clés",
+        "Il peut combiner des sommes partielles avant le transfert",
+        "Il supprime les commandes ayant le même montant"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La combinaison locale réduit les valeurs envoyées et la mémoire nécessaire pour les clés fréquentes."
+    },
+    {
+      "text": "Une ligne de commande contient id, client, ville, produit, quantité et prix unitaire. Quelle paire prépare le chiffre d’affaires par ville ?",
+      "options": [
+        "Ville et prix unitaire seul",
+        "Ville et quantité multipliée par prix unitaire",
+        "Produit et quantité"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La clé définit la ville et le montant de chaque ligne doit inclure toutes les unités vendues."
+    },
+    {
+      "text": "Comment compter les produits différents achetés dans chaque ville malgré les achats répétés ?",
+      "options": [
+        "Dédoublonner les produits globalement puis compter les villes",
+        "Compter les lignes par ville",
+        "Dédoublonner les paires (ville, produit) puis sommer les 1 par ville"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La paire élimine seulement les répétitions du même produit dans la même ville."
+    },
+    {
+      "text": "Un RDD de paires (client, total) contient déjà les totaux. Quelle expression donne les trois plus gros acheteurs ?",
+      "options": [
+        "takeOrdered(3, key=lambda p: -p[1])",
+        "takeOrdered(3, key=lambda p: p[1])",
+        "sortByKey(False).take(3)"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Trier les opposés par ordre croissant place les montants élevés en tête. sortByKey trierait les clients."
+    },
+    {
+      "text": "Un join interne de RDD trouve deux lignes à gauche et trois à droite pour la même clé. Combien de paires de valeurs produit-il pour cette clé ?",
+      "options": [
+        "5",
+        "2",
+        "6"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Chacune des deux valeurs de gauche est associée aux trois valeurs de droite."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels outils permettent de diagnostiquer la répartition et les dépendances d’un petit RDD ?",
+      "options": [
+        "toDebugString() pour la filiation",
+        "getNumPartitions() pour le nombre de partitions",
+        "count() pour la taille de chaque partition séparément",
+        "glom().collect() pour leur contenu"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Ces trois outils décrivent respectivement le découpage, les éléments regroupés et les dépendances. count donne un total."
+    },
+    {
+      "text": "Quel effet attendre de cache() suivi de deux count() puis unpersist() ?",
+      "options": [
+        "cache lance immédiatement un job complet",
+        "Le second count est supprimé du programme",
+        "Le premier calcul remplit le cache, le second peut le réutiliser puis les blocs sont libérés"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le cache est paresseux. La deuxième action peut relire les partitions encore disponibles avant leur libération."
+    },
+    {
+      "text": "Pourquoi un petit WordCount peut-il être plus lent en cluster qu’en local ?",
+      "options": [
+        "Le mode cluster force systématiquement un seul cœur",
+        "Le lancement et les transferts peuvent coûter plus que le calcul économisé",
+        "Le mode local ignore automatiquement la ponctuation"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La coordination et la distribution ont un coût fixe sensible sur de petits volumes."
+    },
+    {
+      "text": "Pourquoi deux agrégations équivalentes en DataFrame et SQL peuvent-elles partager un plan physique ?",
+      "options": [
+        "Le moteur ignore les types et les prédicats",
+        "Catalyst exploite les mêmes expressions et le même schéma",
+        "Spark traduit toujours les requêtes en fonctions Python opaques"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les deux écritures produisent des opérations relationnelles que Catalyst peut optimiser de la même manière."
+    },
+    {
+      "text": "[Plusieurs réponses] Une lecture CSV avec inferSchema lance un job avant l’agrégation. Quelles décisions améliorent cette lecture pour des identifiants pouvant dépasser 2 147 483 647 ?",
+      "options": [
+        "Multiplier les partitions de shuffle pour éviter l’inférence",
+        "Convertir les identifiants en entier signé 32 bits",
+        "Déclarer les identifiants numériques en LONG",
+        "Fournir un schéma explicite"
+      ],
+      "correctAnswersIdx": [
+        2,
+        3
+      ],
+      "explanation": "Le schéma évite la passe d’inférence et LONG accepte les grands identifiants au-delà de la limite signée sur 32 bits."
+    },
+    {
+      "text": "Quelle ligne du plan permet de vérifier que client_id, sélectionné puis inutilisé, a été écarté de la lecture Parquet ?",
+      "options": [
+        "ReadSchema",
+        "SortMergeJoin",
+        "PartitionFilters"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "ReadSchema indique les colonnes effectivement demandées au lecteur."
+    },
+    {
+      "text": "Un filtre figure dans PushedFilters mais le volume lu varie peu. Quelle explication est possible ?",
+      "options": [
+        "Aucun prédicat n’a été transmis au lecteur",
+        "Tous les groupes de lignes peuvent contenir des valeurs compatibles",
+        "La table est automatiquement diffusée"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La transmission du filtre ne garantit pas que les statistiques permettent d’écarter des groupes entiers."
+    },
+    {
+      "text": "Une table est partitionnée sur disque par annee et mois. Quel choix facilite la lecture du seul mois de mars 2026 ?",
+      "options": [
+        "Trier date_tx après collect",
+        "Augmenter uniquement le nombre de partitions de shuffle",
+        "Filtrer directement annee = 2026 et mois = 3 puis vérifier PartitionFilters"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les prédicats sur les colonnes de partition permettent d’écarter les autres répertoires avant lecture."
+    },
+    {
+      "text": "Quatre tâches écrivent chacune un fichier dans chacun de 24 répertoires mensuels. Combien de fichiers obtient-on ?",
+      "options": [
+        "4",
+        "24",
+        "96"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Une tâche contribue dans chaque répertoire visité. Le produit 4 × 24 donne 96 fichiers."
+    },
+    {
+      "text": "Pourquoi éviter partitionBy sur un identifiant presque unique ?",
+      "options": [
+        "Il supprime automatiquement les identifiants répétés",
+        "Il rend impossible toute projection",
+        "Il génère de nombreux répertoires et de petits fichiers"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Une forte cardinalité fragmente le stockage et alourdit la découverte et l’ouverture des fichiers."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles affirmations distinguent repartition et coalesce ?",
+      "options": [
+        "coalesce augmente les partitions sans shuffle à volonté",
+        "repartition peut augmenter le nombre de partitions par redistribution",
+        "repartition évite tout échange réseau",
+        "coalesce peut réduire le parallélisme en amont"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "repartition redistribue les données et coalesce regroupe des partitions existantes, ce qui peut réduire les tâches de lecture."
+    },
+    {
+      "text": "Un plan affiche deux Exchange hashpartitioning sur client_id, deux Sort puis SortMergeJoin. À quoi servent ces échanges ?",
+      "options": [
+        "Envoyer la totalité des deux tables à chaque executor",
+        "Conserver deux copies HDFS par clé",
+        "Rapprocher les mêmes clés des deux entrées avant tri et fusion"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les échanges alignent les partitions des deux côtés pour joindre localement les clés triées."
+    },
+    {
+      "text": "[Plusieurs réponses] Une table clients filtrée est très petite face aux transactions. Quels signes indiquent une diffusion pertinente ?",
+      "options": [
+        "Le plan contient BroadcastHashJoin",
+        "La table transactions doit être copiée intégralement sur chaque executor",
+        "Le résultat ne peut plus contenir de doublons",
+        "La table clients tient en mémoire sur chaque executor"
+      ],
+      "correctAnswersIdx": [
+        0,
+        3
+      ],
+      "explanation": "La petite table est diffusée pour sonder localement ses clés depuis la grande table et éviter sa redistribution pour cette jointure."
+    },
+    {
+      "text": "Que signifie spark.sql.autoBroadcastJoinThreshold réglé à -1 dans la comparaison du TP 04 ?",
+      "options": [
+        "Le seuil devient illimité",
+        "Chaque table est diffusée à un seul executor",
+        "La sélection automatique standard par seuil est désactivée"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La valeur négative désactive le choix automatique fondé sur ce seuil. Une indication explicite reste possible."
+    },
+    {
+      "text": "Avec AQE actif, pourquoi le plan final peut-il comporter moins de tâches après un shuffle ?",
+      "options": [
+        "Spark a nécessairement réduit le nombre de cœurs physiques",
+        "Spark retire les lignes dont le traitement est long",
+        "Spark regroupe de petites partitions selon les tailles réellement observées"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les statistiques d’exécution permettent à AQE de regrouper des partitions et parfois de revoir la stratégie de jointure."
+    },
+    {
+      "text": "Une clé représente 30 % des ventes. Une tâche dure dix fois la médiane. Quel diagnostic tester ?",
+      "options": [
+        "Une absence de schéma dans tous les fichiers Parquet",
+        "Un défaut de réplication du NameNode",
+        "Un déséquilibre de clés et la gestion adaptative du skew"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Une clé dominante surcharge une partition et peut prolonger le stage. AQE peut scinder certaines partitions de jointure déséquilibrées."
+    },
+    {
+      "text": "Quand un bucketing compatible peut-il réduire les échanges ?",
+      "options": [
+        "Lors d’un filtre arbitraire sur une colonne sans lien",
+        "Lors de jointures répétées sur la clé de répartition commune",
+        "Lors de l’envoi de messages Kafka"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Une distribution physique compatible des clés peut être réutilisée pour éviter un nouveau shuffle."
+    },
+    {
+      "text": "Pourquoi remplacer une UDF Python simple par une fonction SQL native équivalente ?",
+      "options": [
+        "Désactiver la projection des colonnes",
+        "Réduire les transferts Java-Python et rendre l’expression visible à Catalyst",
+        "Imposer BatchEvalPython dans le plan"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les fonctions natives évitent le passage par le processus Python et sont mieux comprises par l’optimiseur."
+    },
+    {
+      "text": "[Plusieurs réponses] Comment évaluer le cache de transactions valides utilisé par plusieurs requêtes ?",
+      "options": [
+        "Vérifier Storage ou InMemoryTableScan",
+        "Conclure à partir du seul temps de cache()",
+        "Mesurer séparément remplissage et réutilisation",
+        "Comparer les résultats et les temps à données identiques"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "La demande de cache est paresseuse. Les actions mesurées et le plan permettent de confirmer sa matérialisation et son bénéfice."
+    },
+    {
+      "text": "Le producteur envoie des événements pendant un arrêt de Spark. Pourquoi une reprise peut-elle rattraper le retard ?",
+      "options": [
+        "Le driver reste actif après arrêt de la requête",
+        "Le producteur attend toujours le retour de chaque executor",
+        "Kafka conserve les enregistrements selon sa rétention"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le journal découple production et consommation tant que les offsets requis restent accessibles."
+    },
+    {
+      "text": "Un topic possède trois partitions sur un seul broker. Que signifie un facteur de réplication de 1 ?",
+      "options": [
+        "Chaque partition a une seule copie sans secours",
+        "Chaque message existe trois fois",
+        "Une seule partition peut être lue"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les partitions découpent le journal et la réplication détermine les copies sur des brokers distincts."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles conditions favorisent l’ordre des événements d’un utilisateur dans Kafka ?",
+      "options": [
+        "Conserver le partitionneur et le nombre de partitions",
+        "Utiliser une clé aléatoire pour chaque message",
+        "Se fier à un ordre global entre partitions",
+        "Employer user_id comme clé stable"
+      ],
+      "correctAnswersIdx": [
+        0,
+        3
+      ],
+      "explanation": "Une clé sérialisée de façon stable rejoint la même partition sous ces hypothèses. L’ordre du journal est local à la partition."
+    },
+    {
+      "text": "Deux messages du même topic ont l’offset 41 dans les partitions 0 et 2. Que conclure ?",
+      "options": [
+        "Une partition doit être supprimée",
+        "Ce sont deux positions différentes valides",
+        "Kafka a dupliqué le même enregistrement"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "L’offset est local à la partition. Le triplet topic, partition et offset identifie la position."
+    },
+    {
+      "text": "Le topic a trois partitions et spark.sql.shuffle.partitions vaut 2. Quel parallélisme attendre par défaut sans adaptation ni réglage supplémentaire ?",
+      "options": [
+        "Deux partitions de lecture puis trois après redistribution",
+        "Trois partitions de lecture puis deux après redistribution SQL",
+        "Six partitions de lecture"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le découpage Kafka détermine normalement les entrées et le réglage SQL contrôle le shuffle."
+    },
+    {
+      "text": "Comment lire l’historique encore disponible lors du premier démarrage d’une requête Kafka sans checkpoint ?",
+      "options": [
+        "startingOffsets = latest",
+        "startingOffsets = earliest",
+        "outputMode = complete"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "earliest commence aux premiers offsets disponibles. latest démarre à la fin pour une nouvelle requête."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels traitements permettent de récupérer les champs typés de value dans le TP 05 ?",
+      "options": [
+        "Convertir event_time exprimé en secondes Unix en timestamp",
+        "Convertir les octets en chaîne",
+        "Interpréter offset comme horodatage métier",
+        "Appliquer from_json avec le schéma attendu"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Le décodage rend le JSON lisible et le schéma extrait les champs. La conversion temporelle permet le fenêtrage."
+    },
+    {
+      "text": "Après une modification du producteur, des champs essentiels deviennent nuls sans exception. Quel premier contrôle effectuer ?",
+      "options": [
+        "Passer de update à complete",
+        "Comparer les messages bruts au schéma et isoler les rejets",
+        "Réduire le nombre de partitions Kafka"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Un décodage permissif peut produire des champs nuls si les noms, les types ou le format ont changé."
+    },
+    {
+      "text": "Une action survient à 10 h 00, Kafka horodate le message à 10 h 02 et Spark le traite à 10 h 03. Quelle heure sert à une fenêtre sur event_time ?",
+      "options": [
+        "10 h 02",
+        "10 h 03",
+        "10 h 00"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La fenêtre métier se fonde sur le champ du producteur, indépendamment du transport et du traitement."
+    },
+    {
+      "text": "À deux événements par seconde et un trigger de cinq secondes, quel volume moyen attendre par micro-lot sans retard ?",
+      "options": [
+        "10 événements",
+        "30 événements",
+        "2 événements"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le débit multiplié par l’intervalle donne environ dix événements. Le trigger ne fixe pas la taille des fenêtres."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles transformations peuvent traiter chaque événement sans conserver d’état entre micro-lots ?",
+      "options": [
+        "Compter toutes les actions depuis le démarrage",
+        "Filtrer les actions différentes de view",
+        "Compter par fenêtre encore ouverte",
+        "Sélectionner user_id et page"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "Une projection et un filtre dépendent de la ligne courante. Les comptes doivent retenir les résultats antérieurs."
+    },
+    {
+      "text": "Le flux contient cinq utilisateurs et quatre actions dont view. Après exclusion de view, combien de groupes (user_id, action) peuvent exister au maximum ?",
+      "options": [
+        "20",
+        "9",
+        "15"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Trois actions restent possibles pour chacun des cinq utilisateurs, soit quinze combinaisons."
+    },
+    {
+      "text": "Un compteur global par action change à chaque micro-lot. Quel mode affiche seulement les groupes modifiés ?",
+      "options": [
+        "Append",
+        "Complete",
+        "Update"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Update publie les lignes mises à jour. Complete réaffiche tous les groupes et append exige des lignes définitives."
+    },
+    {
+      "text": "Quel mode permet dans le TP de trier et de réafficher tous les comptes par action après chaque micro-lot ?",
+      "options": [
+        "Complete",
+        "Append",
+        "Update"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le tri global après agrégation porte ici sur la table complète à chaque déclenchement."
+    },
+    {
+      "text": "Pourquoi append échoue-t-il pour un comptage cumulatif sans fenêtre alors qu’il fonctionne pour une agrégation temporelle avec watermark ?",
+      "options": [
+        "Append accepte seulement les valeurs binaires",
+        "Le watermark transforme chaque agrégat en filtre sans état",
+        "La fenêtre peut devenir définitive alors que le compteur cumulatif reste modifiable"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La sortie append exige des résultats définitifs. La progression du seuil permet de fermer les fenêtres."
+    },
+    {
+      "text": "À quelle fenêtre fixe de 30 secondes appartient un événement à 12 h 00 min 30 s exactement, avec alignement sur la minute ?",
+      "options": [
+        "Aux deux fenêtres",
+        "[12:00:00, 12:00:30[",
+        "[12:00:30, 12:01:00["
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le début est inclus et la fin exclue, donc la borne commune appartient à la seconde fenêtre."
+    },
+    {
+      "text": "Une fenêtre glissante dure 30 secondes et avance de 10 secondes. À combien de fenêtres appartient normalement chaque événement ?",
+      "options": [
+        "1",
+        "3",
+        "2"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le rapport entre durée et pas est 30 / 10 = 3. Les trois fenêtres se chevauchent."
+    },
+    {
+      "text": "[Plusieurs réponses] Après progression du watermark, le maximum observé est 12:01:05 et le retard admis vaut 30 s. Quelles conclusions sont correctes pour une agrégation en append ?",
+      "options": [
+        "La fenêtre finissant à 12:00:30 peut être publiée",
+        "La fenêtre finissant à 12:01:00 est déjà définitive",
+        "Toute donnée arrivée 31 s après sa création est forcément rejetée",
+        "Le seuil calculé vaut 12:00:35"
+      ],
+      "correctAnswersIdx": [
+        0,
+        3
+      ],
+      "explanation": "Le seuil dépend du maximum observé moins 30 s. Seule la première fin de fenêtre est dépassée et le retard mural seul ne décide pas du rejet."
+    },
+    {
+      "text": "Pourquoi une fenêtre de 30 s avec tolérance de 30 s peut-elle rester ouverte bien plus d’une minute après son début ?",
+      "options": [
+        "Le temps de traitement augmente automatiquement la tolérance",
+        "Le flux est silencieux et le maximum des temps d’événement stagne",
+        "Chaque trigger réinitialise la fenêtre"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le seuil progresse avec le temps d’événement observé. Une minute est une approximation lorsque ce temps suit l’horloge."
+    },
+    {
+      "text": "Une requête redémarre avec son checkpoint existant et startingOffsets passé de latest à earliest. Où recommence-t-elle ?",
+      "options": [
+        "Aux positions enregistrées dans le checkpoint",
+        "À la fin actuelle du journal",
+        "Au premier message du topic"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La reprise utilise la progression sauvegardée. startingOffsets ne règle que le premier départ."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles conditions soutiennent une écriture exactement une fois dans le scénario Parquet du TP ?",
+      "options": [
+        "Un sink fichier qui suit les validations des micro-lots",
+        "Des offsets Kafka encore rejouables",
+        "Un checkpoint persistant propre à la requête",
+        "Un affichage console en mode complete"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La source peut rejouer les données, le checkpoint conserve la progression et le sink suit les lots déjà validés."
+    },
+    {
+      "text": "Deux événements métier identiques sont publiés à deux offsets différents. Que garantit à elle seule l’écriture exactement une fois des entrées Kafka ?",
+      "options": [
+        "Une seule ligne métier sera conservée",
+        "Les deux entrées peuvent être écrites chacune une fois",
+        "Les deux messages seront rejetés"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La garantie concerne la reprise des entrées source. Une déduplication métier exige une clé et un traitement spécifiques."
+    },
+    {
+      "text": "Quel couple convient pour stocker les nouvelles lignes du flux puis les analyser hors ligne ?",
+      "options": [
+        "writeStream en append vers Parquet puis spark.read.parquet",
+        "writeStream en update vers le sink fichier puis collect sur le flux",
+        "readStream sur la console puis write en complete"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le sink fichier ajoute des lignes définitives et la lecture batch permet d’analyser les fichiers déjà produits."
+    }
+  ]
+}
