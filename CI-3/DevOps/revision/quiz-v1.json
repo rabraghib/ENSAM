@@ -1,0 +1,1563 @@
+{
+  "title": "DevOps · Révision S9",
+  "description": "Git, SemVer, GitHub Actions, déploiement FastAPI sur OpenShift et compléments des présentations.",
+  "questions": [
+    {
+      "text": "Quel problème persiste si une équipe livre par sprints mais transmet manuellement le logiciel aux exploitants en fin de projet ?",
+      "options": [
+        "L’absence d’itérations côté développement",
+        "Le cloisonnement entre développement et exploitation",
+        "L’impossibilité de gérer les versions"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les sprints raccourcissent le développement. Le transfert tardif maintient une rupture de responsabilité."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles activités participent directement à la CI ?",
+      "options": [
+        "Approuver la mise en production",
+        "Ajuster les réplicas selon le trafic",
+        "Exécuter les tests à chaque intégration",
+        "Informer rapidement les auteurs d’un build cassé"
+      ],
+      "correctAnswersIdx": [
+        2,
+        3
+      ],
+      "explanation": "La CI détecte et signale les régressions. Le dimensionnement relève de l’exploitation et l’approbation de la livraison."
+    },
+    {
+      "text": "Chaque changement validé atteint la préproduction. Un responsable décide ensuite quand le publier. Quelle pratique décrit ce dernier mécanisme ?",
+      "options": [
+        "Livraison continue",
+        "Déploiement continu intégral",
+        "Intégration locale"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La version est prête à publier mais le passage en production reste soumis à une décision humaine."
+    },
+    {
+      "text": "Quel retour ferme la boucle DevOps après le déploiement ?",
+      "options": [
+        "La planification remplace les tests",
+        "Le build recrée systématiquement le dépôt",
+        "Les métriques de production alimentent la planification"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La surveillance révèle les problèmes vécus par les utilisateurs et permet de prioriser les corrections."
+    },
+    {
+      "text": "Quel résultat peut être conservé comme artefact de build ?",
+      "options": [
+        "La règle de protection de main",
+        "La déclaration du déclencheur",
+        "Un paquet compilé versionné"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Un artefact est un résultat matériel de l’exécution, réutilisable ou consultable ensuite."
+    },
+    {
+      "text": "Quel avantage un clone Git complet apporte-t-il en déplacement sans réseau ?",
+      "options": [
+        "Mettre à jour les références du serveur",
+        "Créer des commits et consulter l’historique local",
+        "Publier immédiatement sur origin"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le modèle distribué permet de travailler localement. Les échanges avec le serveur nécessitent une connexion."
+    },
+    {
+      "text": "Une adresse courriel locale remplace une valeur globale. Comment retrouver le fichier à l’origine de chaque réglage ?",
+      "options": [
+        "git log --decorate --all",
+        "git config --list --show-origin",
+        "git remote -v"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La configuration locale prévaut et --show-origin affiche la provenance des réglages."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles opérations préparent correctement un accès GitHub par SSH ?",
+      "options": [
+        "Envoyer la clé privée à GitHub",
+        "Régler uniquement user.email",
+        "Tester avec ssh -T git@github.com",
+        "Enregistrer la clé publique sur GitHub"
+      ],
+      "correctAnswersIdx": [
+        2,
+        3
+      ],
+      "explanation": "Le serveur connaît la clé publique. La clé privée reste locale et ssh -T vérifie l’authentification."
+    },
+    {
+      "text": "Que fait git clone URL atelier ?",
+      "options": [
+        "Initialise un dépôt vide sans historique",
+        "Renomme le dépôt sur le serveur",
+        "Crée une copie locale dans atelier et configure normalement origin"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le dernier argument choisit le répertoire local du clone."
+    },
+    {
+      "text": "Un fichier suivi passe de A à B, puis git add le capture. On le modifie en C. Que compare git diff --staged ?",
+      "options": [
+        "A et B",
+        "A et C",
+        "B et C"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "L’index contient B et HEAD contient A. La modification C apparaît dans git diff."
+    },
+    {
+      "text": "Un fichier déjà suivi reste visible après ajout à .gitignore. Comment le conserver localement et arrêter son suivi au prochain commit ?",
+      "options": [
+        "git restore fichier puis commit",
+        "git add -f fichier puis commit",
+        "git rm --cached fichier puis commit"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La règle d’exclusion concerne les fichiers non suivis. Retirer le fichier de l’index prépare sa suppression du dépôt."
+    },
+    {
+      "text": "Sur main, on exécute git branch piste puis on committe sans changer de branche. Quels éléments avancent ?",
+      "options": [
+        "piste uniquement",
+        "main et piste ensemble",
+        "main et le commit désigné via HEAD"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Créer le pointeur piste laisse main active. Seule la branche active reçoit le nouveau commit."
+    },
+    {
+      "text": "[Plusieurs réponses] Que peut-on affirmer après git fetch origin sur un dépôt ordinaire ?",
+      "options": [
+        "La branche active fusionne automatiquement les nouveautés",
+        "Les commits locaux sont publiés",
+        "Les références de suivi distantes peuvent changer",
+        "Le répertoire de travail reste intact"
+      ],
+      "correctAnswersIdx": [
+        2,
+        3
+      ],
+      "explanation": "Fetch récupère les objets et actualise notamment origin/main. L’intégration est une autre opération."
+    },
+    {
+      "text": "À quoi sert -u dans git push -u origin panier ?",
+      "options": [
+        "Réécrire la branche distante en cas de divergence",
+        "Inclure les fichiers untracked dans le push",
+        "Définir la branche amont pour les échanges suivants"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le suivi associe la branche locale à origin/panier. Seuls les commits publiés transportent les fichiers."
+    },
+    {
+      "text": "Deux branches ont des commits propres depuis leur ancêtre commun. Que fait git merge --ff-only sujet depuis main ?",
+      "options": [
+        "Il crée un commit à deux parents",
+        "Il rejoue automatiquement les commits de sujet",
+        "Il refuse la fusion"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Une avance rapide exige que main soit ancêtre de sujet dans ce cas de figure."
+    },
+    {
+      "text": "Quel mode conserve un commit de fusion même quand main pourrait simplement avancer vers la branche intégrée ?",
+      "options": [
+        "git merge --squash sujet",
+        "git rebase sujet",
+        "git merge --no-ff sujet"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "--no-ff matérialise l’intégration par un commit de fusion."
+    },
+    {
+      "text": "Après un squash suivi d’un commit, pourquoi git branch -d peut-il refuser de supprimer la branche source sans amont ?",
+      "options": [
+        "Les commits sources ne sont pas ancêtres de la branche active",
+        "Le squash interdit de supprimer une branche locale",
+        "Le squash laisse forcément un conflit ouvert"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le nouveau commit rassemble le contenu avec un seul parent. Git vérifie l’ascendance des commits."
+    },
+    {
+      "text": "Quelle opération convient pour replacer deux commits locaux privés sur le dernier origin/main avec un historique linéaire ?",
+      "options": [
+        "git branch origin/main",
+        "git merge --no-ff origin/main",
+        "git rebase origin/main depuis la branche privée après fetch"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le rebase rejoue les changements sur la nouvelle base et produit de nouveaux identifiants."
+    },
+    {
+      "text": "Un rebase est interrompu par un conflit. Comment garder la résolution et reprendre ?",
+      "options": [
+        "Corriger, git add puis git rebase --continue",
+        "git rebase --abort puis git add",
+        "Corriger puis git merge --continue"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "L’index enregistre la résolution et --continue reprend le rejeu interrompu."
+    },
+    {
+      "text": "Une branche locale non publiée a été supprimée de force. Comment retrouver son sommet récent ?",
+      "options": [
+        "Chercher dans git reflog puis recréer une branche sur le commit identifié",
+        "Recréer la branche sans préciser de commit",
+        "Exécuter git fetch --all pour récupérer tous les commits privés"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le reflog local peut conserver l’ancien identifiant tant que les entrées et objets restent accessibles."
+    },
+    {
+      "text": "Avec Git Flow, où développer une nouveauté pendant la stabilisation d’une version ?",
+      "options": [
+        "Dans un hotfix issu de main",
+        "Dans la release en stabilisation",
+        "Dans une feature issue de develop"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La release est réservée aux finitions. Les nouveautés suivent develop."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles étapes correspondent à un hotfix Git Flow classique sans release ouverte ?",
+      "options": [
+        "Partir de la version en production sur main",
+        "Taguer la version corrigée sur main",
+        "Reporter la correction dans develop",
+        "Fusionner uniquement dans develop"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le correctif vise la production et doit aussi rester présent dans les versions suivantes."
+    },
+    {
+      "text": "Une équipe livre plusieurs fois par jour depuis main après revue et tests. Quelle organisation minimise les branches durables ?",
+      "options": [
+        "Une branche permanente par développeur sans PR",
+        "Git Flow avec develop et releases parallèles",
+        "GitHub Flow et branches courtes"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "GitHub Flow garde une branche principale déployable et organise les changements autour des PR."
+    },
+    {
+      "text": "Quel message indique une correction compatible limitée au cache ?",
+      "options": [
+        "docs(cache): décrire la durée de validité",
+        "fix(cache): corriger la durée de validité",
+        "feat(cache)!: modifier la durée de validité"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "fix indique un correctif et cache précise le périmètre. Le point d’exclamation signalerait une rupture."
+    },
+    {
+      "text": "Depuis 4.8.9, deux fix et un feat compatible sont regroupés. Quelle version suit selon SemVer ?",
+      "options": [
+        "4.9.2",
+        "4.8.12",
+        "4.9.0"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le changement mineur domine les correctifs du même lot et remet le dernier nombre à zéro."
+    },
+    {
+      "text": "Depuis 1.6.2, un refactor porte un pied BREAKING CHANGE décrivant la suppression d’un paramètre public. Quel numéro choisir ?",
+      "options": [
+        "1.6.3",
+        "2.0.0",
+        "1.7.0"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La rupture du contrat public prime sur le type du message."
+    },
+    {
+      "text": "Que déclenche la dépréciation documentée d’une fonction publique encore utilisable dans une API stable 3.2.4 ?",
+      "options": [
+        "3.2.5",
+        "3.3.0",
+        "4.0.0"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Signaler une dépréciation exige une version mineure. La suppression incompatible imposerait une majeure."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles comparaisons de priorité SemVer sont justes ?",
+      "options": [
+        "2.0.0-beta.9 < 2.0.0-beta.10",
+        "2.0.0+17 > 2.0.0+8",
+        "2.0.0-alpha.1 < 2.0.0-alpha",
+        "2.0.0-rc.2 < 2.0.0"
+      ],
+      "correctAnswersIdx": [
+        0,
+        3
+      ],
+      "explanation": "Les nombres sont comparés numériquement, la version finale suit ses préversions et les métadonnées sont ignorées. Un préfixe identique plus court précède le plus long."
+    },
+    {
+      "text": "Pourquoi associer tags et messages conventionnels à git-changelog ?",
+      "options": [
+        "Calculer les dépendances des jobs CI",
+        "Imposer les règles de fusion au serveur Git",
+        "Regrouper les changements par version et par type"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les tags délimitent les versions et les types structurent les notes de changement."
+    },
+    {
+      "text": "Quel chemin permet à GitHub de découvrir un workflow dans le dépôt ?",
+      "options": [
+        ".github/workflows/verify.yml",
+        ".github/actions/verify.yml",
+        "workflows/github/verify.yml"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les workflows sont des fichiers YAML sous .github/workflows. Les actions locales ont leurs propres métadonnées."
+    },
+    {
+      "text": "[Plusieurs réponses] Un push doit satisfaire branches: ['topic/**'] et paths: ['lib/**']. Quels changements déclenchent le workflow ?",
+      "options": [
+        "topic/ui avec uniquement README.md",
+        "topic/api avec lib/io.py et README.md",
+        "main avec lib/io.py",
+        "topic/ui/menu avec lib/view.py"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "Les deux filtres doivent réussir. Un seul chemin retenu suffit et ** peut traverser plusieurs niveaux."
+    },
+    {
+      "text": "Quelle branche correspond à 'fix/*' mais pas au nom exact 'fix' ?",
+      "options": [
+        "fixes/login",
+        "fix/web/login",
+        "fix/login"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’étoile simple reste dans un segment. Il faut ** pour accepter les niveaux imbriqués."
+    },
+    {
+      "text": "Un workflow ignore les chemins 'docs/**'. Un push modifie docs/guide.md et src/menu.py. Que se passe-t-il sans autre filtre ?",
+      "options": [
+        "Seul le job nommé menu démarre",
+        "Le workflow est ignoré dès qu’un chemin est ignoré",
+        "Le workflow démarre"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "paths-ignore bloque le push seulement si tous les chemins modifiés sont ignorés."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels fichiers sont retenus par paths: ['web/**', '!web/tmp/**', 'web/tmp/keep.js'] ?",
+      "options": [
+        "web/tmp/test.js",
+        "web/tmp/keep.js",
+        "api/web/index.js",
+        "web/index.js"
+      ],
+      "correctAnswersIdx": [
+        1,
+        3
+      ],
+      "explanation": "Le motif négatif retire le sous-dossier puis la dernière inclusion rétablit un fichier précis."
+    },
+    {
+      "text": "Un push porte le tag v3.1. Le seul filtre de push est branches: ['**']. Quel résultat prévoir ?",
+      "options": [
+        "Une exécution car ** inclut les tags",
+        "Aucune exécution pour ce tag",
+        "Une exécution seulement si le commit est sur main"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le filtre branches seul sélectionne les références de branche. Un tag doit être prévu séparément."
+    },
+    {
+      "text": "Quel filtre sélectionne les push de tags commençant par prod- sans écouter les branches ?",
+      "options": [
+        "on.release.branches avec ['prod-*']",
+        "on.push.branches avec ['prod-*']",
+        "on.push.tags avec ['prod-*']"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Un tag poussé est une référence Git. Une publication de release est un autre événement."
+    },
+    {
+      "text": "Une PR va de bug/date vers stable. Le filtre pull_request.branches contient uniquement stable. Que vérifie-t-il ?",
+      "options": [
+        "La branche de destination stable",
+        "La branche source bug/date",
+        "Le nom de la branche par défaut"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Sur pull_request le filtre vise la base. La source est disponible dans github.head_ref."
+    },
+    {
+      "text": "Une PR ouverte reçoit un nouveau commit. Avec types: [opened, reopened], que manque-t-il pour traiter cette mise à jour ?",
+      "options": [
+        "edited",
+        "synchronize",
+        "created"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Une mise à jour du code de la PR produit synchronize. La liste explicite remplace les types par défaut."
+    },
+    {
+      "text": "Un workflow écoute push sur main avec paths ciblant src, et pull_request vers main sans paths. Une PR ouverte ne change que le README. Quel résultat ?",
+      "options": [
+        "Le bloc pull_request déclenche le workflow",
+        "Le filtre de push bloque la PR",
+        "Les deux blocs doivent réussir ensemble"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Chaque événement utilise ses propres filtres. Les restrictions du push ne s’étendent pas aux PR."
+    },
+    {
+      "text": "Quel événement permet de lancer un workflow depuis l’onglet Actions avec une cible choisie par l’opérateur ?",
+      "options": [
+        "workflow_dispatch",
+        "workflow_run",
+        "workflow_call"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "workflow_dispatch expose le lancement manuel et ses inputs lorsque le workflow existe sur la branche par défaut."
+    },
+    {
+      "text": "Un service externe veut signaler un événement métier au dépôt par API avec un type personnalisé. Quel déclencheur est prévu pour ce cas ?",
+      "options": [
+        "schedule",
+        "repository_dispatch",
+        "issue_comment"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "repository_dispatch transporte un événement externe dont le type peut être filtré."
+    },
+    {
+      "text": "Comment interpréter le cron '30 4 * * 2' en temps universel par défaut ?",
+      "options": [
+        "Le deuxième jour du mois à 04 h 30",
+        "Le mardi à 04 h 30",
+        "Toutes les quatre heures à la minute 30"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le dernier champ représente le jour de semaine. Le troisième champ, jour du mois, est libre."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels couples événement et activité correspondent au besoin indiqué ?",
+      "options": [
+        "issues avec labeled pour un ajout de label sur une issue",
+        "release avec published pour une publication",
+        "pull_request avec reopened pour chaque nouveau commit",
+        "workflow_run avec completed pour les succès seulement"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1
+      ],
+      "explanation": "labeled et published correspondent aux actions indiquées. synchronize traite les nouveaux commits et completed inclut les échecs."
+    },
+    {
+      "text": "Le workflow Aval écoute workflow_run sur Contrôles avec types: [completed]. Contrôles échoue. Comment interdire au job de publication de démarrer ?",
+      "options": [
+        "Ajouter needs: Contrôles dans Aval",
+        "Tester github.event.workflow_run.conclusion == 'success'",
+        "Tester uniquement github.event_name == 'workflow_run'"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La conclusion appartient à l’événement reçu. needs relie des jobs d’un même workflow."
+    },
+    {
+      "text": "Pourquoi checkout doit-il parfois utiliser github.event.workflow_run.head_sha au lieu du sommet courant de main ?",
+      "options": [
+        "Cette valeur contient le nom du runner initial",
+        "Un autre commit peut avoir été poussé depuis les contrôles",
+        "Le sommet de main est toujours le commit validé"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le SHA du run amont identifie exactement la révision vérifiée."
+    },
+    {
+      "text": "Pour une PR de essai vers main, quels champs lire respectivement pour la source et la cible ?",
+      "options": [
+        "github.base_ref puis github.head_ref",
+        "github.ref puis github.sha",
+        "github.head_ref puis github.base_ref"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La tête désigne la source et la base la cible. github.ref peut viser une référence de fusion."
+    },
+    {
+      "text": "Quel test sélectionne uniquement un push de branche sur main, même si des tags et des lancements manuels sont écoutés ?",
+      "options": [
+        "github.ref_name == 'main'",
+        "github.event_name == 'push' && github.ref == 'main'",
+        "github.event_name == 'push' && github.ref == 'refs/heads/main'"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’événement exclut le lancement manuel et la référence complète distingue branche et tag."
+    },
+    {
+      "text": "Quelle condition reconnaît les branches release/ imbriquées dans github.ref lors d’un push ?",
+      "options": [
+        "startsWith(github.ref, 'refs/heads/release/')",
+        "contains(github.ref, 'release')",
+        "endsWith(github.ref, 'release/')"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le préfixe complet évite les branches qui contiennent simplement le mot release ailleurs."
+    },
+    {
+      "text": "Un job possède runs-on et steps. Quelle répartition des responsabilités est correcte ?",
+      "options": [
+        "Chaque step reçoit un runner neuf",
+        "Le runner exécute les steps du job dans leur ordre",
+        "Tous les jobs utilisent toujours le même répertoire"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le runner est affecté au job. Les steps partagent les fichiers mais les commandes run ont des processus distincts."
+    },
+    {
+      "text": "Quelle step installe une version précise de Python via l’action du cours ?",
+      "options": [
+        "run: actions/setup-python@v5 avec env.version",
+        "uses: python avec runs-on: '3.13'",
+        "uses: actions/setup-python@v5 avec with.python-version"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "uses appelle une action et with fournit son entrée python-version. runs-on sélectionne le runner du job."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels défauts corriger dans une step qui déclare simultanément uses et run et dont la sortie est lue via steps.pack.outputs.url alors qu’elle a seulement name: pack ?",
+      "options": [
+        "Séparer la commande et l’action en deux steps",
+        "Donner id: pack à la step productrice",
+        "Déplacer uses dans env",
+        "Remplacer steps.pack par jobs.pack"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1
+      ],
+      "explanation": "Une step choisit un mode d’exécution. La référence de sortie dépend de son id et du nom de sortie déclaré."
+    },
+    {
+      "text": "Un job lint réussit. Le job test sur un autre runner hébergé ne trouve ni le code ni les dépendances. Pourquoi ?",
+      "options": [
+        "pytest exige que les deux jobs portent le même id",
+        "needs impose l’ordre sans transférer l’espace de travail",
+        "Le succès du lint efface les fichiers du dépôt"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Chaque job hébergé repart sur une machine propre. Il faut y récupérer le code et préparer les dépendances."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels contrôles correspondent au TP Python ?",
+      "options": [
+        "python -m compileall app pour vérifier la compilation",
+        "ruff check . pour l’analyse statique",
+        "docker push pour valider les assertions Python",
+        "pytest pour les tests"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Ruff inspecte le code, pytest exécute les tests et compileall compile les modules. Le push publie une image."
+    },
+    {
+      "text": "Les jobs A et B sont indépendants. C dépend de A et D dépend de B et C. A termine alors que B tourne encore. Quel job peut démarrer ?",
+      "options": [
+        "C et D",
+        "Aucun avant la fin de B",
+        "C seul"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "C a satisfait son unique dépendance. D attend encore B et C."
+    },
+    {
+      "text": "Le lint dure 2 min, les tests 6 min et le calcul de version 1 min. Tous démarrent ensemble. Un build de 3 min attend les trois. Durée minimale hors attente de runner ?",
+      "options": [
+        "9 min",
+        "7 min",
+        "12 min"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La branche la plus lente impose 6 minutes avant le build de 3 minutes."
+    },
+    {
+      "text": "Un job A échoue. B a needs: A sans condition et C a needs: B sans condition. Que deviennent B et C ?",
+      "options": [
+        "Les deux sont marqués réussis",
+        "Les deux sont sautés",
+        "B est sauté mais C démarre"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le succès implicite requis bloque B et la dépendance sautée bloque C."
+    },
+    {
+      "text": "Une step doit collecter les logs seulement après un échec du job en cours. Quel if choisir ?",
+      "options": [
+        "cancelled()",
+        "always()",
+        "failure()"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "failure() cible un échec antérieur. always() couvre aussi le succès et cancelled() vise l’annulation."
+    },
+    {
+      "text": "Le nettoyage porte if: always() dans un job jamais démarré car sa dépendance a échoué. Que se passe-t-il ?",
+      "options": [
+        "Le nettoyage est sauté avec son job",
+        "Il s’exécute sur le runner du job précédent",
+        "Il relance la dépendance en erreur"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La condition d’une step ne peut agir que si son job est exécuté."
+    },
+    {
+      "text": "La variable MODE vaut global au workflow, test au job et local dans la première step seulement. Que lit une deuxième step Bash avec $MODE ?",
+      "options": [
+        "test",
+        "local",
+        "global"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La portée la plus proche applicable est celle du job. Le remplacement de la première step a expiré."
+    },
+    {
+      "text": "Que produit export MODE=rapide dans un run Bash pour le run suivant du même job, en l’absence de toute autre définition ?",
+      "options": [
+        "MODE y vaut rapide",
+        "MODE est disponible dans tous les jobs",
+        "MODE n’y est pas défini"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Un export concerne le processus et ses enfants. Utiliser GITHUB_ENV pour les steps suivantes."
+    },
+    {
+      "text": "APP vaut bleu dans le job. Une step Bash écrit APP=vert dans GITHUB_ENV puis affiche immédiatement $APP. La step suivante affiche aussi $APP. Que lit-on ?",
+      "options": [
+        "vert puis vert",
+        "bleu puis vert",
+        "bleu puis bleu"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le runner applique le fichier d’environnement après la fin de la step qui écrit."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles expressions permettent de lire une variable de workflow env nommée SITE dans les contextes indiqués ?",
+      "options": [
+        "Dans une expression, ${{ secrets.SITE }} par défaut",
+        "Dans PowerShell, $env:SITE",
+        "Dans une expression de step, ${{ env.SITE }}",
+        "Dans Bash, $SITE"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le shell détermine la syntaxe locale. Le contexte env contient les variables YAML et secrets est un espace distinct."
+    },
+    {
+      "text": "Une step id: calcul écrit n=8 dans GITHUB_OUTPUT. Comment lire cette valeur dans la step suivante du même job ?",
+      "options": [
+        "needs.calcul.outputs.n",
+        "steps.calcul.outputs.n",
+        "env.n"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La sortie appartient à la step identifiée. Elle ne devient pas automatiquement une variable d’environnement."
+    },
+    {
+      "text": "Le job source expose un output numéro nommé num. relais dépend de source, puis publier dépend seulement de relais. Comment lire directement needs.source.outputs.num dans publier ?",
+      "options": [
+        "Définir uniquement name: source sur la step de publication",
+        "Renommer relais en num",
+        "Ajouter source aux needs de publier"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le contexte needs expose les dépendances directes. Le relais pourrait aussi republier la valeur."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles opérations transmettent un identifiant calculé entre deux jobs ?",
+      "options": [
+        "Déclarer le producteur dans needs et lire needs.<job>.outputs.<nom>",
+        "Écrire uniquement dans GITHUB_ENV du producteur",
+        "Écrire la valeur dans GITHUB_OUTPUT depuis une step avec id",
+        "Relier une sortie du job à steps.<id>.outputs.<clé>"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "La valeur traverse les niveaux step, job et dépendance. GITHUB_ENV reste local au job."
+    },
+    {
+      "text": "Un rapport HTML de plusieurs fichiers doit passer du job analyse au job publier. Quelle solution choisir ?",
+      "options": [
+        "Écrire le nom du dossier dans GITHUB_OUTPUT uniquement",
+        "Définir un env global qui contient le chemin local",
+        "Upload puis download d’un artefact nommé avec dépendance entre jobs"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Un chemin est une chaîne. Le transfert de l’artefact préserve réellement les fichiers."
+    },
+    {
+      "text": "Un booléen manuel simulation est décoché. Quelle condition emploie sa valeur typée pour autoriser la publication ?",
+      "options": [
+        "inputs.simulation == 'oui'",
+        "!inputs.simulation",
+        "github.event.inputs.simulation == true"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le contexte inputs conserve false comme booléen. La négation donne alors true."
+    },
+    {
+      "text": "Comment limiter une saisie manuelle à recette et production avec recette présélectionnée ?",
+      "options": [
+        "type: environment, default: false",
+        "type: string, required: true uniquement",
+        "type: choice, options: [recette, production], default: recette"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "choice fournit une liste fermée et default choisit une valeur initiale."
+    },
+    {
+      "text": "Une sortie de step contient le texte 'false'. Comment obtenir un vrai booléen avant évaluation ?",
+      "options": [
+        "fromJSON(steps.cfg.outputs.actif)",
+        "format('{0}', steps.cfg.outputs.actif)",
+        "toJSON(steps.cfg.outputs.actif)"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "fromJSON interprète le texte JSON. Une chaîne non vide seule peut être évaluée comme vraie."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles fonctions conviennent aux tâches proposées ?",
+      "options": [
+        "toJSON pour extraire un booléen depuis une chaîne JSON",
+        "format pour insérer une valeur dans un modèle",
+        "join pour réunir les éléments d’une liste",
+        "hashFiles pour faire dépendre une clé de cache du contenu d’un fichier"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "hashFiles calcule une empreinte, join concatène et format substitue des paramètres. toJSON sérialise et fromJSON interprète."
+    },
+    {
+      "text": "Un job déclare env: {CIBLE: production}. Il doit demander une validation et accéder aux secrets protégés. Que manque-t-il ?",
+      "options": [
+        "environment: production sur le job et approbateurs configurés sur cet environnement",
+        "Un input texte nommé production",
+        "Un runner portant le label production"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La protection dépend de l’environnement GitHub associé au job et de ses règles configurées."
+    },
+    {
+      "text": "Où ranger un nom de namespace public et un kubeconfig authentifié dans GitHub Actions ?",
+      "options": [
+        "Le kubeconfig dans un artefact public et le namespace dans secrets",
+        "Le namespace dans vars et le kubeconfig dans secrets",
+        "Les deux dans vars"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le namespace est un paramètre ordinaire. Le kubeconfig peut contenir des identifiants d’accès."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles précautions réduisent les risques liés à une action externe privilégiée ?",
+      "options": [
+        "Fixer un identifiant de commit complet vérifié",
+        "Limiter les permissions et les secrets accessibles",
+        "Suivre systématiquement @main pour garantir la reproductibilité",
+        "Examiner le code et la maintenance du dépôt"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "La revue aide à établir la confiance. Un commit précis fixe la version et les droits minimaux limitent les conséquences d’un défaut."
+    },
+    {
+      "text": "Trois workflows partagent une suite de steps exécutée dans leur job courant. Quel mécanisme convient ?",
+      "options": [
+        "Un environnement protégé",
+        "Une action composite",
+        "Un workflow_run après chaque step"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Une action composite regroupe des steps réutilisables sur le runner du job appelant."
+    },
+    {
+      "text": "Pourquoi une action locale ./.github/actions/info reste-t-elle introuvable sur un runner neuf malgré un action.yml valide dans Git ?",
+      "options": [
+        "L’action doit être publiée sur Marketplace",
+        "Le job ne déclare pas de matrix",
+        "Le checkout du dépôt manque avant l’appel"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le chemin relatif est résolu dans l’espace de travail qui doit contenir les fichiers du dépôt."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles déclarations appartiennent à une action composite qui expose le résultat d’un script ?",
+      "options": [
+        "runs-on: ubuntu-latest dans les métadonnées de l’action",
+        "runs.using: composite",
+        "shell: bash sur la step run Bash",
+        "outputs avec value pointant sur la sortie de la step interne"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le job appelant choisit le runner. L’action indique le moteur, le shell des scripts et la correspondance des sorties."
+    },
+    {
+      "text": "Une action doit embarquer ses outils système et transmettre un paramètre à entrypoint.sh sous Linux. Quel choix convient ?",
+      "options": [
+        "workflow_dispatch sans steps",
+        "runs.using: docker avec image: Dockerfile et args",
+        "runs.using: composite avec uniquement un champ image"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le Dockerfile prépare l’environnement et args transmet les arguments au point d’entrée."
+    },
+    {
+      "text": "Comment réutiliser une chaîne complète de plusieurs jobs depuis un autre workflow ?",
+      "options": [
+        "Déclarer workflow_call et utiliser jobs.<id>.uses côté appelant",
+        "Déclarer seulement workflow_dispatch et attendre un appel par needs",
+        "Mettre le chemin du workflow dans steps.run"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "workflow_call expose un workflow réutilisable. L’appel intervient au niveau du job."
+    },
+    {
+      "text": "Une matrice comporte 3 systèmes, 2 versions et 2 modes. On exclut un système entier pour un seul mode, toutes versions confondues. Combien de variantes restent ?",
+      "options": [
+        "10",
+        "11",
+        "8"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le produit initial vaut 12. L’exclusion vise deux versions du couple système-mode, donc 12 moins 2."
+    },
+    {
+      "text": "Une matrice croise Linux et Windows avec deux versions. include ajoute {os: Linux, debug: true}. Quel effet si debug est absent des axes ?",
+      "options": [
+        "Deux variantes Linux enrichies et quatre variantes au total",
+        "Création d’une cinquième variante",
+        "Remplacement de toutes les versions Linux par une variante unique"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le champ supplémentaire peut compléter les deux combinaisons Linux sans changer leurs valeurs d’axe."
+    },
+    {
+      "text": "La matrice A et B × 1 et 2 exclut B-2 puis inclut explicitement {os: B, version: 2}. Combien de variantes finales ?",
+      "options": [
+        "4",
+        "5",
+        "3"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "exclude retire B-2 avant le traitement de include. L’entrée complète incompatible avec les variantes restantes recrée B-2."
+    },
+    {
+      "text": "Quel est le résultat de fail-fast: false si une variante échoue sans tolérance d’erreur ?",
+      "options": [
+        "La variante en erreur est considérée réussie",
+        "Les autres peuvent finir et l’échec reste comptabilisé",
+        "Toutes les variantes sont annulées"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Désactiver l’annulation anticipée permet de collecter les autres résultats sans masquer l’erreur."
+    },
+    {
+      "text": "Six variantes de 4 minutes chacune ont max-parallel: 2 et assez de runners. Durée minimale sans incident ?",
+      "options": [
+        "8 minutes",
+        "24 minutes",
+        "12 minutes"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Trois vagues de deux variantes suffisent. La limite concerne la simultanéité."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles écritures exploitent correctement une matrice ayant les axes os et python ?",
+      "options": [
+        "Versions déclarées comme chaînes, dont '3.10'",
+        "max-parallel sous matrix comme axe pour limiter les exécutions",
+        "python-version: ${{ matrix.python }} dans with de setup-python",
+        "runs-on: ${{ matrix.os }}"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Le contexte matrix expose la combinaison courante. Les guillemets conservent le zéro final et max-parallel relève de strategy."
+    },
+    {
+      "text": "Dans le job fabriquer, la step ver écrit v=rc7 dans GITHUB_OUTPUT. Le job expose une sortie tag liée à steps.ver.outputs.v. Quelle expression permet à un job avec needs: fabriquer de récupérer rc7 ?",
+      "options": [
+        "needs.fabriquer.outputs.v",
+        "steps.ver.outputs.tag",
+        "needs.fabriquer.outputs.tag"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La clé publique du job est tag. La clé v est interne à la step ver."
+    },
+    {
+      "text": "Le job build doit attendre lint et toutes les variantes de test, puis publier uniquement sur une branche stable lors d’un push. Quelle configuration convient ?",
+      "options": [
+        "needs: test et if: github.ref_name == 'stable'",
+        "needs: [lint, test] et if: github.event_name == 'push' && github.ref == 'refs/heads/stable'",
+        "needs: [lint, test] et if: always() && github.ref_name == 'stable'"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les deux dépendances imposent la réussite des contrôles par défaut. Le double test limite l’événement et la branche. always() lèverait la condition implicite de succès."
+    },
+    {
+      "text": "Un workflow manuel a un input cible valant recette ou production. Après tests, seul le job de la cible demandée doit partir. Que faut-il sur chacun des deux jobs ?",
+      "options": [
+        "Une matrice des deux destinations sans condition",
+        "Une déclaration environment seule",
+        "needs: test et un if comparant inputs.cible à sa destination"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La dépendance attend les tests et le if filtre le choix. environment applique les règles de la destination sans la sélectionner."
+    },
+    {
+      "text": "Une matrice comporte trois systèmes et trois versions. Un couple est exclu, une quatrième plateforme reçoit une version unique via include. Deux autres jobs hors matrice sont exécutés une fois chacun. Combien d’instances au total ?",
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La matrice produit 9 moins 1 plus 1, soit 9 instances. Les deux jobs simples portent le total à 11."
+    },
+    {
+      "text": "[Plusieurs réponses] Une application doit être testée sur Linux et Windows. Chaque combinaison doit fournir un résultat, même si la première échoue, avec un seul runner utilisé à la fois pour cette matrice. Quels réglages choisir ?",
+      "options": [
+        "strategy.fail-fast: true",
+        "Exclure la seconde plateforme avec exclude",
+        "strategy.fail-fast: false",
+        "strategy.max-parallel: 1"
+      ],
+      "correctAnswersIdx": [
+        2,
+        3
+      ],
+      "explanation": "fail-fast désactivé préserve les essais restants. max-parallel égal à un les sérialise sans réduire la couverture."
+    },
+    {
+      "text": "Quelle paire distingue correctement construction et exécution d’une image Docker ?",
+      "options": [
+        "EXPOSE lance le serveur et COPY publie son port",
+        "RUN installe pendant le build et CMD propose la commande de démarrage",
+        "CMD installe pendant le build et RUN lance chaque conteneur"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "RUN exécute une opération lors de la construction. CMD fournit la commande par défaut au lancement."
+    },
+    {
+      "text": "Pourquoi copier requirements.txt et installer les dépendances avant de copier le reste de l’application ?",
+      "options": [
+        "Réutiliser la couche d’installation quand seul le code change",
+        "Ouvrir automatiquement le port du conteneur",
+        "Supprimer la nécessité de construire l’image"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le cache des couches précédentes reste réutilisable si le fichier des dépendances est inchangé."
+    },
+    {
+      "text": "Une image FastAPI déclare EXPOSE 8000 et Uvicorn écoute seulement sur 127.0.0.1. Que faut-il corriger pour accepter le trafic du Service ?",
+      "options": [
+        "Ajouter un second tag latest",
+        "Remplacer EXPOSE par EXPOSE 80 uniquement",
+        "Faire écouter Uvicorn sur 0.0.0.0:8000"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "EXPOSE documente le port. Une écoute limitée à la boucle locale ne reçoit pas les connexions adressées à l’interface du pod."
+    },
+    {
+      "text": "Quel intérêt présente USER appuser pour le déploiement OpenShift ?",
+      "options": [
+        "Accorder au conteneur les droits administrateur du cluster",
+        "Authentifier le push vers le registre",
+        "Préparer le logiciel à fonctionner sans privilèges root"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le processus doit fonctionner avec des permissions limitées et disposer uniquement des accès nécessaires."
+    },
+    {
+      "text": "Après docker build sur un runner éphémère, que faut-il faire pour que le cluster récupère l’image de cette révision ?",
+      "options": [
+        "Conserver le même tag local et arrêter le runner",
+        "Publier l’image dans un registre accessible et référencer son tag de commit dans le manifeste",
+        "Transmettre seulement le Dockerfile au Service"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le cluster récupère l’image publiée. Le tag de commit permet de relier le déploiement à la révision testée."
+    },
+    {
+      "text": "Dans le TP OpenShift, pourquoi déployer dépend-il directement des jobs image et infrastructure alors que l’infrastructure dépend déjà de l’image ?",
+      "options": [
+        "Pour lire le tag du job image et attendre la ConfigMap",
+        "Pour exécuter deux fois la publication Docker",
+        "Pour partager automatiquement le kubeconfig du premier runner"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le tag exige une dépendance directe dans needs et le déploiement requiert la configuration déjà créée."
+    },
+    {
+      "text": "Quel bloc Terraform configure l’accès au cluster et quel bloc décrit une ConfigMap à gérer ?",
+      "options": [
+        "provider puis resource",
+        "backend puis output",
+        "variable puis provider"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le provider dialogue avec le cluster. La ressource décrit l’objet que Terraform doit maintenir."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles associations Terraform sont correctes ?",
+      "options": [
+        "provider pour créer systématiquement un namespace",
+        "variable pour déclarer une entrée",
+        "backend pour choisir le stockage du state",
+        "output pour exposer une valeur"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Les entrées, les sorties et le stockage ont des rôles distincts. Le fournisseur configure l’accès, la création passe par une ressource."
+    },
+    {
+      "text": "Comment fournir namespace_name à Terraform depuis l’environnement du runner ?",
+      "options": [
+        "TF_OUTPUT_namespace_name",
+        "TF_VAR_namespace_name",
+        "GITHUB_OUTPUT_namespace_name"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Terraform reconnaît le préfixe TF_VAR_ suivi du nom de variable déclaré."
+    },
+    {
+      "text": "Quel ordre convient pour préparer un projet neuf, vérifier sa configuration, examiner les changements puis les appliquer ?",
+      "options": [
+        "init → validate → plan → apply",
+        "plan → init → apply → validate",
+        "validate → destroy → init → plan"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "init installe les fournisseurs, validate contrôle la configuration, plan prévisualise et apply réalise les opérations."
+    },
+    {
+      "text": "Une ConfigMap gérée change dans main.tf. Le plan indique une modification. Quelle affirmation est juste avant apply ?",
+      "options": [
+        "La modification est prévue et l’objet distant conserve encore sa valeur",
+        "validate est la commande qui publiera la modification",
+        "Le plan a déjà remplacé la ConfigMap"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le plan décrit l’écart et les opérations envisagées. apply modifie l’infrastructure."
+    },
+    {
+      "text": "Quel intérêt présente terraform plan -out=tfplan suivi de terraform apply tfplan ?",
+      "options": [
+        "Placer le state automatiquement dans Git",
+        "Réinstaller tous les fournisseurs à chaque changement",
+        "Appliquer les opérations du plan enregistré"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le fichier conserve le plan à exécuter. L’application d’un plan enregistré ne demande pas une nouvelle validation interactive."
+    },
+    {
+      "text": "Au second passage sur un runner neuf, Terraform tente de créer une ConfigMap déjà présente. Quelle hypothèse du TP explique ce comportement ?",
+      "options": [
+        "Les pods ont consommé la ConfigMap",
+        "Le fichier de variables est devenu un output",
+        "Le state local a disparu avec le premier runner"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Sans la correspondance stockée dans le state, Terraform peut considérer la ressource déclarée comme nouvelle."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles pratiques conviennent au state Terraform d’une équipe ?",
+      "options": [
+        "Le publier comme documentation de l’infrastructure",
+        "Éviter deux écritures concurrentes avec un verrou",
+        "Le conserver dans un backend persistant à accès contrôlé",
+        "Exclure les copies locales du dépôt"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le state lie la configuration aux objets réels et peut contenir des données sensibles. Persistance et verrouillage protègent cette correspondance."
+    },
+    {
+      "text": "Une configuration déjà appliquée sans dérive donne ensuite un plan vide. Quel principe illustre ce résultat ?",
+      "options": [
+        "L’idempotence",
+        "Le rollback",
+        "Le basculement automatique"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Répéter l’opération avec le même état désiré ne nécessite aucun changement supplémentaire."
+    },
+    {
+      "text": "Quelle commande retire les ressources gérées par le projet Terraform courant ?",
+      "options": [
+        "terraform destroy",
+        "terraform validate",
+        "terraform fmt -check"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "destroy prépare et exécute la suppression des objets gérés après validation. Les deux autres commandes contrôlent les fichiers."
+    },
+    {
+      "text": "Un Service sélectionne app=front mais les pods prêts ont app=web. Où corriger le routage ?",
+      "options": [
+        "Augmenter le nombre de réplicas sans changer les labels",
+        "Changer le nom du fichier YAML",
+        "Aligner le sélecteur du Service et les labels des pods"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le Service détermine ses cibles à partir des labels. Des pods supplémentaires mal étiquetés restent hors sélection."
+    },
+    {
+      "text": "Un Service reçoit sur 80 et l’application écoute sur 8000. Quel couple placer dans le Service ?",
+      "options": [
+        "port: 80 et targetPort: 8000",
+        "port: 8000 et targetPort: 80",
+        "port: 80 et targetPort: 80"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "port est l’entrée du Service. targetPort est le port visé sur le pod."
+    },
+    {
+      "text": "Le Deployment demande quatre réplicas et un pod est supprimé. Quelle réaction attendre si le cluster a assez de capacité ?",
+      "options": [
+        "Le registre Docker restaure le pod supprimé",
+        "Le ReplicaSet fait créer un pod pour retrouver quatre réplicas",
+        "Le Service change le nombre désiré à trois"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le contrôleur rapproche le nombre de pods du nombre demandé par le Deployment."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles commandes réalisent les opérations indiquées dans le projet actif ?",
+      "options": [
+        "kubectl get svc pour lire les événements de démarrage d’un pod",
+        "kubectl apply -f web.yaml pour appliquer le manifeste",
+        "kubectl logs web-abc pour lire les journaux du pod",
+        "kubectl scale deployment/web --replicas=6 pour ajuster la cible"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "apply soumet le manifeste, logs lit les journaux et scale change le nombre désiré. describe pod permet d’examiner les événements."
+    },
+    {
+      "text": "Le processus reste vivant mais le pod ne peut momentanément servir les requêtes. Quelle sonde doit l’écarter du trafic sans demander de redémarrage ?",
+      "options": [
+        "maxSurge",
+        "readinessProbe",
+        "livenessProbe"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La readiness détermine l’aptitude à servir. Une liveness en échec répété conduit au redémarrage du conteneur."
+    },
+    {
+      "text": "Un Deployment stable vise trois réplicas avec maxSurge: 1 et maxUnavailable: 0. Le premier nouveau pod ne devient jamais prêt. Que prévoit la stratégie de mise à jour en l’absence d’autre panne ?",
+      "options": [
+        "Retirer les trois anciens avant le premier test",
+        "Conserver les trois anciens prêts et attendre le nouveau",
+        "Passer durablement à quatre réplicas désirés"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Une place supplémentaire permet de tester le nouveau pod. Le budget d’indisponibilité nul empêche le retrait volontaire d’un ancien prêt à ce stade."
+    },
+    {
+      "text": "La ConfigMap change mais le titre chargé via envFrom reste ancien dans les processus existants. Pourquoi ?",
+      "options": [
+        "Les variables ont été injectées au démarrage des conteneurs",
+        "Terraform ne sait créer que des Secrets",
+        "Le Service mémorise les variables d’environnement"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les processus déjà lancés conservent leur environnement. Renouveler les pods permet de relire les valeurs."
+    },
+    {
+      "text": "Le Service fonctionne en interne et la Route répond en HTTP. Quelle modification du TP permet au routeur de gérer HTTPS et de rediriger HTTP ?",
+      "options": [
+        "Changer le port interne du conteneur en 443 sans certificat",
+        "Configurer la terminaison edge et la politique Redirect",
+        "Remplacer la ConfigMap par un Secret vide"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La terminaison edge prend en charge le certificat côté routeur. Redirect renvoie le client HTTP vers HTTPS."
+    },
+    {
+      "text": "Une variante déployée affiche ImagePullBackOff. Quel contrôle prioriser ?",
+      "options": [
+        "Modifier le cron GitHub",
+        "Augmenter la durée de la sonde HTTP",
+        "Inspecter les événements du pod, le tag et l’accès au registre"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le cluster ne récupère pas l’image. Les événements de describe pod précisent souvent la cause avant même le lancement."
+    },
+    {
+      "text": "[Plusieurs réponses] Le délai de rollout status expire et la nouvelle version échoue au démarrage. Quelles actions sont adaptées ?",
+      "options": [
+        "Consulter les logs et les événements du pod",
+        "Corriger la révision dans Git et vérifier le prochain déploiement",
+        "Restaurer la révision précédente avec rollout undo si nécessaire",
+        "Considérer que le timeout a forcément restauré la version précédente"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le délai signale un échec de la commande. Le retour arrière opérationnel et la correction durable dans Git sont deux actions distinctes."
+    },
+    {
+      "text": "Un fichier suivi modifié, un fichier neuf non ignoré et un fichier ignoré sont présents. Que range git stash push -u ?",
+      "options": [
+        "Les trois fichiers",
+        "Le fichier suivi modifié et le fichier neuf non ignoré",
+        "Uniquement les modifications staged"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le stash ordinaire couvre les modifications suivies. -u ajoute les untracked et -a inclurait aussi les ignorés."
+    },
+    {
+      "text": "Comment réappliquer une sauvegarde locale pour l’essayer tout en la gardant en cas de réussite ?",
+      "options": [
+        "git stash apply",
+        "git stash pop",
+        "git stash drop"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "apply conserve l’entrée après succès. pop la retire après succès et drop la supprime sans la rejouer."
+    },
+    {
+      "text": "Un git stash pop produit un conflit. Que devient normalement l’entrée ?",
+      "options": [
+        "Elle reste dans la liste pendant la résolution",
+        "Elle est supprimée avant l’application",
+        "Elle devient automatiquement un commit sur main"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La suppression automatique dépend de la réussite. Vérifier avec git stash list avant tout nettoyage."
+    },
+    {
+      "text": "Quel outil convient à une équipe qui veut gérer elle-même un contrôleur de CI et réutiliser un parc d’agents et de plugins internes ?",
+      "options": [
+        "Jenkins",
+        "Terraform",
+        "Kubernetes seul"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Jenkins organise les pipelines sur des agents et permet à l’équipe de gérer les extensions et le contrôleur."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles responsabilités sont correctement réparties dans Jenkins ?",
+      "options": [
+        "Les credentials remplacent les phases du pipeline",
+        "Les agents exécutent les tâches",
+        "stash et unstash transfèrent des fichiers entre espaces de travail",
+        "Le contrôleur planifie les exécutions"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le contrôleur orchestre et les agents travaillent dans des espaces potentiellement distincts. Les credentials stockent les identifiants."
+    },
+    {
+      "text": "Dans Jenkins, une commande de test échoue sans interception avant le stage Publication. Quels blocs post globaux parmi always, failure et success sont alors exécutés ?",
+      "options": [
+        "always et success",
+        "always et failure",
+        "failure uniquement"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "L’échec interrompt les stages ordinaires suivants. Le bilan général et le traitement d’échec restent applicables."
+    },
+    {
+      "text": "Quel rapprochement entre Jenkins et GitHub Actions est cohérent ?",
+      "options": [
+        "Credentials et matrice, plugin et branche",
+        "Jenkinsfile et fichier de workflow, agent et runner",
+        "Jenkinsfile et secret, agent et événement"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le fichier décrit le pipeline et la machine d’exécution réalise les tâches. Les credentials correspondent davantage aux secrets."
+    },
+    {
+      "text": "Quel composant Kubernetes conserve les données d’état du cluster et lequel affecte les pods aux nœuds ?",
+      "options": [
+        "kubelet puis Service",
+        "ReplicaSet puis ConfigMap",
+        "etcd puis scheduler"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "etcd conserve les données du plan de contrôle et le scheduler choisit les nœuds. Le kubelet intervient sur le nœud choisi."
+    },
+    {
+      "text": "Dans un cluster kind, une image construite sur l’hôte est absente des nœuds. Quelle solution convient ?",
+      "options": [
+        "Charger l’image dans kind ou la publier dans un registre accessible",
+        "Créer une Route OpenShift",
+        "Changer uniquement le sélecteur du Service"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les nœuds locaux ont leur propre environnement d’exécution et doivent disposer de l’image."
+    },
+    {
+      "text": "Une équipe veut créer trois machines puis configurer Nginx sur chacune. Quelle répartition est naturelle ?",
+      "options": [
+        "Ansible distribue le trafic puis Jenkins remplace les pods",
+        "Git Flow crée les machines puis Terraform exécute les tests unitaires",
+        "Terraform provisionne les machines puis Ansible applique un playbook à l’inventaire"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Terraform décrit l’infrastructure. Ansible déroule des tâches de configuration ciblées, souvent par SSH et avec des modules idempotents."
+    }
+  ]
+}
