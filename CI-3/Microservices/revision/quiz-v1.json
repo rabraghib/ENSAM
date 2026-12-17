@@ -1,0 +1,1546 @@
+{
+  "title": "Architecture microservices · LivrEat",
+  "description": "C01, C02, TD LivrEat et TP 1 à 5. Architecture, REST, Spring Boot, Kafka, FastAPI et observabilité.",
+  "questions": [
+    {
+      "text": "Que décrit une architecture logicielle au-delà de la liste des composants ?",
+      "options": [
+        "Le détail de chaque algorithme",
+        "Leurs responsabilités, échanges et modes de déploiement",
+        "La seule organisation des packages"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Elle précise aussi comment les composants interagissent et sont dimensionnés."
+    },
+    {
+      "text": "Une petite équipe explore un métier encore instable avec peu de besoins de charge. Quel départ réduit la complexité opérationnelle ?",
+      "options": [
+        "Un déploiement distinct par couche",
+        "Un monolithe modulaire",
+        "Un service par table"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les modules permettent de tester les frontières avant de payer le coût du réseau."
+    },
+    {
+      "text": "Quel est le bénéfice recherché par une SOA qui standardise ses contrats ?",
+      "options": [
+        "Supprimer la nécessité de gérer les versions",
+        "Remplacer ou réutiliser une implémentation derrière son interface",
+        "Imposer une base commune à tous les services"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Un contrat stable masque les détails internes et facilite la substitution."
+    },
+    {
+      "text": "Netflix veut absorber un pic de streaming sans multiplier les instances de facturation. Quelle action réalise ce but ?",
+      "options": [
+        "Répliquer uniquement le service de streaming",
+        "Augmenter la mémoire de chaque service",
+        "Répliquer le monolithe complet"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La mise à l’échelle horizontale ciblée ajoute des instances à la seule capacité sollicitée."
+    },
+    {
+      "text": "Quel exemple correspond à une mise à l’échelle verticale ?",
+      "options": [
+        "Répartir les appels entre trois machines",
+        "Passer de deux à quatre répliques",
+        "Doubler la mémoire d’une instance"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La capacité de la machine existante augmente."
+    },
+    {
+      "text": "Quels choix favorisent l’autonomie d’un service ? (Plusieurs réponses possibles)",
+      "options": [
+        "Un calendrier de livraison imposé à tous les services",
+        "Une équipe pluridisciplinaire responsable de son cycle de vie",
+        "Une capacité métier regroupant plusieurs couches",
+        "Une équipe par couche commune à toutes les évolutions"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2
+      ],
+      "explanation": "Réunir les compétences et les couches d’une capacité réduit la coordination requise pour la faire évoluer."
+    },
+    {
+      "text": "Quel coût accompagne le choix de Java pour Commande et de Python pour Livraison ?",
+      "options": [
+        "Plusieurs environnements à maintenir et superviser",
+        "Une obligation de partager les classes Java",
+        "Une perte systématique de l’indépendance de déploiement"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le polyglottisme adapte la technologie au besoin mais diversifie les outils d’exploitation."
+    },
+    {
+      "text": "Quel ensemble indique un monolithe distribué ?",
+      "options": [
+        "Un contrat versionné et deux pipelines séparés",
+        "Tables partagées et déploiements toujours simultanés",
+        "Un courtier commun et des groupes distincts"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les mêmes changements exigent encore une coordination globale malgré la séparation des processus."
+    },
+    {
+      "text": "Créer, modifier et confirmer une commande relèvent des mêmes règles. Quel découpage privilégier ?",
+      "options": [
+        "Trois services, un par verbe",
+        "Un service Commande cohérent",
+        "Un service par attribut du statut"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La responsabilité unique correspond à la capacité métier et peut inclure plusieurs opérations."
+    },
+    {
+      "text": "Quels signaux justifient de réexaminer une frontière ? (Plusieurs réponses possibles)",
+      "options": [
+        "Deux services qui évoluent toujours ensemble",
+        "Un service réduit à des opérations de table sans règle propre",
+        "Une chaîne de cinq appels synchrones obligatoires",
+        "Plusieurs opérations sur un agrégat cohérent"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La chaîne augmente le risque de panne et les deux autres indices suggèrent un découpage trop fin."
+    },
+    {
+      "text": "Quel ordre correspond à la démarche de conception du cours ?",
+      "options": [
+        "Besoin → services → tables → événements → contextes → validation",
+        "Événements → déploiement → besoin → services → contextes → tests",
+        "Besoin → événements → contextes → services → interactions → validation"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "On part des objectifs et des faits métier pour identifier les frontières avant d’arbitrer les échanges."
+    },
+    {
+      "text": "Dans le TD, comment classer « Valider le panier » et « Panier validé » ?",
+      "options": [
+        "Acteur puis politique",
+        "Commande puis événement",
+        "Événement puis commande"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "L’infinitif exprime une intention et le participe passé un fait accompli."
+    },
+    {
+      "text": "Quels éléments appartiennent à la légende simplifiée du TD LivrEat ? (Plusieurs réponses possibles)",
+      "options": [
+        "Agrégat",
+        "Point à clarifier",
+        "Acteur",
+        "Politique",
+        "Événement"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        4
+      ],
+      "explanation": "Le TD retient acteur, commande, événement et point à clarifier. Agrégat et politique relèvent de l’atelier complet."
+    },
+    {
+      "text": "Dans l’atelier complet, que représente « quand le paiement est autorisé, lancer la préparation » ?",
+      "options": [
+        "Un système externe",
+        "Une politique",
+        "Un agrégat"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La règle relie un fait déclencheur à une action."
+    },
+    {
+      "text": "Comment modéliser une commande et les lignes qui doivent rester cohérentes lors d’une modification ?",
+      "options": [
+        "Comme un acteur",
+        "Comme un agrégat",
+        "Comme un registre"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "L’agrégat réunit les objets dont la cohérence doit être préservée ensemble."
+    },
+    {
+      "text": "Le mot commande désigne des lignes tarifées pour une équipe et une destination pour une autre. Que suggère ce constat ?",
+      "options": [
+        "Imposer une classe globale avec tous les champs",
+        "Créer obligatoirement deux processus dès le premier jour",
+        "Délimiter deux modèles et traduire entre eux"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La différence de sens signale des contextes distincts, dont le déploiement reste un choix séparé."
+    },
+    {
+      "text": "Comment répartir les investissements entre sous-domaines ?",
+      "options": [
+        "Traiter chaque sous-domaine comme différenciant",
+        "Acheter le cœur et développer tout le générique",
+        "Développer le cœur, simplifier le support, réutiliser le générique"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le cœur porte l’avantage métier, le support répond à un besoin spécifique et le générique se prête à la réutilisation."
+    },
+    {
+      "text": "Quels éléments décrivent la fiche métier d’un service candidat ? (Plusieurs réponses possibles)",
+      "options": [
+        "Nombre de lignes de code cible",
+        "Responsabilité et données possédées",
+        "Événements émis et consommés",
+        "Opérations exposées"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "La fiche définit le périmètre, les données sous contrôle et les contrats d’échange."
+    },
+    {
+      "text": "Comment Suivi peut-il afficher la position sans contourner la propriété de Livraison ?",
+      "options": [
+        "Dupliquer les droits de modification dans les deux services",
+        "Écrire directement dans la table des livreurs",
+        "Consommer les mises à jour autorisées et maintenir une vue locale"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Livraison reste la source de référence et la vue de Suivi peut être limitée aux utilisateurs autorisés."
+    },
+    {
+      "text": "Quelles décisions répondent aux contraintes du TD LivrEat ? (Plusieurs réponses possibles)",
+      "options": [
+        "Créer exactement un service pour chacune des trois équipes",
+        "Attendre une réponse d’Avis avant chaque livraison",
+        "Dimensionner Recherche et Suivi pour le pic de 19 h à 21 h",
+        "Écarter Avis du chemin critique de commande"
+      ],
+      "correctAnswersIdx": [
+        2,
+        3
+      ],
+      "explanation": "Recherche et Suivi subissent la pointe de charge et la panne d’Avis doit rester sans effet sur la vente."
+    },
+    {
+      "text": "Dans le TD, quand interviennent autorisation et débit ?",
+      "options": [
+        "Autorisation à la validation, débit à la livraison",
+        "Autorisation au retrait, débit après publication de l’avis",
+        "Débit à la validation, autorisation à la livraison"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le paiement est autorisé tôt et encaissé lors de la remise au client."
+    },
+    {
+      "text": "Le restaurant refuse après autorisation et avant débit. Quelle suite est cohérente ?",
+      "options": [
+        "Annuler, informer le client et libérer l’autorisation",
+        "Maintenir la course et lancer la préparation",
+        "Débiter puis attendre un avis"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La vente ne se fera pas. Il faut lever la réservation des fonds et rembourser si un débit a déjà eu lieu."
+    },
+    {
+      "text": "Quelle décision respecte la contrainte de rapidité d’affectation du TD ?",
+      "options": [
+        "Attendre systématiquement le débit",
+        "Proposer une course dès l’acceptation du restaurant",
+        "Demander un avis avant de chercher un livreur"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La proposition peut anticiper la fin de préparation, le retrait exige que le repas soit prêt."
+    },
+    {
+      "text": "Quels traitements conviennent à une passerelle API ? (Plusieurs réponses possibles)",
+      "options": [
+        "Déterminer la remise selon les règles de fidélité",
+        "Limiter le débit",
+        "Vérifier le jeton et router",
+        "Agréger des réponses"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Les fonctions transverses sont mutualisées, la remise appartient au domaine métier."
+    },
+    {
+      "text": "Qui choisit une instance en découverte côté client ?",
+      "options": [
+        "Le service appelé après traitement",
+        "Le courtier d’événements",
+        "L’appelant après consultation du registre"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le client récupère les adresses et assure lui-même la répartition."
+    },
+    {
+      "text": "Commande vise un nom stable et un répartiteur sélectionne une réplique. Quel mécanisme intervient ?",
+      "options": [
+        "Découverte côté client",
+        "Versionnement par en-tête",
+        "Découverte côté serveur"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La sélection d’instance est déléguée à l’infrastructure."
+    },
+    {
+      "text": "Que fait un proxy inversé comme Nginx devant trois répliques ?",
+      "options": [
+        "Il expose un point d’accès et répartit les requêtes",
+        "Il conserve les offsets de chaque groupe",
+        "Il valide les transactions des trois bases"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le proxy reçoit le trafic externe et l’oriente vers une instance interne."
+    },
+    {
+      "text": "Quels choix correspondent à la sécurité de référence du cours ? (Plusieurs réponses possibles)",
+      "options": [
+        "Authentifier mutuellement les services avec mTLS",
+        "Déléguer l’identité à un fournisseur OIDC",
+        "Confier toutes les décisions métier au point d’entrée",
+        "Contrôler les autorisations dans chaque service"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Le fournisseur établit l’identité, chaque service vérifie les droits et mTLS authentifie les extrémités."
+    },
+    {
+      "text": "Pourquoi un conteneur est-il généralement plus léger qu’une machine virtuelle ?",
+      "options": [
+        "Il embarque un système invité complet",
+        "Il partage le noyau de l’hôte",
+        "Il supprime les dépendances applicatives"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le partage du noyau réduit le coût de démarrage et l’empreinte."
+    },
+    {
+      "text": "Quelle responsabilité relève de l’orchestrateur en production ?",
+      "options": [
+        "Définir les règles de remboursement",
+        "Remplacer une instance défaillante et maintenir les répliques",
+        "Rédiger le contrat consommateur"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "L’orchestrateur maintient l’état de déploiement souhaité."
+    },
+    {
+      "text": "Une base démarre avant son application dans Compose. Que reste-t-il à vérifier ?",
+      "options": [
+        "Que les deux services utilisent la même image",
+        "Que les deux processus écoutent sur le même port hôte",
+        "Que la base accepte les connexions et soit joignable"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’ordre de démarrage ne garantit ni la disponibilité réelle ni la connectivité."
+    },
+    {
+      "text": "Quels tests distinguer dans une chaîne de livraison ? (Plusieurs réponses possibles)",
+      "options": [
+        "Bout en bout avec les services intégrés",
+        "Unitaire nécessitant systématiquement tous les services",
+        "Unitaire avec dépôt simulé",
+        "Test de service via son API"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Les niveaux isolent respectivement une règle, une interface et un parcours complet."
+    },
+    {
+      "text": "Quel mécanisme convient pour pousser la progression d’une livraison au navigateur sur un flux serveur vers client ?",
+      "options": [
+        "Server-Sent Events",
+        "Un test de contrat",
+        "Un GET unique sans flux"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "SSE permet au serveur d’émettre des mises à jour sur une connexion ouverte."
+    },
+    {
+      "text": "Quelles propriétés caractérisent REST dans le cours ? (Plusieurs réponses possibles)",
+      "options": [
+        "Une interface uniforme manipule des ressources",
+        "Chaque requête fournit son contexte",
+        "Une session serveur est requise pour interpréter chaque appel",
+        "Des intermédiaires peuvent s’intercaler"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Le style REST combine échanges sans état, ressources identifiées, couches et possibilité de cache."
+    },
+    {
+      "text": "Une même URI renvoie du JSON ou du XML. Qu’est-ce qui change ?",
+      "options": [
+        "La représentation",
+        "La méthode doit devenir POST",
+        "L’identité de la ressource"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "L’URI désigne la ressource et plusieurs encodages peuvent la représenter."
+    },
+    {
+      "text": "Quelle requête suit les conventions du Catalogue pour filtrer les restaurants de Rabat ?",
+      "options": [
+        "POST /api/v1/getRestaurants/Rabat",
+        "GET /api/v1/restaurants/{city}/create",
+        "GET /api/v1/restaurants?city=Rabat"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le nom pluriel représente la collection et le paramètre de requête filtre ses éléments."
+    },
+    {
+      "text": "Un client envoie du JSON et souhaite du XML. Quels en-têtes mettre dans sa requête ?",
+      "options": [
+        "Accept application/json et Content-Type application/xml",
+        "Location application/xml et Accept application/json",
+        "Content-Type application/json et Accept application/xml"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Content-Type qualifie le corps envoyé et Accept exprime le format de réponse souhaité."
+    },
+    {
+      "text": "Le serveur lit le corps mais ne produit aucun des formats acceptés. Quel code employer ?",
+      "options": [
+        "406",
+        "415",
+        "409"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "406 concerne la représentation de sortie, 415 un type de corps entrant non pris en charge."
+    },
+    {
+      "text": "Quelles méthodes sont idempotentes par définition parmi les suivantes ? (Plusieurs réponses possibles)",
+      "options": [
+        "GET",
+        "PUT",
+        "DELETE",
+        "PATCH",
+        "POST"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Lire, remplacer par le même état et supprimer à nouveau conservent leur effet. POST et PATCH dépendent de l’opération."
+    },
+    {
+      "text": "Un DELETE répond 204 puis 404 lors d’une répétition. Quelle conclusion tirer ?",
+      "options": [
+        "Le second appel doit obligatoirement répondre 204",
+        "L’opération est sûre car le second appel ne change rien",
+        "L’opération reste idempotente puisque la ressource reste absente"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’idempotence concerne l’état final et autorise des statuts différents."
+    },
+    {
+      "text": "Quelle méthode exprime une modification partielle sans garantir l’idempotence ?",
+      "options": [
+        "PUT",
+        "PATCH",
+        "GET"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "PATCH peut décrire un incrément qui se cumule à chaque exécution."
+    },
+    {
+      "text": "Quel couple confirme la création d’un restaurant et indique où le consulter ?",
+      "options": [
+        "204 et Accept",
+        "200 et API-Version",
+        "201 et Location"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le statut 201 signale la création et Location fournit l’URI obtenue."
+    },
+    {
+      "text": "Quelle association de codes est correcte ?",
+      "options": [
+        "301 déplacement permanent, 304 ressource inchangée, 409 conflit",
+        "301 conflit, 304 ressource absente, 409 déplacement permanent",
+        "301 création, 304 absence de contenu, 409 panne interne"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "301 et 304 appartiennent aux 3xx, le conflit d’état relève de 409."
+    },
+    {
+      "text": "Quels éléments conviennent à Problem Details dans le TP ? (Plusieurs réponses possibles)",
+      "options": [
+        "Type de média application/problem+json",
+        "Champs type, title, status, detail et instance",
+        "Statut HTTP 200 imposé pour toutes les erreurs",
+        "Extension errors pour les erreurs par champ"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "RFC 9457 structure la description et permet des extensions en conservant le statut HTTP pertinent."
+    },
+    {
+      "text": "Quels mécanismes peuvent distinguer deux versions d’une API ? (Plusieurs réponses possibles)",
+      "options": [
+        "En-tête API-Version",
+        "Préfixe /api/v2",
+        "Type de média versionné dans Accept",
+        "Changement interne du nom de la classe Java"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La version doit être observable dans le contrat réseau."
+    },
+    {
+      "text": "Quelle famille Java du cours privilégie le traitement non bloquant et une forte concurrence ?",
+      "options": [
+        "Vert.x et Akka",
+        "Javalin et Dropwizard",
+        "Spring Boot et Jakarta EE dans la famille classique"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le cours regroupe Vert.x et Akka dans la famille réactive."
+    },
+    {
+      "text": "Que fournit Spring Boot au démarrage d’un service web autonome ?",
+      "options": [
+        "Des dépendances compatibles, une auto-configuration et Tomcat embarqué",
+        "Une base persistante pour chaque Map",
+        "Une obligation de déployer dans un serveur externe"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les starters regroupent les bibliothèques et l’auto-configuration prépare les composants nécessaires."
+    },
+    {
+      "text": "Quelles associations de starters sont correctes pour Spring Boot 4 ? (Plusieurs réponses possibles)",
+      "options": [
+        "test pour déployer les conteneurs",
+        "actuator pour la santé",
+        "webmvc pour le web avec Jackson",
+        "data-jpa pour les traces distribuées",
+        "validation pour les contraintes d’entrée"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        4
+      ],
+      "explanation": "webmvc, validation et actuator couvrent web, validation et administration. Data JPA cible la persistance et test les outils de vérification."
+    },
+    {
+      "text": "Qui choisit la méthode du contrôleur après réception par Tomcat ?",
+      "options": [
+        "ProductRepository",
+        "DispatcherServlet",
+        "AtomicLong"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "DispatcherServlet utilise les mappings du chemin et de la méthode HTTP."
+    },
+    {
+      "text": "Quel avantage procure l’injection par constructeur dans OrderService ?",
+      "options": [
+        "Éviter de définir les dépendances du service",
+        "Fournir un faux client Catalogue en test",
+        "Désactiver automatiquement la validation"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les dépendances explicites peuvent être remplacées lors de l’instanciation en test."
+    },
+    {
+      "text": "Quelles annotations correspondent aux entrées d’un contrôleur ? (Plusieurs réponses possibles)",
+      "options": [
+        "@RequestParam pour city après le point d’interrogation",
+        "@PathVariable pour un identifiant dans le chemin",
+        "@Valid @RequestBody pour le corps à valider",
+        "@ExceptionHandler pour définir le préfixe commun"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les trois mécanismes distinguent chemin, paramètres et corps. Le préfixe relève de @RequestMapping."
+    },
+    {
+      "text": "Pourquoi séparer RestaurantRequest, RestaurantResponse et le modèle interne ?",
+      "options": [
+        "Limiter les champs acceptés et stabiliser la représentation publique",
+        "Donner au client la maîtrise de tous les identifiants",
+        "Rendre les données persistantes après redémarrage"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les DTO contrôlent les échanges et isolent les consommateurs des changements internes."
+    },
+    {
+      "text": "Quelles contraintes valident un plat du TP 1 ? (Plusieurs réponses possibles)",
+      "options": [
+        "@NotNull pour le booléen available",
+        "@Positive seul pour exclure aussi null",
+        "@NotBlank pour le nom",
+        "@NotNull et @Positive pour le prix"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Le prix doit être fourni et strictement positif. Une disponibilité false reste une valeur valide."
+    },
+    {
+      "text": "Un plat existe chez le restaurant 2. Que répond le Catalogue pour ce plat sous le restaurant 1 ?",
+      "options": [
+        "200",
+        "503",
+        "404"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’appartenance au parent fait partie de l’identité de la sous-ressource demandée."
+    },
+    {
+      "text": "Quel résultat distingue un restaurant existant sans plat d’un restaurant absent lors du GET des plats ?",
+      "options": [
+        "200 avec liste vide puis 404",
+        "204 puis 422",
+        "404 dans les deux cas"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Une collection vide existe si son parent existe. L’absence du parent donne 404."
+    },
+    {
+      "text": "Que reste-t-il des ajouts du TP 1 après redémarrage sans réinitialisation de démonstration ?",
+      "options": [
+        "Aucun ajout, car le dépôt est en mémoire",
+        "Tous les ajouts grâce à ConcurrentHashMap",
+        "Les plats seuls grâce à AtomicLong"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les mécanismes de concurrence et de génération d’identifiants ne persistent pas les données."
+    },
+    {
+      "text": "Comment centraliser la traduction des exceptions en réponses HTTP dans Spring ?",
+      "options": [
+        "@RestControllerAdvice et @ExceptionHandler",
+        "@Repository et @RequestParam",
+        "@Bean et @PathVariable"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le conseil global associe les types d’exception à leurs réponses pour plusieurs contrôleurs."
+    },
+    {
+      "text": "Quelle commande permet de vérifier aussi les en-têtes d’une réponse avec curl ?",
+      "options": [
+        "curl -X GET URL",
+        "curl -s URL",
+        "curl -i URL"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’option -i inclut les en-têtes et permet notamment de vérifier Location."
+    },
+    {
+      "text": "Un client soumet deux plats à 75 DH et un à 95 DH en imposant unitPrice à 1 DH. Quel total de plats obtient-il dans le TP 2 corrigé ?",
+      "options": [
+        "170 DH",
+        "245 DH",
+        "3 DH"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Commande ignore le prix imposé et calcule 2 × 75 + 95 à partir du Catalogue."
+    },
+    {
+      "text": "Comment configurer le client distant dans le TP 2 ?",
+      "options": [
+        "Déclarer un RestClient avec @Bean et injecter ses paramètres par @Value",
+        "Injecter le dépôt privé du Catalogue dans Commande",
+        "Créer un contrôleur Catalogue dans Commande"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le bean encapsule l’accès HTTP et reçoit ses délais et son adresse depuis la configuration."
+    },
+    {
+      "text": "Que produit un 404 reçu par retrieve() pour un plat inconnu lors d’une commande ?",
+      "options": [
+        "ResourceAccessException puis 503",
+        "Réponse 404 transmise telle quelle au client final",
+        "NotFound puis résultat vide et refus 422"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le plat absent invalide une ligne de la commande, dont la requête reste bien formée."
+    },
+    {
+      "text": "Quels résultats du Catalogue justifient InvalidOrderLineException ? (Plusieurs réponses possibles)",
+      "options": [
+        "Un plat appartenant à un autre restaurant",
+        "Un délai de lecture dépassé",
+        "Une connexion refusée",
+        "Un plat trouvé avec available à false"
+      ],
+      "correctAnswersIdx": [
+        0,
+        3
+      ],
+      "explanation": "L’absence dans le restaurant et l’indisponibilité du plat sont des refus métier. Les deux autres situations empêchent la vérification."
+    },
+    {
+      "text": "Quelles exceptions du RestClient sont traduites en CatalogueUnavailableException ? (Plusieurs réponses possibles)",
+      "options": [
+        "ResourceAccessException",
+        "HttpServerErrorException",
+        "MethodArgumentNotValidException",
+        "HttpClientErrorException.NotFound"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1
+      ],
+      "explanation": "Une défaillance réseau ou un 5xx empêche de valider les prix. Le 404 est traité comme une absence."
+    },
+    {
+      "text": "Catalogue ne répond plus. Pourquoi Commande finit-elle en 503 et non en 201 avec un prix estimé ?",
+      "options": [
+        "Le prix vérifié est indispensable à la vente",
+        "Le service Notification doit autoriser le prix",
+        "Le client doit renvoyer sa propre estimation"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Sans prix de référence vérifié, la création n’est pas fiable. La panne est technique."
+    },
+    {
+      "text": "Un appel établit immédiatement sa connexion puis attend trois secondes. Quel réglage du TP 2 l’interrompt en premier sans reprise ?",
+      "options": [
+        "Connexion à 1 s",
+        "Pause de reprise à 200 ms",
+        "Lecture à 2 s"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La connexion est acquise. Le délai de lecture borne l’attente de la réponse."
+    },
+    {
+      "text": "Avec maxRetries=2, trois lectures expirant à 2 s, delay=200 ms et multiplier=2, quel temps prévoir hors aléa et connexion ?",
+      "options": [
+        "4,2 s",
+        "6,4 s",
+        "6,6 s"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’appel initial et les deux reprises prennent 6 s, auxquels s’ajoutent 200 puis 400 ms."
+    },
+    {
+      "text": "Quel est le rôle du jitter de 50 ms dans la stratégie de reprise ?",
+      "options": [
+        "Garantir une tentative de plus",
+        "Décaler les reprises de clients concurrents",
+        "Réduire le délai de lecture à 50 ms"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Une variation aléatoire autour de chaque pause limite les reprises simultanées."
+    },
+    {
+      "text": "Quelles conditions permettent au proxy Spring du TP 2 de réessayer findDish ? (Plusieurs réponses possibles)",
+      "options": [
+        "Rendre la méthode privée et l’appeler par this",
+        "Activer @EnableResilientMethods",
+        "Lever une exception incluse dans @Retryable",
+        "Appeler la méthode publique annotée depuis un autre bean"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "L’interception exige un appel traversant le proxy et une exception éligible."
+    },
+    {
+      "text": "Une création a été enregistrée mais sa réponse s’est perdue. Comment éviter une seconde commande lors de la reprise ?",
+      "options": [
+        "Renvoyer la même Idempotency-Key associée côté serveur à la commande",
+        "Créer une nouvelle clé à chaque tentative",
+        "Augmenter le délai du GET Catalogue"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le serveur retrouve le résultat de la même intention avant de recommencer les traitements."
+    },
+    {
+      "text": "En quoi une panne de Notification diffère-t-elle d’une panne de Catalogue dans LivrEat avec Kafka disponible ?",
+      "options": [
+        "Notification doit confirmer avant le 201",
+        "La commande peut être créée et la confirmation arriver plus tard",
+        "Les deux pannes empêchent de connaître le prix"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le courtier conserve le fait publié, tandis que le prix exige une réponse synchrone."
+    },
+    {
+      "text": "Comment démarrer en arrière-plan les services du fichier Compose puis vérifier leur état ?",
+      "options": [
+        "docker compose build puis docker compose logs",
+        "docker compose ps puis docker compose down",
+        "docker compose up -d puis docker compose ps"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "up -d crée et lance les services en arrière-plan et ps affiche leur état."
+    },
+    {
+      "text": "Pourquoi publier OrderCreatedEvent après enregistrement ?",
+      "options": [
+        "Forcer Notification à terminer avant le 201",
+        "Garantir une transaction atomique entre la mémoire et Kafka",
+        "Éviter d’annoncer une création dont la sauvegarde échoue"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’ordre évite un événement prématuré, mais une panne reste possible entre sauvegarde et publication."
+    },
+    {
+      "text": "Quelles associations décrivent le producteur du TP 3 ? (Plusieurs réponses possibles)",
+      "options": [
+        "JacksonJsonSerializer pour la valeur",
+        "Nom de classe Java obligatoire dans chaque message",
+        "messageId comme identifiant de déduplication",
+        "orderId converti en chaîne comme clé"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Le producteur partage une clé et une valeur JSON sans imposer ses types Java aux lecteurs."
+    },
+    {
+      "text": "Que permet whenComplete après KafkaTemplate.send ?",
+      "options": [
+        "Journaliser le résultat de publication avec partition et offset ou l’erreur",
+        "Valider l’offset du consommateur Python",
+        "Attendre le crédit effectif des points"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le rappel concerne l’envoi au courtier. Chaque consommateur traite ensuite le message indépendamment."
+    },
+    {
+      "text": "Quelle option du consommateur de console permet de relire le début disponible du topic comme dans le TP ?",
+      "options": [
+        "--topic",
+        "--from-beginning",
+        "--bootstrap-server"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "--from-beginning demande la lecture initiale. Les autres désignent le courtier et le flux."
+    },
+    {
+      "text": "Un topic a quatre partitions. Quel ordre Kafka permet-il de raisonner correctement ?",
+      "options": [
+        "L’ordre des enregistrements au sein de chaque partition",
+        "Un ordre identique de fin des traitements dans tous les groupes",
+        "Un ordre global entre toutes les partitions"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Une clé stable permet de regrouper les événements associés dans une partition à partitionnement constant."
+    },
+    {
+      "text": "Notification et Fidélité rejoignent le même groupe sur une seule partition. Que se passe-t-il ?",
+      "options": [
+        "Le producteur doit publier deux événements pour chaque commande",
+        "Un seul des deux lecteurs reçoit la partition à un instant donné",
+        "Les deux reçoivent chacun chaque événement"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Dans un groupe, une partition est affectée à un seul consommateur à la fois. Chaque usage indépendant exige son groupe."
+    },
+    {
+      "text": "Notification redémarre après deux commandes publiées pendant son arrêt. Où reprend son groupe si les données sont conservées ?",
+      "options": [
+        "Au début à chaque redémarrage",
+        "Après le dernier message produit pendant l’arrêt",
+        "À la position validée du groupe"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’offset validé mémorise la progression et permet de rattraper les événements en attente."
+    },
+    {
+      "text": "Fidélité crédite les points puis tombe avant de valider son offset. Quelle conséquence est possible ?",
+      "options": [
+        "Une annulation automatique du crédit",
+        "Un changement automatique du messageId",
+        "Un nouveau traitement du même message"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Une livraison au moins une fois autorise la relecture après une interruption."
+    },
+    {
+      "text": "Fidélité reçoit trois événements de 100 DH pour le même client avec les identifiants m1, m1, m2. Quel crédit total produit le traitement idempotent ?",
+      "options": [
+        "200 points",
+        "100 points",
+        "300 points"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le second m1 est un doublon. Le même montant avec m2 correspond à un autre événement."
+    },
+    {
+      "text": "Comment éviter un double crédit après redémarrage ou un crédit perdu en cas de panne ?",
+      "options": [
+        "Conserver les identifiants uniquement dans un ensemble Java",
+        "Valider l’offset avant tout traitement métier",
+        "Enregistrer l’identifiant unique et le crédit dans la même transaction durable"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La transaction fait réussir ou échouer ensemble le crédit et sa preuve de traitement."
+    },
+    {
+      "text": "Un message échoue durablement malgré plusieurs essais. Quelle action évite de bloquer le flux tout en permettant une analyse ?",
+      "options": [
+        "L’isoler dans une file de messages en échec",
+        "Réessayer sans limite sur la partition",
+        "Supprimer l’historique du groupe"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La mise à l’écart conserve le message problématique pour diagnostic."
+    },
+    {
+      "text": "Quelles commandes préparent et démarrent Livraison après création et activation de son environnement virtuel ? (Plusieurs réponses possibles)",
+      "options": [
+        "pip install -r requirements.txt",
+        "python -m pytest pour écouter sur 8083",
+        "uvicorn app.main:app --port 8083 --reload",
+        "java -jar app.main:app"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2
+      ],
+      "explanation": "pip installe les dépendances du projet et Uvicorn exécute l’application avec rechargement."
+    },
+    {
+      "text": "Quel est le rôle de CamelModel dans l’intégration Java et Python ?",
+      "options": [
+        "Publier automatiquement la commande vers Kafka",
+        "Convertir un 422 en 201",
+        "Relier deliveryAddress dans le JSON à delivery_address en Python"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Les alias permettent de garder les conventions propres à chaque langage."
+    },
+    {
+      "text": "Quelles requêtes d’estimation échouent à la validation du TP 4 ? (Plusieurs réponses possibles)",
+      "options": [
+        "Une adresse valide, un article et un champ supplémentaire",
+        "Une adresse de cinq caractères avec un article",
+        "Une adresse de quatre caractères avec deux articles",
+        "Une adresse valide avec itemCount égal à zéro"
+      ],
+      "correctAnswersIdx": [
+        2,
+        3
+      ],
+      "explanation": "Les bornes inclusives sont cinq caractères et un article. Le modèle tolère les champs inconnus."
+    },
+    {
+      "text": "Une commande pour Salé contient deux lignes de quantités 2 et 3. Quelle estimation obtient-on ?",
+      "options": [
+        "34 min et 10 DH",
+        "40 min et 15 DH",
+        "40 min et 10 DH"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Cinq articles donnent 10 + 2 × 5 + 20 = 40 minutes. Le trajet seul atteint exactement le seuil de 20 minutes."
+    },
+    {
+      "text": "Que renvoie l’estimation pour deux articles à Casablanca ?",
+      "options": [
+        "39 min et 15 DH",
+        "49 min et 10 DH",
+        "49 min et 15 DH"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La préparation prend 14 minutes et le trajet 35 minutes, au-delà du seuil tarifaire."
+    },
+    {
+      "text": "Quelle différence distingue le POST des estimations et la planification dans Livraison ?",
+      "options": [
+        "Kafka fournit le prix du plat avant la commande",
+        "Les deux réservent immédiatement un livreur",
+        "L’un calcule une réponse immédiate, l’autre affecte un livreur après événement"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Commande attend une estimation facultative et la course est ensuite créée par réaction au fait publié."
+    },
+    {
+      "text": "Commande construit une requête invalide vers FastAPI qui répond 422. Quel traitement respecte le TP 4 ?",
+      "options": [
+        "Transformer le prix des articles en zéro",
+        "Journaliser l’échec d’intégration et poursuivre sans estimation",
+        "Renvoyer systématiquement 422 au client final"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "L’erreur peut venir de l’appel interne et l’estimation demeure facultative."
+    },
+    {
+      "text": "Une estimation prend 1,5 s avec connexion immédiate et circuit fermé. Quelle réponse attend-on si tout le reste réussit ?",
+      "options": [
+        "201 après environ 1 s avec estimation nulle",
+        "503 après environ 2 s",
+        "201 après 1,5 s avec estimation"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La lecture expire à 1 s. La connexion de 500 ms est déjà établie et le repli permet la création."
+    },
+    {
+      "text": "Quels choix permettent de relire les événements produits avant l’ajout de deliveryAddress ? (Plusieurs réponses possibles)",
+      "options": [
+        "Renommer orderId en id sans transition",
+        "Utiliser un trajet de 25 minutes si l’adresse manque",
+        "Déclarer le champ facultatif avec None par défaut",
+        "Exiger deliveryAddress dès la première lecture"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2
+      ],
+      "explanation": "Les anciens messages restent valides grâce à la valeur par défaut et à la règle de trajet de secours."
+    },
+    {
+      "text": "Un message illisible est suivi d’un événement valide en Python. Quel comportement le TP demande-t-il ?",
+      "options": [
+        "Arrêter définitivement la boucle",
+        "Journaliser la validation échouée puis poursuivre la lecture",
+        "Planifier une livraison avec un identifiant fictif"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "model_validate_json permet de détecter le message illisible avant la planification."
+    },
+    {
+      "text": "Un GET de livraison renvoie 404 juste après une création de commande réussie. Quelle hypothèse vérifier en premier si le consommateur vient de démarrer ?",
+      "options": [
+        "La planification asynchrone est encore en attente",
+        "Le 404 prouve que le Catalogue a refusé le plat",
+        "Le 201 garantit que la livraison existe déjà"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La cohérence est à terme. Le GET interroge une livraison qui peut ne pas avoir encore été créée."
+    },
+    {
+      "text": "Quels accès exposent les contrats ou leur documentation dans les TP ? (Plusieurs réponses possibles)",
+      "options": [
+        "Commande sur /swagger-ui.html pour l’interface",
+        "Livraison sur /metrics pour les schémas de requêtes",
+        "Livraison sur /docs pour l’interface FastAPI",
+        "Commande sur /v3/api-docs pour le document OpenAPI"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Les interfaces interactives exploitent la description des opérations. Les métriques servent à la supervision."
+    },
+    {
+      "text": "Pourquoi compléter @Operation avec des @ApiResponse dans Commande ?",
+      "options": [
+        "Implémenter automatiquement les exceptions métier",
+        "Vérifier que le consommateur Python fonctionne",
+        "Expliciter les issues 201, 400, 422 et 503"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La documentation précise les réponses attendues sans exécuter les branches métier."
+    },
+    {
+      "text": "Livraison renomme estimatedMinutes en etaMinutes et sa documentation se met à jour. Pourquoi le test partagé échoue-t-il ?",
+      "options": [
+        "Le statut 200 garantit la compatibilité du corps",
+        "OpenAPI interdit les noms contenant eta",
+        "Le contrat de Commande exige toujours estimatedMinutes"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le document généré reflète le code courant, tandis que le consommateur dépend du champ convenu."
+    },
+    {
+      "text": "Quelles actions constituent le test de contrat d’estimation du TP 5 ? (Plusieurs réponses possibles)",
+      "options": [
+        "Commande définit un exemple partagé de requête et de réponse",
+        "Les deux services doivent obligatoirement tourner ensemble",
+        "Le test Python rejoue la requête et compare statut et corps",
+        "Le test Java vérifie la conversion via les records"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Chaque équipe vérifie localement sa partie sur la même référence."
+    },
+    {
+      "text": "Le fournisseur ajoute un champ facultatif dans sa réponse. Pourquoi pytest peut-il encore échouer alors que le lecteur Java tolère les champs inconnus ?",
+      "options": [
+        "Le statut doit devenir 201",
+        "Le test compare le corps complet par égalité stricte",
+        "Tout ajout rend le JSON invalide"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Un dictionnaire avec une clé supplémentaire diffère de l’exemple exact même si l’ajout est compatible pour le lecteur."
+    },
+    {
+      "text": "Quelle stratégie réduit le risque d’un renommage de champ partagé ?",
+      "options": [
+        "Supprimer l’ancien champ avant de prévenir les lecteurs",
+        "Convenir du nouveau contrat, proposer les deux versions, migrer les lecteurs puis retirer l’ancienne",
+        "Modifier uniquement la documentation du fournisseur"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La coexistence temporaire évite d’imposer une mise à jour simultanée des services."
+    },
+    {
+      "text": "Comment harmoniser une erreur de validation FastAPI avec le format de Commande dans le TP 5 ?",
+      "options": [
+        "Retourner systématiquement 503",
+        "Intercepter RequestValidationError et produire application/problem+json avec 422",
+        "Remplacer toute erreur par 200 et un champ detail"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "L’uniformisation porte sur la représentation tout en conservant le statut de validation du service."
+    },
+    {
+      "text": "LIVRAISON_URL pointe vers un port fermé à la place de la valeur locale par défaut. Quel effet attendre après redémarrage de Commande ?",
+      "options": [
+        "Création possible sans estimation malgré un service réel sain",
+        "La valeur par défaut est utilisée dès que le port refuse la connexion",
+        "L’adresse du Catalogue change aussi"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La variable définie prime sur le défaut même si sa valeur est incorrecte. Le repli masque l’erreur côté client."
+    },
+    {
+      "text": "Quels choix conviennent à une configuration de production ? (Plusieurs réponses possibles)",
+      "options": [
+        "Restreindre les routes d’administration",
+        "Externaliser les adresses par environnement",
+        "Publier tous les détails de santé sans contrôle",
+        "Conserver les secrets dans un coffre avec rotation"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Les paramètres varient par déploiement et les informations sensibles doivent rester protégées."
+    },
+    {
+      "text": "Une instance est vivante mais sa readiness échoue. Quelle réaction convient ?",
+      "options": [
+        "La redémarrer systématiquement comme pour un défaut de liveness",
+        "Continuer à lui envoyer autant de trafic",
+        "La retirer temporairement du trafic"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La readiness mesure l’aptitude à servir. La liveness sert à détecter la nécessité d’un redémarrage."
+    },
+    {
+      "text": "Pourquoi Commande peut-elle rester UP lorsque Livraison est arrêtée ?",
+      "options": [
+        "Une sonde UP vérifie toutes les dépendances en cascade",
+        "La création reste fonctionnelle en mode dégradé",
+        "Les estimations sont recalculées dans le Catalogue"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "L’estimation est facultative. La santé locale peut être bonne malgré une perte de fonctionnalité."
+    },
+    {
+      "text": "Le circuit du TP 5 vient de démarrer. Les trois premiers appels échouent. Quel est son état avant le quatrième ?",
+      "options": [
+        "HALF_OPEN",
+        "CLOSED",
+        "OPEN"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le minimum de quatre appels empêche une décision après trois observations."
+    },
+    {
+      "text": "Sur une première fenêtre complète, les appels donnent succès, échec, succès, échec. Que fait le cinquième appel immédiat ?",
+      "options": [
+        "Il passe car il faut dépasser strictement 50 %",
+        "Il sert déjà de sonde HALF_OPEN",
+        "Il est refusé localement sans appel à Livraison"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Deux échecs sur quatre atteignent le seuil de 50 %. Le circuit s’ouvre pour dix secondes."
+    },
+    {
+      "text": "Après dix secondes en OPEN, que provoque un premier essai qui échoue ?",
+      "options": [
+        "Maintien en HALF_OPEN jusqu’à trois autres essais",
+        "Retour en OPEN pour une nouvelle période",
+        "Fermeture suivie de quatre appels libres"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Un seul appel test est autorisé en HALF_OPEN. Sa réussite aurait refermé le circuit."
+    },
+    {
+      "text": "Pourquoi placer la gestion de RestClientException à l’extérieur de executeSupplier ?",
+      "options": [
+        "Exclure les expirations du taux d’échec",
+        "Permettre au disjoncteur de compter l’échec avant le repli",
+        "Accélérer le démarrage de Tomcat"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Une exception transformée trop tôt en résultat vide peut être enregistrée comme succès."
+    },
+    {
+      "text": "Quelles situations doivent incrémenter le compteur de replis du TP 5 ? (Plusieurs réponses possibles)",
+      "options": [
+        "Une réponse valide avec frais élevés",
+        "Un succès après retour à la normale",
+        "Un rejet local par CallNotPermittedException",
+        "Une expiration qui lève RestClientException"
+      ],
+      "correctAnswersIdx": [
+        2,
+        3
+      ],
+      "explanation": "Les deux exceptions conduisent à l’absence d’estimation, même quand aucun paquet ne part vers Livraison."
+    },
+    {
+      "text": "Comment distinguer Prometheus, Grafana et Jaeger ?",
+      "options": [
+        "Prometheus collecte les métriques, Grafana les visualise, Jaeger explore les traces",
+        "Grafana collecte les traces, Jaeger calcule les points, Prometheus route les appels",
+        "Jaeger collecte les métriques, Prometheus affiche les traces, Grafana consomme les commandes"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Ces outils permettent de passer d’un symptôme agrégé au détail d’une requête."
+    },
+    {
+      "text": "Quelles associations de ports locaux sont correctes dans le TP 5 ? (Plusieurs réponses possibles)",
+      "options": [
+        "Grafana sur 3000",
+        "Interface Jaeger sur 16686",
+        "Interface Jaeger sur 4318",
+        "Prometheus sur 9090"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Le port 4318 sert à recevoir les traces exportées, les trois autres donnent accès aux interfaces."
+    },
+    {
+      "text": "Une cible Prometheus affiche up=0 tandis que son API répond. Que contrôler ?",
+      "options": [
+        "Le groupe Kafka de Fidélité uniquement",
+        "La suppression des commandes en base",
+        "L’exposition et l’accessibilité du point de collecte"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La collecte peut échouer si /metrics ou /actuator/prometheus est inaccessible malgré une API métier disponible."
+    },
+    {
+      "text": "Quelles métriques choisir pour suivre créations, état du circuit et p95 ?",
+      "options": [
+        "Compteur de créations, jauge d’ouverture, histogramme de durées",
+        "Histogramme de créations, moyenne d’ouverture, compteur de requêtes seul",
+        "Jauge de créations, compteur d’ouverture cumulatif, moyenne des durées"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les créations se cumulent, l’état instantané peut redescendre et le percentile utilise une distribution de durées."
+    },
+    {
+      "text": "Où incrémenter livreat.orders.created pour exclure les commandes refusées ?",
+      "options": [
+        "À l’entrée du contrôleur",
+        "À chaque tentative de lecture du Catalogue",
+        "Après l’enregistrement réussi"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Une création effective ne doit être comptée qu’une fois, après la sauvegarde."
+    },
+    {
+      "text": "Le p95 atteint 900 ms tandis que la moyenne reste faible. Quelle lecture est correcte ?",
+      "options": [
+        "Environ 95 % des durées sont au plus de 900 ms",
+        "95 % des requêtes durent exactement 900 ms",
+        "La requête la plus lente dure 900 ms"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le percentile situe un seuil dans la distribution et renseigne sur les lenteurs que la moyenne peut masquer."
+    },
+    {
+      "text": "Quelle différence y a-t-il entre une trace et un span ?",
+      "options": [
+        "Un span regroupe toutes les traces d’une journée",
+        "Une trace est un compteur d’échecs et un span une jauge",
+        "Une trace regroupe les opérations et chaque span mesure une étape"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Un identifiant commun permet de relier les spans d’une même requête entre services."
+    },
+    {
+      "text": "Les spans Java et Python d’un même appel apparaissent dans deux traces. Que vérifier ?",
+      "options": [
+        "Le nom de la jauge du circuit",
+        "Le nombre de partitions de commandes.creees",
+        "ObservationRegistry sur le RestClient et reprise de traceparent côté FastAPI"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’appelant doit propager le contexte HTTP et le destinataire le reprendre pour rattacher ses spans."
+    },
+    {
+      "text": "Quel compromis entraîne une probabilité d’échantillonnage des traces de 1,0 au lieu de 0,1 ?",
+      "options": [
+        "Des délais de lecture divisés par dix",
+        "Une trace sur dix au lieu de toutes",
+        "Davantage de parcours visibles et un volume de télémétrie supérieur"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Tracer toutes les requêtes facilite le diagnostic en TP et augmente le coût de collecte."
+    },
+    {
+      "text": "Comment rattacher le traitement Kafka Python à la trace de création Java ?",
+      "options": [
+        "Remplacer traceparent par le montant de la commande",
+        "Activer l’observation du producteur, extraire le contexte des en-têtes et ouvrir un span de traitement",
+        "Utiliser le même groupe que Notification"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le contexte transporté avec le message relie le travail asynchrone à sa cause."
+    },
+    {
+      "text": "Quelle séquence permet de diagnostiquer un ralentissement d’une seule commande ?",
+      "options": [
+        "Examiner uniquement le statut HTTP final",
+        "Repérer le symptôme dans Grafana, vérifier les cibles, isoler un span dans Jaeger, chercher son identifiant de trace dans les logs",
+        "Redémarrer tous les services puis comparer les compteurs cumulés"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Les métriques localisent le problème, la trace désigne l’étape et les journaux corrélés précisent la cause."
+    },
+    {
+      "text": "Le p95 augmente de près de 900 ms, les estimations arrivent et aucun repli n’est compté. Quel scénario du TP 5 est le plus probable ?",
+      "options": [
+        "Le circuit reste ouvert",
+        "Livraison ralentit tout en restant sous le délai de lecture",
+        "Le port de Livraison refuse les connexions"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Un délai de 900 ms reste inférieur à la seconde autorisée. Les réponses réussissent malgré la dégradation."
+    },
+    {
+      "text": "Après plusieurs expirations, les 201 redeviennent rapides, les estimations restent nulles et la jauge du circuit vaut 1. Que conclure ?",
+      "options": [
+        "Livraison a nécessairement retrouvé sa vitesse normale",
+        "Le taux de replis est forcément nul",
+        "Le disjoncteur évite les appels distants, la récupération reste à confirmer"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le circuit ouvert rend la réponse rapide en supprimant l’attente. Vérifier la fermeture et le retour effectif des estimations."
+    }
+  ]
+}
