@@ -1,0 +1,771 @@
+{
+  "title": "Droit des affaires marocain — Quiz de révision",
+  "description": "Commerçant et contrats, sociétés, responsabilité civile, cessation des paiements et liquidation, concurrence et droit social.",
+  "questions": [
+    {
+      "text": "Quelle formulation faut-il savoir restituer pour définir la cessation des paiements ?",
+      "options": [
+        "L’impossibilité de faire face au passif exigible avec l’actif disponible.",
+        "L’insuffisance de la valeur comptable des immobilisations au regard du capital social.",
+        "L’impossibilité de couvrir toutes les dettes futures par la valeur du patrimoine.",
+        "La diminution du chiffre d’affaires pendant plusieurs mois consécutifs."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le passif exigible correspond aux dettes échues. L’actif disponible correspond aux liquidités et sommes immédiatement mobilisables. La comparaison porte sur ces deux montants."
+    },
+    {
+      "text": "Un commerçant nantit son fonds pour obtenir un emprunt. Quel effet ce nantissement produit-il ?",
+      "options": [
+        "Le commerçant conserve le fonds mais rembourse sans garantie réelle.",
+        "Le prêteur devient l’exploitant pendant la durée de l’emprunt.",
+        "Le fonds garantit la créance et le commerçant poursuit son exploitation.",
+        "La remise des machines au prêteur est une condition de la sûreté."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le nantissement du fonds est une sûreté réelle sans dépossession. Le prêteur dispose d’une garantie sur le fonds, tandis que le commerçant en conserve la possession et l’exploitation."
+    },
+    {
+      "text": "Quelles conditions appartiennent au socle de validité d’un contrat de droit commun ? (Plusieurs réponses possibles)",
+      "options": [
+        "Un enregistrement préalable de tout contrat auprès d’une administration.",
+        "Un objet certain et licite.",
+        "Un consentement libre et éclairé.",
+        "Une cause licite.",
+        "La capacité de contracter."
+      ],
+      "correctAnswersIdx": [1, 2, 3, 4],
+      "explanation": "Le consentement, la capacité, l’objet certain et licite et la cause licite sont les quatre conditions de droit commun. Des formalités particulières peuvent s’ajouter selon le contrat."
+    },
+    {
+      "text": "Quelles affirmations sur la société à responsabilité limitée (SARL) et la société anonyme (SA) sont exactes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Le minimum de capital de la SA est de 3 000 000 de dirhams en cas d’appel public à l’épargne.",
+        "Une SARL peut réunir de un à cinquante associés et son capital est librement fixé.",
+        "Les actionnaires de la SA assument en principe les pertes au-delà de leurs apports.",
+        "Le capital de la SARL se divise en actions négociables.",
+        "La SA exige au moins cinq actionnaires et organise son capital en actions."
+      ],
+      "correctAnswersIdx": [0, 1, 4],
+      "explanation": "La SARL compte de un à cinquante associés et son capital librement fixé est divisé en parts sociales. La SA compte au moins cinq actionnaires, avec un capital de 300 000 dirhams au minimum hors appel public à l’épargne et de 3 000 000 avec cet appel. Les pertes sont supportées à concurrence des apports dans les deux formes."
+    },
+    {
+      "text": "Un installateur livre une machine non conforme à l’usine qui l’a achetée. La machine blesse ensuite un visiteur, sans contrat avec l’installateur. Comment qualifier les deux actions de responsabilité contre l’installateur ?",
+      "options": [
+        "Action contractuelle de l’usine pour non-conformité et action délictuelle du visiteur pour sa blessure.",
+        "Action délictuelle dans les deux cas, puisque les troubles ont la même origine matérielle.",
+        "Action contractuelle dans les deux cas, puisque la machine a été vendue par contrat.",
+        "Action délictuelle de l’usine et action contractuelle du visiteur."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le manquement invoqué par l’usine concerne son contrat de vente. Le visiteur agit pour un dommage qui ne relève d’aucune obligation contractuelle entre lui et l’installateur."
+    },
+    {
+      "text": "Nora achète chaque semaine des accessoires pour les revendre à son compte. Elle a aussi un emploi salarié. Quelle qualification retenir pour l’activité de revente ?",
+      "options": [
+        "Elle fait des actes civils parce que son emploi principal est salarié.",
+        "Elle fait des actes commerciaux isolés puisque les ventes sont séparées.",
+        "Elle exerce comme commerçante pour cette activité.",
+        "Elle devient commerçante seulement à partir de sa première embauche."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "L’achat pour revendre est commercial par nature. Nora agit habituellement, de façon indépendante et pour son propre compte."
+    },
+    {
+      "text": "Quelle opération réunit le mieux les critères de la commercialité par nature ?",
+      "options": [
+        "Acheter un lot de vélos avec l’intention de le revendre.",
+        "Revendre un vélo acheté pour ses déplacements personnels.",
+        "Recevoir un vélo en cadeau et le donner à un proche.",
+        "Acheter un vélo pour le conserver et l’utiliser."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Lors d’un achat pour revendre, l’intention de revente existe dès l’acquisition. La revente ultérieure d’un bien personnel relève d’une autre logique."
+    },
+    {
+      "text": "Une SARL gère un patrimoine immobilier et son activité est civile. Qu’est-ce qui détermine sa commercialité ?",
+      "options": [
+        "La présence d’un achat pour revendre au cours de l’année.",
+        "Le caractère commercial du bail de son siège.",
+        "La qualification de commerçant de chacun de ses associés.",
+        "Sa forme sociale, indépendamment du caractère civil de son activité."
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "La société à responsabilité limitée (SARL) est commerciale par sa forme, quel que soit son objet."
+    },
+    {
+      "text": "Quelles obligations relèvent de l’exercice habituel d’une activité commerciale en nom propre ? (Plusieurs réponses possibles)",
+      "options": [
+        "S’immatriculer au registre du commerce.",
+        "Utiliser un compte bancaire dédié et remplir les obligations fiscales et sociales applicables.",
+        "Tenir une comptabilité régulière, avec un inventaire annuel.",
+        "Attendre de s’immatriculer avant de tenir une comptabilité.",
+        "Faire approuver ses comptes par une assemblée d’associés."
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "L’immatriculation, la comptabilité, le compte dédié et les obligations fiscales et sociales s’attachent à l’activité commerciale. L’exercice en nom propre ne suppose aucune assemblée d’associés."
+    },
+    {
+      "text": "Un magasin vend un ordinateur à une personne qui l’achète pour son usage privé. Comment qualifier la vente ?",
+      "options": [
+        "Acte commercial pour les deux parties parce qu’un magasin est vendeur.",
+        "Acte commercial par la forme pour les deux parties parce qu’une facture est remise.",
+        "Acte mixte, commercial pour le magasin et civil pour l’acheteur.",
+        "Acte civil pour les deux parties parce que le client est un particulier."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La vente relève de l’activité commerciale du magasin. Pour le particulier qui achète à titre privé, l’achat est civil."
+    },
+    {
+      "text": "Deux commerçants contestent une commande confirmée par courriel dans le cadre de leur activité. Quels sont les repères usuels du régime commercial étudié ? (Plusieurs réponses possibles)",
+      "options": [
+        "La solidarité entre codébiteurs commerciaux est en principe présumée.",
+        "Un acte authentique est indispensable pour prouver cette commande.",
+        "La prescription de principe est de cinq ans, sous réserve d’un délai particulier.",
+        "Le courriel peut servir de preuve puisque la preuve est en principe libre.",
+        "Le délai civil de droit commun de quinze ans s’applique automatiquement."
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "En matière commerciale, la preuve est en principe libre, le délai de principe est de cinq ans et la solidarité est présumée entre codébiteurs commerciaux. La nature du litige oriente aussi la juridiction compétente."
+    },
+    {
+      "text": "Dans un litige entre deux particuliers concernant un acte qui est civil pour chacun, quels repères de principe correspondent au cours ? (Plusieurs réponses possibles)",
+      "options": [
+        "Juridiction civile compétente selon le litige et solidarité qui doit en principe être stipulée.",
+        "Délai de principe de cinq ans et compétence automatique du tribunal de commerce.",
+        "Prescription de droit commun de quinze ans et preuve plus encadrée qu’en matière commerciale.",
+        "Solidarité présumée entre les débiteurs au seul motif qu’ils ont signé le même contrat."
+      ],
+      "correctAnswersIdx": [0, 2],
+      "explanation": "Le régime civil de droit commun retient quinze ans, avec des règles de preuve plus encadrées et la compétence de la juridiction civile. La solidarité civile ne se déduit pas du seul fait d’être codébiteurs."
+    },
+    {
+      "text": "Chez un commerçant qui loue sa boutique, quels éléments peuvent faire partie du fonds de commerce ? (Plusieurs réponses possibles)",
+      "options": [
+        "Le droit au bail et le nom commercial.",
+        "La propriété de l’immeuble appartenant au bailleur.",
+        "La clientèle et l’achalandage.",
+        "Le matériel utilisé et les marchandises."
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "La clientèle est au cœur du fonds, qui est un bien meuble incorporel. Le fonds peut regrouper du matériel, des marchandises et le droit d’occuper le local. L’immeuble est un bien distinct."
+    },
+    {
+      "text": "Un fonds déjà nanti est cédé. Quelles précautions correspondent à la cession du fonds ? (Plusieurs réponses possibles)",
+      "options": [
+        "Accomplir la publicité qui permet aux créanciers de faire opposition au paiement du prix.",
+        "Remplacer les mentions relatives au fonds par un simple inventaire du matériel.",
+        "Considérer la garantie bancaire comme éteinte dès la signature de la vente.",
+        "Établir un acte écrit avec les mentions requises, dont le nantissement existant."
+      ],
+      "correctAnswersIdx": [0, 3],
+      "explanation": "L’acte écrit comporte notamment l’état des privilèges et nantissements. La publicité protège les créanciers en leur ouvrant la possibilité de faire opposition avant le paiement du prix. La vente seule n’efface pas le nantissement."
+    },
+    {
+      "text": "Un vendeur falsifie un certificat de conformité et l’acheteur prouve que ce document a déterminé son accord. Quel problème de validité apparaît ?",
+      "options": [
+        "Un dol, qui vicie le consentement de l’acheteur.",
+        "Une cause illicite du seul fait que l’acheteur a été trompé.",
+        "Une incapacité, qui empêche l’acheteur d’exercer ses droits.",
+        "Une absence d’objet, puisque le bien n’est pas identifiable."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La falsification intentionnelle a conduit l’acheteur à donner son accord. Cette tromperie déterminante constitue un dol, qui est un vice du consentement."
+    },
+    {
+      "text": "Quelles associations entre contrats et points de vigilance sont exactes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Conditions générales d’achat — applicables dès leur rédaction interne.",
+        "Vente de matériel — conformité, réception et transfert des risques.",
+        "Bail commercial — destination, renouvellement et éventuelle indemnité d’éviction.",
+        "Sous-traitance — cahier des charges, réception et responsabilités.",
+        "Agence — achat et revente en son nom, comme un distributeur."
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "La vente exige de préciser la réception et les risques. La sous-traitance suppose un cahier des charges et une répartition des responsabilités. Le bail impose de vérifier le régime du local. Les conditions générales doivent être acceptées et l’agent agit pour le compte du mandant."
+    },
+    {
+      "text": "Une vente de matériel prévoit que le vendeur reste propriétaire jusqu’au paiement complet. Quelle clause est utilisée ?",
+      "options": [
+        "Une clause de révision du prix.",
+        "Une clause de réserve de propriété.",
+        "Une clause d’arbitrage.",
+        "Une clause résolutoire."
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La réserve de propriété diffère le transfert de propriété jusqu’au paiement complet. Une clause résolutoire règle les conditions de résolution du contrat, tandis que les deux autres clauses concernent le prix et le règlement des différends."
+    },
+    {
+      "text": "Une entreprise doit payer son fournisseur dans 15 jours et sera payée par son client dans 60 jours. Quelle vérification permet d’anticiper le risque immédiat ?",
+      "options": [
+        "Comparer les décaissements et encaissements pour vérifier si la trésorerie couvre le décalage.",
+        "Comparer uniquement le coût d’achat et le prix de revente pour calculer la marge.",
+        "Vérifier seulement si les deux contrats prévoient la même juridiction.",
+        "Retenir le délai de paiement le plus long comme échéance commune aux deux opérations."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "L’entreprise finance ses dépenses avant de toucher le règlement du client. Même avec une marge positive, le décalage peut nécessiter des liquidités."
+    },
+    {
+      "text": "Quelles affirmations sur les instruments de paiement et de crédit sont exactes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Le billet à ordre contient la promesse du souscripteur de payer le bénéficiaire à l’échéance.",
+        "Le billet à ordre exige un tiré distinct du souscripteur.",
+        "Le chèque est payable à vue sous réserve de la provision disponible.",
+        "La lettre de change est un ordre donné par le tireur au tiré de payer le bénéficiaire à l’échéance.",
+        "Le chèque assure le paiement même si la provision est insuffisante."
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "La traite est un ordre adressé au tiré, le billet à ordre est une promesse du débiteur et le chèque est payable à vue lorsque la provision le permet."
+    },
+    {
+      "text": "Une entreprise a une traite payable dans deux mois. Elle hésite entre la transmettre à son fournisseur pour régler une dette et l’utiliser pour obtenir une avance bancaire. Quelle distinction est exacte ?",
+      "options": [
+        "Transmission du titre au fournisseur par escompte, avance bancaire par endossement.",
+        "Transmission du titre par réserve de propriété, avance par nantissement automatique du fonds.",
+        "Transmission du titre au fournisseur par endossement, avance bancaire par escompte.",
+        "Transmission et avance par émission d’un billet à ordre."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "L’endossement permet de transmettre la traite. L’escompte permet d’obtenir son montant avant l’échéance auprès d’une banque, sous déduction des frais."
+    },
+    {
+      "text": "Quelles caractéristiques permettent de reconnaître un contrat de société ? (Plusieurs réponses possibles)",
+      "options": [
+        "Une pluralité d’associés obligatoire pour toutes les formes.",
+        "Une volonté réelle de s’associer dans un projet commun.",
+        "Une vocation au partage des bénéfices et à la contribution aux pertes.",
+        "La garantie d’un revenu fixe pour chaque associé.",
+        "Des apports en commun."
+      ],
+      "correctAnswersIdx": [1, 2, 4],
+      "explanation": "Les apports, le partage du résultat et l’affectio societatis caractérisent le contrat de société, qui répond aussi aux conditions de droit commun. Certaines formes admettent un associé unique."
+    },
+    {
+      "text": "Les statuts d’une société donnent tous les bénéfices à un associé et exonèrent un autre de toute perte. Quelle qualification retenir ?",
+      "options": [
+        "Une clause valable dès lors que les associés l’ont approuvée.",
+        "Une clause léonine privée d’effet.",
+        "Une clause d’agrément qui règle l’admission d’un tiers.",
+        "Une clause de réserve qui fixe le bénéfice distribuable."
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Une clause attribuant tous les bénéfices à un associé ou exonérant entièrement un associé des pertes est léonine et privée d’effet."
+    },
+    {
+      "text": "Cinq fondateurs réunissent 350 000 dirhams pour créer une société anonyme (SA). Le capital et le nombre de membres suffisent-ils dans les deux hypothèses d’appel public à l’épargne ?",
+      "options": [
+        "Ils remplissent ces deux conditions même avec appel public à l’épargne.",
+        "Ils ont assez de membres dans les deux cas, mais leur capital est insuffisant même sans appel public à l’épargne.",
+        "Ils remplissent ces deux conditions pour une SA sans appel public à l’épargne. Avec appel public à l’épargne, leur capital est insuffisant.",
+        "Ils ont un capital suffisant dans les deux cas mais il leur manque un actionnaire."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Cinq actionnaires atteignent l’effectif minimal. Hors appel public à l’épargne, 350 000 dirhams dépassent le minimum de 300 000. En cas d’appel public à l’épargne, le minimum est de 3 000 000."
+    },
+    {
+      "text": "Deux fondateurs aux apports modestes souhaitent une société avec un gérant et des pertes limitées aux apports. Quel choix satisfait ces critères ?",
+      "options": [
+        "Une société en nom collectif (SNC).",
+        "Une SA avec appel public à l’épargne.",
+        "Une SARL.",
+        "Une SA sans appel public à l’épargne."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La SARL admet deux associés, un capital librement fixé et une gérance. Une SA exige au moins cinq actionnaires. En SNC, les associés répondent indéfiniment et solidairement des dettes sociales."
+    },
+    {
+      "text": "Quel couple associe correctement chaque forme de société à sa direction ?",
+      "options": [
+        "SARL — directoire obligatoire. SA — gérant assisté d’un pacte d’associés.",
+        "SARL — conseil d’administration obligatoire. SA — conseil de surveillance seul.",
+        "SARL — un ou plusieurs gérants. SA — conseil d’administration ou directoire avec conseil de surveillance.",
+        "SARL — conseil de surveillance obligatoire. SA — gérant unique."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La SARL est dirigée par un ou plusieurs gérants. La SA peut adopter une structure à conseil d’administration ou une structure à directoire avec conseil de surveillance."
+    },
+    {
+      "text": "Une équipe compare la société par actions simplifiée (SAS) et la société en nom collectif (SNC). Quelles caractéristiques sont exactes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Dans une SNC, les associés répondent des dettes uniquement dans la limite de leurs apports.",
+        "Dans une SNC, les associés sont commerçants et répondent indéfiniment et solidairement des dettes sociales.",
+        "Une SAS peut compter un seul associé, limite les pertes aux apports et laisse une grande liberté d’organisation aux statuts.",
+        "La SAS exige cinq actionnaires et 300 000 dirhams de capital minimum."
+      ],
+      "correctAnswersIdx": [1, 2],
+      "explanation": "La SNC comporte au moins deux associés commerçants et engage leur responsabilité indéfinie et solidaire. La SAS admet un ou plusieurs associés, un capital libre et une organisation statutaire souple."
+    },
+    {
+      "text": "Deux associés préparent l’objet social, le siège et le capital, puis veulent organiser discrètement une sortie en cas de désaccord. Quelle répartition convient ?",
+      "options": [
+        "Les premiers éléments relèvent du pacte privé et la sortie doit figurer dans un certificat négatif.",
+        "Le pacte remplace les statuts dès lors que les deux associés le signent.",
+        "Les statuts sont privés et le pacte règle publiquement l’identité de la société.",
+        "Les premiers éléments figurent dans les statuts et la sortie peut être organisée dans un pacte d’associés."
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Les statuts, écrits et publics, fixent les caractéristiques et les règles de fonctionnement de la société. Le pacte privé peut organiser la sortie, le rachat de parts ou la gestion d’un blocage."
+    },
+    {
+      "text": "Une fondatrice signe un bail pour une société en formation. Le bail ne prévoit aucune condition particulière et la société immatriculée ne reprend pas l’engagement. Qui répond en principe du loyer ?",
+      "options": [
+        "La société dès que ses statuts sont signés.",
+        "La fondatrice qui a signé avant l’immatriculation.",
+        "Le gérant nommé après l’immatriculation, à titre personnel.",
+        "Tous les futurs associés au seul motif qu’ils ont promis un apport."
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La personnalité morale et le patrimoine propre naissent à l’immatriculation. La signataire reste en principe engagée si la société ne reprend pas régulièrement le bail."
+    },
+    {
+      "text": "Quel ordre respecte les principales étapes de constitution étudiées ?",
+      "options": [
+        "Publicité légale → immatriculation → certificat négatif → statuts → apports.",
+        "Immatriculation → certificat négatif → souscription → publicité légale → statuts.",
+        "Certificat négatif → rédaction et signature des statuts → souscription et libération des apports → immatriculation → publicité légale.",
+        "Souscription → radiation → publicité légale → certificat négatif → statuts."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le certificat négatif sert à vérifier la disponibilité du nom. Les statuts et les apports précèdent l’immatriculation, qui confère la personnalité morale et est suivie de la publicité légale."
+    },
+    {
+      "text": "À la constitution d’une SARL, un associé apporte 200 000 dirhams, une autre un équipement évalué à 80 000 dirhams et un troisième promet son travail futur évalué à 30 000 dirhams. Quel montant entre dans le capital au titre de ces apports ?",
+      "options": [
+        "310 000 dirhams.",
+        "200 000 dirhams.",
+        "230 000 dirhams.",
+        "280 000 dirhams."
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Le capital comprend le numéraire et la nature, soit 200 000 plus 80 000 dirhams. La promesse de travail est un apport en industrie et n’entre pas dans le capital."
+    },
+    {
+      "text": "Quelles affirmations sur la libération des apports correspondent au cours ? (Plusieurs réponses possibles)",
+      "options": [
+        "Appliquer le minimum d’un quart permet de limiter la souscription au quart du capital.",
+        "Le travail futur se libère à la constitution comme un bien apporté en nature.",
+        "Le capital est entièrement souscrit dès le départ.",
+        "En SARL, les apports en nature sont intégralement libérés à la constitution et évalués en principe par un commissaire aux apports.",
+        "Le numéraire est libéré au moins au quart à la constitution, avec un solde sous cinq ans en SARL et trois ans en SA."
+      ],
+      "correctAnswersIdx": [2, 3, 4],
+      "explanation": "Souscrire revient à s’engager, libérer revient à verser ou mettre le bien à disposition. L’intégralité du capital est souscrite. La libération du numéraire peut être échelonnée et la nature est intégralement libérée lors de la constitution de la SARL."
+    },
+    {
+      "text": "Le gérant d’une SARL signe un achat qui entre dans l’objet social, mais dépasse un plafond des statuts. Le fournisseur ignorait le plafond. Quelles conséquences sont possibles ? (Plusieurs réponses possibles)",
+      "options": [
+        "Le fournisseur doit poursuivre le gérant à titre personnel pour obtenir le paiement.",
+        "Le gérant peut engager sa responsabilité envers la société pour avoir enfreint les statuts.",
+        "Le fournisseur peut en principe demander l’exécution à la société.",
+        "Le contrat cesse de lier la société dès que les associés prouvent l’existence du plafond."
+      ],
+      "correctAnswersIdx": [1, 2],
+      "explanation": "Le gérant représente la société dans les rapports avec le fournisseur. Le plafond statutaire vaut dans les rapports internes. Son dépassement peut engager la responsabilité interne du gérant."
+    },
+    {
+      "text": "Le gérant d’une SARL conclut un contrat hors objet social. La société prouve que son cocontractant connaissait ce dépassement. Quelle conséquence peut-elle invoquer ?",
+      "options": [
+        "Elle reste forcément engagée parce que le gérant a signé en son nom.",
+        "Elle peut faire valoir le dépassement de l’objet social pour écarter son engagement.",
+        "Le cocontractant devient associé jusqu’à l’exécution du contrat.",
+        "Elle peut écarter son engagement seulement si un plafond chiffré figure également dans les statuts."
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "En cas d’acte hors objet social, la SARL reste normalement engagée. Elle peut toutefois opposer ce dépassement si elle prouve que le tiers le savait ou ne pouvait l’ignorer."
+    },
+    {
+      "text": "Le gérant détourne de mauvaise foi de l’argent de la société pour financer un voyage personnel, au détriment de celle-ci. Quelles analyses sont pertinentes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Tout associé acquiert automatiquement une créance personnelle du montant détourné.",
+        "La dépense devient conforme à l’intérêt social dès que le gérant l’inscrit en comptabilité.",
+        "Les faits peuvent constituer un abus de biens sociaux.",
+        "Un associé peut, sous conditions, exercer une action sociale au nom de la société."
+      ],
+      "correctAnswersIdx": [2, 3],
+      "explanation": "L’usage de mauvaise foi des biens de la société à des fins personnelles et contre son intérêt caractérise le risque d’abus de biens sociaux. L’action sociale vise à obtenir réparation du préjudice subi par la société."
+    },
+    {
+      "text": "Une associée détient 26 % du capital d’une SARL. Tous les autres associés votent ensemble. Quels effets son opposition peut-elle produire dans le régime de principe ?",
+      "options": [
+        "Elle peut bloquer une modification des statuts qui exige au moins 75 % du capital.",
+        "Elle peut imposer une distribution de dividendes avec ses seuls votes.",
+        "Elle peut faire entrer un tiers par cession avec ses seuls votes.",
+        "Elle peut bloquer à elle seule une décision ordinaire soumise à plus de 50 % au premier vote."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Les autres détiennent ensemble 74 %, ce qui ne suffit pas pour atteindre le seuil de principe de 75 % pour modifier les statuts. Ils dépassent en revanche la moitié du capital."
+    },
+    {
+      "text": "Quels droits ou mécanismes correspondent à la situation des associés d’une SARL ? (Plusieurs réponses possibles)",
+      "options": [
+        "Un dividende suppose une distribution décidée et des sommes distribuables.",
+        "L’associé minoritaire ne vote pas lorsqu’une majorité des autres associés est déjà acquise.",
+        "Un associé acquiert automatiquement un dividende dès que l’exercice est bénéficiaire.",
+        "La cession de parts à un tiers suppose en principe l’agrément de la majorité des associés représentant au moins trois quarts des parts.",
+        "L’associé minoritaire conserve son droit à l’information et au vote."
+      ],
+      "correctAnswersIdx": [0, 3, 4],
+      "explanation": "L’information et le vote existent aussi pour les minoritaires. La distribution du bénéfice suppose une décision et des sommes distribuables. L’entrée d’un tiers par cession est soumise à une majorité en nombre et en parts."
+    },
+    {
+      "text": "Une SARL ne règle plus un prêt bancaire ni une facture de matériel. Son gérant a signé une caution personnelle pour le prêt seul. Quelle dette lui est imputable au titre de la caution ?",
+      "options": [
+        "Le prêt et la facture, parce qu’il représente la SARL.",
+        "La facture seulement, parce que le matériel est utilisé par la SARL.",
+        "Aucune dette, parce que la SARL limite toujours le risque du gérant.",
+        "Le prêt, dans les limites de son engagement de caution."
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "La SARL reste débitrice de ses engagements. La caution personnelle oblige le gérant pour la dette garantie et dans les limites convenues. La facture ne bénéficie pas de cette caution."
+    },
+    {
+      "text": "Quels événements peuvent mener à la dissolution d’une société ? (Plusieurs réponses possibles)",
+      "options": [
+        "L’expiration du terme fixé par les statuts ou l’extinction de l’objet social.",
+        "Toute année bénéficiaire où les associés décident de reporter la distribution de dividendes.",
+        "Une dissolution judiciaire pour justes motifs, par exemple une mésentente qui paralyse la société.",
+        "Toute mésentente temporaire, par elle-même et sans autre démarche.",
+        "Une décision des associés à la majorité requise."
+      ],
+      "correctAnswersIdx": [0, 2, 4],
+      "explanation": "Le terme ou l’extinction de l’objet peuvent mettre fin à la société. Les associés peuvent aussi décider la dissolution et le juge peut la prononcer pour justes motifs si, par exemple, le fonctionnement est paralysé."
+    },
+    {
+      "text": "Une société solvable prend fin et entre en liquidation amiable. Dans quel ordre le liquidateur traite-t-il le patrimoine ?",
+      "options": [
+        "Vendre les actifs, payer les créanciers, répartir le solde éventuel, puis clôturer en vue de la radiation.",
+        "Faire radier la société, payer les associés, puis recenser les dettes.",
+        "Répartir tous les actifs entre associés en leur laissant les dettes à régler.",
+        "Verser les apports aux associés, vendre les actifs, puis payer les créanciers."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La dissolution ouvre la liquidation. Le liquidateur réalise les actifs et paie les créanciers avant de répartir le solde éventuel. La radiation intervient après la clôture."
+    },
+    {
+      "text": "Une entreprise dispose de 40 000 dirhams en banque et d’une créance de 15 000 dirhams payable immédiatement. Elle a 70 000 dirhams de dettes échues, 35 000 à payer le mois prochain et une machine invendable à court terme estimée à 180 000. Quelle conclusion retenir ?",
+      "options": [
+        "L’actif disponible de 55 000 suffit parce que le passif exigible se limite aux 35 000 du mois prochain.",
+        "L’actif disponible de 55 000 est inférieur au passif exigible de 70 000. Il y a cessation des paiements.",
+        "L’actif disponible de 235 000 dépasse le passif exigible de 105 000. Il n’y a pas cessation des paiements.",
+        "L’actif disponible est de 40 000 et le passif exigible de 105 000. Il y a cessation des paiements."
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le solde bancaire et la créance immédiatement mobilisable totalisent 55 000 dirhams. Seules les dettes échues de 70 000 dirhams sont exigibles. La machine invendable immédiatement ne constitue pas de l’actif disponible."
+    },
+    {
+      "text": "Une entreprise est en cessation des paiements et sa situation est irrémédiablement compromise. Quelles affirmations décrivent la liquidation judiciaire ? (Plusieurs réponses possibles)",
+      "options": [
+        "Le tribunal peut ouvrir la liquidation judiciaire.",
+        "La seule cessation des paiements entraîne automatiquement la liquidation judiciaire.",
+        "Les actifs sont réalisés et leur produit est réparti selon le rang et les droits des créanciers.",
+        "Les associés reçoivent leur capital avant que les créanciers soient payés."
+      ],
+      "correctAnswersIdx": [0, 2],
+      "explanation": "La liquidation judiciaire est ouverte par le tribunal lorsque la situation est irrémédiablement compromise. Le produit des actifs va aux créanciers selon leurs droits et leur rang."
+    },
+    {
+      "text": "Que doit établir une victime pour obtenir réparation sur le terrain de la responsabilité délictuelle fondée sur la faute ? (Plusieurs réponses possibles)",
+      "options": [
+        "Un accord préalable entre la victime et la personne mise en cause.",
+        "Un lien de causalité entre la faute et le dommage.",
+        "Un dommage certain et personnel, appuyé par des éléments de preuve.",
+        "Un avantage financier obtenu par la personne mise en cause.",
+        "Une faute imputable à la personne mise en cause."
+      ],
+      "correctAnswersIdx": [1, 2, 4],
+      "explanation": "La responsabilité civile délictuelle fondée sur la faute exige une faute, un dommage et un lien de causalité. La victime doit établir que le dommage qu’elle a personnellement subi découle de la faute reprochée."
+    },
+    {
+      "text": "Un fournisseur livre avec deux jours de retard. Le client prouve 700 dirhams de frais pour garder une équipe disponible à cause du retard et réclame aussi 40 000 dirhams de ventes qu’il espérait, sans preuve. Quelle somme est la mieux étayée ?",
+      "options": [
+        "Les 700 dirhams si les frais découlent directement du retard.",
+        "Les 40 000 dirhams parce que tout chiffre d’affaires prévisionnel constitue un dommage certain.",
+        "Aucune somme, car un retard ne constitue un manquement qu’en cas de livraison définitivement annulée.",
+        "Les deux sommes, car un retard oblige à payer toutes les pertes annoncées."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le retard constitue un manquement contractuel. Les frais certains et justifiés peuvent être indemnisés si le lien de causalité est établi. La perte espérée sans preuve reste hypothétique."
+    },
+    {
+      "text": "Deux fournisseurs concurrents décident en messagerie de proposer le même prix minimum lors de leurs prochaines ventes. Quelle qualification est la plus pertinente ?",
+      "options": [
+        "Un abus de position dominante par un fournisseur identifié.",
+        "Une simple décision tarifaire indépendante.",
+        "Une entente anticoncurrentielle.",
+        "Une concurrence déloyale par confusion sur le nom commercial."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "L’échange révèle une coordination sur un prix minimum. Une entente peut être expresse ou tacite et se prouver sans contrat signé."
+    },
+    {
+      "text": "Quels indices servent à définir le marché pertinent puis à évaluer une éventuelle position dominante ? (Plusieurs réponses possibles)",
+      "options": [
+        "Les alternatives dont disposent les clients et les atouts techniques difficiles à reproduire.",
+        "L’existence d’un seuil de part de marché qui prouve automatiquement l’abus.",
+        "La seule forme juridique de l’entreprise.",
+        "Les produits substituables et la zone géographique.",
+        "Les parts de marché et les obstacles à l’arrivée de concurrents."
+      ],
+      "correctAnswersIdx": [0, 3, 4],
+      "explanation": "Le marché pertinent combine produits substituables et zone géographique. Les parts, les barrières à l’entrée, les alternatives des clients et les avantages techniques éclairent la puissance réelle de l’entreprise."
+    },
+    {
+      "text": "Une entreprise détient une position dominante et conditionne sans justification la fourniture d’un service indispensable à l’achat d’un second service. Quelle qualification faut-il examiner ?",
+      "options": [
+        "Une entente entre concurrents sur les prix.",
+        "Un abus de position dominante par vente liée.",
+        "Une concurrence déloyale par dénigrement.",
+        "Un prix abusivement bas offert aux consommateurs."
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La puissance de marché doit être accompagnée d’un comportement abusif. La vente liée imposée sans justification peut constituer cet abus."
+    },
+    {
+      "text": "Une entreprise vend aux consommateurs un produit qu’elle fabrique pour 240 dirhams alors que ses coûts pertinents sont de 370 dirhams. Des éléments crédibles montrent que la pratique peut empêcher un concurrent d’entrer sur le marché. Quelle qualification examiner ?",
+      "options": [
+        "La concurrence déloyale par confusion entre les produits.",
+        "Le dénigrement du concurrent par allégations trompeuses.",
+        "La pratique de prix abusivement bas.",
+        "L’entente sur les prix entre entreprises concurrentes."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Les prix proposés aux consommateurs sont abusivement bas au regard des coûts et peuvent produire un effet d’éviction. La comparaison avec le seul prix du concurrent ne suffirait pas."
+    },
+    {
+      "text": "Une société diffuse des accusations fausses sur un concurrent. Celui-ci prouve qu’un acheteur a annulé une commande à cause de cette campagne. Quel raisonnement est le plus solide ?",
+      "options": [
+        "Il faut prouver une position dominante pour agir en concurrence déloyale.",
+        "Le préjudice suffit à lui seul car la commande a été annulée.",
+        "Il s’agit d’une entente car deux concurrents apparaissent dans l’affaire.",
+        "Dénigrement, perte de la commande et lien entre la campagne et l’annulation peuvent fonder une action en concurrence déloyale."
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "L’allégation fausse peut être un dénigrement fautif. La commande annulée est le dommage et la raison donnée par l’acheteur peut établir le lien causal."
+    },
+    {
+      "text": "Dans quels cas les qualifications proposées sont-elles pertinentes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Une présentation qui fait croire à une affiliation avec un concurrent peut créer une confusion.",
+        "Des manœuvres déloyales pour attirer les clients d’un concurrent peuvent constituer un détournement de clientèle.",
+        "Une critique technique fondée sur des faits vérifiables constitue automatiquement un dénigrement.",
+        "La simple perte d’un client prouve un détournement déloyal.",
+        "S’approprier la présentation et les codes d’un concurrent pour profiter de son travail peut relever du parasitisme."
+      ],
+      "correctAnswersIdx": [0, 1, 4],
+      "explanation": "La concurrence déloyale vise les procédés contraires aux usages honnêtes. Il faut établir un procédé précis, comme une confusion, des manœuvres de détournement ou un comportement parasitaire."
+    },
+    {
+      "text": "Quelle association correspond au recours principal étudié pour faire sanctionner une entente et pour obtenir réparation d’un dénigrement ?",
+      "options": [
+        "Conseil de la concurrence pour les deux, y compris pour indemniser le dommage individuel.",
+        "Tribunal pour les deux, parce que tout dossier implique une demande de dommages-intérêts.",
+        "Conseil de la concurrence pour l’entente, tribunal compétent pour la réparation du dénigrement.",
+        "Inspection du travail pour l’entente, Conseil de la concurrence pour le dénigrement."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le Conseil de la concurrence traite notamment les ententes et peut ordonner des mesures ou sanctionner. La victime du dénigrement demande la cessation ou la réparation au tribunal compétent."
+    },
+    {
+      "text": "Quel ordre de démarches est le mieux adapté à une suspicion de dénigrement commercial ?",
+      "options": [
+        "Se limiter à chiffrer le dommage et saisir le Conseil de la concurrence sans identifier le procédé.",
+        "Envoyer d’abord une demande de paiement, publier l’accusation, puis collecter les pièces.",
+        "Passer par une mise en demeure dans tous les cas, puis attendre un accord avant de conserver les preuves.",
+        "Conserver les preuves datées, qualifier les faits et le dommage, envisager une mise en demeure, puis choisir le recours adapté."
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Il faut d’abord pouvoir prouver le comportement et le préjudice. La qualification oriente le choix du recours et la mise en demeure peut permettre d’obtenir la cessation des faits."
+    },
+    {
+      "text": "Un salarié quitte son employeur pour un concurrent. Sa clause lui interdit toute activité dans le secteur, partout dans le pays, pendant cinq ans. Quels éléments faut-il examiner ? (Plusieurs réponses possibles)",
+      "options": [
+        "La possibilité d’interdire toute utilisation des compétences générales tant que les informations de l’entreprise restent protégées.",
+        "La seule signature de la clause, qui suffit à établir qu’elle est proportionnée.",
+        "L’intérêt légitime protégé et la nature de la relation de travail.",
+        "La proportionnalité de la durée, de la zone et des activités interdites.",
+        "Le comportement réel du salarié, notamment l’usage de compétences générales ou la divulgation d’informations confidentielles."
+      ],
+      "correctAnswersIdx": [2, 3, 4],
+      "explanation": "La non-concurrence est appréciée selon ses limites et l’intérêt légitime qu’elle protège. Le salarié peut employer ses compétences générales tout en restant tenu par ses engagements de confidentialité applicables."
+    },
+    {
+      "text": "Un contrat présente Leïla comme indépendante, mais l’entreprise fixe ses horaires, contrôle son travail rémunéré et peut la sanctionner. Quelle analyse est justifiée ?",
+      "options": [
+        "Les conditions réelles peuvent caractériser un contrat de travail.",
+        "La qualification d’indépendante choisie par écrit règle la question.",
+        "Seule la durée de la relation permet de trancher.",
+        "La rémunération suffit à elle seule à établir un contrat de travail."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le contrat de travail se reconnaît à la prestation, à la rémunération et au lien de subordination. Les pouvoirs de direction, de contrôle et de sanction révèlent ce lien, quel que soit l’intitulé du contrat."
+    },
+    {
+      "text": "Une convention collective accorde un congé plus favorable que le minimum applicable. Le contrat prévoit en revanche une rémunération sous le minimum impératif, avec l’accord du salarié. Quelles affirmations sont exactes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Le minimum applicable fixe aussi un plafond aux congés.",
+        "La garantie plus favorable de la convention peut s’appliquer.",
+        "Le contrat individuel permet toujours de descendre sous le minimum impératif.",
+        "L’accord du salarié ne permet pas d’écarter le minimum impératif à son désavantage."
+      ],
+      "correctAnswersIdx": [1, 3],
+      "explanation": "Le minimum impératif protège le salarié même s’il accepte une clause moins favorable. Une convention collective ou un contrat peut lui accorder une meilleure protection."
+    },
+    {
+      "text": "Quelles situations peuvent justifier un contrat à durée déterminée (CDD) ? (Plusieurs réponses possibles)",
+      "options": [
+        "Embaucher pour une activité réellement saisonnière.",
+        "Remplacer temporairement une salariée dont le contrat est suspendu pour congé de maternité.",
+        "Faire face à une hausse temporaire des commandes.",
+        "Remplacer un salarié dont le contrat est suspendu du fait d’une grève.",
+        "Pourvoir un poste permanent au seul motif que le salarié signe le CDD."
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "Le remplacement d’un salarié dont le contrat est suspendu, hors grève, le surcroît temporaire et le travail saisonnier sont des motifs reconnus. La signature du contrat ne remplace pas le motif requis. En son absence, une requalification en contrat à durée indéterminée (CDI) est possible."
+    },
+    {
+      "text": "Une équipe est recrutée pour achever l’installation d’une ligne de production précisément définie. Quel contrat prend normalement fin à l’achèvement de cette tâche ?",
+      "options": [
+        "Le contrat pour un travail déterminé.",
+        "Un contrat saisonnier dès lors que la mission dure moins d’un an.",
+        "Le contrat à durée indéterminée.",
+        "La période d’essai d’un contrat à durée indéterminée."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le contrat pour un travail déterminé désigne une tâche précise et prend fin avec son achèvement."
+    },
+    {
+      "text": "Quelles durées maximales de la période d’essai initiale en contrat à durée indéterminée (CDI) correspondent aux catégories indiquées ? (Plusieurs réponses possibles)",
+      "options": [
+        "Ouvrier — quinze jours.",
+        "Cadre ou assimilé — six mois initiaux, renouvelables une fois.",
+        "Employé — un mois et demi.",
+        "Salarié titulaire d’un diplôme d’ingénieur — trois mois quelle que soit sa classification.",
+        "Cadre ou assimilé — trois mois."
+      ],
+      "correctAnswersIdx": [0, 2, 4],
+      "explanation": "L’essai initial est limité à trois mois pour les cadres, un mois et demi pour les employés et quinze jours pour les ouvriers. Le renouvellement doit être régulièrement convenu et n’est possible qu’une fois. Le diplôme à lui seul ne fixe pas la catégorie."
+    },
+    {
+      "text": "Un employeur prévoit un mois d’essai pour un CDD de quatre mois. Que permet le régime étudié ?",
+      "options": [
+        "Trois mois si le salarié est classé comme cadre.",
+        "Un mois du seul fait que le contrat dépasse trois mois.",
+        "Un mois et demi si le salarié est classé comme employé.",
+        "Un jour par semaine de travail, dans la limite de deux semaines."
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "Pour un CDD de moins de six mois, l’essai est limité à un jour par semaine et à deux semaines au total. Le maximum d’un mois concerne les CDD de plus de six mois."
+    },
+    {
+      "text": "Quelles affirmations décrivent les droits et les obligations pendant l’exécution du contrat de travail ? (Plusieurs réponses possibles)",
+      "options": [
+        "Le pouvoir de direction permet d’ordonner la falsification d’un contrôle de sécurité.",
+        "Le salarié a droit notamment au salaire, au repos et à la protection de sa santé et de sa dignité.",
+        "L’employeur peut organiser, contrôler et sanctionner dans les limites du droit.",
+        "Le salarié respecte les instructions licites, les règles de sécurité et la confidentialité.",
+        "La rémunération est facultative pendant la période d’essai."
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "Les pouvoirs de direction et de sanction sont encadrés. Le salarié doit exécuter le travail avec diligence et respecter les instructions licites. Les protections s’appliquent dès l’essai."
+    },
+    {
+      "text": "Hors agriculture, quelle durée normale et quelles majorations usuelles des heures supplémentaires correspondent au cours ?",
+      "options": [
+        "44 heures par semaine ou 2 288 heures par an, avec 25 % de majoration de jour et 50 % de nuit hors repos hebdomadaire.",
+        "40 heures par semaine, avec 25 % de majoration de jour et 50 % de nuit.",
+        "44 heures par semaine ou 2 288 heures par an, avec 50 % de majoration de jour et 25 % de nuit.",
+        "44 heures par semaine, avec 25 % de majoration de jour comme de nuit."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La durée normale étudiée hors agriculture est de 44 heures par semaine ou 2 288 heures par an. Hors repos hebdomadaire, les majorations sont de 25 % de jour et 50 % de nuit. Le jour du repos hebdomadaire, elles passent respectivement à 50 % et 100 %."
+    },
+    {
+      "text": "Quelles associations correspondent aux relations collectives de travail ? (Plusieurs réponses possibles)",
+      "options": [
+        "Délégué des salariés — élu qui transmet les réclamations du personnel.",
+        "Délégué des salariés — représentant nommé par l’employeur pour sanctionner.",
+        "Convention collective — clause individuelle signée par un salarié seul.",
+        "Convention collective — accord négocié qui fixe des garanties applicables.",
+        "Syndicat — organisation qui défend les intérêts professionnels."
+      ],
+      "correctAnswersIdx": [0, 3, 4],
+      "explanation": "Le délégué est élu, le syndicat est une organisation de défense des intérêts professionnels et la convention collective est un accord négocié qui encadre les relations de travail."
+    },
+    {
+      "text": "Un salarié commet un retard ponctuel injustifié dont les effets sont limités. Quelle approche disciplinaire correspond à la faute non grave ?",
+      "options": [
+        "Appliquer une sanction proportionnée en suivant la gradation prévue.",
+        "Retenir que tout retard est juridiquement impossible à sanctionner.",
+        "Appliquer d’emblée la sanction la plus forte, même sans antécédent.",
+        "Licencier pour faute grave dès le premier retard, quelle qu’en soit la durée."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Pour une faute non grave, le régime prévoit une gradation des sanctions, en commençant par l’avertissement puis le blâme et, le cas échéant, des sanctions plus fortes. L’épuisement de la gradation dans l’année peut mener au licenciement."
+    },
+    {
+      "text": "Un employeur a établi une faute grave et veut prononcer un licenciement disciplinaire. Quelles démarches font partie de la procédure étudiée ? (Plusieurs réponses possibles)",
+      "options": [
+        "Entendre le salarié dans les huit jours du constat des faits, avec le représentant choisi, et dresser un procès-verbal.",
+        "Procéder par un message informel qui ne précise ni la décision motivée ni la date de l’audition.",
+        "Écarter l’audition parce que la faute grave est déjà prouvée.",
+        "Notifier la décision motivée dans les 48 heures suivant la décision et transmettre une copie à l’inspection du travail."
+      ],
+      "correctAnswersIdx": [0, 3],
+      "explanation": "Le motif et la procédure se vérifient séparément. Même si la faute grave peut permettre un licenciement sans préavis ni indemnité de licenciement, l’audition, le procès-verbal et la notification motivée restent à respecter."
+    },
+    {
+      "text": "Quelles associations entre mode de rupture et conséquence de principe sont exactes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Licenciement économique — motif et procédure propres à ce type de licenciement.",
+        "Démission — volonté claire et respect du préavis applicable.",
+        "Démission — indemnité de licenciement due à partir de six mois d’ancienneté.",
+        "Fin normale du CDD — arrivée du terme prévu.",
+        "Licenciement disciplinaire — le seul fait d’envoyer une lettre rend le motif valable."
+      ],
+      "correctAnswersIdx": [0, 1, 3],
+      "explanation": "La démission suppose une volonté claire et le préavis applicable. L’arrivée du terme est la fin normale du CDD et le licenciement économique suit son propre régime. En cas de licenciement disciplinaire, la régularité de la notification ne prouve pas le motif."
+    },
+    {
+      "text": "Hors exception, quel est le préavis de référence d’un cadre qui démissionne après trois ans d’ancienneté ?",
+      "options": ["Un mois.", "Deux mois.", "Trois mois.", "Huit jours."],
+      "correctAnswersIdx": [1],
+      "explanation": "Pour un cadre ayant entre un et cinq ans d’ancienneté, le préavis de référence est de deux mois. Pour la même tranche d’ancienneté, le repère est d’un mois pour un employé ou un ouvrier."
+    },
+    {
+      "text": "Quelles affirmations distinguent correctement les sommes qui peuvent être versées en fin de contrat ? (Plusieurs réponses possibles)",
+      "options": [
+        "Les congés payés acquis et non pris peuvent donner lieu à une indemnité.",
+        "Des dommages-intérêts peuvent être dus en cas de licenciement abusif.",
+        "L’indemnité de licenciement est due en principe en cas de faute grave établie.",
+        "L’indemnité de préavis est identique à l’indemnité de licenciement.",
+        "Le salaire restant dû rémunère le travail déjà accompli."
+      ],
+      "correctAnswersIdx": [0, 1, 4],
+      "explanation": "Salaire, indemnité de congés, éventuelle indemnité de préavis, indemnité de licenciement et dommages-intérêts correspondent à des objets différents. L’indemnité de licenciement suppose des conditions propres, dont l’ancienneté requise en CDI, et n’est pas due en cas de faute grave."
+    },
+    {
+      "text": "Dans la protection sociale étudiée, quelles affirmations sont exactes ? (Plusieurs réponses possibles)",
+      "options": [
+        "L’employeur affilie, déclare et cotise auprès de la Caisse nationale de sécurité sociale (CNSS).",
+        "L’AMO remplace toute démarche de déclaration d’un accident du travail.",
+        "Le régime d’indemnisation des accidents du travail est distinct et ne repose pas sur la preuve d’une faute.",
+        "Le salarié assume à lui seul l’affiliation de l’entreprise et le paiement des cotisations.",
+        "L’Assurance maladie obligatoire (AMO) prend en charge les soins selon ses conditions."
+      ],
+      "correctAnswersIdx": [0, 2, 4],
+      "explanation": "La CNSS est liée à l’affiliation, aux déclarations et aux cotisations. L’AMO couvre les soins selon ses conditions. Les accidents du travail suivent leur propre régime d’indemnisation."
+    },
+    {
+      "text": "Une technicienne est blessée sur une machine pendant le travail puis reprend son poste. Quelles démarches restent pertinentes ? (Plusieurs réponses possibles)",
+      "options": [
+        "Faire déclarer l’accident à l’assureur par l’employeur sous cinq jours en principe.",
+        "Sécuriser et secourir, relever les faits et conserver le certificat médical initial.",
+        "Classer l’accident dès la reprise du travail sans vérifier les formalités.",
+        "Attendre que le salarié prouve une faute de l’employeur avant toute déclaration.",
+        "Alerter l’employeur le jour même ou sous 48 heures en principe."
+      ],
+      "correctAnswersIdx": [0, 1, 4],
+      "explanation": "La reprise du poste ne supprime pas les démarches liées à l’accident. Il faut secourir, alerter, constater, déclarer et conserver les pièces. L’indemnisation relève d’un régime distinct de la preuve d’une faute."
+    }
+  ]
+}
