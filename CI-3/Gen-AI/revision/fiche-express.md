@@ -7,14 +7,15 @@
 
 ## TP 01 — Reconstruire ou générer
 
-- **Autoencodeur** — encoder une entrée en un code compact, puis la reconstruire.
-  - Un bon décodeur sur les codes appris peut échouer entre deux amas.
-  - Débruitage = entrée corrompue, cible propre.
-- **Autoencodeur variationnel (VAE)** — l’encodeur prédit une moyenne et une log-variance par dimension.
-  - Tirage différentiable $z=μ+\exp(\ell/2)\epsilon$ avec $\ell=\log σ^2$ et un bruit normal standard.
-  - Perte = reconstruction + $β$ × divergence de Kullback-Leibler vers la normale standard.
-  - $β$ élevé → espace plus régulier, risque de perdre de l’information.
-  - Pour générer, décoder un tirage normal standard.
+- **Modèles de reconstruction**
+  - **Autoencodeur** — encoder une entrée en un code compact, puis la reconstruire.
+    - Un bon décodeur sur les codes appris peut échouer entre deux amas.
+    - Débruitage = entrée corrompue, cible propre.
+  - **Autoencodeur variationnel (VAE)** — l’encodeur prédit une moyenne et une log-variance par dimension.
+    - Tirage différentiable $z=μ+\exp(\ell/2)\epsilon$ avec $\ell=\log σ^2$ et un bruit normal standard.
+    - Perte = reconstruction + $β$ × divergence de Kullback-Leibler vers la normale standard.
+    - $β$ élevé → espace plus régulier, risque de perdre de l’information.
+    - Pour générer, décoder un tirage normal standard.
 - **Tailles par axe** — entrée $n$, noyau $k$, pas $s$, remplissage $p$, dilatation 1.
   - Convolution = $\lfloor(n+2p-k)/s\rfloor+1$.
   - Transposée = $(n-1)s-2p+k+o$ avec ajustement de sortie $o$.
@@ -36,12 +37,13 @@
 
 ## TP 03 — Sens du temps et budget
 
-- **Diffusion** — image propre à 0 → bruit à T.
-  - Apprendre le bruit ajouté, puis partir du bruit pour débruiter.
-  - Dernier pas inverse sans bruit supplémentaire.
-- **Flow matching** — bruit à 0 → image à 1.
-  - Sur la droite entre les deux, vitesse cible = image − bruit.
-  - Euler avance de $Δt$ × vitesse prédite.
+- **Modèles génératifs continus**
+  - **Diffusion** — image propre à 0 → bruit à T.
+    - Apprendre le bruit ajouté, puis partir du bruit pour débruiter.
+    - Dernier pas inverse sans bruit supplémentaire.
+  - **Flow matching** — bruit à 0 → image à 1.
+    - Sur la droite entre les deux, vitesse cible = image − bruit.
+    - Euler avance de $Δt$ × vitesse prédite.
 - **Guidage** — $f=f_{vide}+w(f_{classe}-f_{vide})$.
   - Pour $w=1$, une évaluation conditionnelle suffit.
   - Pour $w=4$, deux évaluations par pas → 30 pas coûtent 60 évaluations.
@@ -59,15 +61,16 @@
 
 ## TP 05 — Choisir une adaptation
 
-- **Format** → consigne + exemples, puis vérifier syntaxe et exactitude séparément.
-- **Information changeante** → génération augmentée par recherche (RAG).
-  - Découper, indexer, retrouver les extraits, citer ou refuser.
-  - Rappel à 3 avec une source attendue par question = succès dans les trois premiers / questions.
-- **Comportement stable** → adaptation de faible rang (LoRA).
-  - Geler $W$ de taille $m×n$, ajouter $(α/r)BA$ avec $r(m+n)$ paramètres.
-  - `B` initialisé à zéro préserve le modèle initial si `A` est aléatoire.
-  - `-100` exclut les tokens du prompt de la perte, ils restent visibles comme contexte.
-- **Donnée en temps réel** → appeler un outil externe.
+- **Méthodes selon le besoin**
+  - **Format** → consigne + exemples, puis vérifier syntaxe et exactitude séparément.
+  - **Information changeante** → génération augmentée par recherche (RAG).
+    - Découper, indexer, retrouver les extraits, citer ou refuser.
+    - Rappel à 3 avec une source attendue par question = succès dans les trois premiers / questions.
+  - **Comportement stable** → adaptation de faible rang (LoRA).
+    - Geler $W$ de taille $m×n$, ajouter $(α/r)BA$ avec $r(m+n)$ paramètres.
+    - `B` initialisé à zéro préserve le modèle initial si `A` est aléatoire.
+    - `-100` exclut les tokens du prompt de la perte, ils restent visibles comme contexte.
+  - **Donnée en temps réel** → appeler un outil externe.
 
 ---
 

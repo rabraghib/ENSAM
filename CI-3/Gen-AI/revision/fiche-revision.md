@@ -37,8 +37,9 @@
 | Variational Autoencoder (VAE) | Échantillon de $q_\phi(z\mid x)$        | Reconstruire et rapprocher les distributions conditionnelles du prior |
 
 - **TP 01** · Le réseau 784 → 256 → 64 → 2 → 64 → 256 → 784 utilise ReLU en interne et une sigmoïde pour les pixels dans $[0,1]$.
-- L’entropie croisée binaire (BCE) vaut $-\sum_i[x_i\log p_i+(1-x_i)\log(1-p_i)]$ par image, puis on moyenne les images.
-- L’erreur quadratique moyenne (MSE) moyenne les carrés des écarts et favorise la moyenne conditionnelle, parfois floue si plusieurs sorties sont plausibles.
+- **Fonctions de perte**
+  - L’entropie croisée binaire (BCE) vaut $-\sum_i[x_i\log p_i+(1-x_i)\log(1-p_i)]$ par image, puis on moyenne les images.
+  - L’erreur quadratique moyenne (MSE) moyenne les carrés des écarts et favorise la moyenne conditionnelle, parfois floue si plusieurs sorties sont plausibles.
 - **Question centrale** · Un AE peut décoder certains tirages aléatoires correctement, mais les zones entre ses amas de codes peuvent être peu entraînées.
 - Tester séparément la reconstruction sur test, des tirages $z\sim\mathcal N(0,I)$ et l’interpolation $(1-u)z_a+uz_b$ à $u\in[0,1]$.
 - Les transitions fluides et l’arithmétique latente sont des observations possibles, sans garantie d’attributs indépendants.
@@ -215,9 +216,10 @@ $$
 
 - Comparer VAE et GAN conditionnels, diffusion et flow matching sur 600 vrais exemples complétés par 600 synthétiques.
 - Contrôler par 600 réels seuls et par 600 réels dupliqués, avec validation séparée et test réel intact.
-- **Utilité** · Calculer le gain de précision test face à la duplication sur trois graines et examiner la dispersion avant de conclure.
-- **Fidélité** · Le juge vérifie l’accord avec la classe demandée, sans mesurer à lui seul réalisme ou diversité.
-- **Nouveauté** · Diviser la distance moyenne synthétique → plus proche voisin du train par la distance moyenne de référence réel inédit → train.
+- **Critères d’évaluation**
+  - **Utilité** · Calculer le gain de précision test face à la duplication sur trois graines et examiner la dispersion avant de conclure.
+  - **Fidélité** · Le juge vérifie l’accord avec la classe demandée, sans mesurer à lui seul réalisme ou diversité.
+  - **Nouveauté** · Diviser la distance moyenne synthétique → plus proche voisin du train par la distance moyenne de référence réel inédit → train.
 - Interpréter le ratio de nouveauté
   - Très bas → risque de copies.
   - Très haut → artefacts possibles.
@@ -300,8 +302,9 @@ $$
 4. Fournir les meilleurs extraits balisés, demander une citation et prévoir « Je ne sais pas » si la preuve manque.
 5. Contrôler les refus sur des questions sans réponse, car le classement renvoie des voisins même hors sujet.
 
-- **TF-IDF** (Term Frequency–Inverse Document Frequency) favorise les termes rares exacts comme E42, tandis que les embeddings denses rapprochent des paraphrases.
-- **Reciprocal Rank Fusion (RRF)** additionne $1/(c+rang)$ dans les listes où le passage apparaît, avec rang initial 1, sans comparer directement des scores hétérogènes.
+- **Recherche et fusion des résultats**
+  - **TF-IDF** (Term Frequency–Inverse Document Frequency) favorise les termes rares exacts comme E42, tandis que les embeddings denses rapprochent des paraphrases.
+  - **Reciprocal Rank Fusion (RRF)** additionne $1/(c+rang)$ dans les listes où le passage apparaît, avec rang initial 1, sans comparer directement des scores hétérogènes.
 - Un hybride peut rétrograder un bon résultat et doit être évalué sur les mêmes questions.
 - **Recall@k du TP** · Fraction des questions dont au moins un des $k$ passages provient du document attendu.
 - Si la preuve manque, vérifier indexation, découpage et classement, puis si elle est présente, examiner la consigne et la fidélité de la réponse.
