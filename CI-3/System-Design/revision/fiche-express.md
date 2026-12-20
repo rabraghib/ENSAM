@@ -3,8 +3,9 @@
 ## Répartir la charge
 
 - Un proxy inverse reçoit les requêtes et choisit un serveur.
-- Round robin → alternance, 12 appels successifs sur 3 serveurs sains → 4 chacun.
-- Moins de connexions → privilégier le serveur le moins occupé selon le nombre de connexions actives.
+- **Algorithmes de répartition**
+  - Round robin → alternance, 12 appels successifs sur 3 serveurs sains → 4 chacun.
+  - Moins de connexions → privilégier le serveur le moins occupé selon le nombre de connexions actives.
 - Panne → sonde active périodique ou détection passive lors d’une erreur réelle.
 
 ### Calculs du test de charge
@@ -19,8 +20,9 @@
 - Query → lecture, mutation → modification, subscription → événements successifs.
 - Un résolveur calcule un champ à partir du parent, des arguments et du contexte.
 - Sélectionner les sous-champs des objets et arrêter la sélection aux scalaires.
-- `[Video!]!` → liste obligatoire, éléments obligatoires, liste vide valide.
-- `[Video!]` → liste éventuellement nulle, aucun élément nul.
+- **Nullabilité des listes GraphQL**
+  - `[Video!]!` → liste obligatoire, éléments obligatoires, liste vide valide.
+  - `[Video!]` → liste éventuellement nulle, aucun élément nul.
 - Erreur sur un champ obligatoire → propagation jusqu’au premier parent nullable.
 - N+1 → une requête pour la liste puis une par élément, à regrouper avec DataLoader.
 
@@ -50,28 +52,32 @@ query Detail($id: ID!) {
 
 ### Choisir une stratégie
 
-- Cache-aside → l’application charge sur miss, écrit en base puis invalide.
-- Read-through → le cache charge lui-même.
-- Write-through → attendre cache et base.
-- Write-back → écriture différée, risque de perte.
-- Write-around → écriture directe en base, invalider la copie périmée.
+- **Stratégies de lecture**
+  - Cache-aside → l’application charge sur miss, écrit en base puis invalide.
+  - Read-through → le cache charge lui-même.
+- **Stratégies d’écriture**
+  - Write-through → attendre cache et base.
+  - Write-back → écriture différée, risque de perte.
+  - Write-around → écriture directe en base, invalider la copie périmée.
 - Durée de vie (TTL, Time To Live) courte → moins de données anciennes mais davantage de misses.
 
 ### Éviction après insertion de A, B, C puis lecture de A
 
 - Capacité trois, nouvelle entrée D.
-- FIFO (First In, First Out) → A, arrivée la plus ancienne.
-- LRU (Least Recently Used) → B, accès le plus ancien.
-- MRU (Most Recently Used) → A, dernier accès.
-- LFU (Least Frequently Used) → B ou C, selon le départage des fréquences.
+- **Politiques d’éviction**
+  - FIFO (First In, First Out) → A, arrivée la plus ancienne.
+  - LRU (Least Recently Used) → B, accès le plus ancien.
+  - MRU (Most Recently Used) → A, dernier accès.
+  - LFU (Least Frequently Used) → B ou C, selon le départage des fréquences.
 
 ## gRPC · appels de procédure à distance
 
 - Contrat `.proto` → compilation → messages Protocol Buffers et code client/serveur.
 - Transport HTTP/2, sérialisation binaire, numéros de champs stables.
 - Client → canal puis stub, serveur → implémentation de la méthode générée.
-- Réponse réussie → `onNext` pour chaque message puis `onCompleted`.
-- Échec → `onError` termine le flux.
+- **Fin d’un appel gRPC**
+  - Réponse réussie → `onNext` pour chaque message puis `onCompleted`.
+  - Échec → `onError` termine le flux.
 
 ### Reconnaître le sens du flux
 

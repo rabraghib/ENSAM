@@ -7,9 +7,10 @@ Programme de travail en l’absence de consignes plus précises — C01 à C04 e
 ### Principe de la répartition
 
 - Un répartiteur reçoit les requêtes sur une adresse unique et choisit un serveur disponible.
-- **Round robin** — alterner les serveurs sans mesurer la charge.
-- **Moins de connexions** — choisir le serveur qui traite le moins de connexions actives.
-- **Affinité** — orienter le même client vers le même serveur pour préserver une session locale, au risque de déséquilibrer la charge.
+- **Règles de répartition**
+  - **Round robin** — alterner les serveurs sans mesurer la charge.
+  - **Moins de connexions** — choisir le serveur qui traite le moins de connexions actives.
+  - **Affinité** — orienter le même client vers le même serveur pour préserver une session locale, au risque de déséquilibrer la charge.
 
 ### Protocole de comparaison
 
@@ -122,8 +123,9 @@ query {
 - La réponse sous `data.getBook` reproduit la sélection, avec `Reviews` sous forme de liste et sans `uuid` ni `txt`.
 - Les scalaires `String`, `Int`, `Float`, `Boolean` et `ID` sont des feuilles, les objets réclament une sous-sélection.
 - `enum` limite les valeurs possibles et `interface` définit des champs communs à plusieurs types.
-- `[Video!]!` impose une liste non nulle sans élément nul, éventuellement vide.
-- `[Video]` accepte une liste nulle ou des éléments nuls.
+- **Nullabilité des listes GraphQL**
+  - `[Video!]!` impose une liste non nulle sans élément nul, éventuellement vide.
+  - `[Video]` accepte une liste nulle ou des éléments nuls.
 - `input` décrit les données d’entrée structurées et `type` les objets que le client peut sélectionner.
 
 ### Atelier vidéo
@@ -186,11 +188,12 @@ subscription {
 
 #### Du navigateur à la base
 
-- Le navigateur réutilise localement une réponse.
-- Un réseau de diffusion de contenu (CDN, _Content Delivery Network_) sert les copies depuis un serveur périphérique proche et contacte l’origine en cas d’absence.
-- Une `HashMap` applicative est rapide mais isolée, dupliquée entre instances et perdue au redémarrage.
-- Redis offre une copie en mémoire partagée entre instances avec un accès réseau.
-- La base gère aussi son propre cache de pages qui évite des lectures disque.
+- **Niveaux de cache**
+  - Le navigateur réutilise localement une réponse.
+  - Un réseau de diffusion de contenu (CDN, _Content Delivery Network_) sert les copies depuis un serveur périphérique proche et contacte l’origine en cas d’absence.
+  - Une `HashMap` applicative est rapide mais isolée, dupliquée entre instances et perdue au redémarrage.
+  - Redis offre une copie en mémoire partagée entre instances avec un accès réseau.
+  - La base gère aussi son propre cache de pages qui évite des lectures disque.
 
 ### Dimensionner et maintenir la fraîcheur
 
@@ -282,8 +285,9 @@ Un appel de procédure distante (RPC, _Remote Procedure Call_) ressemble à un a
 
 ### Communication entre services Media
 
-- Côté serveur Media, `grpc.server.port=9090` et `@GrpcService` exposent le service à tester avec BloomRPC en important le contrat.
-- Côté client, `@GrpcClient("mediaserver")` correspond à `grpc.client.mediaserver.address=static://localhost:9090` et `grpc.client.mediaserver.negotiationType=plaintext` pour le test local en clair.
+- **Rôles dans l’échange gRPC**
+  - Côté serveur Media, `grpc.server.port=9090` et `@GrpcService` exposent le service à tester avec BloomRPC en important le contrat.
+  - Côté client, `@GrpcClient("mediaserver")` correspond à `grpc.client.mediaserver.address=static://localhost:9090` et `grpc.client.mediaserver.negotiationType=plaintext` pour le test local en clair.
 - `getCreator`, `getVideo` et `getCreatorVideos` complètent le service, ce dernier retournant un seul `VideoStream` contenant une liste.
 
 ## 5. Filtres de Bloom · C04
