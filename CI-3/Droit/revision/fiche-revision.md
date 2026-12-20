@@ -62,9 +62,11 @@
 
 - Les **trois éléments** à énoncer sont **faute**, **dommage**, **lien de causalité**.
   - En matière contractuelle, la faute correspond au manquement à une obligation du contrat.
-- Le dommage doit être certain, personnel et justifié.
+- **Dommage et causalité**
+  - Le dommage doit être certain, personnel et justifié.
   - Le lien causal doit relier le comportement reproché au dommage de façon suffisamment directe.
-- **Exemple du cours.** Une usine qui reproche au fournisseur un capteur mal installé invoque le contrat.
+- **Deux victimes, deux régimes**
+  - **Exemple du cours.** Une usine qui reproche au fournisseur un capteur mal installé invoque le contrat.
   - Un technicien blessé qui agit contre ce même fournisseur, avec lequel il n’a pas de contrat, relève en principe de la responsabilité délictuelle.
 
 ### Cessation des paiements et liquidation judiciaire
@@ -132,7 +134,8 @@
 
 ### Moyens de paiement et de financement
 
-- **Lettre de change (traite).** Le tireur donne au tiré l’ordre de payer le bénéficiaire à l’échéance.
+- **Fonctionnement de la lettre de change**
+  - **Lettre de change (traite).** Le tireur donne au tiré l’ordre de payer le bénéficiaire à l’échéance.
   - L’**endossement** transmet le titre.
   - L’**escompte** permet de recevoir les fonds par avance auprès d’une banque, frais déduits.
 - **Billet à ordre.** Le souscripteur promet au bénéficiaire de payer à l’échéance.
@@ -147,7 +150,8 @@
   - La pluralité connaît des exceptions, dont la SARL à associé unique.
 - Une **clause léonine** attribue tous les bénéfices à un associé ou le dispense de toute contribution aux pertes.
   - Elle est privée d’effet.
-- Les **statuts**, écrits et publics, fixent notamment la forme, la dénomination, le siège, l’objet, la durée, le capital et les règles de fonctionnement.
+- **Statuts et pacte**
+  - Les **statuts**, écrits et publics, fixent notamment la forme, la dénomination, le siège, l’objet, la durée, le capital et les règles de fonctionnement.
   - Le **pacte d’associés**, privé, organise par exemple la sortie, le rachat de parts ou la résolution des blocages.
 - **Création**
   - Certificat négatif (nom disponible).
@@ -155,12 +159,14 @@
   - Souscription du capital et libération des apports.
   - Formalités fiscales et immatriculation.
   - Publicité légale et démarches sociales.
-- À l’**immatriculation**, la société acquiert la personnalité morale et son patrimoine propre.
+- **Effets de l’immatriculation**
+  - À l’**immatriculation**, la société acquiert la personnalité morale et son patrimoine propre.
   - Avant cette date, les signataires s’engagent en principe personnellement, sous réserve d’une reprise régulière par la société immatriculée.
 
-### Autre forme de société
+### Responsabilité des associés
 
-- **Société en nom collectif (SNC).** Au moins deux associés commerçants, qui répondent indéfiniment et solidairement des dettes sociales.
+- **Formes sociales**
+  - **Société en nom collectif (SNC).** Au moins deux associés commerçants, qui répondent indéfiniment et solidairement des dettes sociales.
   - **Société par actions simplifiée (SAS).** Un ou plusieurs associés, capital libre, pertes limitées aux apports et organisation définie par les statuts.
 
 ### Types d’apports et libération du capital
@@ -169,7 +175,8 @@
 - **Nature** — Bien tel qu’un serveur, évalué en principe par un commissaire aux apports.
 - **Industrie** — Travail ou savoir-faire.
 - **Capital social** = numéraire + nature.
-- **Libération.** Le capital doit être intégralement souscrit.
+- **Souscription et libération**
+  - **Souscription.** Le capital doit être intégralement souscrit.
   - Le numéraire est libéré au moins au quart au départ, le solde sous cinq ans en SARL et sous trois ans en SA.
   - En SARL, les apports en nature sont intégralement libérés à la constitution.
 - **Travail du fondateur.** Le travail futur ne forme pas le capital.
@@ -189,7 +196,8 @@
 
 ### Dettes, décisions et dissolution
 
-- **Dette et caution.** La SARL paie ses propres dettes.
+- **Dette et caution**
+  - **Dette et caution.** La SARL paie ses propres dettes.
   - Un associé ou un gérant ayant donné une caution personnelle peut devoir payer la dette couverte par cette caution.
 - **Droits des associés.** Information, vote, dividende si la distribution est décidée et possible, recours contre certaines décisions ou fautes de gestion.
   - En SARL, décisions ordinaires en principe à **plus de 50 %** au premier vote, modification des statuts en principe à **au moins 75 %** et minorité de blocage **au-delà de 25 %**.
@@ -216,14 +224,17 @@
   - Examiner les parts de marché et les barrières à l’entrée.
   - Comparer les alternatives des clients et les atouts techniques des entreprises.
   - Une forte part de marché est un indice.
-- **Conseil de la concurrence** pour les pratiques anticoncurrentielles, avec injonctions ou sanctions.
+- **Autorités compétentes**
+  - **Conseil de la concurrence** pour les pratiques anticoncurrentielles, avec injonctions ou sanctions.
   - **Tribunal compétent** pour faire cesser la concurrence déloyale et demander des dommages-intérêts.
-- **Démarche.** Conserver les preuves datées, qualifier les faits, envisager une mise en demeure, puis choisir le recours.
+- **Demande et défense**
+  - **Démarche.** Conserver les preuves datées, qualifier les faits, envisager une mise en demeure, puis choisir le recours.
   - Pour se défendre, documenter ses décisions indépendantes et les justifications objectives de son comportement.
 
 ### Validité de la clause de non-concurrence
 
-- **Non-concurrence.** Vérifier la durée, la zone, l’activité, l’intérêt légitime protégé et la proportionnalité au regard du type de relation (salarié, associé, cession d’un fonds).
+- **Non-concurrence et confidentialité**
+  - **Non-concurrence.** Vérifier la durée, la zone, l’activité, l’intérêt légitime protégé et la proportionnalité au regard du type de relation (salarié, associé, cession d’un fonds).
   - La confidentialité protège les informations et peut continuer après le départ.
   - Le salarié reste libre d’utiliser ses compétences générales.
 - **Exemple du TD.** Une clause de cinq ans, sur un territoire très large et couvrant tout un secteur, est probablement disproportionnée.
@@ -236,10 +247,11 @@
 - **Contrat de travail** = prestation + rémunération + **lien de subordination** (direction, contrôle et sanction).
   - Les conditions réelles d’exécution déterminent la qualification.
   - Le contrat ou la convention collective peut améliorer le minimum impératif.
-- **Contrat à durée indéterminée (CDI)** pour un emploi durable.
+- **Types de contrats de travail**
+  - **Contrat à durée indéterminée (CDI)** pour un emploi durable.
   - **Contrat à durée déterminée (CDD)** si motif autorisé (remplacement hors grève, surcroît temporaire, saison ou autre cas prévu).
-  - Sans motif valable, risque de requalification en CDI.
-  - Le contrat pour un travail déterminé s’achève avec la tâche.
+    - Sans motif valable, risque de requalification en CDI.
+  - Le **contrat pour un travail déterminé** s’achève avec la tâche.
 
 ### Durée de la période d’essai
 
@@ -251,18 +263,22 @@
 
 ### Obligations, horaires et représentation
 
-- **Exécution.** Le salarié doit travailler avec diligence, respecter les instructions licites, la sécurité et la confidentialité.
-  - Il a droit notamment au salaire, au repos, aux congés, à la sécurité et à la dignité.
-- **Temps de travail hors agriculture.** Durée normale de **44 h par semaine ou 2 288 h par an**.
+- **Obligations et droits**
+  - **Obligations du salarié.** Le salarié doit travailler avec diligence, respecter les instructions licites, la sécurité et la confidentialité.
+  - Le salarié a droit notamment au salaire, au repos, aux congés, à la sécurité et à la dignité.
+- **Durée et majorations hors agriculture**
+  - **Durée normale.** La durée normale est de **44 h par semaine ou 2 288 h par an**.
   - Heures supplémentaires majorées de **25 % de jour** et **50 % de nuit**, ou de **50 % et 100 %** le jour du repos hebdomadaire.
-- **Relations collectives.** Le délégué élu fait remonter les réclamations du personnel.
+- **Relations collectives**
+  - **Délégué du personnel.** Le délégué élu fait remonter les réclamations du personnel.
   - Le syndicat défend les intérêts professionnels.
   - La convention collective fixe des garanties négociées.
 
 ### Types de rupture et procédure disciplinaire
 
-- **Faute non grave.** Sanctions graduées (avertissement, blâme, puis sanctions plus fortes).
-  - Si la gradation des sanctions est épuisée dans l’année, un licenciement est possible.
+- **Gravité de la faute**
+  - **Faute non grave.** Sanctions graduées (avertissement, blâme, puis sanctions plus fortes).
+    - Si la gradation des sanctions est épuisée dans l’année, un licenciement est possible.
   - **Faute grave.** Licenciement possible sans préavis ni indemnité de licenciement, à condition de prouver la faute et de suivre la procédure.
 - **Rupture.** Démission claire avec préavis, licenciement disciplinaire, licenciement économique ou assimilé selon sa procédure, arrivée du terme du CDD.
   - En licenciement disciplinaire, vérifier séparément le **motif valable** et la **procédure**.
@@ -292,7 +308,8 @@
 
 ### Protection sociale et accident du travail
 
-- **Protection sociale.** L’employeur affilie, déclare et cotise auprès de la Caisse nationale de sécurité sociale (CNSS).
+- **Protection sociale**
+  - **Affiliation.** L’employeur affilie, déclare et cotise auprès de la Caisse nationale de sécurité sociale (CNSS).
   - L’Assurance maladie obligatoire (AMO) couvre les soins selon ses conditions.
   - L’accident du travail relève d’un régime distinct d’indemnisation sans faute à prouver.
 - **Accident du travail**

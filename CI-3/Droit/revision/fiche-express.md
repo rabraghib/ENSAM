@@ -81,9 +81,10 @@
 - **Caution personnelle** — Le signataire répond de la dette garantie.
 - **Gérant de SARL** — Un plafond statutaire interne est inopposable aux tiers.
   - Un dépassement peut engager sa responsabilité envers les associés.
-- **Vote en SARL** — Plus de 50 % au premier vote ordinaire.
+- **Seuils de vote en SARL**
+  - **Décision ordinaire** — Plus de 50 % au premier vote ordinaire.
   - Modification des statuts en principe à 75 % au moins.
-  - Plus de 25 % permettent alors de bloquer.
+    - Plus de 25 % permettent alors de bloquer.
 
 ## C04 — Qualifier la pratique et choisir le recours
 
@@ -107,7 +108,8 @@
 - **Faute grave** — Licenciement possible sans préavis ni indemnité de licenciement.
   - Contrôler séparément le motif et la procédure.
   - Audition → procès-verbal → notification motivée.
-- **Accident** — Secourir et conserver les preuves.
+- **Accident du travail et formalités**
+  - **Accident** — Secourir et conserver les preuves.
   - Prévenir l’employeur le jour même ou dans les 48 heures.
   - Déclaration à l’assureur par l’employeur sous cinq jours en principe.
 
