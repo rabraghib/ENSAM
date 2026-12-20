@@ -1,16 +1,16 @@
 # IA générative · Fiche de révision
 
-**Épreuve écrite** · 50 % des questions proviendront des travaux pratiques (TP) selon l’enseignant.
+**Épreuve écrite de 30 minutes** · 50 % des questions proviendront des travaux pratiques (TP) selon l’enseignant.
 
 [Examen blanc sur 20](practice-statement.md) · [Corrigé détaillé](practice-solution.md) · [QCM complémentaire](quiz-v1.json)
 
-Pour une question expérimentale, donne le constat mesuré, explique le mécanisme, puis indique une limite ou un contrôle à réaliser.
+- Pour une question expérimentale, donne le constat mesuré, explique le mécanisme, puis indique une limite ou un contrôle à réaliser.
 
 ## 1 · Autoencodeurs et espace latent — C01 et TP 01
 
 ### Calculer les formes avant de coder
 
-Pour un axe de longueur $n$, noyau $k$, pas $s$, padding symétrique $p$, dilation 1 et groupes 1, avec $o$ pour `output_padding` :
+- Pour un axe de longueur $n$, noyau $k$, pas $s$, padding symétrique $p$, dilation 1 et groupes 1, avec $o$ pour `output_padding` :
 
 | Couche                 | Taille de sortie       | Forme des poids PyTorch |
 | ---------------------- | ---------------------- | ----------------------- |
@@ -43,7 +43,9 @@ Pour un axe de longueur $n$, noyau $k$, pas $s$, padding symétrique $p$, dilati
 - Tester séparément la reconstruction sur test, des tirages $z\sim\mathcal N(0,I)$ et l’interpolation $(1-u)z_a+uz_b$ à $u\in[0,1]$.
 - Les transitions fluides et l’arithmétique latente sont des observations possibles, sans garantie d’attributs indépendants.
 
-**VAE à covariance diagonale** · L’encodeur fournit $\mu$ et $\ell=\log\sigma^2$ sans contrainte de signe.
+### VAE à covariance diagonale
+
+- L’encodeur fournit $\mu$ et $\ell=\log\sigma^2$ sans contrainte de signe.
 
 $$
 z=\mu+e^{\ell/2}\odot\epsilon,\quad \epsilon\sim\mathcal N(0,I)
@@ -60,7 +62,7 @@ $$
 - Comparer les BCE avec la même réduction, car seule la perte totale du VAE contient la KL.
 - Pour reconstruire de façon déterministe, décoder $\mu$ et pour générer sans entrée, décoder un tirage du prior.
 
-**DAE et compléments Keras**
+### Débruitage et variantes Keras
 
 - Cibler l’entrée bruitée encouragerait la copie des perturbations.
 - Comparer AE et DAE sur les mêmes corruptions avec graine fixée, en incluant $\sigma=0$ et $0{,}8$ hors entraînement.
@@ -77,7 +79,7 @@ $$
 
 ## 2 · Réseaux antagonistes génératifs — C02 et TP 02
 
-Un Generative Adversarial Network (GAN) apprend implicitement une distribution en opposant un générateur $G(z)$ à un discriminateur $D(x)$.
+- Un Generative Adversarial Network (GAN) apprend implicitement une distribution en opposant un générateur $G(z)$ à un discriminateur $D(x)$.
 
 $$
 \min_G\max_D\;\mathbb E_{x\sim p_r}\log D(x)+\mathbb E_z\log(1-D(G(z)))
@@ -89,12 +91,16 @@ $$
 - Des supports séparés peuvent saturer la JS et rendre le signal du générateur trop faible.
 - La variante non saturante minimise $-\mathbb E\log D(G(z))$ pour renforcer le gradient lorsque les faux sont facilement reconnus.
 
-**Une itération PyTorch** · Avec `BCEWithLogitsLoss`, le discriminateur renvoie des logits bruts.
+### Une itération PyTorch
+
+- Avec `BCEWithLogitsLoss`, le discriminateur renvoie des logits bruts.
 
 1. Normaliser les vraies images par $2x-1$ pour correspondre à la sortie `Tanh` de $G$.
 2. Pour $D$, annuler ses gradients, calculer la BCE sur réel → 1 et `fake.detach()` → 0, rétropropager et mettre à jour $D$.
 3. Pour $G$, annuler ses gradients, recalculer `D(fake)` après la mise à jour avec cible 1, rétropropager et mettre à jour $G$.
 4. On peut geler les paramètres de $D$ pendant cette étape en conservant la dérivée par rapport à son entrée.
+
+### Variantes du GAN
 
 | Variante                          | Changement décisif                                                               | Question du TP                                                                                                |
 | --------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -190,12 +196,20 @@ $$
 - **Conversion** · $x_0=x_t-tv$, $x_1=x_t+(1-t)v$ et $x_1=(x_t-(1-t)\hat\epsilon)/t$ si $\hat\epsilon$ estime le bruit initial.
 - La dernière expression amplifie l’erreur par $(1-t)/t$ près de zéro, ce qu’évite la conversion par la vitesse.
 
-**Reflow** · Générer $x'_1$ avec un premier champ à plusieurs pas, conserver son bruit initial associé, puis réentraîner avec la même MSE sur ces paires couplées.
+### Reflow
+
+- Générer $x'_1$ avec un premier champ à plusieurs pas, conserver son bruit initial associé, puis réentraîner avec la même MSE sur ces paires couplées.
 
 - $S$ moyenne $\|v(x_t,t)-(x_{\mathrm{fin}}-x_{\mathrm{départ}})\|^2$ sur les trajectoires et les temps.
 - L’écart à la corde compare les positions à l’interpolation entre extrémités, tandis que $S$ compare les vitesses.
 - Un $S$ plus faible favorise la génération en 1 à 4 pas, au prix du calcul des paires et d’un second apprentissage qui peut reproduire les défauts du premier modèle.
 - Pour départager DDIM et CFM à faible budget, comparer les courbes à nombre d’évaluations égal, la fidélité et les styles, sans supposer un gagnant universel.
+
+### Exemple de calcul du budget de guidage
+
+- Pour 30 pas avec $w=4$, calculer deux prédictions par pas → 60 évaluations.
+- Pour 20 pas avec $w=1$, la prédiction conditionnelle suffit → 20 évaluations.
+- Les deux phases coûtent donc 80 évaluations pour 50 pas.
 
 ### Devoir sur l’augmentation de données
 
@@ -204,7 +218,10 @@ $$
 - **Utilité** · Calculer le gain de précision test face à la duplication sur trois graines et examiner la dispersion avant de conclure.
 - **Fidélité** · Le juge vérifie l’accord avec la classe demandée, sans mesurer à lui seul réalisme ou diversité.
 - **Nouveauté** · Diviser la distance moyenne synthétique → plus proche voisin du train par la distance moyenne de référence réel inédit → train.
-- Un ratio très bas suggère des copies, un ratio très haut peut indiquer des artefacts et une quasi-copie a une distance inférieure à la moitié de la moyenne de référence.
+- Interpréter le ratio de nouveauté
+  - Très bas → risque de copies.
+  - Très haut → artefacts possibles.
+  - Quasi-copie → distance inférieure à la moitié de la moyenne de référence.
 - Contrôler aussi la diversité intra-classe et le coût, puis retester en variant la taille du train ou en filtrant les exemples peu fiables.
 
 ## 4 · Transformers et grands modèles de langage (LLM) — TP 04
@@ -261,6 +278,8 @@ $$
 - Tous les patchs bruités sont disponibles simultanément pour prédire le bruit, donc aucun masque causal n’est nécessaire.
 
 ## 5 · Adapter un LLM — TP 05
+
+### Zéphyr — choisir une méthode pour un service de support fictif
 
 | Besoin chez Zéphyr                      | Intervention                                                | Contrôle                                 |
 | --------------------------------------- | ----------------------------------------------------------- | ---------------------------------------- |
