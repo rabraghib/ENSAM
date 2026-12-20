@@ -1,10 +1,19 @@
 # System Design · Fiche de révision
 
-Périmètre retenu en l’absence de consignes d’examen plus précises — cours C01 à C04 et travaux pratiques (TP) 01 à 04 de `docs/`.
+Programme de travail en l’absence de consignes plus précises — C01 à C04 et travaux pratiques (TP) 01 à 04.
 
 ## 1. Répartition de charge · TP 01
 
-**Un client envoie 500 requêtes. Comment savoir si trois serveurs l’aident ?**
+### Principe de la répartition
+
+- Un répartiteur reçoit les requêtes sur une adresse unique et choisit un serveur disponible.
+- **Round robin** — alterner les serveurs sans mesurer la charge.
+- **Moins de connexions** — choisir le serveur qui traite le moins de connexions actives.
+- **Affinité** — orienter le même client vers le même serveur pour préserver une session locale, au risque de déséquilibrer la charge.
+
+### Protocole de comparaison
+
+**Comparer 500 requêtes sur un serveur puis sur trois.**
 
 1. Construire le service Spring Web avec `./mvnw clean package -DskipTests`.
 2. Dans trois terminaux PowerShell, adapter la lettre et le port de la commande ci-dessous pour A/8081, B/8082 et C/8083.
@@ -19,6 +28,8 @@ java LoadTestClient http://localhost:8081/products/1 500 20
 docker run --rm -p 8080:8080 -v "$PWD\nginx\nginx.conf:/etc/nginx/nginx.conf:ro" nginx
 java LoadTestClient http://localhost:8080/products/1 500 20
 ```
+
+#### Rôle des composants
 
 - Exécuter le client dans un terminal libre et laisser les serveurs et Nginx tourner.
 - `@RestController` expose `@GetMapping("/products/{id}")` avec `@PathVariable`.
@@ -35,6 +46,8 @@ java LoadTestClient http://localhost:8080/products/1 500 20
 | Latence moyenne | Somme des durées individuelles / tentatives, échecs inclus dans ce client                 |
 | Fin du test     | `CountDownLatch` initialisé à 500, `countDown()` dans `finally`, `await()` avant le bilan |
 
+### Interprétation des mesures
+
 **Exemple calculé.** En 2 s, 500 tentatives dont 490 succès donnent 250 tentatives/s, 245 succès/s et 2 % d’échecs.
 
 - À 20 appels simultanés de 50 ms, le client atteint au mieux environ 20 / 0,05 = 400 succès/s hors surcoûts.
@@ -45,6 +58,8 @@ java LoadTestClient http://localhost:8080/products/1 500 20
 ## 2. GraphQL · C01 et TP 02
 
 GraphQL est un langage de requêtes pour interfaces de programmation (API) et un moteur qui résout les champs demandés à partir des données existantes.
+
+### Requêtes, types et résolution
 
 - Développement chez Facebook en 2012, ouverture du projet en 2015.
 - Une API REST (Representational State Transfer) expose typiquement plusieurs ressources avec des représentations prédéfinies.
@@ -84,6 +99,8 @@ schema {
 }
 ```
 
+#### Requête de lecture
+
 ```graphql
 query {
   getBook(uuid: "A123") {
@@ -97,6 +114,8 @@ query {
   }
 }
 ```
+
+#### Validation, valeurs nulles et erreurs
 
 - Le validateur vérifie noms, casse, arguments et types avant exécution.
 - Le _resolver_ de `getBook` fournit le parent dont l’identifiant permet de charger avis et stock.
@@ -115,6 +134,8 @@ query {
 4. Activer `spring.graphql.graphiql.enabled=true` et tester dans `http://localhost:8090/graphiql`.
 5. Lier `creatorById(id:22)` à `@Argument Long id` et traiter l’absence avec `DataFetcherExceptionResolverAdapter.resolveToSingleError` pour produire une erreur GraphQL explicite.
 6. Le TP écrit `id: Float` dans son schéma, alors que `ID` exprime mieux un identifiant dans un nouveau contrat.
+
+#### Schéma du service vidéo
 
 ```graphql
 query {
@@ -137,6 +158,8 @@ subscription {
   }
 }
 ```
+
+#### Résolution côté serveur
 
 - `saveVideo` prend un `VideoRequest` contenant un `CreatorRequest` et `saveCreator` accepte directement un `CreatorRequest`.
 - Les objets de transfert (DTO, _Data Transfer Objects_) et ModelMapper isolent les entrées et sorties des entités persistées.
@@ -161,6 +184,8 @@ subscription {
 | Disque flash (SSD)          | ≈ 100 µs            | Persistant, sans mouvement mécanique  |
 | Disque magnétique (HDD)     | ≈ 10 ms             | Persistant, déplacement mécanique     |
 
+#### Du navigateur à la base
+
 - Le navigateur réutilise localement une réponse.
 - Un réseau de diffusion de contenu (CDN, _Content Delivery Network_) sert les copies depuis un serveur périphérique proche et contacte l’origine en cas d’absence.
 - Une `HashMap` applicative est rapide mais isolée, dupliquée entre instances et perdue au redémarrage.
@@ -174,10 +199,15 @@ subscription {
 - À une lecture en base par miss, charge en base $= D(1-h)$ pour une demande $D$ et taux minimal $h ≥ 1-C/D$ si la capacité vaut $C$.
 - À 500 000 lectures/s pour 10 000 requêtes/s admissibles, il faut au moins 98 % de hits.
 - Passer de 98 % à 99 % divise la charge résiduelle par deux, et 99,9 % laisse 500 requêtes/s.
+
+#### Clés et expiration
+
 - Une clé doit inclure chaque paramètre qui modifie le résultat, par exemple `products:category=shoes:sort=price:page=2`.
 - La durée de vie (TTL, _Time To Live_) courte accroît les misses et une durée longue prolonge la possibilité de données périmées.
 - Disperser les expirations avec une petite variation aléatoire (_jitter_) évite une vague simultanée de rechargements.
 - Après une modification, supprimer la copie, la mettre à jour ou tolérer son ancienneté jusqu’à expiration selon le besoin métier.
+
+#### Stratégies de lecture et d’écriture
 
 | Stratégie                  | Chemin et compromis                                                                                                                 |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
@@ -211,6 +241,8 @@ L’expiration suit le temps, l’invalidation suit un changement et l’évicti
 ## 4. gRPC et Protocol Buffers · C03 et TP 03
 
 Un appel de procédure distante (RPC, _Remote Procedure Call_) ressemble à un appel local côté code, mais traverse le réseau avec des délais, des erreurs et des annulations possibles.
+
+### Transport, messages et modes de communication
 
 - gRPC utilise ici le protocole HTTP/2 pour le transport et Protocol Buffers (Protobuf) pour la sérialisation binaire.
 - Un contrat `.proto` commun permet par exemple à un client Python d’appeler un serveur Java.
@@ -248,6 +280,8 @@ Un appel de procédure distante (RPC, _Remote Procedure Call_) ressemble à un a
 | Media                      | Le parent Maven regroupe `proto`, `mediaserver`, `mediaclient`. Les deux derniers dépendent de `proto` pour partager le contrat généré.                                                               |
 | Media · parcours           | `POST /addVideo` → `VideoController` → `VideoServiceClient` → stub bloquant `uploadVideo` → serveur → `Video` Protobuf → mapper → `VideoDto`.                                                         |
 
+### Communication entre services Media
+
 - Côté serveur Media, `grpc.server.port=9090` et `@GrpcService` exposent le service à tester avec BloomRPC en important le contrat.
 - Côté client, `@GrpcClient("mediaserver")` correspond à `grpc.client.mediaserver.address=static://localhost:9090` et `grpc.client.mediaserver.negotiationType=plaintext` pour le test local en clair.
 - `getCreator`, `getVideo` et `getCreatorVideos` complètent le service, ce dernier retournant un seul `VideoStream` contenant une liste.
@@ -262,6 +296,8 @@ Le filtre de Burton Bloom (1970) teste l’appartenance avec peu de mémoire san
 4. Un seul zéro prouve l’absence dans l’ensemble inséré, tandis que tous les bits à 1 indiquent une présence possible.
 
 **Exemple calculé.** A touche {1, 4} et B touche {4, 6}, donc C qui touche {1, 6} donne un faux positif et D qui touche {2, 4} est absent.
+
+### Risques et usages
 
 - Effacer le bit 4 pour retirer A ferait perdre B, d’où l’absence de suppression directe dans le filtre classique.
 - La garantie sans faux négatifs suppose des insertions complètes, les mêmes hachages et aucune suppression incorrecte.
@@ -278,6 +314,8 @@ m=\left\lceil\frac{-n\ln p}{(\ln 2)^2}\right\rceil,\qquad
 k\approx\frac{m}{n}\ln 2.
 $$
 
+#### Application numérique
+
 - Arrondir $k$ à un entier positif et convertir les bits en octets en divisant par 8 avec arrondi supérieur pour un tableau compact.
 - Pour 1 000 identifiants à 1 %, prendre 9 586 bits, soit 1 199 octets compacts, et 7 hachages.
 - Augmenter $m$ réduit les collisions, augmenter $n$ à taille fixe sature le filtre et trop de hachages remplissent trop vite le tableau.
@@ -291,6 +329,8 @@ $$
 | Counting Bloom | Remplacer chaque bit par un compteur, incrémenter à l’ajout et décrémenter pour une occurrence réellement insérée              | Plus de mémoire, débordement ou retrait injustifié pouvant fausser les réponses                |
 | Scalable Bloom | Ajouter à saturation un filtre plus grand avec un budget d’erreur plus strict, interroger les couches jusqu’au premier positif | Plusieurs consultations, absence seulement si toutes les couches répondent non                 |
 | Cuckoo         | Stocker une empreinte courte dans l’un de deux compartiments candidats et rechercher dans les deux                             | Collision possible, insertion difficile à forte occupation, suppression d’une empreinte connue |
+
+#### Taux d’erreur et limites
 
 - Pour des couches indépendantes, $p_{\rm total}=1-\prod_i(1-p_i)$, soit 2,98 % pour 1 % et 2 %.
 - Cuckoo calcule le second compartiment par `i2 = i1 XOR hash(empreinte)` où XOR désigne le ou exclusif.
@@ -312,6 +352,8 @@ $$
 | Absent              | Évitée                    | Tenter l’insertion atomique                            |
 | Possible et présent | Oui                       | Compter un doublon et rejeter                          |
 | Possible et absent  | Oui                       | Compter un faux positif et tenter l’insertion atomique |
+
+### Concurrence et reprise après panne
 
 - `addIfAbsent(id)` arbitre en dernier ressort, car deux travailleurs peuvent observer simultanément une absence.
 - Seul le gagnant ajoute l’identifiant au filtre et accepte la ligne.
