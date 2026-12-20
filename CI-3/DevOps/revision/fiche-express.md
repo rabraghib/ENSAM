@@ -49,8 +49,9 @@ jobs:
 - `run` lance une commande, `uses` appelle une action avec ses paramètres `with`.
 - Un job hébergé repart sur une machine neuve, donc refaire le checkout et installer ses dépendances.
 - `success()` est implicite, `failure()` cible un échec et `always()` permet le nettoyage.
-- Matrice — produit des axes → retirer `exclude` → appliquer `include`.
-  - Un ajout explicite peut recréer une combinaison retirée.
+- **Configuration de la matrice**
+  - Matrice — produit des axes → retirer `exclude` → appliquer `include`.
+    - Un ajout explicite peut recréer une combinaison retirée.
   - `max-parallel` borne la simultanéité.
   - `fail-fast: false` laisse les autres variantes continuer après un échec.
 - Production — approbation via un environnement protégé et permissions minimales.
@@ -67,7 +68,10 @@ jobs:
 4. `git switch main` puis `git merge hotfix` avance simplement le pointeur si main est restée ancêtre.
 5. `git switch sujet` puis `git stash pop` restaure et retire l’entrée en cas de succès.
    - `apply` garde l’entrée.
-   - Une fusion conserve les commits, un rebase les rejoue avec de nouveaux identifiants.
+
+- **Intégration des branches**
+  - Une fusion conserve les commits.
+  - Un rebase les rejoue avec de nouveaux identifiants.
 
 ### Choisir la version suivante à partir de 2.4.7
 
