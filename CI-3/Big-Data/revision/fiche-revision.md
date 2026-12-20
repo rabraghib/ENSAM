@@ -6,13 +6,13 @@ Périmètre retenu en l’absence de délimitation d’examen spécifique — co
 
 Le **Big Data** concerne la collecte, le stockage et le traitement à une échelle qui dépasse les moyens habituels. La **science des données** cherche à extraire des connaissances ou à prédire, même sur un petit échantillon.
 
-| Dimension | Indice dans un énoncé | Réponse possible |
-|---|---|---|
-| Volume | Plusieurs téraoctets de journaux | Répartir les fichiers et les calculs |
-| Vélocité | Alertes attendues en quelques secondes | Traiter le flux par micro-lots |
-| Variété | Tables, messages JSON, vidéos | Adapter le schéma à la lecture |
-| Véracité | Capteurs défaillants, doublons | Valider, nettoyer et mesurer les rejets |
-| Valeur | Décision à améliorer | Mesurer par exemple les fraudes évitées |
+| Dimension | Indice dans un énoncé                  | Réponse possible                        |
+| --------- | -------------------------------------- | --------------------------------------- |
+| Volume    | Plusieurs téraoctets de journaux       | Répartir les fichiers et les calculs    |
+| Vélocité  | Alertes attendues en quelques secondes | Traiter le flux par micro-lots          |
+| Variété   | Tables, messages JSON, vidéos          | Adapter le schéma à la lecture          |
+| Véracité  | Capteurs défaillants, doublons         | Valider, nettoyer et mesurer les rejets |
+| Valeur    | Décision à améliorer                   | Mesurer par exemple les fraudes évitées |
 
 - Un seul V qui change fortement peut justifier une nouvelle architecture.
 - Structuré = colonnes typées fixes. Semi-structuré = clés ou balises variables, comme JavaScript Object Notation (JSON). Non structuré = son, image ou texte libre.
@@ -30,16 +30,16 @@ Hadoop est issu de Nutch et des travaux de Google sur Google File System (GFS) e
 
 ### Qui transporte quoi ?
 
-| Composant | Responsabilité |
-|---|---|
-| NameNode | Arborescence, droits, association fichiers-blocs et localisation des répliques |
-| DataNode | Stockage des blocs, lecture, écriture, signaux de vie et rapports de blocs |
-| Secondary NameNode | Fusion périodique de l’image des métadonnées (FsImage) et du journal des modifications (EditLog) |
-| NameNode en attente (standby) | Reprend le service en haute disponibilité grâce au journal partagé et au mécanisme de bascule |
+| Composant                     | Responsabilité                                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| NameNode                      | Arborescence, droits, association fichiers-blocs et localisation des répliques                   |
+| DataNode                      | Stockage des blocs, lecture, écriture, signaux de vie et rapports de blocs                       |
+| Secondary NameNode            | Fusion périodique de l’image des métadonnées (FsImage) et du journal des modifications (EditLog) |
+| NameNode en attente (standby) | Reprend le service en haute disponibilité grâce au journal partagé et au mécanisme de bascule    |
 
 1. **Lecture** — le client demande les emplacements au NameNode, puis lit directement une réplique proche sur un DataNode et peut en essayer une autre en cas d’échec.
 2. **Écriture** — le NameNode choisit les cibles, le client envoie les paquets au premier DataNode, les suivants les relaient et les accusés reviennent en sens inverse.
-3. **Reprise** — le NameNode recharge l’image, rejoue les modifications et reçoit les rapports de blocs. Le mode sûr (*safe mode*) limite temporairement les écritures.
+3. **Reprise** — le NameNode recharge l’image, rejoue les modifications et reçoit les rapports de blocs. Le mode sûr (_safe mode_) limite temporairement les écritures.
 
 ### Calculer les blocs et prévoir la panne
 
@@ -89,13 +89,13 @@ yarn node -list -all
 
 Avec un split par bloc, 1 024 Mo divisibles par 128 Mo donnent 8 tâches Map, indépendamment du nombre de copies. La localité privilégiée est le même nœud, puis le même rack, puis un autre rack.
 
-| Problème | Émission du mapper | Travail du reducer |
-|---|---|---|
-| WordCount | Pour chaque mot normalisé, `(mot, 1)` | Sommer les 1 |
-| Accès web | `(chemin, 1)` après extraction du premier champ | Sommer par page. Retirer la partie après `?` uniquement si les variantes doivent fusionner |
-| Météo | `((station, année), (température, précipitation))` | Suivre séparément minimum, somme, maximum et effectif de chaque mesure puis diviser |
-| Jointure interne | `(clientID, ("C", nom, ville))` ou `(clientID, ("O", commandeID, montant))` | Repérer la fiche et émettre une ligne par commande correspondante, quel que soit l’ordre d’arrivée |
-| Amis communs | Pour chaque utilisateur U, émettre `((min(A,B), max(A,B)), U)` pour chaque paire distincte de ses amis | Compter les U distincts. Compléter par zéro les paires absentes si nécessaire |
+| Problème         | Émission du mapper                                                                                     | Travail du reducer                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| WordCount        | Pour chaque mot normalisé, `(mot, 1)`                                                                  | Sommer les 1                                                                                       |
+| Accès web        | `(chemin, 1)` après extraction du premier champ                                                        | Sommer par page. Retirer la partie après `?` uniquement si les variantes doivent fusionner         |
+| Météo            | `((station, année), (température, précipitation))`                                                     | Suivre séparément minimum, somme, maximum et effectif de chaque mesure puis diviser                |
+| Jointure interne | `(clientID, ("C", nom, ville))` ou `(clientID, ("O", commandeID, montant))`                            | Repérer la fiche et émettre une ligne par commande correspondante, quel que soit l’ordre d’arrivée |
+| Amis communs     | Pour chaque utilisateur U, émettre `((min(A,B), max(A,B)), U)` pour chaque paire distincte de ses amis | Compter les U distincts. Compléter par zéro les paires absentes si nécessaire                      |
 
 - Dans le TD, C01 produit trois lignes et C04 aucune. A et E partagent B, C et D même sans lien direct.
 - Un **combiner** peut réduire localement les transferts si les résultats partiels se recombinent correctement, même après zéro ou plusieurs passages.
@@ -105,12 +105,12 @@ Avec un split par bloc, 1 024 Mo divisibles par 128 Mo donnent 8 tâches Map, in
 
 Dans MapReduce version 1 (MRv1), le JobTracker centralise ressources, planification et reprise. Les TaskTrackers exécutent les tâches dans des emplacements Map ou Reduce rigides. La centralisation limite le passage à l’échelle.
 
-| Hadoop 2 et suivants | Rôle et panne |
-|---|---|
-| ResourceManager (RM) | Global. ApplicationsManager accepte la soumission et organise le lancement du premier conteneur. Scheduler alloue les ressources. Un RM de secours permet la bascule |
-| NodeManager (NM) | Par machine. Lance et surveille les conteneurs, signale les ressources au RM |
-| ApplicationMaster (AM) | Par application. Demande les conteneurs au RM, contacte les NM, suit et relance les tâches |
-| Conteneur YARN | Allocation de mémoire et de cœurs virtuels pour un processus, distincte d’un conteneur Docker |
+| Hadoop 2 et suivants   | Rôle et panne                                                                                                                                                        |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ResourceManager (RM)   | Global. ApplicationsManager accepte la soumission et organise le lancement du premier conteneur. Scheduler alloue les ressources. Un RM de secours permet la bascule |
+| NodeManager (NM)       | Par machine. Lance et surveille les conteneurs, signale les ressources au RM                                                                                         |
+| ApplicationMaster (AM) | Par application. Demande les conteneurs au RM, contacte les NM, suit et relance les tâches                                                                           |
+| Conteneur YARN         | Allocation de mémoire et de cœurs virtuels pour un processus, distincte d’un conteneur Docker                                                                        |
 
 - Cycle — client → RM → premier NM lance l’AM → AM négocie avec le RM → NM lancent les tâches → AM rend les ressources.
 - NM perdu après 10 min par défaut, 30 s au TP. Le RM retire le nœud et l’AM reprogramme les tâches perdues sur les données répliquées.
@@ -121,7 +121,7 @@ Dans MapReduce version 1 (MRv1), le JobTracker centralise ressources, planificat
 
 ## 5. NoSQL et HBase · TP 02
 
-NoSQL (*Not Only SQL*, SQL = Structured Query Language) regroupe plusieurs modèles. Choisir clé-valeur pour un accès par identifiant, document pour des objets imbriqués, graphe pour les parcours de relations et familles de colonnes pour des lignes larges et clairsemées.
+NoSQL (_Not Only SQL_, SQL = Structured Query Language) regroupe plusieurs modèles. Choisir clé-valeur pour un accès par identifiant, document pour des objets imbriqués, graphe pour les parcours de relations et familles de colonnes pour des lignes larges et clairsemées.
 
 - HBase permet des lectures et écritures ciblées sur HDFS. Les lignes sont triées selon les octets de la **RowKey**.
 - Les familles sont déclarées à la création. Les qualificatifs peuvent varier par ligne. Une cellule se lit par ligne, famille, qualificatif et horodatage, avec la dernière version visible par défaut.
@@ -161,23 +161,23 @@ Spark enchaîne les opérations et permet de réutiliser les résultats en mémo
 
 ### Du code aux tâches
 
-Un **Resilient Distributed Dataset (RDD)** est une collection distribuée, immuable et partitionnée. Sa filiation (*lineage*) décrit comment reconstruire une partition perdue.
+Un **Resilient Distributed Dataset (RDD)** est une collection distribuée, immuable et partitionnée. Sa filiation (_lineage_) décrit comment reconstruire une partition perdue.
 
 1. `sc.parallelize(liste, 8)` impose 8 partitions. `sc.textFile(chemin, 8)` demande un minimum indicatif et produit un élément par ligne.
-2. Les transformations paresseuses construisent un graphe orienté sans cycle (*Directed Acyclic Graph*, DAG). Une erreur de lecture peut donc apparaître à la première action.
+2. Les transformations paresseuses construisent un graphe orienté sans cycle (_Directed Acyclic Graph_, DAG). Une erreur de lecture peut donc apparaître à la première action.
 3. Une action déclenche un ou plusieurs jobs. Un shuffle marque une frontière entre stages. Les transformations locales successives peuvent partager le même stage.
 4. Un stage complet lance une tâche par partition à traiter. Avec 10 partitions et 4 cœurs disponibles à un cœur par tâche, prévoir au moins 3 vagues.
 5. Exemple sans réutilisation — 8 partitions en entrée, `map` puis `reduceByKey(..., 3)` avec shuffle puis `collect` donnent 8 + 3 tâches sur deux stages. Une autre action peut réutiliser les sorties de shuffle.
 
-| Opération | Effet |
-|---|---|
-| `map(f)`, `flatMap(f)`, `filter(p)` | Une sortie par élément, zéro à plusieurs sorties aplaties, conservation des éléments vérifiant p |
-| `union`, `distinct`, `intersection`, `cartesian` | Concaténation avec doublons, dédoublonnage, éléments communs distincts, toutes les paires |
-| `reduceByKey` | Combine localement puis globalement par clé avec une opération associative et commutative |
-| `groupByKey` | Rassemble toutes les valeurs. Coûteux en réseau et mémoire pour une simple somme |
-| `join`, `mapValues`, `sortByKey(False)` | Associe les valeurs de même clé, transforme les valeurs seules, trie les clés par ordre décroissant |
-| `first`, `take(n)`, `takeOrdered(n, key=...)` | Premier élément, échantillon de tête, n premiers selon un critère |
-| `count`, `reduce`, `collect`, `saveAsTextFile` | Effectif, agrégat global, totalité vers le driver avec risque de saturation, écriture distribuée |
+| Opération                                        | Effet                                                                                               |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| `map(f)`, `flatMap(f)`, `filter(p)`              | Une sortie par élément, zéro à plusieurs sorties aplaties, conservation des éléments vérifiant p    |
+| `union`, `distinct`, `intersection`, `cartesian` | Concaténation avec doublons, dédoublonnage, éléments communs distincts, toutes les paires           |
+| `reduceByKey`                                    | Combine localement puis globalement par clé avec une opération associative et commutative           |
+| `groupByKey`                                     | Rassemble toutes les valeurs. Coûteux en réseau et mémoire pour une simple somme                    |
+| `join`, `mapValues`, `sortByKey(False)`          | Associe les valeurs de même clé, transforme les valeurs seules, trie les clés par ordre décroissant |
+| `first`, `take(n)`, `takeOrdered(n, key=...)`    | Premier élément, échantillon de tête, n premiers selon un critère                                   |
+| `count`, `reduce`, `collect`, `saveAsTextFile`   | Effectif, agrégat global, totalité vers le driver avec risque de saturation, écriture distribuée    |
 
 ```python
 import re
@@ -197,7 +197,7 @@ ca.unpersist()
 - Quantité vendue par produit — clé produit et somme des quantités. Chiffre d’affaires par client — clé client et somme des quantités × prix unitaires.
 - `getNumPartitions()` donne le nombre de partitions, `glom().collect()` montre leur contenu sur petit volume, `toDebugString()` montre les dépendances.
 - Trop peu de partitions laissent des cœurs inactifs. Trop de petites tâches augmentent le coût de coordination. Sur un petit fichier, le local peut gagner.
-- `cache()` marque le résultat à conserver. Une action complète le matérialise. Vérifier *Storage* et libérer avec `unpersist()`.
+- `cache()` marque le résultat à conserver. Une action complète le matérialise. Vérifier _Storage_ et libérer avec `unpersist()`.
 
 ## 7. Spark SQL et optimisation · TP 04
 
@@ -213,20 +213,20 @@ res.explain("formatted")
 res.show()
 ```
 
-- Un fichier CSV (*Comma-Separated Values*) exige de parcourir du texte. `inferSchema=True` peut déclencher une lecture supplémentaire. Un schéma explicite évite cette inférence et permet de prévoir un identifiant sur 64 bits.
+- Un fichier CSV (_Comma-Separated Values_) exige de parcourir du texte. `inferSchema=True` peut déclencher une lecture supplémentaire. Un schéma explicite évite cette inférence et permet de prévoir un identifiant sur 64 bits.
 - **Parquet** est typé, compressé et colonnaire. Un filtre simple sur une colonne peut éviter des groupes de lignes grâce aux statistiques.
 - **Mesurer** sur la même action et les mêmes données, contrôler le résultat, comparer octets lus, shuffle, nombre et durée des tâches, puis modifier un paramètre à la fois.
 
-| Indice dans `explain` | Interprétation |
-|---|---|
-| `ReadSchema` | Colonnes physiques nécessaires après élimination des colonnes inutiles |
-| `PushedFilters` | Prédicats transmis au lecteur. Un filtre transmis ne garantit pas une baisse des octets lus |
-| `PartitionFilters` | Répertoires écartés avant lecture selon les clés de partition |
-| `Exchange hashpartitioning` | Redistribution réseau pour rapprocher les mêmes clés |
-| `SortMergeJoin` | Sur deux grandes entrées, repartitionnement et tri si nécessaires puis fusion |
-| `BroadcastExchange` et `BroadcastHashJoin` | Petite table copiée sur chaque executor, grande table sondée localement |
-| `BatchEvalPython` | Passage entre machine virtuelle Java et Python pour une fonction utilisateur classique |
-| `InMemoryTableScan` | Lecture d’un résultat déjà mis en cache |
+| Indice dans `explain`                      | Interprétation                                                                              |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| `ReadSchema`                               | Colonnes physiques nécessaires après élimination des colonnes inutiles                      |
+| `PushedFilters`                            | Prédicats transmis au lecteur. Un filtre transmis ne garantit pas une baisse des octets lus |
+| `PartitionFilters`                         | Répertoires écartés avant lecture selon les clés de partition                               |
+| `Exchange hashpartitioning`                | Redistribution réseau pour rapprocher les mêmes clés                                        |
+| `SortMergeJoin`                            | Sur deux grandes entrées, repartitionnement et tri si nécessaires puis fusion               |
+| `BroadcastExchange` et `BroadcastHashJoin` | Petite table copiée sur chaque executor, grande table sondée localement                     |
+| `BatchEvalPython`                          | Passage entre machine virtuelle Java et Python pour une fonction utilisateur classique      |
+| `InMemoryTableScan`                        | Lecture d’un résultat déjà mis en cache                                                     |
 
 - `repartition(n)` redistribue par shuffle. `coalesce(n)` réduit généralement sans shuffle et peut limiter le parallélisme en amont.
 - `write.partitionBy("annee", "mois")` organise le disque. Filtrer directement sur ces colonnes évite des répertoires. Un identifiant presque unique créerait trop de petits fichiers.
@@ -234,8 +234,8 @@ res.show()
 - Filtrer et projeter tôt. Calculer le chiffre d’affaires par pays et mois sur les transactions valides après jointure avec les clients.
 - `F.broadcast(clients)` convient si la table filtrée tient sur chaque executor. `spark.sql.autoBroadcastJoinThreshold = -1` désactive le choix automatique standard.
 - **Adaptive Query Execution (AQE)** utilise les statistiques réelles pour fusionner de petites partitions après shuffle, traiter certaines clés déséquilibrées ou changer de jointure. Comparer le plan initial au plan final après action.
-- Une durée maximale très supérieure à la médiane suggère une clé dominante (*skew*). Des tables organisées en compartiments compatibles (*bucketing*) peuvent éviter une redistribution lors de jointures répétées.
-- Préférer une fonction native à une *User-Defined Function* (UDF) Python équivalente. Mettre en cache le sous-ensemble filtré réutilisé et distinguer le coût de remplissage du coût de relecture.
+- Une durée maximale très supérieure à la médiane suggère une clé dominante (_skew_). Des tables organisées en compartiments compatibles (_bucketing_) peuvent éviter une redistribution lors de jointures répétées.
+- Préférer une fonction native à une _User-Defined Function_ (UDF) Python équivalente. Mettre en cache le sous-ensemble filtré réutilisé et distinguer le coût de remplissage du coût de relecture.
 
 ## 8. Kafka et Structured Streaming · TP 05
 
@@ -268,10 +268,10 @@ query.awaitTermination()
 - Le trigger fixe la cadence visée des micro-lots. À 2 événements/s, environ 10 événements arrivent en 5 s en régime stable.
 - Filtrer `action != 'view'` est sans état. Compter par utilisateur et action garde un état de 5 × 4 = 20 groupes au maximum dans le TP si les quatre actions sont admises.
 
-| Mode | Résultat à chaque déclenchement |
-|---|---|
-| Append | Nouvelles lignes définitives. Impossible pour un compte global qui peut encore changer |
-| Update | Lignes modifiées pendant le micro-lot |
+| Mode     | Résultat à chaque déclenchement                                                              |
+| -------- | -------------------------------------------------------------------------------------------- |
+| Append   | Nouvelles lignes définitives. Impossible pour un compte global qui peut encore changer       |
+| Update   | Lignes modifiées pendant le micro-lot                                                        |
 | Complete | Table agrégée entière. Permet le tri global après agrégation et conserve les anciens groupes |
 
 ### Fenêtres et reprise
