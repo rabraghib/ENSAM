@@ -6,8 +6,9 @@
   - Exclure notamment l’impôt sur le résultat et les charges non courantes.
   - Ramener toute charge à la période étudiée.
   - Ajouter le travail conventionnel de l’exploitant et le capital propre × taux annuel × mois / 12.
-- Charge directe → affectation au produit.
-- Charge indirecte → centre d’analyse puis imputation.
+- **Affectation des charges**
+  - Charge directe → affectation au produit.
+  - Charge indirecte → centre d’analyse puis imputation.
 - Fixe ou variable décrit le comportement avec le volume, indépendamment du mode d’affectation.
 
 ## 2. Répartir les charges indirectes
@@ -36,20 +37,22 @@
 ### Stocks et production
 
 - Stock initial + entrées = sorties + stock final théorique, en quantité et en valeur.
-- Coût moyen unitaire pondéré = valeur disponible / quantité disponible.
-  - Mensuel → tous les achats du mois et stock initial.
-  - Mobile → recalcul à chaque entrée avec le stock restant.
-  - Exemple — (500 × 86 + 237 000) / (500 + 3 000) = 80 DH par unité.
-- Premier entré, premier sorti → épuiser les anciens lots en premier.
+- **Méthodes de valorisation des sorties**
+  - Coût moyen unitaire pondéré = valeur disponible / quantité disponible.
+    - Mensuel → tous les achats du mois et stock initial.
+    - Mobile → recalcul à chaque entrée avec le stock restant.
+    - Exemple — (500 × 86 + 237 000) / (500 + 3 000) = 80 DH par unité.
+  - Premier entré, premier sorti → épuiser les anciens lots en premier.
 - Production achevée = charges du stade + en-cours initial − en-cours final.
 - Déduire la valeur nette récupérable des résidus ou ajouter les frais d’évacuation.
 
 ## 4. Retrouver le résultat comptable
 
 - Additionner les résultats analytiques avec leurs signes.
-- Ajouter charges supplétives, produits exclus et bonis d’inventaire.
-- Retrancher charges exclues et malis d’inventaire.
-- Ajouter la différence signée entre charges de substitution et charges comptables remplacées.
+- **Corrections du résultat**
+  - Ajouter charges supplétives, produits exclus et bonis d’inventaire.
+  - Retrancher charges exclues et malis d’inventaire.
+  - Ajouter la différence signée entre charges de substitution et charges comptables remplacées.
 - Stock réel inférieur au théorique → mali = quantité manquante × coût unitaire.
 - Garder les décimales jusqu’au dernier calcul.
 

@@ -129,7 +129,8 @@
 
 - **Coût d’achat** = prix net + frais directs (transport, assurance, transit, commissions) + frais indirects d’approvisionnement.
 
-- Déduire rabais, remises, ristournes et taxe sur la valeur ajoutée (TVA) récupérable si elle est comprise.
+- **Composantes du coût d’achat**
+  - Déduire rabais, remises, ristournes et taxe sur la valeur ajoutée (TVA) récupérable si elle est comprise.
   - Inclure droits de douane et taxes non récupérables.
 - Valoriser les entrées de marchandises ou matières au coût d’achat et celles de produits fabriqués au coût de production.
 - Pour chaque article, tenir un **compte d’inventaire permanent (CIP)** en quantité (Q), coût unitaire (CU) et montant (MT = Q × CU).
@@ -198,7 +199,8 @@
 | Ventes              |  2 500 |           100 |     250 000 |  1 200 |           125 |     150 000 |
 | **Résultat**        |  2 500 |        **11** |  **27 500** |  1 200 |      **8,25** |   **9 900** |
 
-- P1 sort à (500 × 86 + 237 000) / 3 500 = 80 DH grâce au SI.
+- **Comparaison des sorties de stock**
+  - P1 sort à (500 × 86 + 237 000) / 3 500 = 80 DH grâce au SI.
   - P2 commence sans stock.
 - Pour P2, les 1 500 UO de distribution proviennent de 150 000 / 100.
 - Pour une commande unique achevée et vendue, cumuler les charges des ateliers traversés puis la distribution.
@@ -225,7 +227,8 @@
     - On trouve 20 DH/kg pour le sous-produit et 80 pour le principal.
   - À la valeur vénale, avec marge nulle, coût unitaire = (CA − distribution) / quantité vendue.
     - Appliquer ce coût à toute la production du sous-produit.
-- **Déchet** = résidu de fabrication.
+- **Déchets et rebuts**
+  - **Déchet** = résidu de fabrication.
   - **Rebut** = article défectueux.
   - Si le résidu est sans valeur ni frais, incidence nulle.
   - Déduire la valeur nette récupérable ou ajouter les frais d’évacuation.
