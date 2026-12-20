@@ -50,7 +50,8 @@
 
 ### Frontières et couplage
 
-- Dans Commande, une commande porte des lignes et un montant.
+- **Sens du mot commande**
+  - Dans Commande, une commande porte des lignes et un montant.
   - Dans Livraison, elle désigne surtout une référence et une destination.
 - Traduire entre modèles et garder un seul propriétaire par donnée, avec base ou schéma isolé.
   - Les autres passent par un contrat ou maintiennent une copie alimentée par événements.
@@ -99,11 +100,12 @@
 
 ### Modes de communication
 
-- **Synchrone** — L’appelant attend la réponse pour continuer.
-  - Exemples du cours — REST (Representational State Transfer) et SOAP (Simple Object Access Protocol).
-- **Asynchrone** — Un courtier transmet les événements aux abonnés qui réagissent à leur rythme.
-  - Les projections peuvent être temporairement en retard.
-  - AMQP (Advanced Message Queuing Protocol) permet notamment la publication et l’abonnement.
+- **Modes de communication**
+  - **Synchrone** — L’appelant attend la réponse pour continuer.
+    - Exemples du cours — REST (Representational State Transfer) et SOAP (Simple Object Access Protocol).
+  - **Asynchrone** — Un courtier transmet les événements aux abonnés qui réagissent à leur rythme.
+    - Les projections peuvent être temporairement en retard.
+    - AMQP (Advanced Message Queuing Protocol) permet notamment la publication et l’abonnement.
 - **Mises à jour en direct** — WebSocket est bidirectionnel, tandis que Server-Sent Events (SSE) diffuse du serveur vers le client.
 
 ## 4. Contrat web et Catalogue · TP 1
@@ -111,12 +113,15 @@
 - **REST** (_Representational State Transfer_) est un style d’architecture défini par Roy Fielding en 2000.
 - Sur HTTP (_Hypertext Transfer Protocol_), chaque requête contient son contexte, les ressources exposent une interface uniforme et des intermédiaires ou caches peuvent intervenir.
 
-- Une requête contient méthode, identifiant de ressource (URI, Uniform Resource Identifier), en-têtes et corps éventuel.
+- **Structure d’un échange HTTP**
+  - Une requête contient méthode, identifiant de ressource (URI, Uniform Resource Identifier), en-têtes et corps éventuel.
   - La réponse indique statut, en-têtes et corps éventuel.
-- L’URI identifie la ressource.
+- **Ressource et représentation**
+  - L’URI identifie la ressource.
   - Le document JSON (_JavaScript Object Notation_) en est une représentation.
 - Préférer des noms pluriels, par exemple `/api/v1/restaurants/1/dishes/2`, et des filtres comme `?city=Rabat`.
-- `Accept` décrit le format souhaité en réponse.
+- **Négociation des formats HTTP**
+  - `Accept` décrit le format souhaité en réponse.
   - `Content-Type` décrit le corps envoyé.
   - Format de réponse impossible → 406, type reçu non pris en charge → 415.
 
@@ -130,7 +135,8 @@
 | PATCH   | Modifier partiellement     | Non  | Non garantie               | Selon contrat           |
 | DELETE  | Supprimer                  | Non  | Oui                        | 204 sans corps          |
 
-- **Sûre** signifie qu’aucune modification métier n’est demandée.
+- **Propriétés des méthodes HTTP**
+  - **Sûre** signifie qu’aucune modification métier n’est demandée.
   - **Idempotente** signifie que répéter la même demande conserve l’effet attendu, même si un second DELETE répond 404.
 - Pour rejouer un POST dont la réponse a été perdue, réutiliser la même `Idempotency-Key` et retrouver la commande déjà créée côté serveur.
 - **Statuts** — 2xx succès, 3xx redirection ou réutilisation du cache (301, 304), 4xx erreur côté client (400 saisie, 404 absence, 409 conflit), 5xx erreur serveur (500 interne, 503 indisponibilité).
@@ -140,7 +146,8 @@
 
 ### Spring Boot 4 · Java 21, Maven
 
-- Les starters regroupent des dépendances compatibles.
+- **Mécanismes Spring Boot**
+  - Les starters regroupent des dépendances compatibles.
   - L’auto-configuration utilise les bibliothèques présentes et le serveur Tomcat embarqué permet `java -jar service.jar`.
 - `webmvc` remplace le nom historique `web`, `validation` contrôle les entrées, `data-jpa` assure la persistance relationnelle, `actuator` expose la santé et `test` fournit les outils de test.
 - Autres familles du cours — Quarkus et Micronaut pour un démarrage rapide, Vert.x pour le non-bloquant, Javalin pour la simplicité.
@@ -168,7 +175,8 @@
 
 `POST /api/v1/orders` sur Commande (8082) → un GET par ligne vers Catalogue (8081) via `RestClient`.
 
-- `@Configuration` et `@Bean` construisent le client.
+- **Construction et utilisation du client**
+  - `@Configuration` et `@Bean` construisent le client.
   - `@Value` injecte l’adresse et les délais.
   - `get().uri(...).retrieve().body(...)` convertit la réponse dans un DTO local.
 - Le client fournit `dishId` et `quantity`.
@@ -232,16 +240,18 @@ flowchart TD
 
 ### Répartition et déduplication
 
-- **Groupes distincts** — Chaque groupe lit le flux.
-  - Un groupe arrêté rattrape les messages conservés depuis son dernier offset validé.
-  - Un nouveau groupe du TP lit depuis le début.
-- **Même groupe** — Les consommateurs se répartissent les partitions.
-  - Avec une seule partition, un seul lecteur actif à la fois.
+- **Groupes de consommateurs**
+  - **Groupes distincts** — Chaque groupe lit le flux.
+    - Un groupe arrêté rattrape les messages conservés depuis son dernier offset validé.
+    - Un nouveau groupe du TP lit depuis le début.
+  - **Même groupe** — Les consommateurs se répartissent les partitions.
+    - Avec une seule partition, un seul lecteur actif à la fois.
 - **Au moins une fois** — Si le consommateur tombe après le crédit et avant la validation de l’offset, le même message peut revenir.
 - **Fidélité** — `total.intValue()` donne les points entiers à raison de 1 point par DH.
   - Ignorer un `messageId` déjà traité.
   - En base, enregistrer cet identifiant unique et le crédit dans la même transaction.
-- Un ensemble en mémoire disparaît au redémarrage.
+- **Traitement des échecs**
+  - Un ensemble en mémoire disparaît au redémarrage.
   - Isoler les messages durablement en échec dans une file dédiée pour analyse.
 - Pour relire le flux, utiliser `docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic commandes.creees --from-beginning`.
 
@@ -249,7 +259,8 @@ flowchart TD
 
 - Python 3.10+ — `python -m venv .venv`, activer l’environnement, `pip install -r requirements.txt`, puis `uvicorn app.main:app --port 8083 --reload`.
 - `GET /health` vérifie le service et `/docs` expose la documentation interactive.
-- Pydantic et `CamelModel` relient `delivery_address` à `deliveryAddress` et `item_count` à `itemCount`.
+- **Validation des entrées**
+  - Pydantic et `CamelModel` relient `delivery_address` à `deliveryAddress` et `item_count` à `itemCount`.
   - Imposer `Field(min_length=5)` et `Field(ge=1)`.
   - Les champs supplémentaires sont ignorés dans le TP.
 
@@ -261,9 +272,11 @@ flowchart TD
 - **Trajet** selon la fin de l’adresse — Rabat 15, Salé 20, Casablanca 35, autre ville 25.
 - **Frais** selon le trajet seul — 10 DH jusqu’à 20 minutes incluses, sinon 15 DH.
 - Exemple du contrat — 3 articles à Rabat → 10 + 6 + 15 = **31 min et 10 DH**.
-- FastAPI répond 422 pour une entrée invalide.
+- **Erreurs de validation**
+  - FastAPI répond 422 pour une entrée invalide.
   - Si Commande construit mal l’appel, diagnostiquer l’intégration sans imputer automatiquement la faute au client final.
-- Connexion 500 ms, lecture 1 s.
+- **Délais et repli**
+  - Connexion 500 ms, lecture 1 s.
   - Sur `RestClientException`, journaliser et renvoyer `Optional.empty()`.
   - Commande répond **201** avec deux champs d’estimation nuls.
 
@@ -272,7 +285,8 @@ flowchart TD
 - Activer `KAFKA_ENABLED` et le groupe `livraison-group`.
   - Lire avec `model_validate_json`, signaler un message illisible et poursuivre.
 - Rendre `delivery_address: str | None = None` compatible avec l’historique sans adresse, trajet par défaut de 25 min.
-- Ignorer les doublons, planifier, puis marquer le message traité.
+- **Planification et consultation**
+  - Ignorer les doublons, planifier, puis marquer le message traité.
   - `GET /api/v1/livraisons/{order_id}` renvoie la course ou 404 si elle manque encore.
 
 ## 8. Qualité, administration et diagnostic · TP 5
@@ -284,11 +298,13 @@ flowchart TD
 - Une documentation générée suit le code, y compris une rupture.
   - Définir OpenAPI avant le code aide deux équipes à travailler en parallèle.
 - **Contrat consommateur** — Commande écrit `contrats/estimation-v1.json`, vérifie ses records en Java et Livraison rejoue la requête avec `python -m pytest` en comparant statut et corps exact.
-- Renommer `estimatedMinutes` en `etaMinutes` casse le contrat.
+- **Évolution du contrat**
+  - Renommer `estimatedMinutes` en `etaMinutes` casse le contrat.
   - Introduire le nouveau format en parallèle, migrer les consommateurs puis retirer l’ancien.
   - Même un ajout peut faire échouer un test d’égalité stricte.
 - Intercepter `RequestValidationError` dans FastAPI pour uniformiser le corps Problem Details tout en conservant 422.
-- Dans `application.properties`, `livreat.livraison.base-url=${LIVRAISON_URL:http://localhost:8083}` utilise la valeur locale par défaut.
+- **Paramétrage des services**
+  - Dans `application.properties`, `livreat.livraison.base-url=${LIVRAISON_URL:http://localhost:8083}` utilise la valeur locale par défaut.
   - Même principe pour `CATALOGUE_URL` et `KAFKA_BOOTSTRAP_SERVERS`.
 - Actuator — `/actuator/health/liveness` indique s’il faut redémarrer, `/actuator/health/readiness` si l’instance peut recevoir du trafic.
   - Une estimation facultative en panne peut laisser Commande UP.
@@ -341,13 +357,15 @@ flowchart TD
 
 ### Mesures et propagation des traces
 
-- **Compteur** — Incrémenter `livreat.orders.created` après sauvegarde, exposé en `livreat_orders_created_total`.
-  - `livreat.estimation.fallback` compte les replis.
-- **Jauge** — `livreat.livraison.circuit.open` vaut 1 en état ouvert et 0 sinon.
+- **Types de métriques**
+  - **Compteur** — Incrémenter `livreat.orders.created` après sauvegarde, exposé en `livreat_orders_created_total`.
+    - `livreat.estimation.fallback` compte les replis.
+  - **Jauge** — `livreat.livraison.circuit.open` vaut 1 en état ouvert et 0 sinon.
   - **Histogramme** — Les classes de durée permettent d’estimer le p95.
-- **OpenTelemetry** — Brancher `ObservationRegistry` sur le RestClient manuel et instrumenter FastAPI pour propager `traceparent`.
+- **Traçage distribué**
+  - **OpenTelemetry** — Brancher `ObservationRegistry` sur le RestClient manuel et instrumenter FastAPI pour propager `traceparent`.
   - Sans propagation, les traces se séparent.
-- Export des traces sur `http://localhost:4318/v1/traces`.
+  - Export des traces sur `http://localhost:4318/v1/traces`.
   - Échantillonnage à 1,0 dans le TP contre 0,1 par défaut dans le cours pour limiter le coût.
 - **Kafka** — Activer `spring.kafka.template.observation-enabled=true`, extraire le contexte des en-têtes et créer un span autour du traitement Python.
 
