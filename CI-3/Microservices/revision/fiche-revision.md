@@ -6,11 +6,11 @@
 
 L’architecture décrit les composants, leurs responsabilités, leurs échanges, leur déploiement et leur dimensionnement.
 
-| Modèle | Organisation | Arbitrage |
-|---|---|---|
-| Monolithe | Une unité de déploiement, éventuellement modulaire, appels locaux | Simple à tester et à livrer au départ. Une modification impose de redéployer l’ensemble. |
-| Architecture orientée services (SOA, Service-Oriented Architecture) | Services réutilisables derrière des contrats standardisés | Abstraction et remplacement facilités. Un bus d’intégration central qui concentre les règles peut recréer du couplage. |
-| Microservices | Capacités métier autonomes, données privées, contrats réseau, cycles de vie indépendants | Déploiement ciblé, technologies adaptées et isolation des pannes possibles au prix de la latence, des pannes partielles et de l’exploitation distribuée. |
+| Modèle                                                              | Organisation                                                                             | Arbitrage                                                                                                                                                |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Monolithe                                                           | Une unité de déploiement, éventuellement modulaire, appels locaux                        | Simple à tester et à livrer au départ. Une modification impose de redéployer l’ensemble.                                                                 |
+| Architecture orientée services (SOA, Service-Oriented Architecture) | Services réutilisables derrière des contrats standardisés                                | Abstraction et remplacement facilités. Un bus d’intégration central qui concentre les règles peut recréer du couplage.                                   |
+| Microservices                                                       | Capacités métier autonomes, données privées, contrats réseau, cycles de vie indépendants | Déploiement ciblé, technologies adaptées et isolation des pannes possibles au prix de la latence, des pannes partielles et de l’exploitation distribuée. |
 
 - **Responsabilité unique** — Une raison métier de changer peut réunir plusieurs opérations et toutes les couches techniques.
 - **Équipe produit** — Une petite équipe pluridisciplinaire suit la capacité sur tout son cycle de vie.
@@ -22,14 +22,14 @@ L’architecture décrit les composants, leurs responsabilités, leurs échanges
 
 ## 2. Passer du besoin aux services
 
-| Étape itérative | Travail et livrable |
-|---|---|
-| 1. Comprendre | Lister acteurs, objectifs, contraintes de charge, confidentialité et disponibilité. |
-| 2. Explorer | En atelier d’Event Storming, construire une chronologie des faits métier et de leurs alternatives. |
-| 3. Délimiter | Cartographier les contextes délimités (*bounded contexts*) selon le vocabulaire, les règles et les équipes. |
-| 4. Définir | Pour chaque service candidat, préciser responsabilité, données, interface de programmation (API), événements publiés et consommés. |
-| 5. Relier | Choisir pour chaque échange une réponse immédiate ou une réaction différée et préciser le comportement en cas de panne. |
-| 6. Valider | Tester un changement courant, vérifier la cohésion, la propriété des données, les tests et le déploiement autonome. |
+| Étape itérative | Travail et livrable                                                                                                                |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Comprendre   | Lister acteurs, objectifs, contraintes de charge, confidentialité et disponibilité.                                                |
+| 2. Explorer     | En atelier d’Event Storming, construire une chronologie des faits métier et de leurs alternatives.                                 |
+| 3. Délimiter    | Cartographier les contextes délimités (_bounded contexts_) selon le vocabulaire, les règles et les équipes.                        |
+| 4. Définir      | Pour chaque service candidat, préciser responsabilité, données, interface de programmation (API), événements publiés et consommés. |
+| 5. Relier       | Choisir pour chaque échange une réponse immédiate ou une réaction différée et préciser le comportement en cas de panne.            |
+| 6. Valider      | Tester un changement courant, vérifier la cohésion, la propriété des données, les tests et le déploiement autonome.                |
 
 - **TD** — Acteur « client » → commande « valider le panier » → événement « commande validée ». Ajouter les points à clarifier.
 - **Atelier complet** — Un agrégat regroupe les objets à modifier ensemble pour rester cohérents, une politique formule « quand… alors… », un système externe peut être le prestataire de paiement.
@@ -42,14 +42,14 @@ L’architecture décrit les composants, leurs responsabilités, leurs échanges
 
 ### LivrEat · proposition de découpage du TD
 
-| Propriétaire candidat | Données et décisions |
-|---|---|
-| Catalogue | Restaurants, menus, prix courants, disponibilité et recherche |
-| Commande | Panier d’un seul restaurant, lignes au prix retenu, état de commande |
-| Paiement | Autorisation, débit et remboursement auprès du prestataire externe |
-| Préparation | Acceptation ou refus du restaurant, préparation et disponibilité du repas |
-| Livraison | Course, affectation, position sensible du livreur et remise au client |
-| Suivi et Avis | Suivi projette états et positions avec accès restreint. Avis conserve les notes après livraison. |
+| Propriétaire candidat | Données et décisions                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| Catalogue             | Restaurants, menus, prix courants, disponibilité et recherche                                    |
+| Commande              | Panier d’un seul restaurant, lignes au prix retenu, état de commande                             |
+| Paiement              | Autorisation, débit et remboursement auprès du prestataire externe                               |
+| Préparation           | Acceptation ou refus du restaurant, préparation et disponibilité du repas                        |
+| Livraison             | Course, affectation, position sensible du livreur et remise au client                            |
+| Suivi et Avis         | Suivi projette états et positions avec accès restreint. Avis conserve les notes après livraison. |
 
 1. Commande validée → paiement autorisé → commande acceptée par le restaurant.
 2. Proposer rapidement la course dès l’acceptation pour respecter la contrainte de délai, même si le scénario nominal place la recherche après préparation.
@@ -60,36 +60,36 @@ Entre 19 h et 21 h, la charge ×10 justifie de dimensionner Recherche et Suivi s
 
 ## 3. Faire fonctionner le système distribué
 
-| Problème | Mécanisme |
-|---|---|
-| Trop d’adresses pour le client | Passerelle API pour routage, jeton, chiffrement, cache, agrégation et limitation du débit. Garder les remises et le parcours de commande dans les services. |
-| Instances éphémères | Registre des instances disponibles. Côté client, l’appelant consulte le registre et choisit. Côté serveur, un nom stable masque le répartiteur. |
-| Plusieurs répliques | Un proxy inversé comme Nginx ou Traefik expose le réseau interne et équilibre la charge. |
-| Identité et droits | OpenID Connect (OIDC) sur OAuth 2.0 pour l’identité, vérification du jeton à l’entrée, autorisations locales dans chaque service. Le jeton JSON Web Token (JWT) peut être propagé. |
-| Identité des services | Transport Layer Security mutuel (mTLS) pour authentifier les deux extrémités. |
-| Environnements différents | Configuration externalisée par environnement, centralisable et versionnée. Secrets en coffre avec rotation et traçabilité. |
-| Isolation et déploiement | Une machine virtuelle embarque son système invité. Un conteneur partage le noyau hôte, généralement plus léger et rapide à lancer. |
-| Exploitation | Docker Compose décrit dépendances, réseau et ports. Vérifier que la base est prête. Kubernetes gère répliques, redémarrages et déploiements. |
-| Livraison reproductible | Intégration et livraison continues (CI/CD) par service, infrastructure décrite en code, tests unitaires, d’API et de bout en bout. |
+| Problème                       | Mécanisme                                                                                                                                                                          |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Trop d’adresses pour le client | Passerelle API pour routage, jeton, chiffrement, cache, agrégation et limitation du débit. Garder les remises et le parcours de commande dans les services.                        |
+| Instances éphémères            | Registre des instances disponibles. Côté client, l’appelant consulte le registre et choisit. Côté serveur, un nom stable masque le répartiteur.                                    |
+| Plusieurs répliques            | Un proxy inversé comme Nginx ou Traefik expose le réseau interne et équilibre la charge.                                                                                           |
+| Identité et droits             | OpenID Connect (OIDC) sur OAuth 2.0 pour l’identité, vérification du jeton à l’entrée, autorisations locales dans chaque service. Le jeton JSON Web Token (JWT) peut être propagé. |
+| Identité des services          | Transport Layer Security mutuel (mTLS) pour authentifier les deux extrémités.                                                                                                      |
+| Environnements différents      | Configuration externalisée par environnement, centralisable et versionnée. Secrets en coffre avec rotation et traçabilité.                                                         |
+| Isolation et déploiement       | Une machine virtuelle embarque son système invité. Un conteneur partage le noyau hôte, généralement plus léger et rapide à lancer.                                                 |
+| Exploitation                   | Docker Compose décrit dépendances, réseau et ports. Vérifier que la base est prête. Kubernetes gère répliques, redémarrages et déploiements.                                       |
+| Livraison reproductible        | Intégration et livraison continues (CI/CD) par service, infrastructure décrite en code, tests unitaires, d’API et de bout en bout.                                                 |
 
 **Communication** — Une question dont dépend la suite du traitement se prête à un appel synchrone. Un fait déjà survenu se publie à un courtier pour des réactions indépendantes, avec cohérence à terme. Le cours illustre le synchrone par REST et SOAP (Simple Object Access Protocol), et le modèle publication/abonnement par AMQP (Advanced Message Queuing Protocol). WebSocket et Server-Sent Events (SSE) permettent aussi de pousser des mises à jour vers le client.
 
 ## 4. Contrat web et Catalogue · TP 1
 
-**REST** (*Representational State Transfer*) est un style d’architecture défini par Roy Fielding en 2000. Sur HTTP (*Hypertext Transfer Protocol*), chaque requête contient son contexte, les ressources exposent une interface uniforme et des intermédiaires ou caches peuvent intervenir.
+**REST** (_Representational State Transfer_) est un style d’architecture défini par Roy Fielding en 2000. Sur HTTP (_Hypertext Transfer Protocol_), chaque requête contient son contexte, les ressources exposent une interface uniforme et des intermédiaires ou caches peuvent intervenir.
 
 - Une requête contient méthode, identifiant de ressource (URI), en-têtes et corps éventuel. La réponse indique statut, en-têtes et corps éventuel.
-- L’URI identifie la ressource. Le document JSON (*JavaScript Object Notation*) en est une représentation.
+- L’URI identifie la ressource. Le document JSON (_JavaScript Object Notation_) en est une représentation.
 - Préférer des noms pluriels, par exemple `/api/v1/restaurants/1/dishes/2`, et des filtres comme `?city=Rabat`.
 - `Accept` décrit le format souhaité en réponse. `Content-Type` décrit le corps envoyé. Format de réponse impossible → 406, type reçu non pris en charge → 415.
 
-| Méthode | Effet demandé | Sûre | Idempotente par définition | Succès du TP |
-|---|---|---|---|---|
-| GET | Lire | Oui | Oui | 200 |
-| POST | Créer dans une collection | Non | Non | 201 et en-tête Location |
-| PUT | Remplacer à une URI connue | Non | Oui | 200 |
-| PATCH | Modifier partiellement | Non | Non garantie | Selon contrat |
-| DELETE | Supprimer | Non | Oui | 204 sans corps |
+| Méthode | Effet demandé              | Sûre | Idempotente par définition | Succès du TP            |
+| ------- | -------------------------- | ---- | -------------------------- | ----------------------- |
+| GET     | Lire                       | Oui  | Oui                        | 200                     |
+| POST    | Créer dans une collection  | Non  | Non                        | 201 et en-tête Location |
+| PUT     | Remplacer à une URI connue | Non  | Oui                        | 200                     |
+| PATCH   | Modifier partiellement     | Non  | Non garantie               | Selon contrat           |
+| DELETE  | Supprimer                  | Non  | Oui                        | 204 sans corps          |
 
 - **Sûre** signifie qu’aucune modification métier n’est demandée. **Idempotente** signifie que répéter la même demande conserve l’effet attendu, même si un second DELETE répond 404.
 - Pour rejouer un POST dont la réponse a été perdue, réutiliser la même `Idempotency-Key` et retrouver la commande déjà créée côté serveur.
@@ -102,16 +102,16 @@ Entre 19 h et 21 h, la charge ×10 justifie de dimensionner Recherche et Suivi s
 - Les starters regroupent des dépendances compatibles. L’auto-configuration utilise les bibliothèques présentes et le serveur Tomcat embarqué permet `java -jar service.jar`.
 - `webmvc` remplace le nom historique `web`, `validation` contrôle les entrées, `data-jpa` assure la persistance relationnelle, `actuator` expose la santé et `test` fournit les outils de test.
 - Autres familles du cours — Quarkus et Micronaut pour un démarrage rapide, Vert.x pour le non-bloquant, Javalin pour la simplicité.
-- Spring instancie les composants (*beans*) et injecte leurs dépendances par constructeur, ce qui permet de substituer un faux dépôt en test.
+- Spring instancie les composants (_beans_) et injecte leurs dépendances par constructeur, ce qui permet de substituer un faux dépôt en test.
 
-| Parcours | Responsabilité |
-|---|---|
-| Tomcat → DispatcherServlet | Recevoir puis choisir la méthode selon le verbe et le chemin |
-| `@RestController` | `@RequestMapping` fixe le préfixe, `@GetMapping` ou `@PostMapping` précise la route |
-| Entrées | `@PathVariable` pour l’identifiant, `@RequestParam` pour le filtre, `@Valid @RequestBody` pour convertir et valider le corps |
-| Objet de transfert (DTO, Data Transfer Object) | Records de requête et de réponse distincts du modèle interne, conversion par `from` |
-| `@Service` → `@Repository` | Appliquer les règles puis accéder aux données. Dans le TP, `ConcurrentHashMap` et séquence `AtomicLong` en mémoire, perdues au redémarrage. |
-| Retour | Jackson sérialise la réponse. `ResponseEntity.created(uri)` prépare 201 et Location. `@RestControllerAdvice` et `@ExceptionHandler` centralisent les erreurs. |
+| Parcours                                       | Responsabilité                                                                                                                                                |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tomcat → DispatcherServlet                     | Recevoir puis choisir la méthode selon le verbe et le chemin                                                                                                  |
+| `@RestController`                              | `@RequestMapping` fixe le préfixe, `@GetMapping` ou `@PostMapping` précise la route                                                                           |
+| Entrées                                        | `@PathVariable` pour l’identifiant, `@RequestParam` pour le filtre, `@Valid @RequestBody` pour convertir et valider le corps                                  |
+| Objet de transfert (DTO, Data Transfer Object) | Records de requête et de réponse distincts du modèle interne, conversion par `from`                                                                           |
+| `@Service` → `@Repository`                     | Appliquer les règles puis accéder aux données. Dans le TP, `ConcurrentHashMap` et séquence `AtomicLong` en mémoire, perdues au redémarrage.                   |
+| Retour                                         | Jackson sérialise la réponse. `ResponseEntity.created(uri)` prépare 201 et Location. `@RestControllerAdvice` et `@ExceptionHandler` centralisent les erreurs. |
 
 **Test** — `curl -i http://localhost:8081/api/v1/restaurants/1/dishes` affiche aussi les en-têtes.
 
@@ -126,13 +126,13 @@ Entre 19 h et 21 h, la charge ×10 justifie de dimensionner Recherche et Suivi s
 - Le client fournit `dishId` et `quantity`. Retirer `unitPrice` de la requête et conserver le prix obtenu du Catalogue dans la ligne.
 - **Total des plats** = somme des quantités × prix unitaires respectifs. Deux tajines à 75 DH et un couscous à 95 DH donnent **245 DH**, même si le client tente d’imposer 1 DH.
 
-| Résultat du Catalogue | Traitement dans Commande | Réponse au client |
-|---|---|---|
-| 200 et disponible pour chaque ligne | Enregistrer au prix vérifié | 201 |
-| 404 → `HttpClientErrorException.NotFound` | `Optional.empty()` puis `InvalidOrderLineException` | 422 |
-| 200 avec `available=false` | Même refus métier | 422 |
-| Connexion refusée ou délai dépassé → `ResourceAccessException` | `CatalogueUnavailableException` avec cause | 503 après échec des essais |
-| 5xx → `HttpServerErrorException` | Même panne technique | 503 |
+| Résultat du Catalogue                                          | Traitement dans Commande                            | Réponse au client          |
+| -------------------------------------------------------------- | --------------------------------------------------- | -------------------------- |
+| 200 et disponible pour chaque ligne                            | Enregistrer au prix vérifié                         | 201                        |
+| 404 → `HttpClientErrorException.NotFound`                      | `Optional.empty()` puis `InvalidOrderLineException` | 422                        |
+| 200 avec `available=false`                                     | Même refus métier                                   | 422                        |
+| Connexion refusée ou délai dépassé → `ResourceAccessException` | `CatalogueUnavailableException` avec cause          | 503 après échec des essais |
+| 5xx → `HttpServerErrorException`                               | Même panne technique                                | 503                        |
 
 - Le délai de connexion (1 s) borne l’établissement du lien, celui de lecture (2 s) borne l’attente de la réponse.
 - Spring Framework 7 — `@EnableResilientMethods` puis `@Retryable(includes=CatalogueUnavailableException.class, maxRetries=2, delay=200, multiplier=2, jitter=50)`.
@@ -194,11 +194,11 @@ Entre 19 h et 21 h, la charge ×10 justifie de dimensionner Recherche et Suivi s
 
 ### Disjoncteur Resilience4j autour de Livraison
 
-| État | Décision du TP |
-|---|---|
-| CLOSED | `executeSupplier` laisse passer et compte les échecs. Fenêtre de 4, minimum 4 appels, ouverture dès 50 % d’échecs. |
-| OPEN | Rejet immédiat par `CallNotPermittedException`, sans appel distant. Après 10 s, le prochain appel sert de test. |
-| HALF_OPEN | Un seul essai. Succès → fermé, échec → ouvert pour 10 s. |
+| État      | Décision du TP                                                                                                     |
+| --------- | ------------------------------------------------------------------------------------------------------------------ |
+| CLOSED    | `executeSupplier` laisse passer et compte les échecs. Fenêtre de 4, minimum 4 appels, ouverture dès 50 % d’échecs. |
+| OPEN      | Rejet immédiat par `CallNotPermittedException`, sans appel distant. Après 10 s, le prochain appel sert de test.    |
+| HALF_OPEN | Un seul essai. Succès → fermé, échec → ouvert pour 10 s.                                                           |
 
 Laisser remonter l’échec au disjoncteur avant de le convertir en estimation absente. Compter les replis sur erreur distante et sur rejet local. Réessayer systématiquement une estimation facultative lente ajouterait de la charge.
 
@@ -206,15 +206,15 @@ Laisser remonter l’échec au disjoncteur avant de le convertir en estimation a
 
 1. **Quantifier** dans Grafana (3000) avec débit, erreurs, p95 et replis. Le p95 est la durée sous laquelle se situent environ 95 % des requêtes. La moyenne peut masquer une minorité lente.
 2. **Localiser** dans Prometheus (9090), qui collecte toutes les 5 s `/actuator/prometheus` (Micrometer) et `/metrics` (FastAPI). `up=0` indique un échec de collecte.
-3. **Suivre** une trace dans Jaeger (16686). Un *span* mesure une opération. Les spans d’une même requête partagent un identifiant de trace.
+3. **Suivre** une trace dans Jaeger (16686). Un _span_ mesure une opération. Les spans d’une même requête partagent un identifiant de trace.
 4. **Confirmer** dans les journaux structurés grâce à cet identifiant, puis distinguer expiration, connexion refusée et circuit ouvert.
 5. **Corriger et vérifier** le retour des estimations, la fermeture du circuit et la baisse du taux de replis.
 
-| Panne simulée | Avant ouverture du circuit | Indice utile |
-|---|---|---|
-| Livraison à 900 ms | 201 lent avec estimation | Long span, pas de repli attendu |
-| Livraison à 1 500 ms | 201 après environ 1 s sans estimation | Expirations puis réponses rapides en circuit ouvert |
-| Livraison arrêtée | 201 sans estimation, refus souvent immédiat | Collecte en échec et erreur de connexion |
+| Panne simulée        | Avant ouverture du circuit                  | Indice utile                                        |
+| -------------------- | ------------------------------------------- | --------------------------------------------------- |
+| Livraison à 900 ms   | 201 lent avec estimation                    | Long span, pas de repli attendu                     |
+| Livraison à 1 500 ms | 201 après environ 1 s sans estimation       | Expirations puis réponses rapides en circuit ouvert |
+| Livraison arrêtée    | 201 sans estimation, refus souvent immédiat | Collecte en échec et erreur de connexion            |
 
 - **Compteur** — Incrémenter `livreat.orders.created` après sauvegarde, exposé en `livreat_orders_created_total`. `livreat.estimation.fallback` compte les replis.
 - **Jauge** — `livreat.livraison.circuit.open` vaut 1 en état ouvert et 0 sinon. **Histogramme** — Les classes de durée permettent d’estimer le p95.
