@@ -1,12 +1,25 @@
 # DevOps · Fiche de révision
 
+## Repères du sujet blanc · 2 h sans documents
+
+- **60 points · GitHub Actions** — prévoir les déclenchements et les affichages, corriger puis écrire du YAML (YAML Ain’t Markup Language).
+- **10 points · Git et versions** — simuler un correctif urgent et calculer la prochaine version.
+- **30 points · outils** — Jenkins, Kubernetes et Terraform valent chacun 8 points, le choix des outils en vaut 6.
+- Le barème sert de repère pour l’entraînement sur les cours C01 à C07 et les travaux pratiques (TP) 01 à 09.
+
 ## 1. Du code à la production · C01
+
+### Modèles de développement et cycle DevOps
 
 - **Cascade** — phases successives, validation tardive et changements coûteux.
 - **Agile** — itérations courtes et retours fréquents du client, avec un risque de cloisonnement entre développement et exploitation.
 - **DevOps** — les équipes partagent la responsabilité du logiciel en production et automatisent les contrôles pour obtenir un retour rapide.
 - **Cycle** — planifier → coder → construire → tester → intégrer → déployer → exploiter → surveiller → ajuster le plan.
-- Le **build** produit un livrable ou vérifie que le projet se construit. Les tests vérifient le comportement. La surveillance suit les erreurs, la disponibilité et les temps de réponse.
+- Le **build** produit un livrable ou vérifie que le projet se construit.
+  - Les tests vérifient le comportement.
+  - La surveillance suit les erreurs, la disponibilité et les temps de réponse.
+
+### Différences entre intégration, livraison et déploiement
 
 | Pratique                                        | Critère de reconnaissance                                                                                       |
 | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -19,7 +32,11 @@
 
 ### Lire les états
 
-Un outil local conserve des versions sur une machine, un système centralisé dépend du serveur et un système distribué comme Git permet de committer hors ligne dans un clone complet.
+- **Local** — une seule machine conserve les versions.
+- **Centralisé** — les opérations de versionnement dépendent du serveur.
+- **Distribué** — Git permet de committer hors ligne dans un clone complet.
+
+#### Commandes de gestion des fichiers
 
 | Besoin                                | Commande ou résultat                                                                                                                                         |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -32,19 +49,31 @@ Un outil local conserve des versions sur une machine, un système centralisé d�
 | Enregistrer                           | `git add fichier` copie la version courante dans l’index. `git commit -m "fix: corriger le tri"` enregistre l’index localement                               |
 | Désindexer                            | `git restore --staged fichier` conserve les modifications de travail. `git restore fichier` écrase les modifications non indexées avec la version de l’index |
 
-**Exemple** — modifier A, faire `git add A`, modifier encore A donne `MM`. Un commit simple enregistre la première édition et laisse la seconde dans le répertoire de travail.
+- **Exemple** — modifier A, faire `git add A`, modifier encore A donne `MM`.
+  - Un commit simple enregistre la première édition et laisse la seconde dans le répertoire de travail.
 
-- `.gitignore` agit sur les fichiers non suivis. Pour retirer un fichier déjà suivi de l’index en conservant sa copie locale, utiliser `git rm --cached fichier` puis committer.
+#### Exclusions et accès au dépôt
+
+- `.gitignore` agit sur les fichiers non suivis.
+  - Pour retirer un fichier déjà suivi de l’index en conservant sa copie locale, utiliser `git rm --cached fichier` puis committer.
 - Avec Secure Shell (SSH), générer la paire avec `ssh-keygen -t ed25519`, déposer uniquement le fichier `.pub` sur GitHub et tester avec `ssh -T git@github.com`.
-- En HTTPS, l’authentification peut utiliser un jeton. L’identité des commits et le droit de pousser sont deux réglages distincts.
+- En HTTPS, l’authentification peut utiliser un jeton.
+  - L’identité des commits et le droit de pousser sont deux réglages distincts.
 
 ### Branches et synchronisation
 
-- Une branche pointe vers un commit. `HEAD` désigne normalement la branche active, ou directement un commit en mode détaché.
-- `git branch sujet` crée le pointeur seul. `git switch -c sujet` crée et active la branche. `git branch -avv` montre aussi les références distantes et les suivis.
-- `git push -u origin sujet` publie et définit le suivi. `git fetch origin` actualise `origin/sujet` sans intégrer les changements.
-- `git switch --track origin/sujet` crée la branche locale de suivi. `git pull --rebase` récupère puis rejoue les commits locaux, `git pull --no-rebase` récupère puis fusionne.
+- Une branche pointe vers un commit.
+  - `HEAD` désigne normalement la branche active, ou directement un commit en mode détaché.
+- `git branch sujet` crée le pointeur seul.
+  - `git switch -c sujet` crée et active la branche.
+  - `git branch -avv` montre aussi les références distantes et les suivis.
+- `git push -u origin sujet` publie et définit le suivi.
+  - `git fetch origin` actualise `origin/sujet` sans intégrer les changements.
+- `git switch --track origin/sujet` crée la branche locale de suivi.
+  - `git pull --rebase` récupère puis rejoue les commits locaux, `git pull --no-rebase` récupère puis fusionne.
 - Si le push est rejeté après le travail d’un collègue, récupérer, intégrer, résoudre les conflits et retester avant de pousser.
+
+#### Types d’intégration de branches
 
 | Situation                                     | Effet de la commande                                                                                                                       |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -55,9 +84,12 @@ Un outil local conserve des versions sur une machine, un système centralisé d�
 | Regrouper le travail                          | `git merge --squash sujet` prépare le résultat dans l’index, puis `git commit` crée un commit à un parent                                  |
 | Linéariser avant publication                  | Sur `sujet`, `git rebase main` rejoue ses commits propres sur `main` et change leurs identifiants. Éviter de réécrire les commits partagés |
 
+#### Résolution des incidents
+
 - **Conflit** — examiner `git status`, choisir le contenu final, retirer les marqueurs, faire `git add fichier` puis `git merge --continue` ou `git rebase --continue` selon l’opération.
 - **Annulation** — `git merge --abort` ou `git rebase --abort` selon le cas.
-- **Suppression** — depuis une autre branche, `git branch -d sujet` vérifie l’intégration de l’historique. Après squash, le contenu peut être présent sans les commits d’origine.
+- **Suppression** — depuis une autre branche, `git branch -d sujet` vérifie l’intégration de l’historique.
+  - Après squash, le contenu peut être présent sans les commits d’origine.
 - **Récupération** — après suppression forcée (`-D`), chercher l’ancien sommet dans `git reflog`, vérifier avec `git show SHA` puis `git branch secours SHA` tant que l’objet existe.
 
 ### Choisir un modèle
@@ -68,14 +100,22 @@ Un outil local conserve des versions sur une machine, un système centralisé d�
 | `release/*` | `develop` | Stabilisation, fusion dans `main`, tag et report des corrections dans `develop` |
 | `hotfix/*`  | `main`    | Correction urgente, livraison taguée sur `main` et report dans `develop`        |
 
-- `git flow init` configure les branches. Exemple avec `git flow feature start panier` puis `git flow feature finish panier`.
-- `git flow feature publish panier` permet de partager la branche. Après une release locale, publier les branches et les tags avec `git push origin main develop --tags`.
-- **GitHub Flow** convient aux livraisons fréquentes sur une branche principale déployable. Créer une branche courte, committer, pousser, ouvrir une pull request (PR), faire relire et tester, fusionner puis supprimer la branche.
+#### Cycle de vie des branches
+
+- `git flow init` configure les branches.
+  - Exemple avec `git flow feature start panier` puis `git flow feature finish panier`.
+- `git flow feature publish panier` permet de partager la branche.
+  - Après une release locale, publier les branches et les tags avec `git push origin main develop --tags`.
+- **GitHub Flow** convient aux livraisons fréquentes sur une branche principale déployable.
+  - Créer une branche courte, committer, pousser, ouvrir une pull request (PR), faire relire et tester, fusionner puis supprimer la branche.
 - Git Flow sépare mieux la stabilisation d’une version du développement suivant, au prix de fusions supplémentaires.
 
 ## 3. Conventional Commits et versionnement sémantique · C04
 
-`type(portée)!: description`, puis corps et pied de message facultatifs. La portée est facultative et `!` signale une rupture du contrat public.
+- `type(portée)!: description`, puis corps et pied de message facultatifs.
+  - La portée est facultative et `!` signale une rupture du contrat public.
+
+### Effet d’un commit sur la version
 
 | Changement depuis 2.4.7                   | Exemple                                                             | Version |
 | ----------------------------------------- | ------------------------------------------------------------------- | ------- |
@@ -83,11 +123,18 @@ Un outil local conserve des versions sur une machine, un système centralisé d�
 | Ajout compatible ou dépréciation publique | `feat(export): proposer le format CSV`                              | 2.5.0   |
 | Rupture de compatibilité                  | `feat(api)!: supprimer le champ nom` ou pied `BREAKING CHANGE: ...` | 3.0.0   |
 
-- En Semantic Versioning (SemVer), retenir **le plus fort impact du lot** et remettre à zéro les composantes inférieures. Une version publiée reste immuable.
-- `docs`, `test`, `refactor`, `chore` et `ci` décrivent l’intention sans hausse imposée à eux seuls. `git-changelog` peut produire `CHANGELOG.md` à partir des messages et tags.
-- `0.y.z` indique le développement initial. `1.0.0` définit la première interface publique stable.
-- Comparer d’abord majeur, mineur, correctif, puis les identifiants de préversion de gauche à droite. Les nombres se comparent numériquement et précèdent le texte, comparé lexicalement.
-- À préfixe égal, la préversion la plus courte précède la plus longue. Exemple `2.1.0-beta < 2.1.0-beta.3 < 2.1.0-beta.12 < 2.1.0-rc.1 < 2.1.0`.
+### Priorité et ordre des versions
+
+- En Semantic Versioning (SemVer), retenir **le plus fort impact du lot** et remettre à zéro les composantes inférieures.
+  - Une version publiée reste immuable.
+- `docs`, `test`, `refactor`, `chore` et `ci` décrivent l’intention sans hausse imposée à eux seuls.
+  - `git-changelog` peut produire `CHANGELOG.md` à partir des messages et tags.
+- `0.y.z` indique le développement initial.
+  - `1.0.0` définit la première interface publique stable.
+- Comparer d’abord majeur, mineur, correctif, puis les identifiants de préversion de gauche à droite.
+  - Les nombres se comparent numériquement et précèdent le texte, comparé lexicalement.
+- À préfixe égal, la préversion la plus courte précède la plus longue.
+  - Exemple `2.1.0-beta < 2.1.0-beta.3 < 2.1.0-beta.12 < 2.1.0-rc.1 < 2.1.0`.
 - Les métadonnées `+build.8` ne changent pas la priorité.
 
 ## 4. GitHub Actions · C05–C07 et TP 04–08
@@ -96,10 +143,14 @@ Un outil local conserve des versions sur une machine, un système centralisé d�
 
 Dans `.github/workflows/*.yml`, `name` nomme le workflow, `on` sélectionne les événements et `jobs` décrit le travail.
 
-1. Choisir le bloc correspondant à l’événement. Les événements sont des alternatives.
+1. Choisir le bloc correspondant à l’événement.
+   - Les événements sont des alternatives.
 2. Vérifier le type d’activité, puis la branche ou le tag concerné.
-3. Si un filtre de chemins existe, vérifier les fichiers modifiés. Branche et chemins doivent tous deux convenir.
+3. Si un filtre de chemins existe, vérifier les fichiers modifiés.
+   - Branche et chemins doivent tous deux convenir.
 4. Une fois le workflow déclenché, examiner séparément `needs` et `if` pour chaque job.
+
+#### Événements et branches concernées
 
 | Événement             | Lecture                                                                                                                                             |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -112,18 +163,32 @@ Dans `.github/workflows/*.yml`, `name` nomme le workflow, `on` sélectionne les 
 | `workflow_run`        | Réagir à un autre workflow. `completed` inclut les échecs, donc contrôler `github.event.workflow_run.conclusion == 'success'`                       |
 | `workflow_call`       | Déclarer un workflow réutilisable appelé au niveau d’un job                                                                                         |
 
-- `*` ne traverse pas `/`, `**` le traverse. `'feature/**'` accepte `feature/web/menu`.
-- `paths: ['src/**', '!src/docs/**']` exige au moins un chemin retenu. L’ordre compte, une inclusion ultérieure peut réintégrer un chemin.
-- Avec `paths-ignore`, le workflow est ignoré si **tous** les chemins sont ignorés. Les chemins ne sont pas évalués lors d’un push de tag.
-- Ne pas combiner `branches` et `branches-ignore` dans le même événement. Même règle pour `paths` et `tags` avec leur variante `-ignore`.
+#### Règles des motifs de filtrage
+
+- `*` ne traverse pas `/`, `**` le traverse.
+  - `'feature/**'` accepte `feature/web/menu`.
+- `paths: ['src/**', '!src/docs/**']` exige au moins un chemin retenu.
+  - L’ordre compte, une inclusion ultérieure peut réintégrer un chemin.
+- Avec `paths-ignore`, le workflow est ignoré si **tous** les chemins sont ignorés.
+  - Les chemins ne sont pas évalués lors d’un push de tag.
+- Ne pas combiner `branches` et `branches-ignore` dans le même événement.
+  - Même règle pour `paths` et `tags` avec leur variante `-ignore`.
 
 ### Suivre les jobs et les valeurs
 
-- Chaque job ordinaire indique un runner avec `runs-on`. GitHub héberge des machines éphémères, alors qu’un runner `self-hosted` est géré par l’équipe.
-- Les jobs indépendants peuvent partir en parallèle. `needs: [lint, test]` attend les deux succès par défaut. Un échec ou un job sauté peut bloquer la suite.
-- Les steps d’un job se suivent sur la même machine et partagent les fichiers. Chaque `run` ouvre un nouveau processus shell.
-- `run` exécute une commande, `uses` appelle une action, `with` lui fournit les paramètres. Une step utilise soit `run` soit `uses`.
-- `id` fournit la clé de référence d’une step, `name` son libellé. `actions/checkout` récupère les fichiers du dépôt dans chaque job qui en a besoin.
+- Chaque job ordinaire indique un runner avec `runs-on`.
+  - GitHub héberge des machines éphémères, alors qu’un runner `self-hosted` est géré par l’équipe.
+- Les jobs indépendants peuvent partir en parallèle.
+  - `needs: [lint, test]` attend les deux succès par défaut.
+  - Un échec ou un job sauté peut bloquer la suite.
+- Les steps d’un job se suivent sur la même machine et partagent les fichiers.
+  - Chaque `run` ouvre un nouveau processus shell.
+- `run` exécute une commande, `uses` appelle une action, `with` lui fournit les paramètres.
+  - Une step utilise soit `run` soit `uses`.
+- `id` fournit la clé de référence d’une step, `name` son libellé.
+  - `actions/checkout` récupère les fichiers du dépôt dans chaque job qui en a besoin.
+
+#### Portée et transmission des données
 
 | Valeur cherchée                                  | Syntaxe ou mécanisme                                                                                                                                                     |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -139,7 +204,9 @@ Dans `.github/workflows/*.yml`, `name` nomme le workflow, `on` sélectionne les 
 
 ### Exemple complet · vérifier une bibliothèque puis publier son rapport
 
-Le dépôt de cet exemple contient `requirements-dev.txt` avec Ruff et pytest. La vérification statique et les tests s’exécutent indépendamment. Seul un push validé sur `main` produit un rapport archivé.
+- Le dépôt de cet exemple contient `requirements-dev.txt` avec Ruff et pytest.
+  - La vérification statique et les tests s’exécutent indépendamment.
+  - Seul un push validé sur `main` produit un rapport archivé.
 
 ```yaml
 name: Verification
@@ -191,7 +258,9 @@ jobs:
           path: bilan.txt
 ```
 
-**Lecture** — quatre instances peuvent démarrer immédiatement (lint, deux tests, identify). Une PR vers `main` qui modifie uniquement le README lance ces contrôles, car `paths` appartient ici à `push`. Le job `report` est alors sauté.
+- **Lecture** — quatre instances peuvent démarrer immédiatement (lint, deux tests, identify).
+  - Une PR vers `main` qui modifie uniquement le README lance ces contrôles, car `paths` appartient ici à `push`.
+  - Le job `report` est alors sauté.
 
 ### Inputs, expressions et protections
 
@@ -211,11 +280,19 @@ on:
         default: true
 ```
 
-- Sous un job, `if: inputs.cible == 'production' && !inputs.simulation` teste le choix et le booléen. `inputs` préserve les booléens, alors que `github.event.inputs` les représente en texte.
-- `workflow_dispatch` accepte aussi `string`, `number` et `environment`. Pour `workflow_call`, choisir parmi `boolean`, `number` et `string`.
-- `environment: production` associe le job aux règles configurées dans GitHub (approbateurs, branches autorisées, délai) et à ses secrets après autorisation. Une variable `env` nommée production n’active aucune protection.
+#### Types, approbations et sécurité
+
+- Sous un job, `if: inputs.cible == 'production' && !inputs.simulation` teste le choix et le booléen.
+  - `inputs` préserve les booléens, alors que `github.event.inputs` les représente en texte.
+- `workflow_dispatch` accepte aussi `string`, `number` et `environment`.
+  - Pour `workflow_call`, choisir parmi `boolean`, `number` et `string`.
+- `environment: production` associe le job aux règles configurées dans GitHub (approbateurs, branches autorisées, délai) et à ses secrets après autorisation.
+  - Une variable `env` nommée production n’active aucune protection.
 - Utiliser les droits minimaux, éviter d’afficher les secrets ou le contexte complet et limiter les actions tierces dans les jobs privilégiés.
-- Vérifier auteur, code et maintenance d’une action. `@main` suit une branche mouvante, `@v4` suit un tag déplaçable, un identifiant de commit complet vérifié fixe précisément le code.
+- Vérifier auteur, code et maintenance d’une action.
+  - `@main` suit une branche mouvante, `@v4` suit un tag déplaçable, un identifiant de commit complet vérifié fixe précisément le code.
+
+#### Fonctions à reconnaître
 
 | Expression                                                     | Utilité                                                                                                                              |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -229,31 +306,58 @@ on:
 
 1. Multiplier les tailles des axes puis énumérer les combinaisons de base.
 2. Retirer chaque combinaison correspondant à **toutes** les clés d’une entrée `exclude`.
-3. Traiter `include` dans l’ordre. Une entrée enrichit les combinaisons d’origine restantes compatibles sans remplacer leurs valeurs d’axe. Sans correspondance possible, elle crée une combinaison, y compris après exclusion.
-4. Lire les valeurs avec `matrix.os` ou `matrix.python`. Écrire les versions comme `'3.10'` pour éviter la conversion en nombre.
+3. Traiter `include` dans l’ordre.
+   - Une entrée enrichit les combinaisons d’origine restantes compatibles sans remplacer leurs valeurs d’axe.
+   - Sans correspondance possible, elle crée une combinaison, y compris après exclusion.
+4. Lire les valeurs avec `matrix.os` ou `matrix.python`.
+   - Écrire les versions comme `'3.10'` pour éviter la conversion en nombre.
 
-**Exemple** — Linux et Windows × 3.11 et 3.12 donnent quatre jobs. Exclure Windows avec 3.11 en laisse trois. Ajouter `{os: macos, python: '3.12'}` en crée un quatrième. Ajouter `{os: linux, debug: true}` enrichit deux jobs sans augmenter le total.
+- **Exemple** — Linux et Windows × 3.11 et 3.12 donnent quatre jobs.
+  - Exclure Windows avec 3.11 en laisse trois.
+  - Ajouter `{os: macos, python: '3.12'}` en crée un quatrième.
+  - Ajouter `{os: linux, debug: true}` enrichit deux jobs sans augmenter le total.
 
-- `strategy.fail-fast` vaut `true` par défaut. L’échec non toléré d’une variante provoque l’annulation des autres variantes en cours ou en attente. `false` laisse finir les autres, sans effacer l’échec.
-- `strategy.max-parallel: 2` limite à deux variantes simultanées. Le nombre total reste identique.
-- **Action composite** — réutilise des steps dans un job. Après checkout, `uses: ./.github/actions/info` lit `action.yml`. Déclarer `runs.using: composite`, `shell: bash` sur chaque `run` et relier `outputs.code.value` à `${{ steps.calc.outputs.code }}`.
-- **Action Docker** — `runs.using: docker`, `image: Dockerfile` et `args` transmis à l’entrée du conteneur. Dépendances isolées, démarrage plus coûteux sur runner Linux.
+#### Parallélisme et partage de code
+
+- `strategy.fail-fast` vaut `true` par défaut.
+  - L’échec non toléré d’une variante provoque l’annulation des autres variantes en cours ou en attente.
+  - `false` laisse finir les autres, sans effacer l’échec.
+- `strategy.max-parallel: 2` limite à deux variantes simultanées.
+  - Le nombre total reste identique.
+- **Action composite** — réutilise des steps dans un job.
+  - Après checkout, `uses: ./.github/actions/info` lit `action.yml`.
+  - Déclarer `runs.using: composite`, `shell: bash` sur chaque `run` et relier `outputs.code.value` à `${{ steps.calc.outputs.code }}`.
+- **Action Docker** — `runs.using: docker`, `image: Dockerfile` et `args` transmis à l’entrée du conteneur.
+  - Dépendances isolées, démarrage plus coûteux sur runner Linux.
 - **Action JavaScript** — un script exécuté par Node.js, avec le point d’entrée défini par `runs.main`.
-- **Workflow réutilisable** — factorise plusieurs jobs avec `on: workflow_call`. L’appel se fait via `jobs.<id>.uses`, les paramètres via `with`.
+- **Workflow réutilisable** — factorise plusieurs jobs avec `on: workflow_call`.
+  - L’appel se fait via `jobs.<id>.uses`, les paramètres via `with`.
 
 ## 5. FastAPI sur OpenShift · TP 09 et annexe Terraform
 
 ### Reconstituer la chaîne
 
-1. **CI** — `ruff check .` repère les problèmes statiques, `python -m compileall app` vérifie la compilation, un import vérifie le chargement et `pytest` exécute les tests. Construire l’image vérifie aussi le Dockerfile.
+1. **CI** — `ruff check .` repère les problèmes statiques, `python -m compileall app` vérifie la compilation, un import vérifie le chargement et `pytest` exécute les tests.
+   - Construire l’image vérifie aussi le Dockerfile.
 2. **Déclenchement du CD** — écouter la fin de la CI sur `main`, contrôler son succès puis faire le checkout de `github.event.workflow_run.head_sha` pour livrer le commit réellement testé.
-3. **Image** — `docker build -t compte/api:abc1234 .` construit depuis le contexte courant. Après authentification, `docker push compte/api:abc1234` publie sur Docker Hub. Un tag basé sur le commit permet de retrouver la version, contrairement à `latest` qui change de cible.
-4. **Infrastructure** — Terraform crée `fastapi-config` dans le namespace OpenShift existant. Le job reconstruit le kubeconfig depuis `secrets.KUBECONFIG_CONTENT` et lit `vars.OPENSHIFT_NAMESPACE`.
-5. **Déploiement** — le job dépend directement de l’infrastructure et du producteur du tag. Il remplace le tag dans le manifeste sur le runner, applique les objets puis attend le résultat du rollout.
+3. **Image** — `docker build -t compte/api:abc1234 .` construit depuis le contexte courant.
+   - Après authentification, `docker push compte/api:abc1234` publie sur Docker Hub.
+   - Un tag basé sur le commit permet de retrouver la version, contrairement à `latest` qui change de cible.
+4. **Infrastructure** — Terraform crée `fastapi-config` dans le namespace OpenShift existant.
+   - Le job reconstruit le kubeconfig depuis `secrets.KUBECONFIG_CONTENT` et lit `vars.OPENSHIFT_NAMESPACE`.
+5. **Déploiement** — le job dépend directement de l’infrastructure et du producteur du tag.
+   - Il remplace le tag dans le manifeste sur le runner, applique les objets puis attend le résultat du rollout.
 
-**Dockerfile** — `FROM` choisit la base, `WORKDIR` fixe le répertoire, `COPY` transfère des fichiers, `RUN` installe à la construction et `CMD` démarre le processus. Copier les dépendances avant le code favorise le cache. `USER` évite de dépendre de privilèges root. `EXPOSE 8000` documente le port, Uvicorn doit écouter sur `0.0.0.0:8000`.
+### Construire une image de conteneur
+
+- **Dockerfile** — `FROM` choisit la base, `WORKDIR` fixe le répertoire, `COPY` transfère des fichiers, `RUN` installe à la construction et `CMD` démarre le processus.
+  - Copier les dépendances avant le code favorise le cache.
+  - `USER` évite de dépendre de privilèges root.
+  - `EXPOSE 8000` documente le port, Uvicorn doit écouter sur `0.0.0.0:8000`.
 
 ### Infrastructure as Code (IaC) avec Terraform
+
+#### Blocs du fichier de configuration
 
 | Élément                          | Rôle                                                                                                   |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------ |
@@ -264,21 +368,45 @@ on:
 | `output`                         | Valeur rendue disponible après application                                                             |
 | State                            | Correspondance entre les ressources déclarées et les objets réels. Peut contenir des données sensibles |
 
-- `terraform init` prépare les fournisseurs et le backend. `terraform fmt -check` vérifie le format et `terraform validate` la validité de la configuration.
-- `terraform plan` compare configuration, état et ressources observées pour annoncer créations, modifications, remplacements ou suppressions. `terraform apply` exécute les changements. `terraform destroy` supprime les ressources gérées.
-- Le préfixe `TF_VAR_` fournit une entrée depuis le shell, par exemple `TF_VAR_namespace_name`. Pour automatiser sans nouvelle confirmation, enregistrer le plan avec `terraform plan -out=tfplan` puis exécuter `terraform apply tfplan`. Sans plan enregistré, `-auto-approve` supprime la demande de confirmation.
-- Un runner neuf perd le state local et peut tenter de recréer un objet existant. Le TP utilise un backend Kubernetes persistant dans un Secret avec accès limité et verrouillage.
-- Un second passage sans changement doit aboutir à un plan vide (idempotence). Versionner les fichiers `.tf`, exclure le state et le kubeconfig.
+#### Cycle de vie et persistance
+
+- `terraform init` prépare les fournisseurs et le backend.
+  - `terraform fmt -check` vérifie le format et `terraform validate` la validité de la configuration.
+- `terraform plan` compare configuration, état et ressources observées pour annoncer créations, modifications, remplacements ou suppressions.
+  - `terraform apply` exécute les changements.
+  - `terraform destroy` supprime les ressources gérées.
+- Le préfixe `TF_VAR_` fournit une entrée depuis le shell, par exemple `TF_VAR_namespace_name`.
+  - Pour automatiser sans nouvelle confirmation, enregistrer le plan avec `terraform plan -out=tfplan` puis exécuter `terraform apply tfplan`.
+  - Sans plan enregistré, `-auto-approve` supprime la demande de confirmation.
+- Un runner neuf perd le state local et peut tenter de recréer un objet existant.
+  - Le TP utilise un backend Kubernetes persistant dans un Secret avec accès limité et verrouillage.
+- Un second passage sans changement doit aboutir à un plan vide (idempotence).
+  - Versionner les fichiers `.tf`, exclure le state et le kubeconfig.
 
 ### Suivre une requête et diagnostiquer
 
-**Route OpenShift → Service sur le port 80 → pod prêt sur le port 8000**. Le `selector` du Service doit correspondre aux `labels` des pods. `targetPort` vise le port de l’application. Avec `tls.termination: edge`, le routeur termine la connexion HTTPS et parle HTTP au service. La politique `Redirect` redirige HTTP vers HTTPS.
+**Trajet HTTP (Hypertext Transfer Protocol)**
 
-- Un **pod** regroupe un ou plusieurs conteneurs. Le **Deployment** pilote des ReplicaSets qui maintiennent le nombre de réplicas et remplacent les pods supprimés.
-- Les valeurs injectées via `envFrom` sont lues au démarrage. Renouveler les pods pour charger les nouvelles valeurs.
-- Une **ConfigMap** contient la configuration ordinaire, un **Secret** les données sensibles. L’encodage en base64 seul ne chiffre rien.
-- **Readiness** en échec → retrait du trafic normal. **Liveness** en échec répété → redémarrage du conteneur.
-- **Rolling update** — remplacement progressif des pods. Avec `maxUnavailable: 0` et `maxSurge: 1`, les anciens restent disponibles pendant que les nouveaux deviennent prêts.
+- Route OpenShift → Service sur le port 80 → pod prêt sur le port 8000.
+- Le sélecteur du Service doit correspondre aux labels des pods.
+- `targetPort` désigne le port de l’application.
+- `tls.termination: edge` termine le chiffrement au routeur, puis relaie en HTTP.
+- `Redirect` renvoie les clients HTTP vers HTTPS.
+
+#### Ressources et sondes
+
+- Un **pod** regroupe un ou plusieurs conteneurs.
+  - Le **Deployment** pilote des ReplicaSets qui maintiennent le nombre de réplicas et remplacent les pods supprimés.
+- Les valeurs injectées via `envFrom` sont lues au démarrage.
+  - Renouveler les pods pour charger les nouvelles valeurs.
+- Une **ConfigMap** contient la configuration ordinaire, un **Secret** les données sensibles.
+  - L’encodage en base64 seul ne chiffre rien.
+- **Readiness** en échec → retrait du trafic normal.
+  - **Liveness** en échec répété → redémarrage du conteneur.
+- **Rolling update** — remplacement progressif des pods.
+  - Avec `maxUnavailable: 0` et `maxSurge: 1`, les anciens restent disponibles pendant que les nouveaux deviennent prêts.
+
+#### Commandes de diagnostic
 
 ```powershell
 oc apply -f k8s/
@@ -292,9 +420,16 @@ oc rollout history deployment/fastapi-deployment
 oc rollout undo deployment/fastapi-deployment
 ```
 
-- Ces commandes supposent le bon projet actif. Ajouter `-n NOM_DU_PROJET` au besoin. `kubectl` accepte les mêmes opérations sur les objets Kubernetes standards.
-- `ImagePullBackOff` → vérifier image, tag et droits du registre. `CrashLoopBackOff` → consulter journaux et événements. Service sans réponse → vérifier labels, ports et readiness.
-- Un dépassement du délai de `rollout status` fait échouer la commande. Le retour arrière demande une action explicite, puis une correction dans Git pour éviter de redéployer le défaut.
+#### Interprétation des échecs
+
+- Ces commandes supposent le bon projet actif.
+  - Ajouter `-n NOM_DU_PROJET` au besoin.
+  - `kubectl` accepte les mêmes opérations sur les objets Kubernetes standards.
+- `ImagePullBackOff` → vérifier image, tag et droits du registre.
+  - `CrashLoopBackOff` → consulter journaux et événements.
+  - Service sans réponse → vérifier labels, ports et readiness.
+- Un dépassement du délai de `rollout status` fait échouer la commande.
+  - Le retour arrière demande une action explicite, puis une correction dans Git pour éviter de redéployer le défaut.
 
 ## 6. Compléments des présentations
 
@@ -311,16 +446,45 @@ git switch feature/panier
 git stash pop 'stash@{0}'
 ```
 
-- Par défaut, les modifications suivies, staged ou non, sont mises de côté localement. `-u` ajoute les untracked, `-a` inclut aussi les fichiers ignorés.
-- `apply` garde l’entrée. `pop` la retire après réussite et la conserve en cas de conflit. `--index` tente de rétablir aussi l’index.
-- `git stash branch reprise 'stash@{0}'` repart du commit d’origine. `drop` retire une entrée et `clear` les retire toutes.
+#### Contenu et restauration du stash
+
+- Par défaut, les modifications suivies, staged ou non, sont mises de côté localement.
+  - `-u` ajoute les untracked, `-a` inclut aussi les fichiers ignorés.
+- `apply` garde l’entrée.
+  - `pop` la retire après réussite et la conserve en cas de conflit.
+  - `--index` tente de rétablir aussi l’index.
+- `git stash branch reprise 'stash@{0}'` repart du commit d’origine.
+  - `drop` retire une entrée et `clear` les retire toutes.
 
 ### Jenkins · lire un pipeline
 
-- Le **contrôleur** planifie et distribue le travail aux **agents**. Des agents distincts peuvent avoir des outils et espaces de travail différents. Transférer les fichiers avec `stash` et `unstash` dans le pipeline.
-- `Jenkinsfile` décrit le pipeline, `agent` précise où exécuter, `stages` regroupe les phases, `steps` contient les commandes et `when` conditionne une phase.
-- Si une commande échoue sans traitement, les phases ordinaires suivantes sont sautées. Au niveau du pipeline, `post { always { ... } }` s’exécute dans tous les cas. Les blocs `success` et `failure` dépendent du résultat final.
+- **Contrôleur** — planifie et distribue le travail aux agents.
+- **Agents** — exécutent les tâches dans des espaces de travail distincts.
+- **Transfert de fichiers** — utiliser `stash` et `unstash` dans le pipeline.
+- **Jenkinsfile** — décrit le pipeline.
+  - `agent` précise où exécuter.
+  - `stages` regroupe les phases.
+  - `steps` contient les commandes.
+  - `when` conditionne une phase.
+- Si une commande échoue sans traitement, les phases ordinaires suivantes sont sautées.
+  - Au niveau du pipeline, `post { always { ... } }` s’exécute dans tous les cas.
+  - Les blocs `success` et `failure` dépendent du résultat final.
 - Repères GitHub Actions — Jenkinsfile ↔ workflow, agent ↔ runner, plugin ↔ extension de fonctionnalité comparable à une action, credentials ↔ secrets.
+
+### Kubernetes · exercice de commandes
+
+- Le Deployment `api` porte la configuration des réplicas.
+- Pour consulter les journaux, remplacer `api-abc12` par le nom réel affiché par la deuxième commande.
+
+```sh
+kubectl apply -f app.yaml
+kubectl get pods
+kubectl logs api-abc12
+kubectl scale deployment/api --replicas=5
+```
+
+- Supprimer un pod laisse la cible à cinq réplicas.
+- Le contrôleur du ReplicaSet en crée donc un autre pour combler l’écart.
 
 ### Kubernetes, Terraform ou Ansible ?
 
