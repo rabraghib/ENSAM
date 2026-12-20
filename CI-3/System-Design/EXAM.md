@@ -1,0 +1,3 @@
+- questions de cours
+- 2-3 questions de reflexions
+- design dyal une architecture (draw it) b7al likna kandiro fl9ism
