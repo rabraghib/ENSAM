@@ -12,11 +12,11 @@ Pour une question expérimentale, donne le constat mesuré, explique le mécanis
 
 Pour un axe de longueur $n$, noyau $k$, pas $s$, padding symétrique $p$, dilation 1 et groupes 1, avec $o$ pour `output_padding` :
 
-| Couche | Taille de sortie | Forme des poids PyTorch |
-|---|---|---|
-| Convolution | $⌊(n+2p-k)/s⌋+1$ | `(Cout,Cin,k,k)` |
-| Convolution transposée | $(n-1)s-2p+k+o$ | `(Cin,Cout,k,k)` |
-| Dense | nombre de neurones $m$ | `(m,entrées)` |
+| Couche                 | Taille de sortie       | Forme des poids PyTorch |
+| ---------------------- | ---------------------- | ----------------------- |
+| Convolution            | $⌊(n+2p-k)/s⌋+1$       | `(Cout,Cin,k,k)`        |
+| Convolution transposée | $(n-1)s-2p+k+o$        | `(Cin,Cout,k,k)`        |
+| Dense                  | nombre de neurones $m$ | `(m,entrées)`           |
 
 - `valid` signifie sans padding, et `same` conserve la taille à pas 1 avec un remplissage adapté.
 - Sur 28 pixels, $(3,1,1)$ conserve 28, tandis que $(3,2,1)$ et $(4,2,1)$ donnent 14.
@@ -30,11 +30,11 @@ Pour un axe de longueur $n$, noyau $k$, pas $s$, padding symétrique $p$, dilati
 
 ### Reconstruction, débruitage et génération
 
-| Modèle | Ce que reçoit le décodeur | Objectif et limite |
-|---|---|---|
-| Autoencodeur (AE) | Code déterministe $z=E(x)$ | Reconstruire $x$ sans contrainte sur la distribution des codes |
-| Denoising Autoencoder (DAE) | $E(\tilde x)$ pour une entrée corrompue | Retrouver $x$ propre, avec une efficacité liée au bruit appris |
-| Variational Autoencoder (VAE) | Échantillon de $q_\phi(z\mid x)$ | Reconstruire et rapprocher les distributions conditionnelles du prior |
+| Modèle                        | Ce que reçoit le décodeur               | Objectif et limite                                                    |
+| ----------------------------- | --------------------------------------- | --------------------------------------------------------------------- |
+| Autoencodeur (AE)             | Code déterministe $z=E(x)$              | Reconstruire $x$ sans contrainte sur la distribution des codes        |
+| Denoising Autoencoder (DAE)   | $E(\tilde x)$ pour une entrée corrompue | Retrouver $x$ propre, avec une efficacité liée au bruit appris        |
+| Variational Autoencoder (VAE) | Échantillon de $q_\phi(z\mid x)$        | Reconstruire et rapprocher les distributions conditionnelles du prior |
 
 - **TP 01** · Le réseau 784 → 256 → 64 → 2 → 64 → 256 → 784 utilise ReLU en interne et une sigmoïde pour les pixels dans $[0,1]$.
 - L’entropie croisée binaire (BCE) vaut $-\sum_i[x_i\log p_i+(1-x_i)\log(1-p_i)]$ par image, puis on moyenne les images.
@@ -96,12 +96,12 @@ $$
 3. Pour $G$, annuler ses gradients, recalculer `D(fake)` après la mise à jour avec cible 1, rétropropager et mettre à jour $G$.
 4. On peut geler les paramètres de $D$ pendant cette étape en conservant la dérivée par rapport à son entrée.
 
-| Variante | Changement décisif | Question du TP |
-|---|---|---|
-| GAN dense | Perceptron multicouche sur pixels aplatis | Les voisinages et le partage spatial ne sont pas imposés |
-| Deep Convolutional GAN (DCGAN) | Générateur 1 → 7 → 14 → 28, ReLU puis Tanh, discriminateur stridé avec LeakyReLU | BatchNorm stabilise souvent les activations, sans donner de contrôle sur le chiffre |
-| GAN conditionnel (cGAN) | $G(z,y)$ et $D(x,y)$ vérifient la compatibilité image-classe | Pour « 2026 », varier $y$ à $z$ fixe suggère un style commun, puis varier $z$ à $y$ fixe explore la diversité |
-| Auxiliary Classifier GAN (AC-GAN) | Deux prédictions du discriminateur, source et classe | La tête auxiliaire impose une information de classe explicite |
+| Variante                          | Changement décisif                                                               | Question du TP                                                                                                |
+| --------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| GAN dense                         | Perceptron multicouche sur pixels aplatis                                        | Les voisinages et le partage spatial ne sont pas imposés                                                      |
+| Deep Convolutional GAN (DCGAN)    | Générateur 1 → 7 → 14 → 28, ReLU puis Tanh, discriminateur stridé avec LeakyReLU | BatchNorm stabilise souvent les activations, sans donner de contrôle sur le chiffre                           |
+| GAN conditionnel (cGAN)           | $G(z,y)$ et $D(x,y)$ vérifient la compatibilité image-classe                     | Pour « 2026 », varier $y$ à $z$ fixe suggère un style commun, puis varier $z$ à $y$ fixe explore la diversité |
+| Auxiliary Classifier GAN (AC-GAN) | Deux prédictions du discriminateur, source et classe                             | La tête auxiliaire impose une information de classe explicite                                                 |
 
 ### Instabilité et Wasserstein
 
@@ -121,12 +121,12 @@ $$
 
 ### Lire les métriques ensemble
 
-| Indicateur | Interprétation | Angle mort |
-|---|---|---|
-| Moyenne de $\lvert\Delta x\rvert$ du Laplacien | Contraste local des contours | Le bruit peut augmenter le score |
-| Mini Inception Score (IS) $=\exp(\mathbb E D_{KL}(p(y\mid x)\Vert p(y)))$ | Prédictions confiantes et classes équilibrées, maximum 10 ici | Un prototype répété par classe peut suffire |
-| Fréquence maximale | Environ 10 % si dix classes équilibrées | Ignore la variété au sein d’une classe |
-| Fréchet Inception Distance (FID) | Plus basse si moyennes et covariances des caractéristiques réelles et générées sont proches | Dépend de l’extracteur, du domaine et de l’effectif |
+| Indicateur                                                                | Interprétation                                                                              | Angle mort                                          |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Moyenne de $\lvert\Delta x\rvert$ du Laplacien                            | Contraste local des contours                                                                | Le bruit peut augmenter le score                    |
+| Mini Inception Score (IS) $=\exp(\mathbb E D_{KL}(p(y\mid x)\Vert p(y)))$ | Prédictions confiantes et classes équilibrées, maximum 10 ici                               | Un prototype répété par classe peut suffire         |
+| Fréquence maximale                                                        | Environ 10 % si dix classes équilibrées                                                     | Ignore la variété au sein d’une classe              |
+| Fréchet Inception Distance (FID)                                          | Plus basse si moyennes et covariances des caractéristiques réelles et générées sont proches | Dépend de l’extracteur, du domaine et de l’effectif |
 
 ## 3 · Diffusion et flow matching — TP 03
 
@@ -248,12 +248,12 @@ $$
 - Le bigramme ne lit qu’un caractère contre jusqu’à 128 pour le mini-GPT, ce qui permet de mieux apprendre orthographe, style et dépendances.
 - Comparer les pertes de validation à tokenisation identique, et suspecter un surapprentissage si la validation remonte pendant que la perte train baisse.
 
-| Décodage | Décision | Conséquence |
-|---|---|---|
-| Greedy | Maximum à chaque pas | Déterministe, répétitions possibles |
-| Température $\tau$ | Softmax des logits divisés par $\tau>0$ | Petit → presque greedy, grand → proche de l’uniforme |
-| Top-k | Garder les $k$ meilleurs puis renormaliser | Nombre fixe même si le premier domine |
-| Top-p | Garder le plus petit préfixe trié de masse au moins $p$ puis renormaliser | Peu de candidats si concentré, beaucoup si plat |
+| Décodage           | Décision                                                                  | Conséquence                                          |
+| ------------------ | ------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Greedy             | Maximum à chaque pas                                                      | Déterministe, répétitions possibles                  |
+| Température $\tau$ | Softmax des logits divisés par $\tau>0$                                   | Petit → presque greedy, grand → proche de l’uniforme |
+| Top-k              | Garder les $k$ meilleurs puis renormaliser                                | Nombre fixe même si le premier domine                |
+| Top-p              | Garder le plus petit préfixe trié de masse au moins $p$ puis renormaliser | Peu de candidats si concentré, beaucoup si plat      |
 
 - Le top-5 affiché décrit les candidats du prochain pas et ne force pas le décodeur à les utiliser.
 - GPT-2 dispose d’un corpus et d’une capacité supérieurs au mini-GPT Shakespeare, mais sa cohérence ne garantit ni vérité ni accès à un document privé.
@@ -262,12 +262,12 @@ $$
 
 ## 5 · Adapter un LLM — TP 05
 
-| Besoin chez Zéphyr | Intervention | Contrôle |
-|---|---|---|
-| Réponse structurée | Prompt avec rôle, consigne, règles et format | Valider le JSON et les champs séparément |
-| Notice privée ou tarif modifiable | Retrieval-Augmented Generation (RAG) | Vérifier extrait, citation et date |
-| Convention métier récurrente | Ajustement supervisé si les consignes restent insuffisantes | Tester des formulations inédites |
-| Calcul exact ou état actuel de commande | Appeler une calculatrice ou une base via un outil | Vérifier le résultat retourné |
+| Besoin chez Zéphyr                      | Intervention                                                | Contrôle                                 |
+| --------------------------------------- | ----------------------------------------------------------- | ---------------------------------------- |
+| Réponse structurée                      | Prompt avec rôle, consigne, règles et format                | Valider le JSON et les champs séparément |
+| Notice privée ou tarif modifiable       | Retrieval-Augmented Generation (RAG)                        | Vérifier extrait, citation et date       |
+| Convention métier récurrente            | Ajustement supervisé si les consignes restent insuffisantes | Tester des formulations inédites         |
+| Calcul exact ou état actuel de commande | Appeler une calculatrice ou une base via un outil           | Vérifier le résultat retourné            |
 
 - Un modèle instruct a déjà appris à suivre des consignes, mais peut inventer des faits plausibles sur le T300 fictif.
 - Comparer consigne seule (zero-shot), deux exemples (few-shot) et règle explicite sur les mêmes tickets.
@@ -304,10 +304,10 @@ $$
 - Fusionner une fois la correction dans la base pour l’inférence ou stocker plusieurs petits adaptateurs interchangeables.
 
 | Entraînement pour $N$ poids et fraction $f$ ajoutée | Octets hors activations | 7 milliards, $f=1\%$ |
-|---|---|---|
-| Complet avec Adam | $16N$ | 112 Go |
-| LoRA, base 16 bits | $(2+16f)N$ | 15,12 Go |
-| Quantized LoRA (QLoRA), base 4 bits | $(0{,}5+16f)N$ | 4,62 Go |
+| --------------------------------------------------- | ----------------------- | -------------------- |
+| Complet avec Adam                                   | $16N$                   | 112 Go               |
+| LoRA, base 16 bits                                  | $(2+16f)N$              | 15,12 Go             |
+| Quantized LoRA (QLoRA), base 4 bits                 | $(0{,}5+16f)N$          | 4,62 Go              |
 
 - Le modèle de 0,5 milliard demande environ 8 Go en complet selon cette estimation, avec une marge à prévoir pour les activations et les allocations temporaires.
 - Le Supervised Fine-Tuning (SFT) applique le gabarit de chat et marque les labels du prompt par `-100` pour limiter la perte à la réponse tout en conservant le contexte.
