@@ -44,7 +44,8 @@
 ## Spark — Lire un programme
 
 - **Resilient Distributed Dataset (RDD)** — collection immuable partitionnée.
-- Transformations paresseuses → action → exécution.
+- **Opérations sur les RDD**
+  - Transformations paresseuses → action → exécution.
   - `map` produit un élément par entrée, `flatMap` en produit zéro à plusieurs.
   - `reduceByKey` combine localement avant transfert, `groupByKey` transporte les valeurs.
   - Jointure avec 2 lignes à gauche et 3 à droite pour la même clé → 6 paires.

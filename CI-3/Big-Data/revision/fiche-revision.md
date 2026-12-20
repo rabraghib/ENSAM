@@ -4,7 +4,8 @@
 
 ## 1. Reconnaître le problème
 
-- Le **Big Data** concerne la collecte, le stockage et le traitement à une échelle qui dépasse les moyens habituels.
+- **Big Data et science des données**
+  - Le **Big Data** concerne la collecte, le stockage et le traitement à une échelle qui dépasse les moyens habituels.
   - La **science des données** cherche à extraire des connaissances ou à prédire, même sur un petit échantillon.
 
 ### Les cinq dimensions du Big Data
@@ -18,14 +19,18 @@
 | Valeur    | Décision à améliorer                   | Mesurer par exemple les fraudes évitées |
 
 - Un seul V qui change fortement peut justifier une nouvelle architecture.
-- Structuré = colonnes typées fixes.
+- **Niveaux de structuration des données**
+  - Structuré = colonnes typées fixes.
   - Semi-structuré = clés ou balises variables, comme JavaScript Object Notation (JSON).
   - Non structuré = son, image ou texte libre.
-- En décimal, chaque palier multiplie par 1 000 entre ko, Mo, Go, To, Po, Eo, Zo et Yo.
+- **Conventions de taille**
+  - En décimal, chaque palier multiplie par 1 000 entre ko, Mo, Go, To, Po, Eo, Zo et Yo.
   - Les exercices Hadoop emploient souvent 1 Go = 1 024 Mo.
-- **Scale-up** = renforcer une machine, avec un plafond matériel.
+- **Stratégies de mise à l’échelle**
+  - **Scale-up** = renforcer une machine, avec un plafond matériel.
   - **Scale-out** = ajouter des nœuds, avec des coûts de réseau, de coordination et de reprise.
-- Un système de gestion de base de données relationnelle convient aux transactions et aux mises à jour fines.
+- **Stockage selon la charge**
+  - Un système de gestion de base de données relationnelle convient aux transactions et aux mises à jour fines.
   - Un système de fichiers distribué privilégie le débit sur de grands fichiers.
 
 ## 2. Hadoop et HDFS · TP 01
@@ -38,10 +43,12 @@
 - Yet Another Resource Negotiator (YARN) répartit les ressources.
 - MapReduce organise les calculs distribués.
 
-- **Local** — un processus et le système de fichiers local.
+- **Modes d’exécution de Hadoop**
+  - **Local** — un processus et le système de fichiers local.
   - **Pseudo-distribué** — plusieurs démons sur une machine.
   - **Distribué** — plusieurs machines.
-- HDFS favorise les écritures séquentielles puis les lectures répétées.
+- **Taille des fichiers et performances**
+  - HDFS favorise les écritures séquentielles puis les lectures répétées.
   - Les petits fichiers multiplient les métadonnées en mémoire et les ouvertures.
 - Un stockage objet comme Amazon Simple Storage Service (S3) permet de conserver les données indépendamment de la durée de vie du cluster.
 
@@ -65,15 +72,17 @@
   - Additionner après arrondi pour plusieurs fichiers.
 - Pour un facteur r atteint, compter **r × nombre de blocs** copies et **r × S** octets utiles stockés, hors métadonnées.
   - Le dernier bloc ne réserve que les données écrites.
-- Réglages usuels du cours — 128 Mo et r = 3.
+- **Taille de bloc et réplication**
+  - Réglages usuels du cours — 128 Mo et r = 3.
   - Au TP, r = 2 sur deux DataNodes et le troisième est optionnel.
 - Exemple avec 60 Mo et B = 8 Mo — 7 blocs pleins et 1 de 4 Mo, soit 16 copies et 120 Mo avec r = 2.
   - Un fichier de 26 octets requiert 52 octets utiles.
-- Après expiration des signaux de vie, un bloc avec une copie survivante reste lisible.
-  - Un troisième nœud permet de recréer la seconde copie.
-- Ajouter ce nœud ne déplace pas automatiquement tous les anciens blocs.
-  - Au retour du nœud perdu, HDFS peut retirer les copies excédentaires.
-- Sans copie accessible, le bloc est indisponible.
+- **Pannes et restauration des répliques**
+  - Après expiration des signaux de vie, un bloc avec une copie survivante reste lisible.
+    - Un troisième nœud permet de recréer la seconde copie.
+  - Ajouter ce nœud ne déplace pas automatiquement tous les anciens blocs.
+    - Au retour du nœud perdu, HDFS peut retirer les copies excédentaires.
+  - Sans copie accessible, le bloc est indisponible.
   - Sans NameNode actif, même des blocs intacts ne suffisent plus à ouvrir un fichier par son chemin.
 - Délai HDFS du cours = 2 × intervalle de vérification + 10 × intervalle de signalement, soit 10 min 30 par défaut et environ 50 s au TP.
   - Un délai trop court augmente les fausses alertes.
@@ -101,7 +110,8 @@ yarn application -list -appStates ALL
 yarn node -list -all
 ```
 
-- `ls` inspecte le disque local du conteneur.
+- **Commandes locales et HDFS**
+  - `ls` inspecte le disque local du conteneur.
   - `hdfs dfs -ls` interroge HDFS. `-put` importe et `-get` exporte.
 - Choisir un répertoire de sortie encore inexistant pour éviter l’écrasement. `_SUCCESS` signale la réussite et les fichiers `part-r-*` contiennent les résultats.
 - Pour 2 millions de lignes de 5 mots, la somme de tous les comptes doit valoir 10 millions, même si le vocabulaire ne contient que 20 mots.
@@ -194,7 +204,8 @@ reduce(paire, témoins):
 
 ## 4. De Hadoop 1 à YARN
 
-- Dans MapReduce version 1 (MRv1), le JobTracker centralise ressources, planification et reprise.
+- **Organisation de MapReduce v1**
+  - Dans MapReduce version 1 (MRv1), le JobTracker centralise ressources, planification et reprise.
   - Les TaskTrackers exécutent les tâches dans des emplacements Map ou Reduce rigides.
   - La centralisation limite le passage à l’échelle.
 
@@ -211,10 +222,12 @@ reduce(paire, témoins):
 - Si l’AM tombe, le RM peut en relancer un dans la limite configurée de deux tentatives au total dans le cours.
 - TP 01 — 6 conteneurs Docker au départ, 8 avec le profil `ft`.
   - Par NM, 1 536 Mo / 512 Mo = 3 tâches Map au maximum avant réservation pour l’AM et limites en cœurs.
-- **First In, First Out (FIFO)** sert par ordre d’arrivée.
+- **Ordonnanceurs YARN**
+  - **First In, First Out (FIFO)** sert par ordre d’arrivée.
   - **Capacity** garantit des parts aux files avec emprunt possible.
   - **Fair** rééquilibre les ressources entre applications actives.
-- Interfaces du TP — NameNode 9870, ResourceManager 8088.
+- **Supervision du cluster**
+  - Interfaces du TP — NameNode 9870, ResourceManager 8088.
   - Une panne DataNode touche les blocs, une panne NodeManager touche l’exécution.
 
 ## 5. NoSQL et HBase · TP 02
@@ -230,13 +243,16 @@ reduce(paire, témoins):
 
 - HBase permet des lectures et écritures ciblées sur HDFS.
   - Les lignes sont triées selon les octets de la **RowKey**.
-- Les familles sont déclarées à la création.
+- **Structure d’une cellule HBase**
+  - Les familles sont déclarées à la création.
   - Les qualificatifs peuvent varier par ligne.
   - Une cellule se lit par ligne, famille, qualificatif et horodatage, avec la dernière version visible par défaut.
-- **HMaster** attribue et équilibre les régions, plages de clés contiguës.
+- **Composants HBase**
+  - **HMaster** attribue et équilibre les régions, plages de clés contiguës.
   - **ZooKeeper** assure la coordination.
   - Les **RegionServers** servent les lectures et écritures.
-- Écriture — journal de reprise Write-Ahead Log (WAL) → MemStore en mémoire → vidage en HFiles sur HDFS.
+- **Accès aux données**
+  - Écriture — journal de reprise Write-Ahead Log (WAL) → MemStore en mémoire → vidage en HFiles sur HDFS.
   - À la lecture, tenir compte des données récentes en mémoire et des fichiers persistés.
 - Le TP utilise un conteneur autonome avec stockage interne.
   - Interface HMaster sur 16010, service Thrift sur 9090.
@@ -263,19 +279,27 @@ exit
 
 ## 6. Spark Core · TP 03
 
-- Spark enchaîne les opérations et permet de réutiliser les résultats en mémoire, ce qui aide les traitements itératifs.
+- **Exécution des traitements Spark**
+  - Spark enchaîne les opérations et permet de réutiliser les résultats en mémoire, ce qui aide les traitements itératifs.
   - Les lectures, redistributions et débordements sur disque restent possibles.
   - Spark peut utiliser HDFS et YARN.
 
-- Spark Core gère les tâches.
-  - Spark SQL traite les tables, Structured Streaming les flux, MLlib l’apprentissage automatique et GraphX les graphes.
-- Le **driver** exécute le programme principal et planifie le travail.
+- **Modules Spark**
+  - Spark Core gère les tâches.
+  - Spark SQL traite les tables.
+  - Structured Streaming traite les flux.
+  - MLlib fournit les outils d’apprentissage automatique.
+  - GraphX traite les graphes.
+- **Acteurs d’une application Spark**
+  - Le **driver** exécute le programme principal et planifie le travail.
   - SparkSession donne accès au moteur et `spark.sparkContext` au contexte de calcul.
-- Le gestionnaire de cluster attribue les ressources.
+  - Le gestionnaire de cluster attribue les ressources.
   - Les **workers** hébergent les **executors** qui calculent et conservent les partitions.
-- `spark-submit --master 'local[*]' /work/wordcount.py /work/texte.txt` utilise les cœurs locaux.
+- **Modes de lancement**
+  - `spark-submit --master 'local[*]' /work/wordcount.py /work/texte.txt` utilise les cœurs locaux.
   - Avec `--master spark://spark-master:7077` en mode client, le driver reste au lancement et les executors lisent le chemin partagé.
-- Interfaces — master 8080, workers 8081 et 8082, application active 4040.
+- **Interfaces et ports du TP**
+  - Interfaces — master 8080, workers 8081 et 8082, application active 4040.
   - Dans le TP 04, Jupyter héberge le driver et écoute sur 8888.
 
 ### Du code aux tâches
@@ -283,7 +307,8 @@ exit
 - Un **Resilient Distributed Dataset (RDD)** est une collection distribuée, immuable et partitionnée.
   - Sa filiation (_lineage_) décrit comment reconstruire une partition perdue.
 
-1. `sc.parallelize(liste, 8)` impose 8 partitions.
+1. **Création d’un RDD**
+   - `sc.parallelize(liste, 8)` impose 8 partitions.
    - `sc.textFile(chemin, 8)` demande un minimum indicatif et produit un élément par ligne.
 2. Les transformations paresseuses construisent un graphe orienté sans cycle (_Directed Acyclic Graph_, DAG).
    - Une erreur de lecture peut donc apparaître à la première action.
@@ -322,19 +347,23 @@ par_region = ca.join(regions).take(5)  # regions contient (ville, région)
 ca.unpersist()
 ```
 
-- Quantité vendue par produit — clé produit et somme des quantités.
+- **Agrégations des ventes**
+  - Quantité vendue par produit — clé produit et somme des quantités.
   - Chiffre d’affaires par client — clé client et somme des quantités × prix unitaires.
 - `getNumPartitions()` donne le nombre de partitions, `glom().collect()` montre leur contenu sur petit volume, `toDebugString()` montre les dépendances.
-- Trop peu de partitions laissent des cœurs inactifs.
+- **Effets du partitionnement**
+  - Trop peu de partitions laissent des cœurs inactifs.
   - Trop de petites tâches augmentent le coût de coordination.
   - Sur un petit fichier, le local peut gagner.
-- `cache()` marque le résultat à conserver.
+- **Mise en cache**
+  - `cache()` marque le résultat à conserver.
   - Une action complète le matérialise.
   - Vérifier _Storage_ et libérer avec `unpersist()`.
 
 ## 7. Spark SQL et optimisation · TP 04
 
-- Un DataFrame expose des colonnes typées à **Catalyst**.
+- **Représentations et optimisation**
+  - Un DataFrame expose des colonnes typées à **Catalyst**.
   - Une requête SQL et son équivalent DataFrame peuvent produire le même plan physique.
   - Les fonctions Python arbitraires des RDD masquent cette structure.
 
@@ -348,7 +377,8 @@ res.explain("formatted")
 res.show()
 ```
 
-- Un fichier CSV (_Comma-Separated Values_) exige de parcourir du texte.
+- **Lecture CSV**
+  - Un fichier CSV (_Comma-Separated Values_) exige de parcourir du texte.
   - `inferSchema=True` peut déclencher une lecture supplémentaire.
   - Un schéma explicite évite cette inférence et permet de prévoir un identifiant sur 64 bits.
 - **Parquet** est typé, compressé et colonnaire.
@@ -366,39 +396,49 @@ res.show()
 | `BatchEvalPython`                          | Passage entre machine virtuelle Java et Python pour une fonction utilisateur classique      |
 | `InMemoryTableScan`                        | Lecture d’un résultat déjà mis en cache                                                     |
 
-- `repartition(n)` redistribue par shuffle.
+- **Ajustement du nombre de partitions**
+  - `repartition(n)` redistribue par shuffle.
   - `coalesce(n)` réduit généralement sans shuffle et peut limiter le parallélisme en amont.
-- `write.partitionBy("annee", "mois")` organise le disque.
+- **Partitionnement à l’écriture**
+  - `write.partitionBy("annee", "mois")` organise le disque.
   - Filtrer directement sur ces colonnes évite des répertoires.
   - Un identifiant presque unique créerait trop de petits fichiers.
 - Si 4 tâches écrivent chacune dans 24 mois, jusqu’à 96 fichiers peuvent apparaître avec un fichier par tâche et par mois.
   - Le nombre de fichiers ne fixe pas à lui seul le nombre de tâches de lecture.
-- Filtrer et projeter tôt.
+- **Réduction du volume traité**
+  - Filtrer et projeter tôt.
   - Calculer le chiffre d’affaires par pays et mois sur les transactions valides après jointure avec les clients.
 - `F.broadcast(clients)` convient si la table filtrée tient sur chaque executor.
   - `spark.sql.autoBroadcastJoinThreshold = -1` désactive le choix automatique standard.
 - **Adaptive Query Execution (AQE)** utilise les statistiques réelles pour fusionner de petites partitions après shuffle, traiter certaines clés déséquilibrées ou changer de jointure.
   - Comparer le plan initial au plan final après action.
-- Une durée maximale très supérieure à la médiane suggère une clé dominante (_skew_).
+- **Optimisation des requêtes**
+  - Une durée maximale très supérieure à la médiane suggère une clé dominante (_skew_).
   - Des tables organisées en compartiments compatibles (_bucketing_) peuvent éviter une redistribution lors de jointures répétées.
-- Préférer une fonction native à une _User-Defined Function_ (UDF) Python équivalente.
+  - Préférer une fonction native à une _User-Defined Function_ (UDF) Python équivalente.
   - Mettre en cache le sous-ensemble filtré réutilisé et distinguer le coût de remplissage du coût de relecture.
 
 ## 8. Kafka et Structured Streaming · TP 05
 
 - Producteur → topic Kafka `user-events` → lecture Spark → décodage → transformation → sortie console ou Parquet.
 
-- Adresse interne Docker du TP — `kafka:29092`.
+- **Adresses Kafka**
+  - Adresse interne Docker du TP — `kafka:29092`.
   - Adresse locale sur la machine hôte — `localhost:9092`.
-- Le producteur sérialise la clé `user_id` et la valeur JSON en octets.
+- **Publication et conservation**
+  - Le producteur sérialise la clé `user_id` et la valeur JSON en octets.
   - Kafka conserve le journal pendant sa durée de rétention, même si Spark est arrêté.
-- Le TP utilise un broker et trois partitions, donc une réplication de 1 sans copie de secours.
+- **Partitionnement du topic**
+  - Le TP utilise un broker et trois partitions, donc une réplication de 1 sans copie de secours.
   - Avec un partitionneur stable et un nombre de partitions fixe, une même clé rejoint la même partition.
-- L’ordre est garanti dans une partition.
+- **Ordre et identification dans Kafka**
+  - L’ordre est garanti dans une partition.
   - Le triplet (topic, partition, offset) identifie un enregistrement.
-- Par défaut, trois partitions Kafka donnent trois partitions de lecture Spark.
+- **Parallélisme de lecture et redistribution**
+  - Par défaut, trois partitions Kafka donnent trois partitions de lecture Spark.
   - `spark.sql.shuffle.partitions=2` règle la redistribution ultérieure.
-- Pour une nouvelle requête, `latest` commence à la fin du journal et `earliest` au premier message encore disponible.
+- **Démarrage et reprise**
+  - Pour une nouvelle requête, `latest` commence à la fin du journal et `earliest` au premier message encore disponible.
   - Une reprise utilise les offsets du checkpoint.
 
 ```python
@@ -419,12 +459,14 @@ query.awaitTermination()
 - Les champs Kafka `key` et `value` sont binaires.
   - Un message mal formé peut donner des champs nuls après décodage.
   - Contrôler les rejets avant agrégation.
-- **Temps d’événement** = instant métier transmis en secondes Unix.
+- **Horloges du flux**
+  - **Temps d’événement** = instant métier transmis en secondes Unix.
   - **Timestamp Kafka** = horodatage du message.
   - **Temps de traitement** = instant où Spark le traite.
 - Le trigger fixe la cadence visée des micro-lots.
   - À 2 événements/s, environ 10 événements arrivent en 5 s en régime stable.
-- Filtrer `action != 'view'` est sans état.
+- **Traitements avec ou sans état**
+  - Filtrer `action != 'view'` est sans état.
   - Compter par utilisateur et action garde un état de 5 × 4 = 20 groupes au maximum dans le TP si les quatre actions sont admises.
 
 ### Modes de sortie
@@ -444,7 +486,8 @@ query.awaitTermination()
   - Sa progression dépend des données reçues.
 - Si le maximum atteint 12 h 01 min 05 s avec 30 s de tolérance, le seuil atteint environ 12 h 00 min 35 s.
   - La fenêtre finissant à 12 h 00 min 30 s peut être finalisée en append et son état libéré.
-- Un événement plus ancien que le seuil peut être ignoré.
+- **Limites du watermark**
+  - Un événement plus ancien que le seuil peut être ignoré.
   - Un flux silencieux ne fait pas avancer le maximum par la seule horloge.
 - Sortie durable du TP — `events.writeStream.format("parquet").option("path", sortie).option("checkpointLocation", dossier).outputMode("append").trigger(processingTime="10 seconds").start()`.
 - Le checkpoint propre à la requête conserve progression, validations et état éventuel.
