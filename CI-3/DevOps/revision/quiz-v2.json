@@ -1,0 +1,375 @@
+{
+  "title": "DevOps · Express",
+  "description": "30 questions de révision sur GitHub Actions, Jenkins, Ansible, Terraform et Kubernetes.",
+  "questions": [
+    {
+      "text": "Chaque changement validé atteint la préproduction. Un responsable décide ensuite quand le publier. Quelle pratique décrit ce dernier mécanisme ?",
+      "options": [
+        "Livraison continue",
+        "Déploiement continu intégral",
+        "Intégration locale"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La version est prête à publier mais le passage en production reste soumis à une décision humaine."
+    },
+    {
+      "text": "Un workflow doit exécuter lint et test en parallèle puis publier uniquement après leur succès. Quelle déclaration placer sur publish sans condition supplémentaire ?",
+      "options": [
+        "needs: test",
+        "strategy: {max-parallel: 2}",
+        "needs: [lint, test]"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "needs crée les deux dépendances. Sans condition particulière, les deux doivent réussir."
+    },
+    {
+      "text": "Une étape écrit v=3 dans GITHUB_OUTPUT et possède seulement name: version. La suivante lit steps.version.outputs.v. Quelle clé manque ?",
+      "options": [
+        "id: version",
+        "env: {version: v}",
+        "with: {id: version}"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les expressions steps utilisent id et non le libellé affiché."
+    },
+    {
+      "text": "Dans HEAD, un fichier contient A. On remplace A par B, on exécute git add sur ce fichier, puis on remplace B par C sans refaire git add. Que compare git diff --staged ?",
+      "options": [
+        "A et B",
+        "A et C",
+        "B et C"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "L’index contient B et HEAD contient A. La modification C apparaît dans git diff."
+    },
+    {
+      "text": "Un job contient if: github.event_name = 'push'. Quelle expression corrige la comparaison GitHub Actions ?",
+      "options": [
+        "github.event_name == 'push'",
+        "github.event_name === 'push'",
+        "github.event_name equals 'push'"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le langage des expressions utilise le double signe égal pour tester l’égalité."
+    },
+    {
+      "text": "Un workflow écoute push sur main avec paths: ['app/**', '!app/legacy/**', 'app/legacy/fix.py']. Un push sur main modifie uniquement app/legacy/fix.py. Que se passe-t-il ?",
+      "options": [
+        "Le workflow est ignoré dès la première exclusion",
+        "La syntaxe interdit un motif positif après une exclusion",
+        "Le workflow démarre car le dernier motif réinclut ce fichier"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’ordre compte. Après exclusion du dossier, le motif positif final réadmet ce fichier précis."
+    },
+    {
+      "text": "Un job de tests est ignoré par sa condition. Un job de diagnostic dépend de lui et doit démarrer même après un skip, sauf annulation globale. Quelle condition convient ?",
+      "options": [
+        "if: ${{ !cancelled() }}",
+        "if: success()",
+        "if: failure()"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Un skip ne constitue pas forcément un échec. Le test explicite sur cancelled remplace la condition implicite de succès."
+    },
+    {
+      "text": "Depuis 4.8.9, deux fix et un feat compatible sont regroupés. Quelle version suit selon SemVer ?",
+      "options": [
+        "4.9.2",
+        "4.8.12",
+        "4.9.0"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le changement mineur domine les correctifs du même lot et remet le dernier nombre à zéro."
+    },
+    {
+      "text": "Un job GitHub Actions de publication utilise GITHUB_TOKEN pour pousser une image vers GitHub Packages. Le workflow ne donne que contents: read. Quelle permission minimale faut-il ajouter au job pour autoriser cet envoi si le dépôt peut publier ce package ?",
+      "options": [
+        "packages: write",
+        "contents: write",
+        "actions: write"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les permissions sont séparées par ressource. Écrire dans le registre exige packages: write, limité au job concerné."
+    },
+    {
+      "text": "Une PR va de bug/date vers stable. Le filtre pull_request.branches contient uniquement stable. Que vérifie-t-il ?",
+      "options": [
+        "La branche de destination stable",
+        "La branche source bug/date",
+        "Le nom de la branche par défaut"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Sur pull_request le filtre vise la base. La source est disponible dans github.head_ref."
+    },
+    {
+      "text": "Un service externe veut déclencher un workflow GitHub Actions par API avec un type d’événement métier personnalisé. Quel déclencheur est prévu pour ce cas ?",
+      "options": [
+        "schedule",
+        "repository_dispatch",
+        "issue_comment"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "repository_dispatch transporte un événement externe dont le type peut être filtré."
+    },
+    {
+      "text": "Dans GitHub Actions, un job possède runs-on et steps. Quelle répartition des responsabilités est correcte ?",
+      "options": [
+        "Chaque step reçoit un runner neuf",
+        "Le runner exécute les steps du job dans leur ordre",
+        "Tous les jobs utilisent toujours le même répertoire"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le runner est affecté au job. Les steps partagent les fichiers mais les commandes run ont des processus distincts."
+    },
+    {
+      "text": "[Plusieurs réponses] Un dépôt Python contient les modules dans app/ et des tests pytest dans tests/. Les outils sont installés et la CI s’exécute à la racine du dépôt. Quelles commandes réalisent le contrôle annoncé ?",
+      "options": [
+        "python -m compileall app pour détecter les erreurs de syntaxe des modules",
+        "ruff check . pour analyser statiquement le code",
+        "pytest --collect-only pour exécuter les assertions des tests",
+        "pytest pour exécuter les tests découverts"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "compileall compile les modules et signale les erreurs de syntaxe. Ruff analyse le code. pytest exécute les tests, tandis que --collect-only se limite à leur découverte."
+    },
+    {
+      "text": "Dans un job GitHub Actions sans dépendances, une étape doit collecter les logs uniquement si une étape précédente a échoué. Quelle condition if choisir ?",
+      "options": [
+        "cancelled()",
+        "always()",
+        "failure()"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "failure() cible un échec antérieur. always() couvre aussi le succès et cancelled() vise l’annulation."
+    },
+    {
+      "text": "APP vaut bleu dans le job. Une step Bash écrit APP=vert dans GITHUB_ENV puis affiche immédiatement $APP. La step suivante affiche aussi $APP. Que lit-on ?",
+      "options": [
+        "vert puis vert",
+        "bleu puis vert",
+        "bleu puis bleu"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le runner applique le fichier d’environnement après la fin de la step qui écrit."
+    },
+    {
+      "text": "[Plusieurs réponses] Dans GitHub Actions, quelles opérations font partie de la transmission d’un identifiant calculé par une étape à un autre job via les sorties de jobs ?",
+      "options": [
+        "Déclarer le producteur dans needs et lire needs.<job>.outputs.<nom>",
+        "Écrire uniquement dans GITHUB_ENV du producteur",
+        "Écrire la valeur dans GITHUB_OUTPUT depuis une step avec id",
+        "Relier une sortie du job à steps.<id>.outputs.<clé>"
+      ],
+      "correctAnswersIdx": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "La valeur traverse les niveaux step, job et dépendance. GITHUB_ENV reste local au job."
+    },
+    {
+      "text": "Dans GitHub Actions, l’étape id: cfg expose une sortie actif contenant la chaîne 'false'. Quelle expression la convertit en booléen avant évaluation ?",
+      "options": [
+        "fromJSON(steps.cfg.outputs.actif)",
+        "format('{0}', steps.cfg.outputs.actif)",
+        "toJSON(steps.cfg.outputs.actif)"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "fromJSON interprète le texte JSON. Une chaîne non vide seule peut être évaluée comme vraie."
+    },
+    {
+      "text": "Dans GitHub Actions, une matrice combine os: [A, B] et version: [1, 2]. La combinaison {os: B, version: 2} figure à la fois dans exclude et dans include. Combien de variantes finales obtient-on ?",
+      "options": [
+        "4",
+        "5",
+        "3"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "exclude retire B-2 avant le traitement de include. L’entrée complète incompatible avec les variantes restantes recrée B-2."
+    },
+    {
+      "text": "Dans le job fabriquer, la step ver écrit v=rc7 dans GITHUB_OUTPUT. Le job expose une sortie tag liée à steps.ver.outputs.v. Quelle expression permet à un job avec needs: fabriquer de récupérer rc7 ?",
+      "options": [
+        "needs.fabriquer.outputs.v",
+        "steps.ver.outputs.tag",
+        "needs.fabriquer.outputs.tag"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La clé publique du job est tag. La clé v est interne à la step ver."
+    },
+    {
+      "text": "Un parc Linux doit recevoir la même configuration Nginx à chaque exécution sans redémarrage inutile. Quel mécanisme Ansible choisir ?",
+      "options": [
+        "Un redémarrage inconditionnel dans chaque tâche",
+        "Un template qui notifie un handler seulement si le fichier change",
+        "Un nouvel inventaire généré après chaque redémarrage"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le module template détecte les différences. Le handler notifié applique le redémarrage quand le contenu change."
+    },
+    {
+      "text": "Un playbook Ansible doit cibler uniquement les machines du groupe web. Où définir ce groupe et comment le sélectionner ?",
+      "options": [
+        "Dans un handler puis avec notify: web",
+        "Dans l’inventory puis avec hosts: web",
+        "Dans le state Terraform puis avec provider: web"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "L’inventaire décrit les hôtes et leurs groupes. hosts définit la portée du play."
+    },
+    {
+      "text": "Une tâche Ansible impose state: present à un paquet déjà installé à la version attendue. Quel résultat illustre l’idempotence ?",
+      "options": [
+        "Échec car le paquet existe",
+        "Réinstallation à chaque exécution",
+        "Succès sans changement"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le module compare l’état réel à l’état demandé et évite une modification inutile."
+    },
+    {
+      "text": "Avec Terraform, quel ordre de commandes convient pour préparer un projet neuf, vérifier sa configuration, examiner les changements puis les appliquer ?",
+      "options": [
+        "init → validate → plan → apply",
+        "plan → init → apply → validate",
+        "validate → destroy → init → plan"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "init installe les fournisseurs, validate contrôle la configuration, plan prévisualise et apply réalise les opérations."
+    },
+    {
+      "text": "Dans Jenkins, Lint réussit, Test échoue sans interception et Build suit. Le pipeline global définit post avec always, success et failure. Quel bilan est correct ?",
+      "options": [
+        "Build ignoré, always et failure exécutés",
+        "Build exécuté, always seul exécuté",
+        "Build ignoré, aucun post exécuté"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Un échec non traité interrompt les stages ordinaires suivants. Les actions post globales restent évaluées."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles pratiques conviennent au state Terraform d’une équipe ?",
+      "options": [
+        "Le publier comme documentation de l’infrastructure",
+        "Éviter deux écritures concurrentes avec un verrou",
+        "Le conserver dans un backend persistant à accès contrôlé",
+        "Exclure les copies locales du dépôt"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le state lie la configuration aux objets réels et peut contenir des données sensibles. Persistance et verrouillage protègent cette correspondance."
+    },
+    {
+      "text": "Un Service sélectionne app=front mais les pods prêts ont app=web. Où corriger le routage ?",
+      "options": [
+        "Augmenter le nombre de réplicas sans changer les labels",
+        "Changer le nom du fichier YAML",
+        "Aligner le sélecteur du Service et les labels des pods"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le Service détermine ses cibles à partir des labels. Des pods supplémentaires mal étiquetés restent hors sélection."
+    },
+    {
+      "text": "Le processus reste vivant mais le pod ne peut momentanément servir les requêtes. Quelle sonde doit l’écarter du trafic sans demander de redémarrage ?",
+      "options": [
+        "maxSurge",
+        "readinessProbe",
+        "livenessProbe"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La readiness détermine l’aptitude à servir. Une liveness en échec répété conduit au redémarrage du conteneur."
+    },
+    {
+      "text": "Une équipe Jenkins doit exécuter les builds Linux sur des machines dédiées sans charger le contrôleur. Quelle conception choisir ?",
+      "options": [
+        "Un plugin par dépôt sans agent d’exécution",
+        "Des agents étiquetés linux et un agent sélectionné par label",
+        "Des credentials distincts pour modifier le système du contrôleur"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le contrôleur orchestre les tâches et un label cible les agents disposant de l’environnement voulu."
+    },
+    {
+      "text": "Après un push, une équipe veut démarrer Jenkins sans attendre la prochaine interrogation périodique. Que configurer ?",
+      "options": [
+        "Un polling toutes les quinze minutes",
+        "Un cron quotidien du pipeline",
+        "Un webhook du dépôt vers Jenkins"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le webhook notifie Jenkins lors de l’événement alors que le polling attend son échéance."
+    },
+    {
+      "text": "Une équipe veut créer trois machines puis configurer Nginx sur chacune. Quelle répartition est naturelle ?",
+      "options": [
+        "Ansible distribue le trafic puis Jenkins remplace les pods",
+        "Git Flow crée les machines puis Terraform exécute les tests unitaires",
+        "Terraform provisionne les machines puis Ansible applique un playbook à l’inventaire"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Terraform décrit l’infrastructure. Ansible déroule des tâches de configuration ciblées, souvent par SSH et avec des modules idempotents."
+    }
+  ]
+}
