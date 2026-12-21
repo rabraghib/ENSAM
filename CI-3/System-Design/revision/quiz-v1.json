@@ -1,56 +1,54 @@
 {
   "title": "System Design · Quiz de révision",
-  "description": "Répartition de charge, GraphQL, cache, gRPC, filtres de Bloom et déduplication de données.",
+  "description": "Architecture, load balancing, GraphQL, cache, gRPC, Bloom et diagnostic de pannes.",
   "questions": [
     {
-      "text": "Trois réplicas ont des valeurs INSTANCE_ID distinctes et des compteurs locaux. Quel champ de réponse identifie sans ambiguïté le réplica ayant servi une requête produit ?",
+      "text": "Un même domaine HTTPS sert /videos et /billing sur deux pools. Quel composant peut choisir le pool à partir du chemin ?",
       "options": [
-        "servedByInstance issu de INSTANCE_ID",
-        "productId issu du chemin",
-        "requestCountOnInstance seul"
+        "Un répartiteur L4 qui lit le port 443",
+        "Un proxy L7 qui termine TLS",
+        "Un DNS qui alterne les adresses du domaine"
       ],
       "correctAnswersIdx": [
-        0
+        1
       ],
-      "explanation": "Chaque processus possède un identifiant distinct. Deux réplicas peuvent servir le même produit et afficher le même compteur."
+      "explanation": "Le chemin HTTP est chiffré. Après déchiffrement, le proxy distingue les routes sur le même port."
     },
     {
-      "text": "Trois instances Java possèdent chacune un AtomicInteger local initialisé à zéro. Chaque appel exécute une fois incrementAndGet(). Si chacune traite dix appels concurrents avec succès, que valent les compteurs après traitement ?",
+      "text": "Un service TCP chiffré doit conserver TLS de bout en bout sans déchiffrement intermédiaire. Quel routage convient ?",
       "options": [
-        "10 sur chacune",
-        "30 sur chacune",
-        "10 au total"
-      ],
-      "correctAnswersIdx": [
-        0
-      ],
-      "explanation": "AtomicInteger protège les incréments concurrents dans chaque processus, chacun ayant son propre état."
-    },
-    {
-      "text": "Un contrôleur Java de démonstration renvoie un produit constant sans interroger de base. Quel est l’effet de Thread.sleep(50) exécuté avant chaque réponse ?",
-      "options": [
-        "Espacer les départs du client",
-        "Fixer un délai maximal de réponse",
-        "Ajouter une pause d’environ 50 ms au traitement de la requête"
+        "L7 par cookie de session",
+        "L7 par en-tête HTTP Host",
+        "L4 par connexion vers une cible saine"
       ],
       "correctAnswersIdx": [
         2
       ],
-      "explanation": "Chaque appel occupe son thread pendant environ 50 ms pour représenter par exemple une lecture en base."
+      "explanation": "L4 utilise les informations de transport sans déchiffrer la charge utile."
     },
     {
-      "text": "Un projet Spring Boot utilise Maven Wrapper et produit un JAR exécutable. On veut lancer deux processus sur la même adresse IP avec des valeurs INSTANCE_ID différentes. Quelles opérations conviennent pour construire et lancer le service ? (Plusieurs réponses possibles)",
+      "text": "Deux connexions persistantes transportent 120 et 3 requêtes de coût égal. Chaque serveur reçoit une connexion. Pourquoi la charge diffère-t-elle ?",
       "options": [
-        "Recompiler le contrôleur pour chaque port",
-        "Choisir des valeurs distinctes de --server.port",
-        "Construire le JAR avec ./mvnw clean package -DskipTests",
-        "Utiliser INSTANCE_ID pour réserver le port"
+        "Le serveur le plus chargé reçoit plus de connexions",
+        "Le répartiteur équilibre les connexions plutôt que les requêtes",
+        "Le protocole impose une requête par connexion"
       ],
       "correctAnswersIdx": [
-        1,
-        2
+        1
       ],
-      "explanation": "Le même paquet peut être relancé sur deux ports libres. INSTANCE_ID sert à distinguer les réponses."
+      "explanation": "Un même nombre de connexions peut masquer des volumes de travail très différents."
+    },
+    {
+      "text": "Trois serveurs reçoivent 30 %, 30 % et 40 % de 1 200 requêtes par minute par round robin pondéré. Le dernier tombe. À débit constant, combien de requêtes par minute chacun des deux autres doit-il absorber au total ?",
+      "options": [
+        "600",
+        "360",
+        "480"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Les deux poids restants sont égaux. Chacun passe de 360 à 600, soit environ 67 % de plus."
     },
     {
       "text": "Nginx tourne seul dans un conteneur Docker. Le port publié vise le port 8080 du conteneur et le bloc upstream productservicepool regroupe trois serveurs sur host.docker.internal. Quel couple de directives reçoit les requêtes et les transmet au groupe ?",
@@ -77,28 +75,28 @@
       "explanation": "Une rotation complète affecte une requête à chaque serveur. Douze requêtes forment quatre rotations."
     },
     {
-      "text": "Un programme lancé par « java LoadTestClient URL 500 20 » crée un pool avec Executors.newFixedThreadPool(Integer.parseInt(args[2])). Une boucle soumet un appel HTTP par itération pour i allant de 0 inclus à Integer.parseInt(args[1]) exclu. Quelle charge est programmée ?",
+      "text": "Des connexions durent de quelques secondes à plusieurs heures et ont un coût actif similaire. Quelle politique favorise directement la cible qui en gère le moins ?",
       "options": [
-        "500 tentatives réparties sur un pool de 20 threads",
-        "500 threads envoyant chacun 20 appels",
-        "500 appels par seconde pendant 20 secondes"
+        "Least connections",
+        "Weighted round robin à poids fixes",
+        "IP hash"
       ],
       "correctAnswersIdx": [
         0
       ],
-      "explanation": "Le premier argument numérique fixe le volume total et le second borne la concurrence."
+      "explanation": "Least connections observe les connexions actives. Les poids fixes représentent une capacité prévue."
     },
     {
-      "text": "Un client Java soumet une tâche par requête à un pool de 20 threads. Il initialise un CountDownLatch au nombre de tâches et appelle await() avant le bilan. Pourquoi placer latch.countDown() dans le bloc finally de chaque tâche ?",
+      "text": "Des utilisateurs perdent leur panier quand leur serveur tombe malgré les sticky sessions. Quelle modification permet à une autre instance de reprendre le panier ?",
       "options": [
-        "Sérialiser le traitement des 20 threads",
-        "Relancer chaque appel en échec",
-        "Permettre à await() de se terminer même après une exception"
+        "Stocker la session dans un service partagé répliqué",
+        "Allonger la durée du cookie d’affinité",
+        "Fixer le routage par adresse IP"
       ],
       "correctAnswersIdx": [
-        2
+        0
       ],
-      "explanation": "Le verrou de synchronisation attend une décrémentation par tentative, succès ou échec."
+      "explanation": "L’affinité choisit une cible sans répliquer les données locales. La nouvelle cible doit retrouver l’état."
     },
     {
       "text": "Un test termine 500 appels en 2,5 s avec 25 échecs. Quels résultats sont corrects ? (Plusieurs réponses possibles)",
@@ -165,16 +163,16 @@
       "explanation": "Le moteur résout les champs du contrat à partir de sources existantes, y compris des bases relationnelles."
     },
     {
-      "text": "À quelles dates le développement de GraphQL a-t-il commencé et le projet a-t-il été rendu public ?",
+      "text": "Une requête GraphQL charge 80 vidéos en une lecture puis effectue un accès par créateur, même pour les doublons. Quel correctif traite le problème N+1 ?",
       "options": [
-        "Développement en 2015 et ouverture en 2018",
-        "Développement en 2012 et ouverture en 2015",
-        "Développement en 2012 et ouverture en 2013"
+        "Réduire les champs retournés sans changer le resolver des créateurs",
+        "Changer la requête en mutation",
+        "Regrouper les identifiants distincts et charger les créateurs en lot"
       ],
       "correctAnswersIdx": [
-        1
+        2
       ],
-      "explanation": "Le projet démarre chez Facebook en 2012 et devient public en 2015."
+      "explanation": "Le resolver effectue 81 lectures. Un lot peut ramener le total à deux si la base accepte tous les identifiants ensemble."
     },
     {
       "text": "Un écran affiche uniquement le titre d’un livre et la note de chaque avis. Quels gains permet une sélection GraphQL imbriquée ? (Plusieurs réponses possibles)",
@@ -305,43 +303,40 @@
       "explanation": "Chaque vidéo référence un créateur et mappedBy désigne le champ propriétaire de la relation."
     },
     {
-      "text": "Dans Spring Boot avec Spring for GraphQL et les emplacements de schéma par défaut, on veut exposer videoList comme champ de Query via un contrôleur annoté et le tester dans GraphiQL. Quelles étapes conviennent ? (Plusieurs réponses possibles)",
+      "text": "Quel schéma assure encore un point d’entrée si une zone entière tombe ?",
       "options": [
-        "Placer le schéma dans le dépôt JPA",
-        "Associer la méthode du contrôleur à @QueryMapping",
-        "Déclarer le champ dans un .graphqls sous resources/graphql",
-        "Activer spring.graphql.graphiql.enabled=true pour utiliser /graphiql"
+        "Un répartiteur redondant et des cibles dimensionnées dans plusieurs zones",
+        "Deux répartiteurs et toutes les cibles dans la même zone",
+        "Un répartiteur unique dans la zone perdue avec des cibles distantes"
       ],
       "correctAnswersIdx": [
-        1,
-        2,
-        3
+        0
       ],
-      "explanation": "Le schéma déclare le champ, @QueryMapping le relie au contrôleur et l’activation de GraphiQL donne accès à la console /graphiql."
+      "explanation": "La redondance doit couvrir le chemin complet et la capacité restante doit suffire."
     },
     {
-      "text": "Dans un contrôleur Spring for GraphQL, quel rôle joue @Argument dans creatorById(@Argument Long id) si les noms de paramètres sont conservés à la compilation ?",
+      "text": "Un autoscaler ajoute quatre instances dont le démarrage prend 40 secondes. Comment éviter les erreurs pendant leur initialisation ?",
       "options": [
-        "Déclarer une mutation implicite",
-        "Générer un identifiant en base",
-        "Lier la valeur fournie à id dans la requête"
+        "Attendre une sonde de disponibilité positive avant de router",
+        "Distribuer dès la création du processus",
+        "Réduire le timeout des clients à une seconde"
       ],
       "correctAnswersIdx": [
-        2
+        0
       ],
-      "explanation": "L’annotation transmet l’argument du champ GraphQL au paramètre Java."
+      "explanation": "L’autoscaling ajoute la capacité. La readiness indique quand celle-ci est utilisable."
     },
     {
-      "text": "Dans Spring for GraphQL, creatorById(22) lève une exception métier lorsque le créateur est absent. Pourquoi implémenter un gestionnaire dérivé de DataFetcherExceptionResolverAdapter ?",
+      "text": "Un serveur doit être retiré sans interrompre les requêtes en cours. Quelle séquence applique le connection draining ?",
       "options": [
-        "Transformer une erreur en abonnement",
-        "Construire une erreur GraphQL explicite via resolveToSingleError",
-        "Déclarer le schéma de la base H2"
+        "Arrêter les nouvelles affectations puis attendre les appels actifs avant l’arrêt",
+        "Tuer le processus puis retirer son adresse",
+        "Conserver le trafic jusqu’à ce que le serveur soit vide"
       ],
       "correctAnswersIdx": [
-        1
+        0
       ],
-      "explanation": "Le résolveur traduit l’exception métier en erreur GraphQL et peut exposer le message contrôlé « Creator 22 not found »."
+      "explanation": "Le drainage empêche de nouveaux appels de prolonger indéfiniment le retrait."
     },
     {
       "text": "En GraphQL, quelle déclaration convient pour fournir à saveVideo un objet contenant le nom et les données du créateur ?",
@@ -368,42 +363,40 @@
       "explanation": "L’écriture passe par Mutation et son résultat de type Video exige une sélection."
     },
     {
-      "text": "Dans une API Spring Data JPA, pourquoi combiner des DTO et ModelMapper avec les JpaRepository ?",
+      "text": "Sur un diagramme cloud, qui reçoit HTTPS sur 443 et qui regroupe les instances pouvant traiter /orders ?",
       "options": [
-        "Générer automatiquement le schéma relationnel à partir des DTO",
-        "Dissocier le contrat exposé des entités persistées",
-        "Remplacer les transactions du dépôt par des conversions de types"
+        "Un target group puis un listener par objet métier",
+        "Une sonde de santé puis un cache de sessions",
+        "Un listener puis un target group choisi par une règle"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le listener accepte le protocole et le port. La règle sélectionne le groupe de cibles saines."
+    },
+    {
+      "text": "Un canary reçoit 5 % du trafic. Son p95 double et ses erreurs augmentent à charge comparable. Quelle décision limite le risque immédiat ?",
+      "options": [
+        "Monter à 50 % puisque le p50 global reste stable",
+        "Ramener le trafic sur la version stable et examiner les traces du canary",
+        "Supprimer la version stable avant de diagnostiquer"
       ],
       "correctAnswersIdx": [
         1
       ],
-      "explanation": "Les dépôts assurent la persistance et les mappers convertissent entre entités et objets de transfert."
+      "explanation": "Les métriques globales peuvent masquer la régression du petit groupe. Comparer les versions séparément."
     },
     {
-      "text": "Une application Spring for GraphQL avec prise en charge de WebSocket déclare type Subscription { notifyVideoChange: Video }. Elle doit diffuser les mises à jour en continu sur /graphql. Quels éléments conviennent ? (Plusieurs réponses possibles)",
+      "text": "Deux environnements complets coexistent. Le trafic bascule intégralement vers le nouveau après validation. Quel prérequis facilite le rollback blue-green si la base est partagée ?",
       "options": [
-        "Une méthode @MutationMapping renvoyant List<Video>",
-        "spring.graphql.websocket.path=/graphql",
-        "Une connexion à /graphiql comme adresse WebSocket",
-        "Une méthode @SubscriptionMapping renvoyant Flux<Video>"
+        "Supprimer immédiatement les colonnes encore lues par l’ancienne version",
+        "Désactiver la surveillance dès la bascule",
+        "Garder un schéma compatible avec les deux versions"
       ],
       "correctAnswersIdx": [
-        1,
-        3
+        2
       ],
-      "explanation": "Le flux fournit des vidéos successives et WebSocket les transporte sur /graphql. GraphiQL est la console."
-    },
-    {
-      "text": "Dans un abonnement GraphQL, le serveur renvoie Flux.interval(Duration.ofSeconds(1)).map(t -> videoService.updateAndReturn(1L)). La méthode modifie la vidéo désignée et renvoie sa nouvelle version. Que reçoit un abonné si tout réussit ?",
-      "options": [
-        "La liste complète des vidéos après chaque intervalle",
-        "La vidéo 1 mise à jour à chaque intervalle",
-        "Uniquement le compteur t produit par interval"
-      ],
-      "correctAnswersIdx": [
-        1
-      ],
-      "explanation": "Chaque signal de l’intervalle déclenche la mise à jour de la vidéo 1. map transmet au flux le résultat de cet appel."
+      "explanation": "La bascule inverse ne répare pas une migration incompatible avec l’ancienne application."
     },
     {
       "text": "Quels profils justifient en priorité un cache ? (Plusieurs réponses possibles)",
@@ -936,16 +929,16 @@
       "explanation": "Le streaming bidirectionnel autorise deux flux dont les rythmes peuvent différer."
     },
     {
-      "text": "En Java, un processus autonome doit exposer un service gRPC sur le port 5555 et maintenir son thread principal en attente jusqu’à l’arrêt du serveur. Quelle séquence convient ?",
+      "text": "Sur un schéma de streaming, quel trajet évite de faire traverser les fichiers vidéo au serveur GraphQL ?",
       "options": [
-        "forPort(5555), awaitTermination, start, addService",
-        "forAddress, newBlockingStub, convert, shutdown",
-        "forPort(5555), addService, build, start, awaitTermination"
+        "GraphQL charge tous les segments et les renvoie en JSON",
+        "Contrôle des droits puis lien signé vers le CDN, origine objet sur miss",
+        "Le CDN sert immédiatement le contenu privé avant tout contrôle"
       ],
       "correctAnswersIdx": [
-        2
+        1
       ],
-      "explanation": "Le service est enregistré avant la construction et le démarrage. awaitTermination maintient ensuite le processus actif."
+      "explanation": "Le service autorise la lecture. Le réseau de diffusion sert les segments et récupère les absents à l’origine."
     },
     {
       "text": "Un RPC unaire Java convertit 100 unités au taux de 12,14 unités cibles par unité source. Comment terminer normalement l’appel avec le StreamObserver de réponse ?",
@@ -960,31 +953,28 @@
       "explanation": "Le taux multiplie le montant. Le serveur envoie la réponse avant de signaler la fin normale."
     },
     {
-      "text": "Un contrat gRPC définit service BankService { rpc convert(ConvertCurrencyRequest) returns (ConvertCurrencyResponse); }. Quelle classe générée permet d’implémenter convert côté serveur Java par héritage ?",
+      "text": "Un dépôt vidéo doit répondre rapidement et supporter la relivraison d’un événement. Quel flux dessiner ?",
       "options": [
-        "Bank.ConvertCurrencyRequest",
-        "BankServiceGrpc.BankServiceBlockingStub",
-        "BankServiceGrpc.BankServiceImplBase"
+        "Transcodage synchrone de toutes les résolutions avant accusé de dépôt",
+        "Stockage du fichier puis événement avec référence et worker idempotent par version et résolution",
+        "Création d’une nouvelle sortie à chaque relivraison sans clé stable"
       ],
       "correctAnswersIdx": [
-        2
+        1
       ],
-      "explanation": "La base générée expose les méthodes à redéfinir. Le stub sert à les appeler côté client."
+      "explanation": "La file découple le traitement et la clé stable empêche de publier deux fois le même résultat."
     },
     {
-      "text": "Un client Java bloquant doit invoquer le RPC unaire convert de BankService sur localhost:5555. Il est propriétaire du canal et ne le réutilisera plus après son dernier appel. Quelles étapes lui appartiennent ? (Plusieurs réponses possibles)",
+      "text": "Le catalogue est en cache dix minutes, mais une commande exige un stock actuel. Quelle dépendance ajouter au dessin ?",
       "options": [
-        "Fermer le canal à la fin",
-        "Enregistrer BankGrpcService avec addService",
-        "Construire un ManagedChannel vers localhost:5555",
-        "Appeler newBlockingStub puis convert avec le message construit"
+        "Une réservation atomique auprès du service Stock avant confirmation",
+        "Une lecture du nombre affiché dans le cache produit",
+        "Une vérification Bloom sur l’identifiant produit"
       ],
       "correctAnswersIdx": [
-        0,
-        2,
-        3
+        0
       ],
-      "explanation": "Le canal fournit la connexion et le stub attend la réponse. L’enregistrement du service concerne le serveur."
+      "explanation": "La présence du produit ne garantit aucune quantité. Réserver empêche deux commandes de consommer la dernière unité."
     },
     {
       "text": "Le client gRPC a encodé et envoyé sa requête. Quel enchaînement suit ?",
@@ -999,43 +989,40 @@
       "explanation": "Les deux extrémités partagent le contrat compilé et échangent des messages sérialisés à chaque appel."
     },
     {
-      "text": "Le fichier CustomerService.proto déclare un service CustomerService et des messages clients. Aucune option java_outer_classname n’est définie. Maven lance protoc et le plugin gRPC Java avec les conventions de nommage par défaut de proto3. Quels types sont générés ?",
+      "text": "Un serveur redémarre avec un filtre Bloom vide devant Redis et la base. Que faire pour les réponses négatives pendant la reconstruction ?",
       "options": [
-        "CustomerGRPCService et GrpcConfig",
-        "CustomerRepository et CustomerMapper",
-        "CustomerServiceGrpc et CustomerServiceOuterClass"
+        "Retourner 404 dès le premier bit nul",
+        "Reconstituer uniquement les clés actuellement dans Redis",
+        "Contourner le filtre et poursuivre la recherche"
       ],
       "correctAnswersIdx": [
         2
       ],
-      "explanation": "Le service donne CustomerServiceGrpc. Le nom de classe dérivé du fichier entre en conflit avec le nom du service, d’où le suffixe OuterClass pour CustomerServiceOuterClass."
+      "explanation": "Le filtre incomplet ignore des clés valides, notamment celles qui ont été évincées du cache."
     },
     {
-      "text": "Le RPC unaire getAllCustomers renvoie un message GetCustomersResponse contenant repeated Customer customers = 1. Comment construire la réponse en Java à partir d’entités JPA ?",
+      "text": "Sur un dessin Bloom → Redis → base, Bloom répond positif, Redis manque la clé et la base est indisponible. Que renvoyer sans autre source fiable ?",
       "options": [
-        "Retourner directement le CustomerRepository",
-        "Mapper les entités puis utiliser addAllCustomers dans une seule réponse",
-        "Appeler onNext une fois par entité malgré la signature unaire"
+        "404 car Redis a raté",
+        "200 car Bloom a confirmé la présence",
+        "Une erreur temporaire comme 503"
       ],
       "correctAnswersIdx": [
-        1
+        2
       ],
-      "explanation": "Le champ repeated Customer contient plusieurs clients dans un message unique envoyé après conversion."
+      "explanation": "Le positif peut être faux et le cache incomplet. Une panne ne prouve pas une absence."
     },
     {
-      "text": "Une application Spring utilise le starter gRPC de net.devh avec découverte des services annotés. Le RPC saveCustomer reçoit un message Protobuf. CustomerRepository ne persiste que des entités JPA et CustomerMapper assure la conversion. Quelles pratiques conviennent côté serveur ? (Plusieurs réponses possibles)",
+      "text": "Un paiement gRPC expire côté client après que le serveur a pu débiter le compte. Quel mécanisme permet une reprise sûre ?",
       "options": [
-        "Créer un ManagedChannel par ligne du dépôt",
-        "Injecter CustomerRepository et CustomerMapper",
-        "Convertir la requête saveCustomer en entité avant sauvegarde",
-        "Annoter l’implémentation avec @GrpcService"
+        "Réutiliser une clé d’idempotence contrôlée durablement côté serveur",
+        "Créer un nouvel identifiant de paiement à chaque essai",
+        "Supposer que le timeout annule la transaction"
       ],
       "correctAnswersIdx": [
-        1,
-        2,
-        3
+        0
       ],
-      "explanation": "Le composant serveur utilise la persistance et les conversions locales. Un canal sert aux appels distants."
+      "explanation": "La réponse peut être perdue après validation. Une clé persistée avec le résultat permet de reconnaître le même ordre."
     },
     {
       "text": "Un projet Maven comporte trois modules. Le module proto compile schema.proto et contient les classes gRPC générées. mediaclient appelle le service et mediaserver l’implémente. Quelles dépendances permettent de partager le contrat sans coupler les deux applications ?",
@@ -1062,43 +1049,40 @@
       "explanation": "Le nom du message et son champ répété ne changent pas la cardinalité RPC. La signature ne contient aucun mot clé stream."
     },
     {
-      "text": "Deux applications Spring utilisent les starters gRPC de net.devh. Le client injecte @GrpcClient(\"mediaserver\") et le serveur doit écouter en local au port 9090 sans TLS. Quelles propriétés configurent cette liaison locale avec une adresse statique ? (Plusieurs réponses possibles)",
+      "text": "Deux services envoient chacun des messages sans attendre la fin du flux opposé. Quelle signature gRPC convient ?",
       "options": [
-        "grpc.client.mediaserver.address=static://localhost:8080 côté client",
-        "grpc.client.mediaserver.address=static://localhost:9090 côté client",
-        "grpc.client.mediaserver.negotiationType=plaintext pour ce test",
-        "grpc.server.port=9090 côté serveur"
+        "rpc Chat(In) returns (stream Out)",
+        "rpc Chat(stream In) returns (stream Out)",
+        "rpc Chat(stream In) returns (Out)"
       ],
       "correctAnswersIdx": [
-        1,
-        2,
-        3
+        1
       ],
-      "explanation": "Le nom injecté est celui de la configuration client. L’adresse cible le port gRPC et plaintext correspond au test local en clair."
+      "explanation": "Les deux directions doivent accepter plusieurs messages indépendants."
     },
     {
-      "text": "Une façade REST expose POST /addVideo et doit renvoyer un VideoDto. Son contrôleur délègue les appels distants à VideoServiceClient. Le contrat gRPC propose uploadVideo(UploadVideoRequest) returns (Video) et getCreatorVideos(CreatorIdRequest) returns (VideoStream). Quel parcours réalise la création avec les bons types ?",
+      "text": "La lecture d’une fiche produit doit continuer si les recommandations tombent. Quelle architecture limite la propagation de la panne ?",
       "options": [
-        "Contrôleur, VideoServiceClient, stub uploadVideo, réponse Video, conversion en VideoDto",
-        "Contrôleur, VideoServiceClient, stub getCreatorVideos, conversion de VideoStream en VideoDto",
-        "Contrôleur, conversion en VideoDto, envoi direct du DTO au stub uploadVideo, retour de Video"
+        "Attendre indéfiniment les deux services",
+        "Délai court sur les recommandations et réponse partielle avec la fiche",
+        "Relancer sans limite la requête complète"
       ],
       "correctAnswersIdx": [
-        0
+        1
       ],
-      "explanation": "Le service client envoie un UploadVideoRequest au stub uploadVideo et convertit le message Video reçu en VideoDto pour la réponse REST."
+      "explanation": "Une dépendance facultative peut être dégradée sans bloquer les données indispensables."
     },
     {
-      "text": "Une façade REST échoue lors de la création d’une vidéo. Le serveur gRPC écoute sur localhost:9090 et le fichier schema.proto définit la méthode uploadVideo. Comment tester ce RPC indépendamment de la façade ?",
+      "text": "Après doublement des serveurs applicatifs, le p99 reste élevé. Quelle observation localise le temps perdu dans la chaîne ?",
       "options": [
-        "Importer schema.proto dans BloomRPC et appeler directement uploadVideo sur le port 9090",
-        "Valider la syntaxe de schema.proto sans envoyer de requête au serveur",
-        "Envoyer uniquement une autre requête POST au même contrôleur REST"
+        "Le nombre total d’instances",
+        "Le seul p50 global",
+        "Une trace distribuée avec la durée de chaque appel et requête SQL"
       ],
       "correctAnswersIdx": [
-        0
+        2
       ],
-      "explanation": "BloomRPC utilise le contrat et l’adresse du service pour tester le RPC indépendamment de la façade REST."
+      "explanation": "La trace décompose le chemin critique. Un goulot partagé en base peut survivre à l’ajout de serveurs."
     },
     {
       "text": "Quel problème résout le filtre proposé par Burton Bloom en 1970 ?",
@@ -1631,31 +1615,28 @@
       "explanation": "Seul le nombre de fonctions de hachage doit changer pour isoler son effet."
     },
     {
-      "text": "On compare deux pipelines de déduplication, avec et sans filtre de Bloom, sur un jeu de données d’apprentissage. Quelles pratiques rendent cette comparaison MLOps reproductible et interprétable ? (Plusieurs réponses possibles)",
+      "text": "Deux machines ont des capacités de 100 et 300 requêtes par seconde. Pour 320 appels par seconde de même coût, quels poids visent la même utilisation ?",
       "options": [
-        "Comparer les décisions ligne par ligne sur le même flux avec des états neufs",
-        "Versionner les données ou leur empreinte, la graine et les paramètres",
-        "Réutiliser le registre déjà rempli par le premier essai",
-        "Répéter les essais et exporter FPR, lectures évitées et durée"
+        "1 et 3",
+        "1 et 1",
+        "3 et 1"
       ],
       "correctAnswersIdx": [
-        0,
-        1,
-        3
+        0
       ],
-      "explanation": "Les mêmes conditions permettent de comparer la correction et le coût. Un registre prérempli transformerait les nouveaux identifiants en doublons."
+      "explanation": "80 et 240 appels par seconde utilisent chacun 80 % de la capacité disponible."
     },
     {
-      "text": "Quel dispositif suit les expériences sans exposer les données brutes sensibles ?",
+      "text": "Un historique est réparti par utilisateur. On ajoute un serveur et on veut limiter les déplacements de clés. Quelle technique choisir ?",
       "options": [
-        "Conserver uniquement le meilleur temps sans configuration",
-        "Journaliser chaque exemple brut et supprimer les résultats agrégés",
-        "Tests et benchmark en intégration continue, métriques agrégées en CSV ou JSON et suivi optionnel avec MLflow"
+        "Modulo direct par le nouveau nombre de serveurs",
+        "Consistent hashing avec réaffectation de plages",
+        "Round robin indépendant à chaque lecture"
       ],
       "correctAnswersIdx": [
-        2
+        1
       ],
-      "explanation": "Les métriques et configurations versionnées permettent la comparaison. Docker peut aussi stabiliser l’environnement d’exécution."
+      "explanation": "Sur un anneau, seules les plages reprises par le nouveau serveur changent de propriétaire."
     }
   ]
 }

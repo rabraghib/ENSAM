@@ -1,80 +1,216 @@
-# System Design · Fiche de révision
+# System Design · Full revision guide
 
-Programme de travail en l’absence de consignes plus précises — C01 à C04 et travaux pratiques (TP) 01 à 04.
+**Exam** — Course questions, two or three reasoning questions and one architecture to draw.
 
-## 1. Répartition de charge · TP 01
+- **Explain a concept** — Define it, trace one request and name one failure mode.
+- **Defend a choice** — State the constraint, decision, trade-off and metric.
+- **Draw** — Label the arrows, show the return path and mark what happens on failure.
 
-### Principe de la répartition
+## M2 · Load balancing
 
-- Un répartiteur reçoit les requêtes sur une adresse unique et choisit un serveur disponible.
-- **Règles de répartition**
-  - **Round robin** — alterner les serveurs sans mesurer la charge.
-  - **Moins de connexions** — choisir le serveur qui traite le moins de connexions actives.
-  - **Affinité** — orienter le même client vers le même serveur pour préserver une session locale, au risque de déséquilibrer la charge.
+### Who receives the request?
 
-### Protocole de comparaison
+- **Forward proxy** — Represents clients when they contact servers.
+- **Reverse proxy** — Represents servers and hides backend addresses from clients.
+- **Load balancer** — Selects a healthy target from a pool.
+- **Application programming interface (API) gateway** — Applies authentication, rate limits and service routing.
 
-**Comparer 500 requêtes sur un serveur puis sur trois.**
+- **Layer 4 (L4) · Transport**
+  - Inspect Internet Protocol (IP) addresses, ports and the transport protocol.
+  - Route Transmission Control Protocol (TCP) connections or User Datagram Protocol (UDP) flows with little application processing.
+- **Layer 7 (L7) · Application**
+  - Inspect Hypertext Transfer Protocol (HTTP) headers, host, path or cookies.
+  - Route /orders and /videos separately at the cost of extra processing.
 
-1. Construire le service Spring Web avec `./mvnw clean package -DskipTests`.
-2. Dans trois terminaux PowerShell, adapter la lettre et le port de la commande ci-dessous pour A/8081, B/8082 et C/8083.
-3. Vérifier `GET /health` sur chaque port, puis `GET /products/1`.
-4. Comparer la même charge en direct sur A puis via Nginx sur 8080.
+- **Encrypted traffic** — Port 443 alone does not reveal the path.
+- **Transport Layer Security (TLS) termination** — Decrypt HTTP Secure (HTTPS) at the balancer to inspect paths and centralize certificates.
+- **Internal encryption** — Establish a second TLS connection to the backend when required.
 
-```powershell
-$env:INSTANCE_ID="A"
+### Which backend wins?
+
+| Algorithm            | Decision                           | Watch out for                            |
+| -------------------- | ---------------------------------- | ---------------------------------------- |
+| Round robin          | Rotate A → B → C                   | Equal counts can hide unequal work       |
+| Weighted round robin | Give faster targets more turns     | Weights describe capacity, not live load |
+| Least connections    | Pick the fewest active connections | One connection can carry many requests   |
+| IP hash              | Map a client address to a target   | Shared addresses create hotspots         |
+| Random               | Sample a target                    | Short runs may be uneven                 |
+| Least response time  | Prefer recent fast responses       | Stale measurements mislead               |
+
+- **Connection vs request** — Two connections carrying 100 and 2 requests give a 100:2 split even with one connection per server.
+- **Sticky sessions** — Reuse a target via a cookie or address mapping.
+  - Local session state disappears if that target fails.
+  - Stateless application instances can resume sessions from a replicated shared store.
+
+### Availability and cloud routing
+
+```text
+Client → Domain Name System (DNS) lookup → public load balancer
+HTTPS listener :443 → path rule → target group → healthy instance
+  /products → Product A or B       /orders → Order A or B
+Instances → private session store and database
+```
+
+- **Listener** — Accepts a protocol and port.
+- **Target group** — Pool with its own health checks.
+  - Active check → periodically request /health and expect 200.
+  - Passive check → count failures during real traffic.
+  - Example → check every 30 s, timeout after 5 s, remove after three failures and restore after three successes.
+- **Failover** — Route new work away from failed targets.
+  - Use redundant balancers and multiple availability zones within a region.
+  - Keep spare capacity for a zone failure.
+- **Autoscaling** — Add or remove instances as demand changes.
+  - Wait for readiness before admitting a new target.
+  - Drain existing requests before stopping a target.
+- **Cloud choices**
+  - Application Load Balancer → L7 websites and APIs.
+  - Network Load Balancer → L4 traffic.
+  - Gateway Load Balancer → network appliances.
+  - Classic Load Balancer → legacy deployments.
+  - Internal balancer → private callers only.
+  - Security groups → allow backend traffic from the balancer on the application port.
+
+### Deployment and diagnosis
+
+- **Blue-green** — Switch between two ready environments and route back on regression.
+- **Canary** — Send 5% to the new version, compare errors and latency, then expand or roll back.
+- **Observability**
+  - Metrics quantify throughput, errors, healthy targets and latency.
+  - Logs identify individual failures.
+  - Traces locate time spent across services and database calls.
+  - p50 is the median, p95 of 150 ms means about 95% finish within 150 ms, and p99 exposes the slow tail.
+- **Failure response**
+  - Traffic spike → rate-limit callers, cache repeated reads and scale out.
+  - Slow database → inspect traces, queries and indexes before adding more callers.
+  - 404 → wrong route or missing resource.
+  - 502 → upstream connection failed or response invalid.
+  - 504 → upstream timed out.
+
+### NGINX and TP 01 · Load test
+
+- **Routing** — `listen` accepts traffic, `upstream` names a pool and `proxy_pass` forwards requests.
+- **Selection** — Default round robin, `weight=3` for extra turns or `least_conn;` for least connections.
+- **Passive failure handling** — `max_fails=3 fail_timeout=10s` marks a target unavailable for 10 s after three qualifying failures within 10 s.
+- **TP 01** — Compare one server on 8081 with NGINX on 8080 distributing across 8081–8083.
+  - 500 attempts in 2 s → 250 attempts/s.
+  - Successful throughput = successful responses / elapsed seconds.
+  - Mean latency = sum of individual durations / measured calls.
+  - 20 concurrent calls at 50 ms each → ideal ceiling of 20 / 0.05 = 400 calls/s.
+  - More backends cannot overcome a client bottleneck.
+
+#### M2 Compose example · Two containers
+
+```nginx
+upstream backend_servers {
+    server backend1:80 weight=3 max_fails=3 fail_timeout=10s;
+    server backend2:80 weight=1 max_fails=3 fail_timeout=10s;
+}
+server {
+    listen 80;
+    location / {
+        proxy_pass http://backend_servers;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+- Docker maps host port 8080 to container port 80.
+- Headers preserve the host, immediate peer address, proxy chain and original scheme.
+- Trust forwarded addresses only from known proxies.
+- Run these commands in the M2 Compose directory.
+
+```sh
+docker compose up -d
+docker compose ps
+docker compose exec loadbalancer nginx -t
+curl http://localhost:8080/
+docker compose stop backend1
+curl http://localhost:8080/
+docker compose start backend1
+docker compose logs loadbalancer
+```
+
+- Repeat requests before, during and after the outage.
+- Expect roughly three out of four calls to reach backend1 while both targets are healthy.
+- Passive detection can expose initial failures before the target is excluded.
+
+#### Spring Web experiment · Three host processes
+
+1. Build with `./mvnw clean package -DskipTests`.
+2. Start three copies in separate terminals using ports 8081, 8082 and 8083.
+   - In PowerShell set `$env:INSTANCE_ID="A"` before starting the first copy and use B and C for the others.
+3. In the NGINX pool use `host.docker.internal:8081` and the other two host ports.
+4. Compare the direct and balanced runs with identical concurrency.
+
+```sh
 java -jar target/lab01-0.0.1-SNAPSHOT.jar --server.port=8081
+# Run these from the client directory in another terminal
 javac LoadTestClient.java
 java LoadTestClient http://localhost:8081/products/1 500 20
-docker run --rm -p 8080:8080 -v "$PWD\nginx\nginx.conf:/etc/nginx/nginx.conf:ro" nginx
 java LoadTestClient http://localhost:8080/products/1 500 20
 ```
 
-#### Rôle des composants
+- The controller binds the path variable in `/products/{id}`.
+- `Thread.sleep(50)` simulates work and `servedByInstance` identifies the process.
+- `AtomicInteger.incrementAndGet()` protects each process's counter across threads.
+- Repeat with 2,000 attempts and 20 threads, stop B and compare errors, per-instance counts and successful throughput.
+- A shared machine can limit all three instances at once.
 
-- Exécuter le client dans un terminal libre et laisser les serveurs et Nginx tourner.
-- `@RestController` expose `@GetMapping("/products/{id}")` avec `@PathVariable`.
-- `Thread.sleep(50)` simule 50 ms de travail par appel et `servedByInstance` identifie le processus.
-- `AtomicInteger.incrementAndGet()` évite les incréments perdus entre threads d’une instance et chaque processus conserve son propre compteur.
-- `upstream productservicepool` regroupe les trois `server host.docker.internal:808X` pour joindre l’hôte depuis Docker.
-- `listen 8080` reçoit les appels et `proxy_pass http://productservicepool` les transmet en rotation (round robin par défaut à poids égaux).
+## C01 · GraphQL and TP 02
 
-| Mesure          | Calcul ou interprétation                                                                  |
-| --------------- | ----------------------------------------------------------------------------------------- |
-| Concurrence     | 20 threads dans le pool fixe, 500 tentatives au total                                     |
-| Débit du client | Tentatives / durée murale en secondes                                                     |
-| Débit utile     | Réponses de statut 200 / durée murale                                                     |
-| Latence moyenne | Somme des durées individuelles / tentatives, échecs inclus dans ce client                 |
-| Fin du test     | `CountDownLatch` initialisé à 500, `countDown()` dans `finally`, `await()` avant le bilan |
+### Read a schema and predict the response
 
-### Interprétation des mesures
+- **Representational State Transfer (REST)** — Resource endpoints usually return server-defined representations.
+- **GraphQL** — A typed schema lets the caller select nested fields, usually through one endpoint.
+  - Over-fetching → receiving unnecessary fields.
+  - Under-fetching → needing extra requests for missing relationships.
+  - One network request can still trigger many database calls.
 
-**Exemple calculé.** En 2 s, 500 tentatives dont 490 succès donnent 250 tentatives/s, 245 succès/s et 2 % d’échecs.
+| Root operation | Purpose                           | Spring controller mapping |
+| -------------- | --------------------------------- | ------------------------- |
+| Query          | Read a snapshot                   | @QueryMapping             |
+| Mutation       | Change data and select the result | @MutationMapping          |
+| Subscription   | Receive events over time          | @SubscriptionMapping      |
 
-- À 20 appels simultanés de 50 ms, le client atteint au mieux environ 20 / 0,05 = 400 succès/s hors surcoûts.
-- Si A absorbe déjà cette charge, ajouter B et C ne triple pas le débit, surtout sur une machine partagée.
-- Pour tester la panne, lancer `2000 20` via 8080, arrêter B et suivre les échecs ainsi que les instances restantes.
-- La détection passive apprend des erreurs de trafic, tandis que des sondes actives périodiques sur `/health` réduisent le délai de détection au prix de trafic supplémentaire.
+- **Type system**
+  - Scalars → Int, Float, String, Boolean and ID (identifier).
+  - Object → named fields with types and optional arguments.
+  - Enum → one allowed value from a fixed set.
+  - Input → structured argument for a field or mutation.
+  - Interface → shared fields across implementing types.
+  - Union → one of several object types.
+- **Nullability**
+  - `[Video]` → list and items may be null.
+  - `[Video!]` → list may be null, items cannot.
+  - `[Video]!` → list required, items may be null.
+  - `[Video!]!` → neither may be null, but an empty list is valid.
 
-## 2. GraphQL · C01 et TP 02
+**Practice contract** — Assume `video(id: ID!): Video` and a creator with a name.
 
-GraphQL est un langage de requêtes pour interfaces de programmation (API) et un moteur qui résout les champs demandés à partir des données existantes.
+```graphql
+query Watch($id: ID!) {
+  video(id: $id) {
+    title
+    creator {
+      name
+    }
+  }
+}
+```
 
-### Requêtes, types et résolution
+- **Variables** — Send `{"id":"42"}` separately as JavaScript Object Notation (JSON).
+- **Execution** — Parse → validate fields and arguments → run resolvers → return selected fields under `data`.
+  - A resolver computes a field using its parent, arguments and request context.
+  - Unknown fields fail validation before execution.
+  - A resolver failure can return partial data plus `errors`.
+  - A null non-nullable field propagates up to the nearest nullable parent.
+- **N+1 problem** — One list query plus one creator lookup per video gives 101 reads for 100 videos.
+  - Batch distinct creator IDs and reuse results within the request.
 
-- Développement chez Facebook en 2012, ouverture du projet en 2015.
-- Une API REST (Representational State Transfer) expose typiquement plusieurs ressources avec des représentations prédéfinies.
-- Avec GraphQL, le client sélectionne les champs utiles sur un point d’entrée commun et peut traverser les relations en une opération.
-- Cela réduit les champs superflus (_overfetching_) et les allers-retours pour compléter la réponse (_underfetching_).
-- Un appel réseau peut néanmoins déclencher plusieurs accès aux sources.
-
-| Racine         | Usage                                           | Spring                                    |
-| -------------- | ----------------------------------------------- | ----------------------------------------- |
-| `Query`        | Lire un livre, ses avis et son stock            | `@QueryMapping`                           |
-| `Mutation`     | Créer une vidéo et choisir les champs retournés | `@MutationMapping`                        |
-| `Subscription` | Recevoir chaque changement publié               | `@SubscriptionMapping` avec `Flux<Video>` |
-
-### Lire le contrat et prévoir la réponse
+### C01 · Book schema and selection
 
 ```graphql
 type Book {
@@ -100,8 +236,6 @@ schema {
 }
 ```
 
-#### Requête de lecture
-
 ```graphql
 query {
   getBook(uuid: "A123") {
@@ -116,43 +250,36 @@ query {
 }
 ```
 
-#### Validation, valeurs nulles et erreurs
+- Match the capital R in Reviews exactly.
+- Under `data.getBook`, expect a title, a Reviews array of star ratings and inventory with qty.
+- The server omits uuid and txt because the client did not select them.
+- The video lab uses Float for some identifiers, while ID conveys identifier semantics in a new schema.
 
-- Le validateur vérifie noms, casse, arguments et types avant exécution.
-- Le _resolver_ de `getBook` fournit le parent dont l’identifiant permet de charger avis et stock.
-- La réponse sous `data.getBook` reproduit la sélection, avec `Reviews` sous forme de liste et sans `uuid` ni `txt`.
-- Les scalaires `String`, `Int`, `Float`, `Boolean` et `ID` sont des feuilles, les objets réclament une sous-sélection.
-- `enum` limite les valeurs possibles et `interface` définit des champs communs à plusieurs types.
-- **Nullabilité des listes GraphQL**
-  - `[Video!]!` impose une liste non nulle sans élément nul, éventuellement vide.
-  - `[Video]` accepte une liste nulle ou des éléments nuls.
-- `input` décrit les données d’entrée structurées et `type` les objets que le client peut sélectionner.
+### Worked response to the earlier Watch query
 
-### Atelier vidéo
+```json
+{ "data": { "video": { "title": "Systems", "creator": { "name": "Sam" } } } }
+```
 
-1. Relier `Video.creator` par `@ManyToOne` à `Creator.videos` avec `@OneToMany(mappedBy="creator")`.
-2. Créer deux `JpaRepository` pour la persistance Java (JPA), alimenter H2 en mémoire (`jdbc:h2:mem:video-db`) et activer la console avec `spring.h2.console.enabled=true`.
-3. Placer les fichiers `.graphqls` sous `src/main/resources/graphql/` et faire correspondre chaque champ racine à une méthode du `@Controller`.
-4. Activer `spring.graphql.graphiql.enabled=true` et tester dans `http://localhost:8090/graphiql`.
-5. Lier `creatorById(id:22)` à `@Argument Long id` et traiter l’absence avec `DataFetcherExceptionResolverAdapter.resolveToSingleError` pour produire une erreur GraphQL explicite.
-6. Le TP écrit `id: Float` dans son schéma, alors que `ID` exprime mieux un identifiant dans un nouveau contrat.
+- A scalar is a leaf, so `title { name }` is invalid.
+- An object needs a selection set, so `creator` alone is invalid.
+- If `creator` is nullable and fails, preserve the title and return a null creator with an error path.
+- Aliases distinguish two calls such as `first: video(id: "1")` and `second: video(id: "2")`.
+- Fragments reuse field selections across compatible types.
+- Limit query complexity and enforce access checks when resolving sensitive fields.
 
-#### Schéma du service vidéo
+### TP 02 · Spring video service
+
+1. Map `Video.creator` with `@ManyToOne` and `Creator.videos` with `@OneToMany(mappedBy="creator")`.
+2. Create two `JpaRepository` interfaces for Java Persistence API access to H2 at `jdbc:h2:mem:video-db`.
+3. Place `.graphqls` files in `src/main/resources/graphql/` and bind root fields to a Spring `@Controller`.
+4. Enable `spring.graphql.graphiql.enabled=true` and test at `http://localhost:8090/graphiql`.
+5. Bind `creatorById(id:22)` using `@Argument Long id`.
+6. Map missing creators to an explicit GraphQL error with `DataFetcherExceptionResolverAdapter.resolveToSingleError`.
 
 ```graphql
-query {
-  videoList {
-    id
-    name
-  }
-}
 mutation {
   saveVideo(video: { name: "RPC", creator: { name: "Sam" } }) {
-    name
-  }
-}
-subscription {
-  notifyVideoChange {
     name
     creator {
       name
@@ -161,234 +288,395 @@ subscription {
 }
 ```
 
-#### Résolution côté serveur
+- The lab uses `name` on Video, unlike the illustrative `title` contract above.
+- `VideoRequest` contains `CreatorRequest`, while `saveCreator` accepts a creator input directly.
+- Keep input objects separate from persistence entities and map explicitly.
+- For subscriptions enable WebFlux, configure `spring.graphql.websocket.path=/graphql` and publish a `Flux<Video>` to connected subscribers.
 
-- `saveVideo` prend un `VideoRequest` contenant un `CreatorRequest` et `saveCreator` accepte directement un `CreatorRequest`.
-- Les objets de transfert (DTO, _Data Transfer Objects_) et ModelMapper isolent les entrées et sorties des entités persistées.
-- Pour l’abonnement, configurer `spring.graphql.websocket.path=/graphql` et utiliser WebFlux.
-- Le générateur du TP modifie la vidéo 1 environ chaque seconde et émet la vidéo mise à jour.
+## C02 · Caching
 
-## 3. Cache · C02
+### Where to cache
 
-**Cas du lancement d’un film.** Des lectures massives ciblent le même titre, rarement modifié, dont une copie légèrement ancienne reste acceptable.
+- **Read-heavy workload** — One write followed by millions of repeated reads can exhaust the database connection pool.
+  - Waiting requests accumulate, time out and trigger retries that amplify overload.
+  - Cache frequently reused, expensive reads that tolerate bounded staleness.
+  - Avoid low-reuse scans and stale authorization or balance decisions.
+- **Memory hierarchy** — Registers → processor caches → random-access memory (RAM) → solid-state drive (SSD) → hard disk drive (HDD).
+- **Application layers**
+  - Browser → reuse a local response.
+  - Content delivery network (CDN) → serve content from a nearby edge location and fetch from origin on a miss.
+  - In-process map → fast local lookup but inconsistent copies across instances.
+  - Redis → shared in-memory cache with a network hop.
+  - Database buffer pool → reuse pages while still processing queries.
 
-- Sans cache, le pool de connexions se remplit, les requêtes attendent, les délais expirent et les nouvelles tentatives aggravent la surcharge.
-- Un cache garde temporairement un sous-ensemble réutilisable pour réduire latence, charge en base et coût de calcul.
-- Éviter les résultats peu réutilisés, trop volumineux, très changeants ou exigeant une fraîcheur absolue.
+### Hit ratio and capacity
 
-### Où placer une copie ?
+- **Hit** — Usable cached value found.
+- **Miss** — Fetch from the source if needed.
+- **Hit ratio** — h = hits / (hits + misses).
+- **Database reads per second** — incoming reads × (1 − h), assuming one database read per miss.
+- **Required hit ratio** — 1 − database capacity / incoming rate, bounded below by zero.
+  - At 500,000 reads/s and capacity 10,000/s, target at least 98%.
+  - At 99% only 5,000 reads/s reach the database.
+  - At 99.9% only 500 reads/s remain.
 
-| Du plus rapide au plus lent | Latence indicative  | Propriété                             |
-| --------------------------- | ------------------- | ------------------------------------- |
-| Registres du processeur     | < 1 ns              | Très peu de valeurs                   |
-| Caches L1, L2, L3           | ≈ 1, 3–10, 10–20 ns | L3 souvent partagé, L4 facultatif     |
-| Mémoire vive (RAM)          | ≈ 100 ns            | Volatile comme les niveaux précédents |
-| Disque flash (SSD)          | ≈ 100 µs            | Persistant, sans mouvement mécanique  |
-| Disque magnétique (HDD)     | ≈ 10 ms             | Persistant, déplacement mécanique     |
+### Read and write strategies
 
-#### Du navigateur à la base
+| Pattern                   | Data path                                              | Main cost or risk                           |
+| ------------------------- | ------------------------------------------------------ | ------------------------------------------- |
+| Cache-aside               | App checks cache, loads database on miss, fills cache  | First miss is slow and app owns consistency |
+| Read-through              | Cache loads on behalf of the app                       | Requires a configured loader                |
+| Write-through             | Write through cache to persistent store before success | Higher write latency                        |
+| Write-behind / write-back | Acknowledge cache write, persist later                 | Pending writes may be lost or reordered     |
+| Write-around              | Write directly to storage and invalidate stale copies  | Next read misses                            |
 
-- **Niveaux de cache**
-  - Le navigateur réutilise localement une réponse.
-  - Un réseau de diffusion de contenu (CDN, _Content Delivery Network_) sert les copies depuis un serveur périphérique proche et contacte l’origine en cas d’absence.
-  - Une `HashMap` applicative est rapide mais isolée, dupliquée entre instances et perdue au redémarrage.
-  - Redis offre une copie en mémoire partagée entre instances avec un accès réseau.
-  - La base gère aussi son propre cache de pages qui évite des lectures disque.
+- **Key design** — Include tenant, resource ID, version and any locale or permission scope that changes the result.
+- **Time to live (TTL)** — Short TTL improves freshness but increases misses.
+- **Invalidation** — On a successful database update, remove or refresh affected keys, including cached lists.
+- **Stampede** — Many simultaneous misses overwhelm the origin.
+  - Randomize expirations with jitter across keys.
+  - Coalesce concurrent reloads for the same hot key.
 
-### Dimensionner et maintenir la fraîcheur
+### Eviction vs expiration
 
-- _Hit_ = valeur disponible, _miss_ = valeur à recharger.
-- Taux de succès $h = H/(H+M)$ pour $H$ hits et $M$ misses.
-- À une lecture en base par miss, charge en base $= D(1-h)$ pour une demande $D$ et taux minimal $h ≥ 1-C/D$ si la capacité vaut $C$.
-- À 500 000 lectures/s pour 10 000 requêtes/s admissibles, il faut au moins 98 % de hits.
-- Passer de 98 % à 99 % divise la charge résiduelle par deux, et 99,9 % laisse 500 requêtes/s.
+- **Expiration** — A deadline makes a key invalid.
+- **Eviction** — Memory pressure forces a victim choice even for valid entries.
 
-#### Clés et expiration
+**Trace** — Capacity three, insert A, B, C, read A again, then insert D.
 
-- Une clé doit inclure chaque paramètre qui modifie le résultat, par exemple `products:category=shoes:sort=price:page=2`.
-- La durée de vie (TTL, _Time To Live_) courte accroît les misses et une durée longue prolonge la possibilité de données périmées.
-- Disperser les expirations avec une petite variation aléatoire (_jitter_) évite une vague simultanée de rechargements.
-- Après une modification, supprimer la copie, la mettre à jour ou tolérer son ancienneté jusqu’à expiration selon le besoin métier.
+| Policy                      | Victim         | Key distinction                    |
+| --------------------------- | -------------- | ---------------------------------- |
+| First in, first out (FIFO)  | A              | Oldest insertion                   |
+| Least recently used (LRU)   | B              | Oldest last access                 |
+| Most recently used (MRU)    | A              | Newest last access                 |
+| Least frequently used (LFU) | B or C         | Lowest frequency, tie-break needed |
+| Random                      | Any            | Cheap, ignores popularity          |
+| TTL-based                   | Nearest expiry | Need deadlines to decide           |
 
-#### Stratégies de lecture et d’écriture
+- **Cache pollution** — A one-time scan can evict a hot LRU working set.
+- **Size matters** — A large object can displace many smaller useful entries.
+- **Evaluate** — Track hit ratio, bytes served, eviction rate, origin load and p95 latency together.
 
-| Stratégie                  | Chemin et compromis                                                                                                                 |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Cache-aside / lazy loading | L’application lit le cache puis, sur miss, lit la base et remplit le cache. En écriture, elle modifie la base puis invalide la clé. |
-| Read-through               | Le cache charge lui-même la donnée manquante via un chargeur configuré.                                                             |
-| Write-through              | L’écriture attend la mise à jour du cache et de la base. Les lectures suivantes sont rapides, l’écriture plus lente.                |
-| Write-behind / write-back  | Le cache acquitte avant la persistance différée, ce qui permet de grouper les écritures avec un risque de perte en cas de panne.    |
-| Write-around               | Écriture directe en base sans remplir le cache, utile si les valeurs sont rarement relues. Invalider toute ancienne copie.          |
+### Worked cache decisions
 
-- Read-through et write-through se combinent pour déléguer lectures et écritures au cache.
-- Avec cache-aside, un repli sur la base pendant une panne reste possible si la base absorbe la charge.
+- **Approximate access times**
+  - Registers under 1 ns, L1 around 1 ns, L2 around 3–10 ns and L3 around 10–20 ns.
+  - RAM around 100 ns, SSD around 100 microseconds and HDD around 10 ms.
+  - These are orders of magnitude, not guaranteed timings.
+- **Read latency** — If every request pays 2 ms for cache lookup and a miss adds 80 ms, a 95% hit ratio gives 2 + 0.05 × 80 = 6 ms on average.
+- **Example key** — `tenant:7:product:42:fr:v3` distinguishes language and schema version.
+- **Redis walkthrough**
+  - `GET product:42` → missing value triggers an application database read.
+  - `SET product:42 "Camera" EX 60` → cache for 60 seconds.
+  - `DEL product:42` → invalidate after a committed change.
+- **Consistency race** — A reader can load old data just before a write and refill the cache after invalidation.
+  - Check versions before accepting a refill or bypass the cache for strict reads.
+- **Workload choices**
+  - Read-through plus write-through centralizes loading and synchronous updates.
+  - Write-around avoids polluting memory with rarely reread writes.
+  - LFU protects consistently popular keys but stale counters may need aging.
+  - MRU can help cyclic scans if the newest item is unlikely to be reused soon.
+  - A TTL alone cannot guarantee enough free memory before expiration.
 
-### Quelle entrée supprimer ?
+## C03 · gRPC and Protocol Buffers
 
-L’expiration suit le temps, l’invalidation suit un changement et l’éviction libère de la place sous pression mémoire.
+### Follow a remote call
 
-| Politique                   | Victime                     | Limite ou usage                                                              |
-| --------------------------- | --------------------------- | ---------------------------------------------------------------------------- |
-| LRU · Least Recently Used   | Accès le plus ancien        | Bon départ pour la localité temporelle, sensible aux grands parcours uniques |
-| LFU · Least Frequently Used | Plus petit compteur d’accès | Popularité stable, ancienne popularité parfois trompeuse                     |
-| FIFO · First In, First Out  | Première entrée insérée     | Simple, les lectures ne changent rien                                        |
-| MRU · Most Recently Used    | Dernière entrée consultée   | Certains parcours cycliques dépassant la capacité                            |
-| Random                      | Entrée aléatoire            | Peu de suivi, peut évincer une clé populaire                                 |
+- **Remote procedure call (RPC)** — Invoke a method on another process through a local client stub.
+- **gRPC** — Uses HTTP/2 multiplexing and binary Protocol Buffers (Protobuf) in these labs.
+- **Contract** — A shared `.proto` defines messages and service methods for clients and servers in different languages.
+  - `double amount = 1;` → field type, name and wire tag, not a default amount.
+  - Keep field numbers stable and reserve deleted tags.
+  - `repeated Video videos = 1;` packs multiple values into one message.
+  - `stream` changes how many messages can travel in a direction.
 
-**Trace à refaire.** Capacité 3, insérer A, B, C, lire A puis insérer D donne B comme victime LRU, A en FIFO et A en MRU.
+| Bank method        | Request → response               | Pattern                 |
+| ------------------ | -------------------------------- | ----------------------- |
+| convert            | Request → Response               | Unary                   |
+| getCurrencyStream  | Request → stream Response        | Server streaming        |
+| performStream      | stream Request → Response        | Client streaming        |
+| fullCurrencyStream | stream Request → stream Response | Bidirectional streaming |
 
-- Le TTL seul ne libère aucune place à temps si tout est encore valide.
-- Un gros objet peu réutilisé peut évincer de nombreux petits objets utiles et polluer le cache.
-- Comparer par route les hits, les évictions, les expirations, la mémoire, le trafic en base et la latence.
+1. Compile the contract with `protoc` and the gRPC plugin.
+2. Implement and register the generated server base class.
+3. Create a client channel and a blocking or asynchronous stub.
+4. Serialize the request, transmit it, decode it and invoke the service.
+5. Send results with `onNext`, then finish with `onCompleted` or terminate on failure with `onError`.
 
-## 4. gRPC et Protocol Buffers · C03 et TP 03
+- **Failure semantics** — A deadline can expire after a server has committed a change.
+- **Retry safety** — Retry a write only with idempotency protection or equivalent guarantees.
+- **API choice** — GraphQL for client-selected views, gRPC for typed service calls and REST for resource-oriented HTTP endpoints.
 
-Un appel de procédure distante (RPC, _Remote Procedure Call_) ressemble à un appel local côté code, mais traverse le réseau avec des délais, des erreurs et des annulations possibles.
+### TP 03 · Three services
 
-### Transport, messages et modes de communication
+- **Bank** — Unary currency conversion via a blocking stub on port 5555.
+- **Customer** — Map entities to messages and return several customers in one response.
+- **Media** — HTTP controller → service client → gRPC stub → Media server on 9090.
+  - `getCreatorVideos` returns a single VideoStream message containing a list.
+  - The name VideoStream does not make it server streaming.
 
-- gRPC utilise ici le protocole HTTP/2 pour le transport et Protocol Buffers (Protobuf) pour la sérialisation binaire.
-- Un contrat `.proto` commun permet par exemple à un client Python d’appeler un serveur Java.
-- `message` décrit les champs typés, `service` regroupe les méthodes et `rpc` fixe le type de requête et de réponse.
-- Dans `double amount = 2;`, 2 identifie le champ sur le fil et doit rester stable.
-- `option java_package` choisit le paquet généré et `java_multiple_files = true` sépare les types de premier niveau.
-- Pour envelopper une valeur simple, importer `google/protobuf/wrappers.proto` puis utiliser par exemple `google.protobuf.StringValue`.
+### Practice contract and implementation
 
-| Méthode Bank         | Entrée → sortie                      | Modèle                                |
-| -------------------- | ------------------------------------ | ------------------------------------- |
-| `convert`            | `Request` → `Response`               | Unary, une réponse                    |
-| `getCurrencyStream`  | `Request` → `stream Response`        | Server streaming, plusieurs cotations |
-| `performStream`      | `stream Request` → `Response`        | Client streaming, bilan unique        |
-| `fullCurrencyStream` | `stream Request` → `stream Response` | Bidirectionnel, flux indépendants     |
+```proto
+syntax = "proto3";
+option java_package = "org.xproce.stubs";
+message Request { double amount = 1; string currency = 2; }
+message Response { double result = 1; }
+service BankService {
+  rpc convert(Request) returns (Response);
+  rpc getCurrencyStream(Request) returns (stream Response);
+  rpc performStream(stream Request) returns (Response);
+  rpc fullCurrencyStream(stream Request) returns (stream Response);
+}
+```
 
-**Piège.** `repeated Video videos = 1;` regroupe plusieurs vidéos dans un message et seul `stream` dans la signature change le mode de communication.
+- `message` describes the payload and `service` lists callable operations.
+- Use `google.protobuf.Empty` for no input payload and import `google/protobuf/empty.proto`.
+- Import `google/protobuf/wrappers.proto` to wrap a scalar such as `google.protobuf.StringValue`.
+- HTTP/2 streams share a connection and preserve message order within each direction of an RPC.
+- A blocking Java stub handles unary and server-streaming calls.
+- An asynchronous stub supports all four patterns and independent sends in bidirectional calls.
 
-### Du contrat à l’exécution
+#### Bank server and client
 
-1. Compiler le contrat avec `protoc` et le plugin gRPC via Maven pour générer messages, base serveur et stub client.
-2. Étendre `BankServiceGrpc.BankServiceImplBase`, redéfinir `convert` et lire `currencyFrom`, `amount` et `currencyTo`.
-3. Construire la réponse avec `newBuilder()`, les setters et `build()` en appliquant le taux fixe du TP, `result = amount * 12.14`.
-4. Envoyer la réponse avec `responseObserver.onNext(response)` puis terminer par `onCompleted()` ou signaler un échec par `onError(...)`.
-5. Enregistrer le service avec `ServerBuilder.forPort(5555).addService(...).build()`, démarrer avec `start()` et garder le serveur actif avec `awaitTermination()`.
-6. Côté client, créer un `ManagedChannel` vers `localhost:5555`, puis `BankServiceGrpc.newBlockingStub(channel)` et appeler `blockingStub.convert(request)`.
-7. Le stub encode la requête, le serveur la décode et exécute la méthode, puis la réponse suit le trajet inverse.
-8. Gérer les délais et annulations, puis fermer le canal avec `shutdown()` et libérer les ressources du serveur.
+- `mvn compile` generates Bank message classes and BankServiceGrpc from Bank.proto.
+- Extend `BankServiceGrpc.BankServiceImplBase` and override `convert`.
+- Build the immutable response with `newBuilder()`, setters and `build()`.
+- For a successful unary call, send exactly one response before completion.
 
-| Atelier                    | À savoir reconstruire                                                                                                                                                                                 |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bank                       | `Bank.proto` des deux côtés, `mvn compile` génère `Bank` et `BankServiceGrpc` dans `org.xproce.stubs`.                                                                                                |
-| Customer                   | `mvn validate package` génère `CustomerServiceGrpc` et `CustomerServiceOuterClass`. Injecter `CustomerRepository` et `CustomerMapper` dans la classe `@GrpcService` et activer la configuration gRPC. |
-| Customer · lecture         | `getAllCustomers` reçoit un message vide, transforme les entités via `fromCustomer`, puis `addAllCustomers` produit une réponse avec un champ `repeated`.                                             |
-| Customer · autres méthodes | `getCustomerById` recherche puis convertit le résultat et `saveCustomer` convertit la requête en entité avant sauvegarde.                                                                             |
-| Media                      | Le parent Maven regroupe `proto`, `mediaserver`, `mediaclient`. Les deux derniers dépendent de `proto` pour partager le contrat généré.                                                               |
-| Media · parcours           | `POST /addVideo` → `VideoController` → `VideoServiceClient` → stub bloquant `uploadVideo` → serveur → `Video` Protobuf → mapper → `VideoDto`.                                                         |
+```java
+Server server = ServerBuilder.forPort(5555)
+    .addService(new BankGrpcService()).build().start();
+server.awaitTermination();
+```
 
-### Communication entre services Media
+```java
+ManagedChannel channel = ManagedChannelBuilder
+    .forAddress("localhost", 5555).usePlaintext().build();
+var stub = BankServiceGrpc.newBlockingStub(channel);
+try {
+    var response = stub.convert(request);
+} finally {
+    channel.shutdown();
+}
+```
 
-- **Rôles dans l’échange gRPC**
-  - Côté serveur Media, `grpc.server.port=9090` et `@GrpcService` exposent le service à tester avec BloomRPC en important le contrat.
-  - Côté client, `@GrpcClient("mediaserver")` correspond à `grpc.client.mediaserver.address=static://localhost:9090` et `grpc.client.mediaserver.negotiationType=plaintext` pour le test local en clair.
-- `getCreator`, `getVideo` et `getCreatorVideos` complètent le service, ce dernier retournant un seul `VideoStream` contenant une liste.
+#### Customer and Media
 
-## 5. Filtres de Bloom · C04
+- **Customer** — `mvn validate package` generates CustomerServiceGrpc and CustomerServiceOuterClass.
+  - Inject CustomerRepository and CustomerMapper into the `@GrpcService`.
+  - `getAllCustomers` maps entities using `fromCustomer` and collects results using `addAllCustomers`.
+  - `getCustomerById` looks up and maps one entity.
+  - `saveCustomer` maps the request to an entity before saving.
+- **Media** — Both mediaserver and mediaclient depend on the shared Maven proto module.
+  - Server → set `grpc.server.port=9090`, register `@GrpcService` and test the imported contract with BloomRPC.
+  - Client → bind `@GrpcClient("mediaserver")` to `grpc.client.mediaserver.address=static://localhost:9090`.
+  - Use `grpc.client.mediaserver.negotiationType=plaintext` only for the local exercise.
+  - `POST /addVideo` → VideoController → VideoServiceClient → uploadVideo → returned Protobuf Video → mapper → VideoDto.
+  - `getVideo` and `getCreator` retrieve individual records.
 
-Le filtre de Burton Bloom (1970) teste l’appartenance avec peu de mémoire sans conserver les objets eux-mêmes.
+## C04 · Bloom filters
 
-1. Initialiser $m$ bits à zéro et choisir $k$ fonctions de hachage déterministes bien réparties.
-2. Pour insérer $x$, mettre à 1 toutes les positions $h_i(x)$ comprises entre 0 et $m-1$.
-3. Pour interroger $x$, recalculer les mêmes positions en temps $O(k)$ au pire.
-4. Un seul zéro prouve l’absence dans l’ensemble inséré, tandis que tous les bits à 1 indiquent une présence possible.
+### Membership test
 
-**Exemple calculé.** A touche {1, 4} et B touche {4, 6}, donc C qui touche {1, 6} donne un faux positif et D qui touche {2, 4} est absent.
+1. Allocate m zero bits for n expected distinct keys and choose k hash functions.
+2. Insert a key by setting its k positions to one.
+3. Query the same positions with the same hash functions.
+   - At least one zero → definitely absent from the represented set.
+   - All ones → possibly present because different keys can set the same bits.
+4. Confirm positives against an exact source whenever a wrong answer matters.
 
-### Risques et usages
+- **False positive** — An absent key passes the test.
+- **No false negatives** — Requires complete insertion, consistent hashing and intact bits.
+- **Unsafe deletion** — Clearing a shared bit can hide a different key.
+- **Cost** — O(k) insert and lookup with m bits of packed storage and no stored values.
 
-- Effacer le bit 4 pour retirer A ferait perdre B, d’où l’absence de suppression directe dans le filtre classique.
-- La garantie sans faux négatifs suppose des insertions complètes, les mêmes hachages et aucune suppression incorrecte.
-- Pour un pseudo, une clé de base ou une adresse web, écarter les absences certaines puis vérifier les candidats avec la source exacte.
-- Dans Spark, construire le filtre sur les identifiants des clients VIP, le diffuser et préfiltrer les commandes avant redistribution (_shuffle_) puis jointure exacte.
+### Size the filter
 
-### Dimensionnement
+- **Target false-positive probability p** — Use a fraction such as 0.01 for 1%.
+- **Bits** — m = ceil(−n ln(p) / (ln 2)²).
+- **Hash count** — k ≈ (m/n) ln 2, rounded to a positive integer.
+- **Estimated false-positive rate** — (1 − exp(−kn/m))ᵏ.
+- **Packed bytes** — ceil(m/8).
+- **Example** — 1,000 keys at 1% → 9,586 bits, 7 hashes and 1,199 bytes.
+- **Trade-off** — Too few hashes leave collisions, too many saturate the array and increase work.
 
-Pour $n$ identifiants distincts et une probabilité cible $p$ exprimée entre 0 et 1, sous hypothèse de hachages uniformes et indépendants,
+### Variants and use cases
 
-$$
-p_{\mathrm{FP}}\approx(1-e^{-kn/m})^k,\qquad
-m=\left\lceil\frac{-n\ln p}{(\ln 2)^2}\right\rceil,\qquad
-k\approx\frac{m}{n}\ln 2.
-$$
+| Structure      | Mechanism                                                   | Limitation                                 |
+| -------------- | ----------------------------------------------------------- | ------------------------------------------ |
+| Standard Bloom | Shared bits                                                 | Cannot safely clear a bit                  |
+| Counting Bloom | Increment and decrement counters for known insertions       | Extra memory and overflow risk             |
+| Scalable Bloom | Add layers as capacity grows and tighten error budgets      | Check every layer before declaring absence |
+| Cuckoo filter  | Store fingerprints in two candidate buckets with relocation | Insertions can fail under high load        |
 
-#### Application numérique
+- **Spark join** — Build a filter from the smaller side, discard definite nonmatches on the large side of an inner join, then join survivors exactly.
+- **Username availability** — A positive triggers an exact lookup and a unique constraint protects concurrent registration.
+- **Negative lookup protection** — Skip the database only if the filter covers every valid key.
 
-- Arrondir $k$ à un entier positif et convertir les bits en octets en divisant par 8 avec arrondi supérieur pour un tableau compact.
-- Pour 1 000 identifiants à 1 %, prendre 9 586 bits, soit 1 199 octets compacts, et 7 hachages.
-- Augmenter $m$ réduit les collisions, augmenter $n$ à taille fixe sature le filtre et trop de hachages remplissent trop vite le tableau.
-- Le `boolean[]` pédagogique ne garantit pas le stockage compact à un bit par case.
-- Le TP combine deux hachages par `Math.floorMod(h1 + (long) i * h2, m)` avec `h2` non nul pour obtenir des indices valides même si le hachage est négatif.
+### TP 04 · Safe training-data deduplication
 
-### Variantes
+| Bloom answer | Exact check           | Action                                          |
+| ------------ | --------------------- | ----------------------------------------------- |
+| Negative     | Skip preliminary read | Atomically insert if absent                     |
+| Positive     | Key exists            | Count a duplicate                               |
+| Positive     | Key absent            | Count a false positive and try atomic insertion |
 
-| Besoin         | Mécanisme                                                                                                                      | Coût ou risque                                                                                 |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| Counting Bloom | Remplacer chaque bit par un compteur, incrémenter à l’ajout et décrémenter pour une occurrence réellement insérée              | Plus de mémoire, débordement ou retrait injustifié pouvant fausser les réponses                |
-| Scalable Bloom | Ajouter à saturation un filtre plus grand avec un budget d’erreur plus strict, interroger les couches jusqu’au premier positif | Plusieurs consultations, absence seulement si toutes les couches répondent non                 |
-| Cuckoo         | Stocker une empreinte courte dans l’un de deux compartiments candidats et rechercher dans les deux                             | Collision possible, insertion difficile à forte occupation, suppression d’une empreinte connue |
+- **Correctness** — Only the worker that wins the insertion accepts the record.
+- **Risk** — Dropping every Bloom positive silently removes new training examples.
+- **Recovery** — Rebuild from durable IDs and bypass incomplete filters until ready.
+- **Lab result** — 100,000 records, 90,000 unique IDs and 10,000 duplicates.
+  - 10,157 exact reads − 10,000 duplicates = 157 false positives.
+  - 157 / 90,000 ≈ 0.174% observed during filling.
+  - 89,843 avoided reads × 50 microseconds ≈ 4.49 seconds of gross savings.
+  - More duplicates mean fewer skipped reads and less benefit from the filter.
 
-#### Taux d’erreur et limites
+### Worked filter trace and extensions
 
-- Pour des couches indépendantes, $p_{\rm total}=1-\prod_i(1-p_i)$, soit 2,98 % pour 1 % et 2 %.
-- Cuckoo calcule le second compartiment par `i2 = i1 XOR hash(empreinte)` où XOR désigne le ou exclusif.
-- Si les deux sont pleins, déplacer une empreinte vers son autre compartiment jusqu’à trouver une place ou atteindre la limite de déplacements.
-- Dans C04 p. 40, `5E` remplace `77` dans le compartiment 0 et `77` rejoint `0 XOR 3 = 3` sans connaître la clé initiale.
-- **Point à vérifier avec l’enseignant.** C04 p. 38 affiche une approximation Cuckoo $8nf/m$ qui peut dépasser 1 et croît avec la longueur de l’empreinte, donc ne pas l’utiliser telle quelle comme probabilité.
+- **Toy example** — Insert A at positions 1, 4, 6 and B at 2, 4, 7.
+  - C probes 1, 2, 7 → false positive if C was never inserted.
+  - D probes 1, 3, 7 → definitely absent because position 3 is zero.
+  - Clearing position 4 to delete A also breaks B.
+- **Counting Bloom** — A counter at position 4 goes from 2 to 1 after deleting A once.
+  - Decrement only for an occurrence known to exist.
+  - A counter with b bits holds at most 2ᵇ − 1.
+- **Scalable Bloom** — For independent layers with rates pᵢ, the total rate is 1 − ∏(1 − pᵢ).
+  - A safe upper bound is the sum of the layer budgets.
+  - Budgets 0.5%, 0.25%, 0.125% and so on stay within 1%.
+- **Cuckoo lookup and insertion**
+  - Compute fingerprint f and bucket i₁ from the key.
+  - Compute i₂ = i₁ XOR hash(f), where XOR means exclusive OR.
+  - Search both buckets for f.
+  - If both are full, displace a fingerprint to its alternate bucket and stop after a bounded number of kicks.
+  - In the lecture example 5E replaces 77 in bucket 0 and 77 moves to 0 XOR 3 = 3.
+  - Longer fingerprints decrease collision probability at the cost of more bits per entry.
+  - The expression 8nf/m on C04 slide 38 can exceed one and should not be treated as a general probability.
 
-## 6. Déduplication de données d’apprentissage · TP 04
+### Reproduce the lab
 
-**Décision métier.** Accepter la première apparition de chaque `record_id` normalisé et écarter uniquement les répétitions confirmées.
+```sh
+python generate_dataset.py --preset sample
+python generate_dataset.py --unique 90000 --duplicates 10000 --seed 42
+```
 
-- Définir une identité stable avant hachage et appliquer les mêmes règles de normalisation à l’insertion et à la recherche.
-- Comparer `incoming.csv` et `expected-results.csv` ligne par ligne en conservant l’ordre, puisque deux lignes de même identifiant peuvent avoir des décisions différentes.
-- `python generate_dataset.py --preset sample` crée huit lignes dont les 4ᵉ et 7ᵉ répètent `r002` et `r001`.
-- `python generate_dataset.py --unique 90000 --duplicates 10000 --seed 42` reproduit la configuration complète dans `data/`.
+- Use the record ID as identity and compare the incoming stream against the expected retained records.
+- The eight-row sample repeats r002 and r001 on rows 4 and 7.
+- Compare `processBaseline` and `process` on the same ordered records with fresh state.
+- Size for 90,000 distinct keys at 1% → 862,700 positions and 7 hashes.
+- Use `Math.floorMod(h1 + (long) i * h2, m)` with nonzero h2 to derive bounded indices from two hashes.
+- A Java boolean array is not guaranteed to use one bit per entry.
+- The filter adds memory because the exact store remains necessary.
+- The lab's illustrative runtimes are 5,300 ms baseline and 700 ms with Bloom.
+- An initially empty filter explains why the observed rate is lower than the final design target.
+- For a fixed-load test, prefill the filter and probe 10,000 known absent IDs without inserting them.
+- Divide false positives by absent probes, excluding genuine duplicates.
 
-| Test Bloom          | Lecture exacte `contains` | Suite                                                  |
-| ------------------- | ------------------------- | ------------------------------------------------------ |
-| Absent              | Évitée                    | Tenter l’insertion atomique                            |
-| Possible et présent | Oui                       | Compter un doublon et rejeter                          |
-| Possible et absent  | Oui                       | Compter un faux positif et tenter l’insertion atomique |
+#### When does the filter pay off?
 
-### Concurrence et reprise après panne
+- With duplicate fraction d and false-positive rate p, expected skipped reads ≈ N × (1 − d) × (1 − p).
+- At 90% duplicates, 100,000 records and p = 1%, this saves about 9,900 reads.
+- The filter pays off when saved read time exceeds hashing, maintenance and synchronization costs.
+- With zero lookup delay, hashing can make the filtered run slower.
+- For parallel workers, a separate check followed by an insert permits races.
+- Use a durable unique key or an atomic insert-if-absent and update the filter after successful admission.
+- A process-local concurrent map protects one process but cannot coordinate separate machines.
+- Record the dataset version, seed, ordering, parameters and output counts before comparing timings.
 
-- `addIfAbsent(id)` arbitre en dernier ressort, car deux travailleurs peuvent observer simultanément une absence.
-- Seul le gagnant ajoute l’identifiant au filtre et accepte la ligne.
-- Rejeter tous les positifs supprimerait de vrais exemples nouveaux et pourrait biaiser l’apprentissage.
-- Utiliser un stockage exact durable partagé et reconstruire le filtre depuis celui-ci au démarrage avec `rebuildFilterFromExactStore()`.
-- Le `ConcurrentHashMap.newKeySet()` local ne persiste pas au redémarrage et le filtre pédagogique est prévu pour un seul thread.
+## Architecture practice · Draw from memory
 
-### Lire les résultats et refaire les calculs
+### 1 · Product lookup with failover
 
-Exemple du TP avec 90 000 nouveaux identifiants, 10 000 répétitions, 862 700 positions, 7 hachages et 50 µs par lecture simulée.
+**Prompt** — Return product details and current stock even if one server fails.
 
-| Indicateur                  | Stockage exact seul |      Avec Bloom |
-| --------------------------- | ------------------: | --------------: |
-| Acceptés / doublons         |     90 000 / 10 000 | 90 000 / 10 000 |
-| Lectures exactes            |             100 000 |          10 157 |
-| Lectures évitées            |                   0 |          89 843 |
-| Durée indicative du support |            5 300 ms |          700 ms |
+```text
+Client → gateway → load balancer
+                    ├─ 30% → S1 ─┐
+                    ├─ 30% → S2 ─┼→ shared product cache
+                    └─ 40% → S3 ─┘          │ miss
+                                            ↓
+Product service → Stock service       Product database
+```
 
-- En exécution séquentielle cohérente, lectures = doublons + faux positifs, donc 10 157 − 10 000 = 157 faux positifs.
-- Taux observé pendant le remplissage = 157 / 90 000 ≈ 0,174 %, inférieur à la cible finale de 1 % car le filtre commence vide.
-- Pour mesurer le taux de faux positifs (FPR, _False Positive Rate_) à charge fixe, préremplir, tester 10 000 identifiants certainement absents sans les insérer et diviser les positifs par 10 000.
-- Le gain brut simulé sur les lectures vaut 89 843 × 50 µs ≈ 4,49 s avant coût du filtre.
-- Avec des lectures gratuites, beaucoup de doublons ou une insertion atomique seule suffisante, le gain peut disparaître.
+- **Read path** — Web handler → service → cache → data access object (DAO) on miss.
+- **Return path** — Fill cache on a database hit, check live stock and return the combined response.
+- **Failure** — Remove S3 and renormalize the remaining weights to 50/50.
+- **Capacity** — Each survivor must handle 50 instead of 30 calls per 100, about 67% more.
 
-**Protocole MLOps** (_Machine Learning Operations_)
+### 2 · Reject nonexistent IDs cheaply
 
-1. Comparer `processBaseline` et `process` sur le même flux avec des états neufs et vérifier les décisions avant les temps.
-2. Partir de $(m,k,n)=(1000,3,100)$ et modifier séparément $m$ à 2 000, $k$ à 5 ou $n$ à 300.
-3. Répéter en variant le délai de lecture et la proportion de doublons, puis relever durée, mémoire, FPR et lectures évitées.
-4. Versionner données ou empreinte de contrôle, graine, ordre et paramètres, exporter les métriques en CSV ou JSON et éviter les données sensibles dans les journaux.
-5. Automatiser tests et mesures en intégration continue, avec MLflow pour le suivi et Docker pour la reproductibilité si nécessaire.
+```text
+Client → API server → in-memory Bloom filter
+                      ├─ negative and complete → 404
+                      └─ possible match → Redis
+Redis ─┬─ hit → 200
+       └─ miss → database ─┬─ found → fill Redis → 200
+                           └─ absent → 404
+```
+
+- **Invariant** — Bloom must represent all valid database keys, including keys evicted from Redis.
+- **Creation** — Update every serving filter before making a key visible or bypass stale filters.
+- **Outage** — An unavailable database leaves existence unknown, so return a temporary failure such as 503.
+- **Protocol** — The gRPC equivalent of a missing resource is NOT_FOUND.
+
+### 3 · Streaming platform
+
+**Practice reconstruction from a classmate's sketch** — Separate browsing, playback and ingestion.
+
+```text
+TV / web / mobile → balancer → GraphQL gateway
+                                ├─ gRPC → User and Billing
+                                ├─ gRPC → Catalog → Bloom → Redis → database
+                                ├─ gRPC → Recommendations
+                                └─ gRPC → Playback → authorize → signed link
+
+Client → CDN ─┬─ hit → video segment to client
+              └─ miss → object storage → CDN → client
+
+Upload → object storage → Kafka event → transcoding workers
+       → encoded segments in object storage → publish catalog entry
+```
+
+- **Browse** — Authenticate the token, rate-limit callers and fetch only fields requested by that screen.
+- **Play** — Check access rights before issuing the signed link.
+- **Upload** — Publish a file reference and make retries safe with a unique video, version and resolution key.
+- **Storage** — Use transactions for billing, partition viewing history by user and replicate for availability.
+- **Consistent hashing** — Limit key movement as servers join or leave.
+
+### Defend your diagram
+
+- **Product** — Bind the ID in `SELECT * FROM Product WHERE id = ?` rather than constructing a query from input.
+  - A cached product description does not establish current stock.
+  - A single reverse proxy can implement both gateway rules and balancing.
+- **Membership** — For a Redis miss, only the authoritative store can distinguish a missing cache entry from a false positive.
+  - If node-local filters differ, compare their versions and sample rejected IDs against the database.
+- **Streaming** — Keep large video files off the GraphQL and gRPC request path.
+  - Playback events feed viewing history and recommendations separately from upload events.
+  - A CDN miss fetches the segment from the origin and caches it for future viewers.
+  - Sharding splits different records across nodes while replication copies the same records to multiple nodes.
+  - A failed recommendation service can degrade to a popular list without bypassing billing checks.
+
+### Compare web service styles from the board
+
+| Style                                | Typical representation                    | Selection rule                          |
+| ------------------------------------ | ----------------------------------------- | --------------------------------------- |
+| Simple Object Access Protocol (SOAP) | Extensible Markup Language (XML) envelope | Contract-driven integration             |
+| REST                                 | JSON or XML                               | Resource operations over HTTP           |
+| GraphQL                              | Typed query and JSON result               | Caller chooses nested fields            |
+| gRPC                                 | Protobuf messages over HTTP/2             | Typed calls or streams between services |
+
+## Three reasoning questions · Cover the answers first
+
+1. **Why is one target overloaded despite equal connection counts?**
+   - Persistent connections carry different request volumes.
+   - Try L7 request balancing if the application protocol allows it.
+   - Compare per-target throughput and p95 against extra proxy processing.
+2. **Why do newly created products return 404 on only one server?**
+   - That server's Bloom filter may lag behind the database.
+   - Bypass it during rebuild and monitor rejected IDs and extra database traffic.
+3. **Why does adding servers fail to speed up a GraphQL video list?**
+   - N+1 creator queries can leave the database saturated.
+   - Batch distinct keys and compare database calls per page and p95.
+   - Request-scoped batching adds coordination but avoids leaking results between users.
 
 ---
 
