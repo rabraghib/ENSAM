@@ -1,0 +1,214 @@
+{
+  "title": "Analyse des coûts · Express",
+  "description": "30 calculs et décisions. Poser les opérations avant de répondre.",
+  "questions": [
+    {
+      "text": "Une couturière est payée à la pièce pour un seul modèle. Comment classer cette rémunération ?",
+      "options": [
+        "Directe et fixe",
+        "Indirecte et fixe",
+        "Directe et variable"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le modèle est identifiable et le total varie avec le nombre de pièces."
+    },
+    {
+      "text": "Un local coûte 9 000 DH par mois. La production passe de 900 à 1 500 unités sans changer de local. Quel est le nouveau loyer unitaire ?",
+      "options": ["6 DH", "15 DH", "10 DH"],
+      "correctAnswersIdx": [0],
+      "explanation": "9 000 / 1 500 = 6 DH. Le loyer total reste fixe."
+    },
+    {
+      "text": "Un atelier coûte 2 000 DH pour 100 h et 3 200 DH pour 200 h. Quel est son coût fixe si la fonction est linéaire ?",
+      "options": ["2 000 DH", "800 DH", "1 200 DH"],
+      "correctAnswersIdx": [1],
+      "explanation": "Le taux variable est 1 200 / 100 = 12 DH par heure. Le fixe vaut 2 000 − 1 200."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels postes sont des charges supplétives en analyse des coûts ?",
+      "options": [
+        "Impôt sur le résultat",
+        "Loyer déjà comptabilisé au même montant",
+        "Rémunération conventionnelle du travail non salarié de l’exploitant",
+        "Rémunération théorique des capitaux propres"
+      ],
+      "correctAnswersIdx": [2, 3],
+      "explanation": "Ces coûts économiques sont ajoutés alors qu’ils ne figurent pas dans les charges comptables."
+    },
+    {
+      "text": "Les capitaux propres valent 240 000 DH. À 9 % par an, quelle charge supplétive retenir pour deux mois ?",
+      "options": ["1 800 DH", "3 600 DH", "21 600 DH"],
+      "correctAnswersIdx": [1],
+      "explanation": "240 000 × 0,09 × 2 / 12 = 3 600 DH."
+    },
+    {
+      "text": "Une prime annuelle de 18 000 DH est payée en janvier. Quel montant incorporer à février si la couverture est uniforme ?",
+      "options": ["1 500 DH", "18 000 DH", "0 DH"],
+      "correctAnswersIdx": [0],
+      "explanation": "La charge est répartie sur les douze mois couverts."
+    },
+    {
+      "text": "Une machine coûte 24 000 DH par an en amortissement comptable et 18 000 DH en charge d’usage. Quel ajustement mensuel appliquer aux charges comptables ?",
+      "options": ["Ajouter 500 DH", "Retirer 500 DH", "Retirer 1 500 DH"],
+      "correctAnswersIdx": [1],
+      "explanation": "La différence mensuelle est (18 000 − 24 000) / 12 = −500 DH."
+    },
+    {
+      "text": "Charges comptables de 80 000 DH dont 4 000 DH non incorporables. Ajouter 2 500 DH supplétifs et remplacer 3 000 DH par 3 800 DH. Quel total analytique ?",
+      "options": ["79 300 DH", "77 700 DH", "78 500 DH"],
+      "correctAnswersIdx": [0],
+      "explanation": "80 000 − 4 000 + 2 500 + 800 = 79 300 DH."
+    },
+    {
+      "text": "Une assurance de 15 000 DH est ventilée selon des surfaces de 200, 300 et 500 m². Quelle part reçoit le deuxième centre ?",
+      "options": ["7 500 DH", "3 000 DH", "4 500 DH"],
+      "correctAnswersIdx": [2],
+      "explanation": "La clé du deuxième centre vaut 300 / 1 000, soit 30 %."
+    },
+    {
+      "text": "Deux auxiliaires A et B ont 9 000 et 6 000 DH avant échanges. A donne 20 % à B et B donne 10 % à A. Quelle équation définit B après échanges ?",
+      "options": [
+        "B = 9 000 + 0,20 A",
+        "B = 6 000 + 0,20 A",
+        "B = 6 000 + 0,10 A"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "B ajoute à son total primaire les 20 % reçus de A."
+    },
+    {
+      "text": "Après échanges, A = 8 000 + 0,20 B et B = 9 000 + 0,10 A. Quel est le total de A en DH ?",
+      "options": ["11 000", "9 800", "10 000"],
+      "correctAnswersIdx": [2],
+      "explanation": "A = 9 800 + 0,02 A. Donc 0,98 A = 9 800 et A = 10 000."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels contrôles effectuer après une répartition secondaire complète sans arrondi ?",
+      "options": [
+        "Soldes des auxiliaires nuls",
+        "Coûts unitaires identiques dans tous les centres",
+        "Total global augmenté des transferts internes",
+        "Somme des centres principaux égale au total primaire global"
+      ],
+      "correctAnswersIdx": [0, 3],
+      "explanation": "Les transferts déplacent les charges sans en créer."
+    },
+    {
+      "text": "Un centre de 36 000 DH traite 9 000 kg. Quel coût imputer à un produit utilisant 750 kg ?",
+      "options": ["4 500 DH", "750 DH", "3 000 DH"],
+      "correctAnswersIdx": [2],
+      "explanation": "Le kilogramme coûte 4 DH. On impute 750 × 4."
+    },
+    {
+      "text": "La distribution coûte 18 000 DH pour 600 000 DH de ventes. L’unité d’œuvre correspond à 100 DH de chiffre d’affaires. Quel est son coût ?",
+      "options": ["0,03 DH", "3 DH", "30 DH"],
+      "correctAnswersIdx": [1],
+      "explanation": "600 000 / 100 = 6 000 unités d’œuvre. 18 000 / 6 000 = 3 DH."
+    },
+    {
+      "text": "On achète 500 kg à 20 DH HT avec 10 % de remise et 500 DH de transport. Quel coût d’achat au kg hors TVA récupérable ?",
+      "options": ["21 DH", "18 DH", "19 DH"],
+      "correctAnswersIdx": [2],
+      "explanation": "Le coût total est 10 000 − 1 000 + 500 = 9 500 DH pour 500 kg."
+    },
+    {
+      "text": "Le stock initial vaut 1 200 DH pour 100 pièces. On achète 200 pièces à 15 DH, frais inclus. Quel CMUP de période ?",
+      "options": ["13,50 DH", "14 DH", "15 DH"],
+      "correctAnswersIdx": [1],
+      "explanation": "Le coût moyen unitaire pondéré vaut (1 200 + 3 000) / 300."
+    },
+    {
+      "text": "Stock initial de 50 unités à 8 DH, puis 30 sorties, puis 20 entrées à 12 DH. Quel CMUP après cette entrée ?",
+      "options": ["12 DH", "9,14 DH", "10 DH"],
+      "correctAnswersIdx": [2],
+      "explanation": "Il reste 20 unités à 8 DH. (160 + 240) / 40 = 10 DH."
+    },
+    {
+      "text": "En FIFO, on sort 90 unités après deux entrées de 60 à 5 DH puis 80 à 7 DH. Quelle valeur sort ?",
+      "options": ["510 DH", "450 DH", "630 DH"],
+      "correctAnswersIdx": [0],
+      "explanation": "Premier entré, premier sorti. 60 × 5 + 30 × 7 = 510 DH."
+    },
+    {
+      "text": "Stock initial de 120 kg, entrées de 380 kg et sorties de 420 kg. Le stock réel est de 75 kg. Quel écart à 6 DH/kg ?",
+      "options": ["Mali de 450 DH", "Mali de 30 DH", "Boni de 30 DH"],
+      "correctAnswersIdx": [1],
+      "explanation": "Le stock théorique vaut 80 kg. Il manque 5 kg à 6 DH."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels coûts entrent dans le coût de production d’un lot ?",
+      "options": [
+        "Commission sur la vente du lot",
+        "Main-d’œuvre directe de fabrication",
+        "Matière consommée à son coût de sortie",
+        "Frais indirects de fabrication imputés"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "La commission relève de la distribution après fabrication."
+    },
+    {
+      "text": "Matières 24 000 DH, main-d’œuvre 16 000 DH, atelier 10 000 DH. Pour 2 000 unités terminées sans en-cours, quel coût unitaire ?",
+      "options": ["25 DH", "17 DH", "20 DH"],
+      "correctAnswersIdx": [0],
+      "explanation": "Les charges de fabrication totalisent 50 000 DH pour 2 000 unités."
+    },
+    {
+      "text": "Un atelier engage 75 000 DH. Les en-cours passent de 8 000 à 11 000 DH. Quel coût pour les produits achevés ?",
+      "options": ["78 000 DH", "86 000 DH", "72 000 DH"],
+      "correctAnswersIdx": [2],
+      "explanation": "On ajoute l’en-cours initial et on retire le final. 75 000 + 8 000 − 11 000."
+    },
+    {
+      "text": "80 pièces inachevées ont reçu toute la matière à 15 DH et 25 % de la transformation à 20 DH par pièce finie. Quelle valeur retenir ?",
+      "options": ["2 800 DH", "700 DH", "1 600 DH"],
+      "correctAnswersIdx": [2],
+      "explanation": "80 × (15 + 0,25 × 20) = 1 600 DH."
+    },
+    {
+      "text": "Un lot coûte 20 000 DH. Des déchets sont vendus 900 DH avec 150 DH de frais de vente. Quel coût reste au lot après récupération nette ?",
+      "options": ["19 250 DH", "20 750 DH", "19 100 DH"],
+      "correctAnswersIdx": [0],
+      "explanation": "La récupération nette de 750 DH réduit le coût du lot."
+    },
+    {
+      "text": "Une production coûte 48 000 DH pour 800 unités. Sans stock initial, 600 unités sont vendues. Quel coût de production des ventes ?",
+      "options": ["12 000 DH", "36 000 DH", "48 000 DH"],
+      "correctAnswersIdx": [1],
+      "explanation": "Une unité coûte 60 DH. Seules les 600 unités vendues passent au coût de revient."
+    },
+    {
+      "text": "Le coût de production des articles vendus atteint 36 000 DH. La distribution coûte 4 500 DH et les autres frais hors production imputables 1 500 DH. Quel coût de revient ?",
+      "options": ["36 000 DH", "40 500 DH", "42 000 DH"],
+      "correctAnswersIdx": [2],
+      "explanation": "On ajoute aux articles vendus les deux charges hors production."
+    },
+    {
+      "text": "On vend 600 pièces à 85 DH. Leur coût de revient total est 42 000 DH. Quel résultat analytique ?",
+      "options": ["15 DH", "51 000 DH", "9 000 DH"],
+      "correctAnswersIdx": [2],
+      "explanation": "Le chiffre d’affaires atteint 51 000 DH. Retirer le coût de revient donne 9 000 DH."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels écarts diminuent le résultat analytique pour retrouver le résultat comptable ?",
+      "options": [
+        "Un mali physique absent des coûts théoriques",
+        "Une charge supplétive",
+        "Un produit comptable exclu des produits analytiques",
+        "Une charge comptable exclue des coûts"
+      ],
+      "correctAnswersIdx": [0, 3],
+      "explanation": "La charge exclue et le manque de stock réduisent le résultat comptable."
+    },
+    {
+      "text": "Un résultat analytique de 9 000 DH inclut 800 DH de charges supplétives. Il exclut 300 DH de charges comptables. Sans autre écart, quel résultat comptable ?",
+      "options": ["10 100 DH", "8 500 DH", "9 500 DH"],
+      "correctAnswersIdx": [2],
+      "explanation": "9 000 + 800 − 300 = 9 500 DH."
+    },
+    {
+      "text": "Une activité de réglage coûte 12 000 DH pour 40 réglages. En méthode ABC, combien imputer à un lot ayant exigé 6 réglages ?",
+      "options": ["1 800 DH", "2 000 DH", "300 DH"],
+      "correctAnswersIdx": [0],
+      "explanation": "Chaque réglage coûte 300 DH. Le lot consomme six unités de cet inducteur."
+    }
+  ]
+}
