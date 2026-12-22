@@ -1,0 +1,242 @@
+{
+  "title": "Big Data · Express",
+  "description": "30 problèmes courts. Pour MapReduce, écrire Map et Reduce avant de choisir.",
+  "questions": [
+    {
+      "text": "Les mesures arrivent assez vite, mais deux sondes se contredisent. Quel V impose de valider les données ?",
+      "options": ["Variété", "Véracité", "Vélocité"],
+      "correctAnswersIdx": [1],
+      "explanation": "Le problème porte sur la fiabilité des mesures."
+    },
+    {
+      "text": "Que change le passage d’un serveur à six machines qui se partagent le calcul ?",
+      "options": [
+        "On passe à une mise à l’échelle horizontale",
+        "On passe à une mise à l’échelle verticale",
+        "On augmente seulement la mémoire locale"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le scale out ajoute des machines et exige de répartir les tâches."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels démons stockent et localisent les blocs HDFS en mode pseudo-distribué ?",
+      "options": ["NameNode", "NodeManager", "ResourceManager", "DataNode"],
+      "correctAnswersIdx": [0, 3],
+      "explanation": "Plusieurs démons distincts tournent sur une seule machine."
+    },
+    {
+      "text": "Un client connaît les emplacements des blocs HDFS. Qui lui envoie les octets du fichier ?",
+      "options": ["Les DataNodes", "Le ResourceManager", "Le NameNode"],
+      "correctAnswersIdx": [0],
+      "explanation": "Le NameNode donne les emplacements et les DataNodes servent les blocs."
+    },
+    {
+      "text": "HDFS stocke deux fichiers de 65 et 63 Mo. Blocs de 64 Mo, réplication 2 atteinte. Combien de copies de blocs ?",
+      "options": ["8", "4", "6"],
+      "correctAnswersIdx": [2],
+      "explanation": "On arrondit par fichier. (2 + 1) × 2 = 6 copies."
+    },
+    {
+      "text": "Un bloc HDFS de 128 Mo contient seulement 7 Mo de données. Avec trois répliques, quelle charge utile est stockée ?",
+      "options": ["21 Mo", "384 Mo", "7 Mo"],
+      "correctAnswersIdx": [0],
+      "explanation": "Seuls les 7 Mo utiles sont reproduits trois fois, hors métadonnées."
+    },
+    {
+      "text": "Quel composant YARN coordonne les tâches d’une seule application ?",
+      "options": ["NodeManager", "ApplicationMaster", "ResourceManager"],
+      "correctAnswersIdx": [1],
+      "explanation": "Le ResourceManager arbitre le cluster et le NodeManager gère un nœud."
+    },
+    {
+      "text": "Un job traite 12 input splits, avec 3 répliques par bloc et 4 reducers. Combien de tâches Map hors reprises ?",
+      "options": ["4", "36", "12"],
+      "correctAnswersIdx": [2],
+      "explanation": "Chaque split définit une tâche Map. Les répliques offrent des choix de lecture."
+    },
+    {
+      "text": "On compte les visites par page, sans distinguer les paramètres. Que doit émettre le Mapper pour /a?id=7 ?",
+      "options": ["(/a, 1)", "(7, /a)", "(/a?id=7, 1)"],
+      "correctAnswersIdx": [0],
+      "explanation": "La clé commune /a regroupe toutes les variantes de la page."
+    },
+    {
+      "text": "Deux Mappers émettent (X,4), (Y,2) puis (X,3). Quel groupe reçoit Reduce pour X sans combiner ?",
+      "options": [
+        "Les valeurs 4 et 3",
+        "Les valeurs 4, 2 et 3",
+        "La seule valeur 7"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le shuffle rassemble les valeurs par clé sans les additionner."
+    },
+    {
+      "text": "Un capteur envoie station, date et température. On veut le maximum par station et par mois, sur trois ans. Quelle clé choisir ?",
+      "options": ["(station, année, mois)", "(année, mois)", "(station, mois)"],
+      "correctAnswersIdx": [0],
+      "explanation": "Il faut séparer les stations et les mois de chaque année."
+    },
+    {
+      "text": "Deux groupes de tailles 2 et 6 ont des moyennes de 10 et 30. Quelle est la moyenne globale ?",
+      "options": ["25", "20", "40"],
+      "correctAnswersIdx": [0],
+      "explanation": "Les sommes sont 20 et 180. On divise 200 par 8."
+    },
+    {
+      "text": "[Plusieurs réponses] Un combiner local peut être appelé plusieurs fois. Quels calculs conservent le résultat final ?",
+      "options": [
+        "Faire la moyenne simple des moyennes de groupes inégaux",
+        "Additionner des sommes partielles",
+        "Soustraire les sous-totaux successifs",
+        "Prendre le maximum des maxima"
+      ],
+      "correctAnswersIdx": [1, 3],
+      "explanation": "Somme et maximum supportent les regroupements successifs dans un ordre quelconque."
+    },
+    {
+      "text": "On joint produits(id, nom) et ventes(id, quantité) dans Reduce. Que doit émettre le Mapper des ventes ?",
+      "options": [
+        "(id, (« vente », quantité))",
+        "(quantité, id)",
+        "(« vente », quantité)"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La clé commune réunit les lignes. Le marqueur distingue leur origine."
+    },
+    {
+      "text": "Un client a deux commandes. Un autre n’en a aucune. Chaque client a une seule fiche. Combien de lignes produit la jointure interne ?",
+      "options": ["1", "2", "3"],
+      "correctAnswersIdx": [1],
+      "explanation": "Chaque correspondance donne une ligne. Le client sans commande ne produit rien."
+    },
+    {
+      "text": "Pour compter les amis communs, Lina a pour amis A, B et C. Quelles paires le Mapper associe-t-il à Lina ?",
+      "options": [
+        "(A,B), (B,C)",
+        "(A,B), (A,C), (B,C)",
+        "(Lina,A), (Lina,B), (Lina,C)"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Chacune des trois paires a Lina comme amie commune."
+    },
+    {
+      "text": "Un utilisateur a 6 amis distincts. Combien de paires non ordonnées génère-t-il ?",
+      "options": ["15", "30", "6"],
+      "correctAnswersIdx": [0],
+      "explanation": "Il existe 6 × 5 choix ordonnés. Diviser par deux évite les doublons."
+    },
+    {
+      "text": "Dans HBase, comment lire précisément la ligne de RowKey R17 ?",
+      "options": [
+        "Lecture directe du WAL",
+        "scan complet puis filtrage obligatoire",
+        "get sur R17"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La RowKey permet un accès ciblé sans parcourir toute la table."
+    },
+    {
+      "text": "[Plusieurs réponses] Où se trouve une écriture HBase validée avec journalisation standard, avant le flush ?",
+      "options": [
+        "Dans le MemStore",
+        "Dans un nouveau HFile déjà créé par ce flush",
+        "Dans le catalogue du HMaster uniquement",
+        "Dans le WAL"
+      ],
+      "correctAnswersIdx": [0, 3],
+      "explanation": "Le journal permet la reprise et le MemStore garde la valeur en mémoire jusqu’au flush."
+    },
+    {
+      "text": "Un RDD contient « a b » et « c d ». Que vaut `flatMap(lambda s: s.split()).count()` ?",
+      "options": ["4", "1", "2"],
+      "correctAnswersIdx": [0],
+      "explanation": "flatMap émet les quatre mots séparément. map aurait créé deux listes."
+    },
+    {
+      "text": "Un RDD reçoit filter, map puis cache(). Aucune action ne suit. Combien de partitions ces opérations ont-elles déjà calculées ?",
+      "options": ["Une par executor", "Toutes", "0"],
+      "correctAnswersIdx": [2],
+      "explanation": "Les transformations sont paresseuses. cache marque les données à conserver lors du calcul."
+    },
+    {
+      "text": "Un job Spark lit 5 partitions, fait map puis reduceByKey sur 2 partitions et collect. Un seul shuffle, aucune reprise. Combien de tâches ?",
+      "options": ["5", "10", "7"],
+      "correctAnswersIdx": [2],
+      "explanation": "Le premier stage traite 5 partitions et le second 2."
+    },
+    {
+      "text": "Pour additionner beaucoup de ventes par ville, pourquoi préférer reduceByKey à groupByKey ?",
+      "options": [
+        "Pour agréger localement avant le transfert",
+        "Pour renvoyer toutes les ventes au Driver",
+        "Pour garantir la suppression du shuffle"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Des sommes partielles diminuent le volume transféré."
+    },
+    {
+      "text": "Un RDD contient 3 lignes de clé K et un autre 4. Combien de paires pour K après join ?",
+      "options": ["12", "7", "3"],
+      "correctAnswersIdx": [0],
+      "explanation": "Chaque ligne de gauche correspond aux quatre lignes de droite."
+    },
+    {
+      "text": "[Plusieurs réponses] Spark lit seulement deux colonnes Parquet et ignore les dossiers des autres années. Quelles optimisations observe-t-on ?",
+      "options": [
+        "Tri global",
+        "Partition pruning",
+        "Column pruning",
+        "Mise en cache obligatoire"
+      ],
+      "correctAnswersIdx": [1, 2],
+      "explanation": "Le choix de colonnes réduit le schéma lu et le filtre de partition écarte des dossiers."
+    },
+    {
+      "text": "Un plan Spark affiche BroadcastHashJoin avec une petite table de devises comme côté diffusé. Que reçoit chaque executor concerné ?",
+      "options": [
+        "Un seul taux choisi au hasard",
+        "Une copie de la petite table",
+        "Toutes les transactions du cluster"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le broadcast permet de chercher les taux localement."
+    },
+    {
+      "text": "Un groupe Kafka compte 7 consommateurs pour 4 partitions d’un seul topic. Combien restent sans partition après répartition équilibrée ?",
+      "options": ["3", "4", "0"],
+      "correctAnswersIdx": [0],
+      "explanation": "Une partition est attribuée à un seul lecteur du groupe à la fois."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels événements peuvent partager le même offset Kafka ?",
+      "options": [
+        "Deux événements de topics différents",
+        "Deux enregistrements distincts de la même partition du même topic",
+        "Deux événements de partitions distinctes",
+        "Aucun si le broker est unique"
+      ],
+      "correctAnswersIdx": [0, 2],
+      "explanation": "Un offset est local à une partition d’un topic."
+    },
+    {
+      "text": "Une fenêtre fixe dure 20 s à partir de 12:00:00. Où tombe un événement à 12:00:20 exactement ?",
+      "options": [
+        "Dans les deux fenêtres",
+        "[12:00:20, 12:00:40[",
+        "[12:00:00, 12:00:20["
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La borne de début est incluse et la borne de fin est exclue."
+    },
+    {
+      "text": "Un flux atteint 10:02:15 en temps d’événement. Le retard autorisé est de 45 s. Quelle fenêtre peut être finalisée avec ce watermark ?",
+      "options": [
+        "Celle finissant à 10:02:00",
+        "Celle finissant à 10:01:45",
+        "Celle finissant à 10:01:20"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le watermark vaut 10:01:30. Seule la première fin de fenêtre est antérieure."
+    }
+  ]
+}
