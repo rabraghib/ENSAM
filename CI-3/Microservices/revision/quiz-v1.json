@@ -1,6 +1,6 @@
 {
-  "title": "Architecture microservices · LivrEat",
-  "description": "Architecture et modélisation métier, REST, Spring Boot, Kafka, FastAPI, résilience et observabilité.",
+  "title": "Architecture microservices · Révision complète",
+  "description": "Architecture, modélisation métier, communication, résilience et diagnostic.",
   "questions": [
     {
       "text": "Que décrit une architecture logicielle au-delà de la liste des composants ?",
@@ -9,9 +9,7 @@
         "Leurs responsabilités, échanges et modes de déploiement",
         "La seule organisation des packages"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "Elle précise aussi comment les composants interagissent et sont dimensionnés."
     },
     {
@@ -21,9 +19,7 @@
         "Un monolithe modulaire",
         "Un service par table"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "Les modules permettent de tester les frontières avant de payer le coût du réseau."
     },
     {
@@ -33,9 +29,7 @@
         "Remplacer ou réutiliser une implémentation derrière son interface",
         "Imposer une base commune à tous les services"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "Un contrat stable masque les détails internes et facilite la substitution."
     },
     {
@@ -45,9 +39,7 @@
         "Augmenter la mémoire de chaque service",
         "Répliquer les deux services dans les mêmes proportions"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "La mise à l’échelle horizontale ciblée ajoute des instances à la seule capacité sollicitée."
     },
     {
@@ -57,9 +49,7 @@
         "Passer de deux à quatre répliques",
         "Doubler la mémoire d’une instance"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "La capacité de la machine existante augmente."
     },
     {
@@ -70,10 +60,7 @@
         "Une capacité métier regroupant plusieurs couches",
         "Une équipe par couche commune à toutes les évolutions"
       ],
-      "correctAnswersIdx": [
-        1,
-        2
-      ],
+      "correctAnswersIdx": [1, 2],
       "explanation": "Réunir les compétences et les couches d’une capacité réduit la coordination requise pour la faire évoluer."
     },
     {
@@ -83,9 +70,7 @@
         "Une obligation de partager les classes Java",
         "Une perte systématique de l’indépendance de déploiement"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "Le polyglottisme adapte la technologie au besoin mais diversifie les outils d’exploitation."
     },
     {
@@ -95,9 +80,7 @@
         "Tables partagées et déploiements toujours simultanés",
         "Un courtier commun et des groupes distincts"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "Les mêmes changements exigent encore une coordination globale malgré la séparation des processus."
     },
     {
@@ -107,9 +90,7 @@
         "Un service Commande cohérent",
         "Un service par attribut du statut"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "La responsabilité unique correspond à la capacité métier et peut inclure plusieurs opérations."
     },
     {
@@ -120,11 +101,7 @@
         "Une chaîne de cinq appels synchrones obligatoires",
         "Plusieurs opérations sur un agrégat cohérent"
       ],
-      "correctAnswersIdx": [
-        0,
-        1,
-        2
-      ],
+      "correctAnswersIdx": [0, 1, 2],
       "explanation": "La chaîne augmente le risque de panne et les deux autres indices suggèrent un découpage trop fin."
     },
     {
@@ -134,9 +111,7 @@
         "Événements → déploiement → besoin → services → contextes → tests",
         "Besoin → événements → contextes → services → interactions → validation"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "On part des objectifs et des faits métier pour identifier les frontières avant d’arbitrer les échanges."
     },
     {
@@ -146,9 +121,7 @@
         "Commande puis événement",
         "Événement puis commande"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "L’infinitif exprime une intention et le participe passé un fait accompli."
     },
     {
@@ -160,35 +133,19 @@
         "Politique",
         "Événement"
       ],
-      "correctAnswersIdx": [
-        1,
-        2,
-        4
-      ],
+      "correctAnswersIdx": [1, 2, 4],
       "explanation": "Le client est un acteur, l’autorisation obtenue est un événement et la question ouverte est un point à clarifier. Aucune règle de réaction ni frontière de cohérence n’est décrite."
     },
     {
       "text": "En Event Storming, que représente la règle « quand le paiement est autorisé, lancer la préparation » ?",
-      "options": [
-        "Un système externe",
-        "Une politique",
-        "Un agrégat"
-      ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "options": ["Un système externe", "Une politique", "Un agrégat"],
+      "correctAnswersIdx": [1],
       "explanation": "La règle relie un fait déclencheur à une action."
     },
     {
       "text": "Comment modéliser une commande et les lignes qui doivent rester cohérentes lors d’une modification ?",
-      "options": [
-        "Comme un acteur",
-        "Comme un agrégat",
-        "Comme un registre"
-      ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "options": ["Comme un acteur", "Comme un agrégat", "Comme un registre"],
+      "correctAnswersIdx": [1],
       "explanation": "L’agrégat réunit les objets dont la cohérence doit être préservée ensemble."
     },
     {
@@ -198,9 +155,7 @@
         "Créer obligatoirement deux processus dès le premier jour",
         "Délimiter deux modèles et traduire entre eux"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "La différence de sens signale des contextes distincts, dont le déploiement reste un choix séparé."
     },
     {
@@ -210,9 +165,7 @@
         "Acheter le cœur et développer tout le générique",
         "Développer le cœur, simplifier le support, réutiliser le générique"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "Le cœur porte l’avantage métier, le support répond à un besoin spécifique et le générique se prête à la réutilisation."
     },
     {
@@ -223,11 +176,7 @@
         "Événements émis et consommés",
         "Opérations exposées"
       ],
-      "correctAnswersIdx": [
-        1,
-        2,
-        3
-      ],
+      "correctAnswersIdx": [1, 2, 3],
       "explanation": "La fiche définit le périmètre, les données sous contrôle et les contrats d’échange."
     },
     {
@@ -237,9 +186,7 @@
         "Écrire directement dans la table des livreurs",
         "Consommer les mises à jour autorisées et maintenir une vue locale"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "Livraison reste la source de référence et la vue de Suivi peut être limitée aux utilisateurs autorisés."
     },
     {
@@ -250,10 +197,7 @@
         "Dimensionner Recherche et Suivi pour le pic de 19 h à 21 h",
         "Retirer les appels bloquants à Avis des parcours de commande et de livraison"
       ],
-      "correctAnswersIdx": [
-        2,
-        3
-      ],
+      "correctAnswersIdx": [2, 3],
       "explanation": "Recherche et Suivi subissent la pointe de charge et la panne d’Avis doit rester sans effet sur la vente."
     },
     {
@@ -263,9 +207,7 @@
         "Autorisation au retrait, débit après publication de l’avis",
         "Débit à la validation, autorisation à la livraison"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "L’autorisation réserve les fonds à la validation. Le débit réalise l’encaissement à la livraison."
     },
     {
@@ -275,9 +217,7 @@
         "Maintenir la course et lancer la préparation",
         "Débiter puis attendre un avis"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "La vente ne se fera pas. Il faut lever la réservation des fonds et rembourser si un débit a déjà eu lieu."
     },
     {
@@ -287,9 +227,7 @@
         "Proposer une course dès l’acceptation du restaurant",
         "Au moment où le restaurant signale que le repas est prêt"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "L’acceptation engage le restaurant et permet de chercher un livreur pendant la préparation. Le retrait attend que le repas soit prêt."
     },
     {
@@ -300,11 +238,7 @@
         "Vérifier le jeton et router",
         "Agréger des réponses"
       ],
-      "correctAnswersIdx": [
-        1,
-        2,
-        3
-      ],
+      "correctAnswersIdx": [1, 2, 3],
       "explanation": "Les fonctions transverses sont mutualisées, la remise appartient au domaine métier."
     },
     {
@@ -314,9 +248,7 @@
         "Le courtier d’événements",
         "L’appelant après consultation du registre"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "Le client récupère les adresses et assure lui-même la répartition."
     },
     {
@@ -326,9 +258,7 @@
         "Versionnement par en-tête",
         "Découverte côté serveur"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "La sélection d’instance est déléguée à l’infrastructure."
     },
     {
@@ -338,9 +268,7 @@
         "Il conserve les offsets de chaque groupe",
         "Il valide les transactions des trois bases"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "Le proxy reçoit le trafic externe et l’oriente vers une instance interne."
     },
     {
@@ -351,11 +279,7 @@
         "Confier toutes les décisions métier au point d’entrée",
         "Contrôler les autorisations dans chaque service"
       ],
-      "correctAnswersIdx": [
-        0,
-        1,
-        3
-      ],
+      "correctAnswersIdx": [0, 1, 3],
       "explanation": "Le fournisseur établit l’identité, chaque service vérifie les droits et mTLS authentifie les extrémités."
     },
     {
@@ -365,9 +289,7 @@
         "Il partage le noyau de l’hôte",
         "Il supprime les dépendances applicatives"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "Le partage du noyau réduit le coût de démarrage et l’empreinte."
     },
     {
@@ -377,9 +299,7 @@
         "Remplacer une instance défaillante et maintenir les répliques",
         "Rédiger le contrat consommateur"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "L’orchestrateur maintient l’état de déploiement souhaité."
     },
     {
@@ -389,9 +309,7 @@
         "Que les deux processus écoutent sur le même port hôte",
         "Que la base accepte les connexions et soit joignable"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "L’ordre de démarrage ne garantit ni la disponibilité réelle ni la connectivité."
     },
     {
@@ -402,11 +320,7 @@
         "Unitaire avec dépôt simulé",
         "Test de service via son API"
       ],
-      "correctAnswersIdx": [
-        0,
-        2,
-        3
-      ],
+      "correctAnswersIdx": [0, 2, 3],
       "explanation": "Un test unitaire isole une règle avec un faux dépôt, un test de service exerce son API et un test de bout en bout traverse les services intégrés."
     },
     {
@@ -416,9 +330,7 @@
         "Un test de contrat",
         "Un GET unique sans flux"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "SSE permet au serveur d’émettre des mises à jour sur une connexion ouverte."
     },
     {
@@ -429,11 +341,7 @@
         "Une session serveur est requise pour interpréter chaque appel",
         "Des intermédiaires peuvent s’intercaler"
       ],
-      "correctAnswersIdx": [
-        0,
-        1,
-        3
-      ],
+      "correctAnswersIdx": [0, 1, 3],
       "explanation": "Le style REST combine échanges sans état, ressources identifiées, couches et possibilité de cache."
     },
     {
@@ -443,9 +351,7 @@
         "La méthode doit devenir POST",
         "L’identité de la ressource"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "L’URI désigne la ressource et plusieurs encodages peuvent la représenter."
     },
     {
@@ -455,9 +361,7 @@
         "GET /api/v1/restaurants/{city}/create",
         "GET /api/v1/restaurants?city=Rabat"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "Le nom pluriel représente la collection et le paramètre de requête filtre ses éléments."
     },
     {
@@ -467,37 +371,19 @@
         "Location application/xml et Accept application/json",
         "Content-Type application/json et Accept application/xml"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "Content-Type qualifie le corps envoyé et Accept exprime le format de réponse souhaité."
     },
     {
       "text": "Le serveur lit le corps mais ne produit aucun des formats acceptés. Quel code employer ?",
-      "options": [
-        "406",
-        "415",
-        "409"
-      ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "options": ["406", "415", "409"],
+      "correctAnswersIdx": [0],
       "explanation": "406 concerne la représentation de sortie, 415 un type de corps entrant non pris en charge."
     },
     {
       "text": "Quelles méthodes sont idempotentes par définition parmi les suivantes ? (Plusieurs réponses possibles)",
-      "options": [
-        "GET",
-        "PUT",
-        "DELETE",
-        "PATCH",
-        "POST"
-      ],
-      "correctAnswersIdx": [
-        0,
-        1,
-        2
-      ],
+      "options": ["GET", "PUT", "DELETE", "PATCH", "POST"],
+      "correctAnswersIdx": [0, 1, 2],
       "explanation": "Lire, remplacer par le même état et supprimer à nouveau conservent leur effet. POST et PATCH dépendent de l’opération."
     },
     {
@@ -507,33 +393,19 @@
         "L’opération est sûre car le second appel ne change rien",
         "L’opération reste idempotente puisque la ressource reste absente"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "L’idempotence concerne l’état final et autorise des statuts différents."
     },
     {
       "text": "Quelle méthode exprime une modification partielle sans garantir l’idempotence ?",
-      "options": [
-        "PUT",
-        "PATCH",
-        "GET"
-      ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "options": ["PUT", "PATCH", "GET"],
+      "correctAnswersIdx": [1],
       "explanation": "PATCH peut décrire un incrément qui se cumule à chaque exécution."
     },
     {
       "text": "Quel couple confirme la création d’un restaurant et indique où le consulter ?",
-      "options": [
-        "204 et Accept",
-        "200 et API-Version",
-        "201 et Location"
-      ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "options": ["204 et Accept", "200 et API-Version", "201 et Location"],
+      "correctAnswersIdx": [2],
       "explanation": "Le statut 201 signale la création et Location fournit l’URI obtenue."
     },
     {
@@ -543,9 +415,7 @@
         "301 conflit, 304 ressource absente, 409 déplacement permanent",
         "301 création, 304 absence de contenu, 409 panne interne"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "301 et 304 appartiennent aux 3xx, le conflit d’état relève de 409."
     },
     {
@@ -556,11 +426,7 @@
         "Statut HTTP 200 imposé pour toutes les erreurs",
         "Extension errors pour les erreurs par champ"
       ],
-      "correctAnswersIdx": [
-        0,
-        1,
-        3
-      ],
+      "correctAnswersIdx": [0, 1, 3],
       "explanation": "RFC 9457 structure la description et permet des extensions en conservant le statut HTTP pertinent."
     },
     {
@@ -571,63 +437,44 @@
         "Type de média versionné dans Accept",
         "Changement interne du nom de la classe Java"
       ],
-      "correctAnswersIdx": [
-        0,
-        1,
-        2
-      ],
+      "correctAnswersIdx": [0, 1, 2],
       "explanation": "La version doit être observable dans le contrat réseau."
     },
     {
-      "text": "Quel duo d’outils de l’écosystème Java est particulièrement associé aux traitements réactifs par boucle d’événements pour l’un et par acteurs pour l’autre ?",
+      "text": "Une équipe propose un service pour créer, un pour modifier et un pour supprimer le même panier. Tous appliquent les mêmes règles. Quelle alternative renforce la cohésion ?",
       "options": [
-        "Vert.x et Akka",
-        "Javalin et Dropwizard",
-        "Spring MVC et Jakarta Servlet"
+        "Créer un service par champ",
+        "Regrouper les opérations du panier dans une capacité métier",
+        "Transférer toutes les règles au client"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
-      "explanation": "Vert.x utilise des boucles d’événements pour les opérations non bloquantes. Akka permet de coordonner des acteurs par messages."
+      "correctAnswersIdx": [1],
+      "explanation": "Les opérations reposent sur les mêmes invariants et évoluent ensemble."
     },
     {
-      "text": "Avec le starter webmvc standard, sans remplacement du serveur ni exclusion de dépendances, que fournit Spring Boot pour une application autonome ?",
+      "text": "Un service expose son schéma interne à six consommateurs. Quelle évolution réduit le couplage ?",
       "options": [
-        "Des dépendances compatibles, une auto-configuration et Tomcat embarqué",
-        "Une base persistante pour chaque Map",
-        "Une obligation de déployer dans un serveur externe"
+        "Obliger tous les clients à importer les entités de persistance",
+        "Distribuer les accès en écriture à la base",
+        "Publier un DTO stable et convertir le modèle interne"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
-      "explanation": "Les starters regroupent les bibliothèques et l’auto-configuration prépare les composants nécessaires."
+      "correctAnswersIdx": [2],
+      "explanation": "Un contrat de transfert permet au stockage de changer indépendamment."
     },
     {
-      "text": "Quelles associations de starters sont correctes pour Spring Boot 4 ? (Plusieurs réponses possibles)",
+      "text": "[Plusieurs réponses] Quels éléments faut-il préciser pour valider le découpage d’un service ?",
       "options": [
-        "test pour déployer les conteneurs",
-        "actuator pour la santé",
-        "webmvc pour le web avec Jackson",
-        "data-jpa pour les traces distribuées",
-        "validation pour les contraintes d’entrée"
+        "Les décisions et données dont il est responsable",
+        "Les contrats et événements qu’il échange",
+        "La couleur définitive du tableau de bord",
+        "Le nom de chaque machine de production"
       ],
-      "correctAnswersIdx": [
-        1,
-        2,
-        4
-      ],
-      "explanation": "webmvc, validation et actuator couvrent web, validation et administration. Data JPA cible la persistance et test les outils de vérification."
+      "correctAnswersIdx": [0, 1],
+      "explanation": "Le découpage s’évalue par les responsabilités et les dépendances entre équipes."
     },
     {
       "text": "Dans une application Spring MVC, quel composant reçoit la requête de Tomcat et coordonne la sélection du contrôleur ?",
-      "options": [
-        "ProductRepository",
-        "DispatcherServlet",
-        "AtomicLong"
-      ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "options": ["ProductRepository", "DispatcherServlet", "AtomicLong"],
+      "correctAnswersIdx": [1],
       "explanation": "DispatcherServlet s’appuie sur les HandlerMapping pour trouver la méthode qui correspond au chemin et au verbe HTTP."
     },
     {
@@ -637,9 +484,7 @@
         "Fournir un faux client Catalogue en test",
         "Désactiver automatiquement la validation"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "Les dépendances explicites peuvent être remplacées lors de l’instanciation en test."
     },
     {
@@ -650,11 +495,7 @@
         "@Valid @RequestBody pour le corps à valider",
         "@ExceptionHandler pour définir le préfixe commun"
       ],
-      "correctAnswersIdx": [
-        0,
-        1,
-        2
-      ],
+      "correctAnswersIdx": [0, 1, 2],
       "explanation": "Les trois mécanismes distinguent chemin, paramètres et corps. Le préfixe relève de @RequestMapping."
     },
     {
@@ -664,9 +505,7 @@
         "Donner au client la maîtrise de tous les identifiants",
         "Rendre les données persistantes après redémarrage"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "Les DTO contrôlent les échanges et isolent les consommateurs des changements internes."
     },
     {
@@ -677,23 +516,13 @@
         "@NotBlank pour le nom",
         "@NotNull et @Positive pour le prix"
       ],
-      "correctAnswersIdx": [
-        0,
-        2,
-        3
-      ],
+      "correctAnswersIdx": [0, 2, 3],
       "explanation": "@NotBlank rejette un nom vide ou blanc. @Positive accepte null, donc le prix requiert aussi @NotNull. Sur Boolean, @NotNull accepte false."
     },
     {
       "text": "GET /restaurants/{restaurantId}/dishes/{dishId} identifie un plat dans le menu indiqué. Le plat 7 figure uniquement chez le restaurant 2. Quel statut HTTP convient pour GET /restaurants/1/dishes/7 ?",
-      "options": [
-        "200",
-        "503",
-        "404"
-      ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "options": ["200", "503", "404"],
+      "correctAnswersIdx": [2],
       "explanation": "L’appartenance au parent fait partie de l’identité de la sous-ressource demandée."
     },
     {
@@ -703,9 +532,7 @@
         "204 puis 422",
         "404 dans les deux cas"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "Une collection vide existe si son parent existe. L’absence du parent donne 404."
     },
     {
@@ -715,9 +542,7 @@
         "Tous les ajouts grâce à ConcurrentHashMap",
         "Les plats seuls grâce à AtomicLong"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "Les mécanismes de concurrence et de génération d’identifiants ne persistent pas les données."
     },
     {
@@ -727,33 +552,23 @@
         "@Repository et @RequestParam",
         "@Bean et @PathVariable"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "Le conseil global associe les types d’exception à leurs réponses pour plusieurs contrôleurs."
     },
     {
-      "text": "Quelle commande permet de vérifier aussi les en-têtes d’une réponse avec curl ?",
+      "text": "Deux services communiquent via un nom stable. Un répartiteur choisit la réplique et masque les changements d’adresse. Où se fait la découverte ?",
       "options": [
-        "curl -X GET URL",
-        "curl -s URL",
-        "curl -i URL"
+        "Côté serveur",
+        "Dans le DTO",
+        "Côté client qui consulte directement le registre"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
-      "explanation": "L’option -i inclut les en-têtes et permet notamment de vérifier Location."
+      "correctAnswersIdx": [0],
+      "explanation": "Le client contacte une adresse stable et le répartiteur sélectionne une instance."
     },
     {
-      "text": "Le Catalogue fait foi pour les prix. À la création, le serveur accepte mais ignore les champs inconnus du DTO, qui ne contient que dishId et quantity par ligne. Le client demande deux unités à 75 DH et une à 95 DH selon le Catalogue, en ajoutant unitPrice = 1 DH à chaque ligne. Quel total hors livraison sera facturé ?",
-      "options": [
-        "170 DH",
-        "245 DH",
-        "3 DH"
-      ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "text": "Catalogue fixe les prix. Commande ignore le champ inconnu unitPrice = 1 DH envoyé par le client. Pour deux plats à 75 DH et un à 95 DH, quel total hors livraison sera facturé ?",
+      "options": ["170 DH", "245 DH", "3 DH"],
+      "correctAnswersIdx": [1],
       "explanation": "Commande ignore le prix imposé et calcule 2 × 75 + 95 à partir du Catalogue."
     },
     {
@@ -763,9 +578,7 @@
         "Créer un RestClient à chaque requête avec une adresse codée en dur",
         "Annoter une méthode du contrôleur avec @RequestMapping pour appeler le Catalogue"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "Le bean encapsule l’accès HTTP et reçoit ses délais et son adresse depuis la configuration."
     },
     {
@@ -775,9 +588,7 @@
         "Réponse 404 transmise telle quelle au client final",
         "HttpClientErrorException.NotFound puis résultat vide et refus 422"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "Le gestionnaire par défaut du RestClient lève HttpClientErrorException.NotFound. Le client renvoie alors un résultat vide et la règle métier invalide la ligne de commande."
     },
     {
@@ -788,10 +599,7 @@
         "Une connexion refusée",
         "Un plat trouvé avec available à false"
       ],
-      "correctAnswersIdx": [
-        0,
-        3
-      ],
+      "correctAnswersIdx": [0, 3],
       "explanation": "L’absence dans le restaurant et l’indisponibilité du plat sont des refus métier. Les deux autres situations empêchent la vérification."
     },
     {
@@ -802,10 +610,7 @@
         "MethodArgumentNotValidException",
         "HttpClientErrorException.NotFound"
       ],
-      "correctAnswersIdx": [
-        0,
-        1
-      ],
+      "correctAnswersIdx": [0, 1],
       "explanation": "Une défaillance réseau ou un 5xx empêche de valider les prix. Le 404 est traité comme une absence."
     },
     {
@@ -815,9 +620,7 @@
         "Le prix du panier constitue une réservation ferme du tarif",
         "Un délai dépassé prouve que le plat a été supprimé"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "Sans prix de référence vérifié, la création n’est pas fiable. La panne est technique."
     },
     {
@@ -827,21 +630,13 @@
         "Pause de reprise à 200 ms",
         "Lecture à 2 s"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "La connexion est acquise. Le délai de lecture borne l’attente de la réponse."
     },
     {
       "text": "Avec @Retryable de Spring Framework 7, maxRetries=2, delay=200 ms et multiplier=2, chaque tentative expire après 2 s de lecture. Combien de temps faut-il pour épuiser les essais, hors aléa et temps de connexion ?",
-      "options": [
-        "4,2 s",
-        "6,4 s",
-        "6,6 s"
-      ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "options": ["4,2 s", "6,4 s", "6,6 s"],
+      "correctAnswersIdx": [2],
       "explanation": "L’appel initial et les deux reprises prennent 6 s, auxquels s’ajoutent 200 puis 400 ms."
     },
     {
@@ -851,9 +646,7 @@
         "Décaler les reprises de clients concurrents",
         "Réduire le délai de lecture à 50 ms"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "Une variation aléatoire autour de chaque pause limite les reprises simultanées."
     },
     {
@@ -864,11 +657,7 @@
         "Lever une exception incluse dans @Retryable",
         "Appeler la méthode publique annotée depuis un autre bean"
       ],
-      "correctAnswersIdx": [
-        1,
-        2,
-        3
-      ],
+      "correctAnswersIdx": [1, 2, 3],
       "explanation": "@EnableResilientMethods active la prise en charge des annotations. L’appel externe traverse le proxy, qui réessaie si l’exception est éligible. Un appel direct par this évite cette interception."
     },
     {
@@ -878,9 +667,7 @@
         "Créer une nouvelle clé à chaque tentative",
         "Ajouter une date différente au corps de chaque nouveau POST"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "Le serveur retrouve le résultat de la même intention avant de recommencer les traitements."
     },
     {
@@ -890,22 +677,18 @@
         "La commande peut être créée et la confirmation arriver plus tard",
         "Les deux pannes empêchent de connaître le prix"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "Le courtier conserve le fait publié, tandis que le prix exige une réponse synchrone."
     },
     {
-      "text": "Comment démarrer en arrière-plan les services du fichier Compose puis vérifier leur état ?",
+      "text": "Un client authentifié demande la facture d’un autre compte. Quelle vérification manque si le service renvoie la facture sans contrôle ?",
       "options": [
-        "docker compose build puis docker compose logs",
-        "docker compose ps puis docker compose down",
-        "docker compose up -d puis docker compose ps"
+        "La découverte d’instance",
+        "L’autorisation d’accéder à cette facture",
+        "La compression du corps"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
-      "explanation": "up -d crée et lance les services en arrière-plan et ps affiche leur état."
+      "correctAnswersIdx": [1],
+      "explanation": "Une identité valide ne donne pas accès à toutes les ressources."
     },
     {
       "text": "Un service enregistre une commande puis publie OrderCreatedEvent dans Kafka. Pourquoi respecter cet ordre si la sauvegarde peut échouer ?",
@@ -914,49 +697,38 @@
         "Rendre automatiquement atomiques la sauvegarde et la publication Kafka",
         "Éviter d’annoncer une création dont la sauvegarde échoue"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "L’ordre évite un événement prématuré, mais une panne reste possible entre sauvegarde et publication."
     },
     {
-      "text": "Un producteur Spring Kafka 4 envoie du JSON à des lecteurs Java et Python. La clé doit être une chaîne stable pour tous les événements d’une commande. orderId identifie la commande et messageId identifie chaque événement, y compris lors d’une réémission. Quels choix conviennent ? (Plusieurs réponses possibles)",
+      "text": "Un paiement est autorisé mais aucun débit n’a été réalisé. Le stock refuse la réservation. Quelle action compensatoire libère les fonds ?",
       "options": [
-        "JacksonJsonSerializer pour la valeur",
-        "Nom de classe Java obligatoire dans chaque message",
-        "messageId comme identifiant de déduplication",
-        "orderId converti en chaîne comme clé"
+        "Rembourser un débit inexistant",
+        "Attendre le débit automatique avant de refuser",
+        "Annuler l’autorisation"
       ],
-      "correctAnswersIdx": [
-        0,
-        2,
-        3
-      ],
-      "explanation": "La clé dérivée de orderId regroupe les événements de la commande. messageId sert à reconnaître une réémission. JacksonJsonSerializer produit une valeur JSON lisible sans partager une classe Java."
+      "correctAnswersIdx": [2],
+      "explanation": "Une autorisation réserve les fonds. Leur libération annule cette réservation."
     },
     {
-      "text": "Dans Spring Kafka, que permet le rappel whenComplete sur le CompletableFuture renvoyé par KafkaTemplate.send ?",
+      "text": "Un service de suivi a besoin des changements de statut mais ne doit pas modifier les commandes. Comment rester autonome en lecture ?",
       "options": [
-        "Journaliser le résultat de publication avec partition et offset ou l’erreur",
-        "Valider l’offset de lecture de tous les groupes abonnés",
-        "Attendre la fin du traitement métier des consommateurs"
+        "Construire une projection locale à partir des événements",
+        "Partager les droits administrateur de la base Commande",
+        "Maintenir une transaction ouverte pendant toute la livraison"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
-      "explanation": "Le rappel concerne l’envoi au courtier. Chaque consommateur traite ensuite le message indépendamment."
+      "correctAnswersIdx": [0],
+      "explanation": "Une projection contient les données utiles au suivi et peut avoir un léger retard."
     },
     {
-      "text": "Avec kafka-console-consumer et un nouveau groupe sans offset enregistré, quelle option permet de lire depuis le premier message encore disponible ?",
+      "text": "Un coordinateur ordonne successivement réservation, paiement et livraison. Quelle organisation observe-t-on ?",
       "options": [
-        "--topic",
-        "--from-beginning",
-        "--bootstrap-server"
+        "Répartition de charge",
+        "Chorégraphie sans coordinateur",
+        "Orchestration"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
-      "explanation": "--from-beginning demande la lecture depuis le début disponible en l’absence d’offset validé. --topic sélectionne le flux et --bootstrap-server indique comment joindre Kafka."
+      "correctAnswersIdx": [2],
+      "explanation": "Le coordinateur décide de la prochaine étape et traite les échecs."
     },
     {
       "text": "Un topic Kafka compte quatre partitions. Quelle garantie d’ordre s’applique aux enregistrements du journal ?",
@@ -965,9 +737,7 @@
         "Un ordre identique de fin des traitements dans tous les groupes",
         "Un ordre global entre toutes les partitions"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "Chaque partition conserve l’ordre de ses enregistrements par offset. Les offsets de partitions différentes ne définissent aucun ordre global."
     },
     {
@@ -977,9 +747,7 @@
         "Un seul des deux lecteurs reçoit la partition à un instant donné",
         "Les deux reçoivent chacun chaque événement"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "Dans un groupe, une partition est affectée à un seul consommateur à la fois. Chaque usage indépendant exige son groupe."
     },
     {
@@ -989,9 +757,7 @@
         "Après le dernier message produit pendant l’arrêt",
         "À la position validée du groupe"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "L’offset validé mémorise la progression et permet de rattraper les événements en attente."
     },
     {
@@ -1001,21 +767,13 @@
         "Un changement automatique du messageId",
         "Un nouveau traitement du même message"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "Une livraison au moins une fois autorise la relecture après une interruption."
     },
     {
       "text": "Un service de fidélité attribue 1 point par DH dépensé. Il déduplique les événements par messageId, sans historique initial. Il reçoit pour un même client trois messages de 100 DH portant successivement les identifiants m1, m1 et m2. Combien de points ajoute-t-il au total ?",
-      "options": [
-        "200 points",
-        "100 points",
-        "300 points"
-      ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "options": ["200 points", "100 points", "300 points"],
+      "correctAnswersIdx": [0],
       "explanation": "Le deuxième message m1 répète un événement déjà crédité. Les événements distincts m1 et m2 rapportent chacun 100 × 1 point, soit 200 points au total."
     },
     {
@@ -1025,9 +783,7 @@
         "Valider l’offset avant tout traitement métier",
         "Insérer l’identifiant sous contrainte d’unicité et créditer les points dans la même transaction durable"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "Une contrainte d’unicité sur l’identifiant empêche de créditer deux fois le même événement. La transaction rend indissociables le crédit et son enregistrement de déduplication."
     },
     {
@@ -1037,24 +793,18 @@
         "Réessayer sans limite sur la partition",
         "Supprimer l’historique du groupe"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "La mise à l’écart conserve le message problématique pour diagnostic."
     },
     {
-      "text": "À la racine d’un projet Python, l’environnement virtuel est actif. Les dépendances figurent dans requirements.txt. Seul le module app/main.py définit l’objet FastAPI app. Quelles commandes permettent d’installer les dépendances et de démarrer le service sur le port 8083 avec rechargement automatique ? (Plusieurs réponses possibles)",
+      "text": "Après un événement de vente, points et notification réagissent indépendamment sans coordinateur. Quelle organisation observe-t-on ?",
       "options": [
-        "pip install -r requirements.txt",
-        "uvicorn main:app --port 8083 --reload",
-        "uvicorn app.main:app --port 8083 --reload",
-        "pip install requirements.txt"
+        "Appel bloquant en chaîne",
+        "Orchestration centralisée",
+        "Chorégraphie"
       ],
-      "correctAnswersIdx": [
-        0,
-        2
-      ],
-      "explanation": "pip lit le fichier avec -r. Uvicorn importe l’objet app du module app.main et active le rechargement avec --reload."
+      "correctAnswersIdx": [2],
+      "explanation": "Les services réagissent chacun au fait publié."
     },
     {
       "text": "Un modèle Pydantic nommé CamelModel définit alias_generator=to_camel et utilise les alias lors de la sérialisation. Quel effet cela a-t-il sur le champ Python delivery_address échangé avec un client Java ?",
@@ -1063,48 +813,39 @@
         "Exiger la clé delivery_address dans le JSON sérialisé",
         "Relier deliveryAddress dans le JSON à delivery_address en Python"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "Les alias permettent de garder les conventions propres à chaque langage."
     },
     {
-      "text": "Un modèle Pydantic valide deliveryAddress avec Field(min_length=5) et itemCount avec Field(ge=1). Sa configuration est extra='ignore'. Les deux champs sont requis. Quelles requêtes échouent à la validation ? (Plusieurs réponses possibles)",
+      "text": "[Plusieurs réponses] Pydantic exige deliveryAddress (5 caractères minimum) et itemCount (au moins 1). Les champs supplémentaires sont ignorés. Quelles requêtes échouent ?",
       "options": [
         "Une adresse valide, un article et un champ supplémentaire",
         "Une adresse de cinq caractères avec un article",
         "Une adresse de quatre caractères avec deux articles",
         "Une adresse valide avec itemCount égal à zéro"
       ],
-      "correctAnswersIdx": [
-        2,
-        3
-      ],
+      "correctAnswersIdx": [2, 3],
       "explanation": "Les bornes inclusives sont cinq caractères et un article. Le modèle tolère les champs inconnus."
     },
     {
-      "text": "La préparation prend 10 min par commande plus 2 min par article. Le trajet vers Salé dure 20 min et s’ajoute à la préparation. Les frais sont de 10 DH pour un trajet de 20 min au plus, sinon 15 DH. Quelle durée totale et quels frais prévoir pour deux lignes de quantités 2 et 3 à Salé ?",
+      "text": "La sauvegarde réussit puis le processus tombe avant l’envoi de l’événement. Quel problème peut apparaître ?",
       "options": [
-        "34 min et 10 DH",
-        "40 min et 15 DH",
-        "40 min et 10 DH"
+        "Kafka annule automatiquement la ligne SQL",
+        "Le consommateur reçoit nécessairement deux messages",
+        "Une commande existe sans notification de création"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
-      "explanation": "Cinq articles donnent 10 + 2 × 5 + 20 = 40 minutes. Le trajet seul atteint exactement le seuil de 20 minutes."
+      "correctAnswersIdx": [2],
+      "explanation": "Sauvegarder et publier sont deux opérations distinctes. Un arrêt peut les séparer."
     },
     {
-      "text": "Un restaurant prévoit 10 min de préparation fixe plus 2 min par article, puis 35 min de trajet vers Casablanca. Les frais dépendent du trajet seul et valent 10 DH jusqu’à 20 min incluses, puis 15 DH au-delà. Quelle estimation donner pour deux articles à Casablanca ?",
+      "text": "Une file de messages reçoit un événement illisible qui échoue à chaque reprise. Comment poursuivre le traitement sans perdre la preuve ?",
       "options": [
-        "39 min et 15 DH",
-        "49 min et 10 DH",
-        "49 min et 15 DH"
+        "Réessayer immédiatement et indéfiniment",
+        "Le traiter comme une vente valide",
+        "Isoler le message en dead-letter queue avec le motif"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
-      "explanation": "La préparation dure 10 + 2 × 2 = 14 minutes. Le trajet ajoute 35 minutes, soit 49 minutes au total. Comme 35 dépasse 20, les frais sont de 15 DH."
+      "correctAnswersIdx": [2],
+      "explanation": "Une erreur de format persistante demande une analyse. Isoler le message évite de bloquer les suivants."
     },
     {
       "text": "Le client veut connaître la durée et les frais avant de confirmer son achat. Seule une commande enregistrée peut déclencher l’affectation d’un livreur. Comment répartir ces responsabilités entre POST /estimations et un consommateur Kafka de commandes créées ?",
@@ -1113,9 +854,7 @@
         "Réserver le livreur et calculer les frais pendant le POST, puis confirmer seulement les frais dans Kafka",
         "Calculer le devis pendant le POST et affecter le livreur à réception de l’événement"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "L’appel HTTP fournit un devis avant engagement. Le consommateur reçoit la preuve de création et peut alors affecter un livreur."
     },
     {
@@ -1125,22 +864,18 @@
         "Journaliser l’échec d’intégration et poursuivre sans estimation",
         "Renvoyer systématiquement 422 au client final"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "L’erreur peut venir de l’appel interne et l’estimation demeure facultative."
     },
     {
-      "text": "Un POST de création accepte une estimation absente, représentée par null. Pour cette estimation facultative, le client HTTP fait un seul essai avec 500 ms pour la connexion et 1 s pour la lecture. Le circuit est fermé, la connexion immédiate et le premier octet arrive après 1,5 s. La sauvegarde réussit et les autres durées sont négligeables. Quelle réponse prévoir ?",
+      "text": "Un POST réussit même sans estimation (null). Un seul appel, circuit fermé, connexion immédiate, timeout de lecture de 1 s. Le premier octet arrive à 1,5 s. Le reste est instantané. Quelle réponse reçoit le client ?",
       "options": [
         "201 après environ 1 s avec estimation nulle",
         "503 après environ 500 ms sans création",
         "201 après 1,5 s avec estimation"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
-      "explanation": "La lecture expire à 1 s. La connexion de 500 ms est déjà établie et le repli permet la création."
+      "correctAnswersIdx": [0],
+      "explanation": "Le timeout de lecture expire à 1 s. La commande reste valide sans estimation."
     },
     {
       "text": "Un consommateur Pydantic doit relire des événements historiques sans deliveryAddress. Il utilise None pour une adresse inconnue. La règle métier prévoit le trajet standard quand aucune adresse n’est connue. Quelles adaptations permettent de valider ces messages puis de les traiter ? (Plusieurs réponses possibles)",
@@ -1150,10 +885,7 @@
         "Déclarer deliveryAddress de type str | None avec None par défaut",
         "Exiger deliveryAddress dès la première lecture"
       ],
-      "correctAnswersIdx": [
-        1,
-        2
-      ],
+      "correctAnswersIdx": [1, 2],
       "explanation": "Le champ facultatif permet de désérialiser les événements historiques. La règle de secours donne une durée exploitable lorsque l’adresse manque."
     },
     {
@@ -1163,9 +895,7 @@
         "Journaliser la validation échouée puis poursuivre la lecture",
         "Planifier une livraison avec un identifiant fictif"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "Intercepter l’erreur de validation au niveau du message permet de tracer l’incident et de traiter le suivant sans planifier de livraison invalide."
     },
     {
@@ -1175,25 +905,18 @@
         "Le 404 démontre que la commande a été annulée",
         "Le 201 garantit que la livraison existe déjà"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "La cohérence est à terme. Le GET interroge une livraison qui peut ne pas avoir encore été créée."
     },
     {
-      "text": "Commande utilise Spring Boot avec springdoc-openapi et Swagger UI. Livraison utilise FastAPI. Les chemins par défaut sont conservés, sans préfixe ajouté. Quels accès donnent le contrat OpenAPI ou une interface de documentation ? (Plusieurs réponses possibles)",
+      "text": "Lorsque la latence baisse, le nombre de réponses 201 sans estimation augmente et aucune requête distante ne part. Quelle explication est cohérente ?",
       "options": [
-        "Commande sur /swagger-ui.html pour l’interface",
-        "Livraison sur /metrics pour les schémas de requêtes",
-        "Livraison sur /docs pour l’interface FastAPI",
-        "Commande sur /v3/api-docs pour le document OpenAPI"
+        "Chaque requête attend plusieurs timeouts",
+        "Le circuit est ouvert et le fallback est immédiat",
+        "Le service distant calcule forcément plus vite"
       ],
-      "correctAnswersIdx": [
-        0,
-        2,
-        3
-      ],
-      "explanation": "Springdoc expose le document sur /v3/api-docs et propose l’accès à Swagger UI via /swagger-ui.html. FastAPI propose /docs. Un endpoint /metrics sert à la supervision."
+      "correctAnswersIdx": [1],
+      "explanation": "Un circuit ouvert coupe les appels. Une réponse rapide peut donc masquer une fonction dégradée."
     },
     {
       "text": "Dans la documentation OpenAPI d’une création de commande, pourquoi compléter @Operation avec plusieurs annotations @ApiResponse ?",
@@ -1202,21 +925,17 @@
         "Vérifier à l’exécution que chaque client sait lire la réponse",
         "Décrire les différents statuts et corps de réponse possibles"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "Chaque annotation décrit un statut possible et sa réponse, par exemple 201 pour une création ou 422 pour un refus métier. Elle ne met pas en œuvre la gestion d’erreur."
     },
     {
-      "text": "Un test de contrat vérifie qu’un client peut toujours lire la durée d’une livraison sous la clé estimatedMinutes. Le fournisseur renvoie désormais uniquement etaMinutes et régénère sa documentation. Pourquoi le test échoue-t-il malgré un statut 200 ?",
+      "text": "Le client attend estimatedMinutes. Le fournisseur renvoie uniquement etaMinutes et met à jour sa documentation. Pourquoi le test de contrat échoue-t-il malgré HTTP 200 ?",
       "options": [
         "Le statut 200 garantit la compatibilité du corps",
         "OpenAPI interdit les noms contenant eta",
         "Le changement de clé rompt le contrat du consommateur"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "Le document généré reflète le code courant, tandis que le consommateur dépend du champ convenu."
     },
     {
@@ -1227,11 +946,7 @@
         "Le test Python rejoue la requête et compare statut et corps",
         "Le test Java vérifie la conversion via les records"
       ],
-      "correctAnswersIdx": [
-        0,
-        2,
-        3
-      ],
+      "correctAnswersIdx": [0, 2, 3],
       "explanation": "Le consommateur fixe ses attentes et vérifie la conversion des records. Le fournisseur exécute localement la requête de référence et compare le statut et le corps avec les résultats attendus."
     },
     {
@@ -1241,9 +956,7 @@
         "Le test compare le corps complet par égalité stricte",
         "Tout ajout rend le JSON invalide"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "Un dictionnaire avec une clé supplémentaire diffère de l’exemple exact même si l’ajout est compatible pour le lecteur."
     },
     {
@@ -1253,34 +966,28 @@
         "Convenir du nouveau contrat, proposer les deux versions, migrer les lecteurs puis retirer l’ancienne",
         "Modifier uniquement la documentation du fournisseur"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "La coexistence temporaire évite d’imposer une mise à jour simultanée des services."
     },
     {
-      "text": "Une API FastAPI doit conserver le statut de validation 422 et adopter le format JSON Problem Details de la RFC 9457. Comment adapter les erreurs d’entrée ?",
+      "text": "Comment faire évoluer sans interruption un champ de réponse consommé par plusieurs versions du client ?",
       "options": [
-        "Intercepter HTTPException uniquement et conserver le corps de validation natif",
-        "Intercepter RequestValidationError et produire application/problem+json avec 422",
-        "Intercepter RequestValidationError et renvoyer un corps Problem Details avec le statut 400"
+        "Renommer immédiatement le champ et mettre à jour uniquement la documentation",
+        "Servir les deux formats, migrer les clients puis retirer l’ancien",
+        "Déployer uniquement une nouvelle base"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
-      "explanation": "L’uniformisation porte sur la représentation tout en conservant le statut de validation du service."
+      "correctAnswersIdx": [1],
+      "explanation": "Une période de coexistence laisse aux consommateurs le temps de migrer."
     },
     {
-      "text": "Commande lit livreat.livraison.base-url=${LIVRAISON_URL:http://localhost:8083} au démarrage. Le service d’estimation fonctionne sur 8083, mais LIVRAISON_URL vaut http://localhost:9999 et ce port est fermé. L’estimation est facultative et les autres dépendances répondent. Quel effet attendre sur la création ?",
+      "text": "Les appels Java et Python d’une même commande apparaissent dans deux traces séparées. Quel mécanisme rétablit leur lien ?",
       "options": [
-        "Création possible sans estimation malgré un service réel sain",
-        "La valeur par défaut est utilisée dès que le port refuse la connexion",
-        "La configuration est rejetée au démarrage car la variable contient une URL différente du défaut"
+        "Créer une nouvelle clé métier à chaque appel",
+        "Augmenter le délai de lecture",
+        "Propager et extraire le contexte traceparent"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
-      "explanation": "La variable définie prime sur le défaut même si sa valeur est incorrecte. Le repli masque l’erreur côté client."
+      "correctAnswersIdx": [2],
+      "explanation": "La propagation du contexte rattache les spans distants à la même trace."
     },
     {
       "text": "Quels choix conviennent à une configuration de production ? (Plusieurs réponses possibles)",
@@ -1290,11 +997,7 @@
         "Publier tous les détails de santé sans contrôle",
         "Conserver les secrets dans un coffre avec rotation"
       ],
-      "correctAnswersIdx": [
-        0,
-        1,
-        3
-      ],
+      "correctAnswersIdx": [0, 1, 3],
       "explanation": "Les paramètres varient par déploiement et les informations sensibles doivent rester protégées."
     },
     {
@@ -1304,9 +1007,7 @@
         "Continuer à lui envoyer autant de trafic",
         "La retirer temporairement du trafic"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "La readiness mesure l’aptitude à servir. La liveness sert à détecter la nécessité d’un redémarrage."
     },
     {
@@ -1316,21 +1017,13 @@
         "La création reste fonctionnelle en mode dégradé",
         "Le statut UP garantit que les estimations antérieures sont encore valides"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "L’estimation est facultative. La santé locale peut être bonne malgré une perte de fonctionnalité."
     },
     {
-      "text": "Un disjoncteur Resilience4j démarre en CLOSED. Sa fenêtre compte 4 appels, minimumNumberOfCalls vaut 4 et failureRateThreshold vaut 50 %. Seul le taux d’échec peut ouvrir le circuit. Les trois premiers appels échouent. Quel est son état juste avant le quatrième ?",
-      "options": [
-        "HALF_OPEN",
-        "CLOSED",
-        "OPEN"
-      ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "text": "Circuit CLOSED, fenêtre de 4 appels, minimum de 4 et seuil d’échec de 50 %. Seul le taux d’échec compte. Les 3 premiers appels échouent. Quel est l’état avant le quatrième ?",
+      "options": ["HALF_OPEN", "CLOSED", "OPEN"],
+      "correctAnswersIdx": [1],
       "explanation": "Il faut quatre résultats avant de calculer le taux d’échec. Malgré trois échecs consécutifs, le circuit reste CLOSED."
     },
     {
@@ -1340,9 +1033,7 @@
         "Il sert déjà de sonde HALF_OPEN",
         "Il est refusé localement sans appel à Livraison"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "Deux échecs sur quatre atteignent le seuil de 50 %. Le circuit s’ouvre pour dix secondes."
     },
     {
@@ -1352,9 +1043,7 @@
         "Retour en OPEN pour une nouvelle période",
         "Fermeture suivie de quatre appels libres"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "L’unique sonde en HALF_OPEN donne un taux d’échec de 100 %, supérieur au seuil de 50 %. Le circuit repasse en OPEN pour 10 s."
     },
     {
@@ -1364,9 +1053,7 @@
         "Permettre au disjoncteur de compter l’échec avant le repli",
         "Déclencher automatiquement une seconde tentative HTTP"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "Une exception transformée trop tôt en résultat vide peut être enregistrée comme succès."
     },
     {
@@ -1377,10 +1064,7 @@
         "Un rejet local par CallNotPermittedException",
         "Une expiration qui lève RestClientException"
       ],
-      "correctAnswersIdx": [
-        2,
-        3
-      ],
+      "correctAnswersIdx": [2, 3],
       "explanation": "Une expiration de lecture provoque une RestClientException après tentative réseau. Un circuit ouvert lève CallNotPermittedException avant tout appel distant. Les deux chemins produisent un repli."
     },
     {
@@ -1390,25 +1074,19 @@
         "Prometheus stocke les traces, Grafana collecte les journaux, Jaeger calcule les percentiles métier",
         "Prometheus affiche les tableaux Grafana, Grafana exporte les spans, Jaeger collecte les métriques HTTP"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "Ces outils permettent de passer d’un symptôme agrégé au détail d’une requête."
     },
     {
-      "text": "Docker Compose publie les ports suivants au format hôte:conteneur, sans autre publication. Grafana utilise 13000:3000, Prometheus 19090:9090 et Jaeger 26686:16686 ainsi que 14318:4318. Jaeger reçoit les traces OTLP par HTTP. Quelles associations donnent accès aux interfaces web depuis l’hôte ? (Plusieurs réponses possibles)",
+      "text": "[Plusieurs réponses] Un service reste vivant mais sa base indispensable est en cours de démarrage. Quels choix conviennent ?",
       "options": [
-        "Grafana sur 13000",
-        "Interface Jaeger sur 26686",
-        "Interface Jaeger sur 14318",
-        "Prometheus sur 19090"
+        "Liveness positive si le processus fonctionne",
+        "Trafic normal malgré la dépendance absente",
+        "Redémarrage systématique à chaque requête",
+        "Readiness négative"
       ],
-      "correctAnswersIdx": [
-        0,
-        1,
-        3
-      ],
-      "explanation": "Le port de gauche est celui de l’hôte. Les interfaces web sont accessibles sur 13000 pour Grafana, 19090 pour Prometheus et 26686 pour Jaeger. Le port 14318 mène au récepteur OTLP sur 4318."
+      "correctAnswersIdx": [0, 3],
+      "explanation": "La readiness protège le trafic pendant une indisponibilité temporaire."
     },
     {
       "text": "Une cible Prometheus affiche up=0 tandis que son API répond. Que contrôler ?",
@@ -1417,9 +1095,7 @@
         "La plage de temps choisie dans le tableau de bord Grafana",
         "L’exposition et l’accessibilité du point de collecte"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "La collecte peut échouer si /metrics ou /actuator/prometheus est inaccessible malgré une API métier disponible."
     },
     {
@@ -1429,9 +1105,7 @@
         "Histogramme de créations, moyenne d’ouverture, compteur de requêtes seul",
         "Jauge de créations, compteur d’ouverture cumulatif, moyenne des durées"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "Les créations se cumulent, l’état instantané peut redescendre et le percentile utilise une distribution de durées."
     },
     {
@@ -1441,9 +1115,7 @@
         "À chaque tentative de lecture du Catalogue",
         "Après l’enregistrement réussi"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "Une création effective ne doit être comptée qu’une fois, après la sauvegarde."
     },
     {
@@ -1453,9 +1125,7 @@
         "95 % des requêtes durent exactement 900 ms",
         "La requête la plus lente dure 900 ms"
       ],
-      "correctAnswersIdx": [
-        0
-      ],
+      "correctAnswersIdx": [0],
       "explanation": "Le percentile situe un seuil dans la distribution et renseigne sur les lenteurs que la moyenne peut masquer."
     },
     {
@@ -1465,9 +1135,7 @@
         "Une trace est un compteur d’échecs et un span une jauge",
         "Une trace regroupe les opérations et chaque span mesure une étape"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "Un identifiant commun permet de relier les spans d’une même requête entre services."
     },
     {
@@ -1477,9 +1145,7 @@
         "La synchronisation des noms de service pour qu’ils soient identiques",
         "ObservationRegistry sur le RestClient et reprise de traceparent côté FastAPI"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "L’appelant doit propager le contexte HTTP et le destinataire le reprendre pour rattacher ses spans."
     },
     {
@@ -1489,9 +1155,7 @@
         "Une trace sur dix au lieu de toutes",
         "Davantage de parcours visibles et un volume de télémétrie supérieur"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "Échantillonner chaque requête facilite le diagnostic mais augmente les coûts de collecte et de stockage par rapport à un échantillonnage de 10 %."
     },
     {
@@ -1501,9 +1165,7 @@
         "Activer l’observation du producteur, extraire le contexte des en-têtes et ouvrir un span de traitement",
         "Employer la clé de partition Kafka comme identifiant du span parent"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "Le contexte transporté avec le message relie le travail asynchrone à sa cause."
     },
     {
@@ -1513,9 +1175,7 @@
         "Repérer le symptôme dans Grafana, vérifier les cibles, isoler un span dans Jaeger, chercher son identifiant de trace dans les logs",
         "Redémarrer tous les services puis comparer les compteurs cumulés"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "Les métriques localisent le problème, la trace désigne l’étape et les journaux corrélés précisent la cause."
     },
     {
@@ -1525,9 +1185,7 @@
         "Livraison ralentit tout en restant sous le délai de lecture",
         "Le port de Livraison refuse les connexions"
       ],
-      "correctAnswersIdx": [
-        1
-      ],
+      "correctAnswersIdx": [1],
       "explanation": "Un délai de 900 ms reste inférieur à la seconde autorisée. Les réponses réussissent malgré la dégradation."
     },
     {
@@ -1537,9 +1195,7 @@
         "Le taux de replis est forcément nul",
         "Le disjoncteur évite les appels distants, la récupération reste à confirmer"
       ],
-      "correctAnswersIdx": [
-        2
-      ],
+      "correctAnswersIdx": [2],
       "explanation": "Le circuit ouvert rend la réponse rapide en supprimant l’attente. Vérifier la fermeture et le retour effectif des estimations."
     }
   ]

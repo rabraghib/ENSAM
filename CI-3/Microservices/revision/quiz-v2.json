@@ -1,0 +1,278 @@
+{
+  "title": "Microservices · Express",
+  "description": "30 situations à analyser, du découpage métier au diagnostic.",
+  "questions": [
+    {
+      "text": "Une seule application contient des modules Catalogue et Vente bien séparés, livrés ensemble. Quelle architecture décrit ce système ?",
+      "options": [
+        "Microservices indépendants",
+        "Monolithe modulaire",
+        "Architecture événementielle imposée"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Une seule unité de déploiement peut contenir plusieurs modules cohérents."
+    },
+    {
+      "text": "Deux services partagent leurs tables et exigent une mise en production simultanée. Quel risque apparaît ?",
+      "options": [
+        "Monolithe distribué",
+        "Disparition des dépendances",
+        "Isolation des pannes garantie"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La séparation réseau ajoute du coût sans donner d’autonomie de livraison."
+    },
+    {
+      "text": "Quel bénéfice apporte un contrat stable en architecture orientée services (SOA) ?",
+      "options": [
+        "Remplacer un fournisseur compatible sans réécrire les clients",
+        "Garantir une base unique",
+        "Supprimer les erreurs réseau"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le consommateur dépend du contrat plutôt que des détails internes."
+    },
+    {
+      "text": "La recherche reçoit dix fois plus de requêtes que le paiement. Quel choix permet une mise à l’échelle ciblée ?",
+      "options": [
+        "Dupliquer chaque paiement",
+        "Ajouter des répliques du service de recherche",
+        "Regrouper toutes les lectures dans la passerelle"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La recherche peut évoluer indépendamment si elle dispose de ses propres instances."
+    },
+    {
+      "text": "[Plusieurs réponses] En Event Storming, quels libellés décrivent des faits déjà réalisés ?",
+      "options": [
+        "Panier confirmé",
+        "Confirmer le panier",
+        "Paiement refusé",
+        "Responsable du magasin"
+      ],
+      "correctAnswersIdx": [0, 2],
+      "explanation": "Un événement exprime un fait passé. Une commande demande une action et un acteur la déclenche."
+    },
+    {
+      "text": "« Quand le colis est remis, demander le débit. » Quel élément de modélisation représente cette règle ?",
+      "options": ["Une politique", "Un événement unique", "Un acteur"],
+      "correctAnswersIdx": [0],
+      "explanation": "La politique associe un fait déclencheur à une action à demander."
+    },
+    {
+      "text": "Le stock voit un produit comme une quantité disponible. La facturation y voit un prix et une taxe. Que suggère cette différence ?",
+      "options": [
+        "Une classe commune imposée à tous",
+        "Une table modifiable par tous les services",
+        "Deux bounded contexts avec traduction des données utiles"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Chaque contexte définit son propre vocabulaire et ses propres règles."
+    },
+    {
+      "text": "Une réservation ne peut dépasser la capacité de sa séance. Où contrôler cette règle pour chaque ajout de place ?",
+      "options": [
+        "Dans le proxy qui répartit le trafic",
+        "Dans la racine de l’agrégat qui contrôle la capacité",
+        "Dans le tableau de bord après la vente"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La racine protège la cohérence de l’ensemble à chaque modification."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels signes indiquent une mauvaise frontière de service ?",
+      "options": [
+        "Un changement interne reste invisible aux clients",
+        "Un service possède ses propres données",
+        "Chaque décision nécessite cinq appels synchrones successifs",
+        "Deux services changent toujours ensemble"
+      ],
+      "correctAnswersIdx": [2, 3],
+      "explanation": "Les changements coordonnés et les chaînes d’appels indiquent un couplage à examiner."
+    },
+    {
+      "text": "Qui doit modifier le tarif officiel si Catalogue est propriétaire des prix ?",
+      "options": [
+        "Commande par écriture directe dans les tables de Catalogue",
+        "La passerelle au passage de chaque requête",
+        "Catalogue via son interface métier"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le propriétaire valide les changements. Les autres services utilisent le contrat publié."
+    },
+    {
+      "text": "Le client a déjà été débité quand le vendeur annule la vente. Quelle compensation demander ?",
+      "options": [
+        "Rembourser le débit",
+        "Libérer seulement une autorisation non encaissée",
+        "Débiter une seconde fois"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Un débit déjà réalisé exige un remboursement. Une autorisation seule peut être libérée."
+    },
+    {
+      "text": "Un service valide une vente puis publie un événement. La vue de suivi reste ancienne quelques secondes. Quelle propriété illustre ce délai si la vue finit par se mettre à jour ?",
+      "options": [
+        "Cohérence éventuelle",
+        "Transaction atomique globale",
+        "Lecture nécessairement perdue"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Une projection alimentée par événements peut temporairement avoir du retard."
+    },
+    {
+      "text": "Quel échange choisir pour vérifier un prix indispensable avant de confirmer le total ?",
+      "options": [
+        "Une notification après confirmation sans contrôle préalable",
+        "Une lecture des logs de la veille",
+        "Une requête synchrone avec timeout"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La décision dépend de la réponse du propriétaire du prix."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles tâches conviennent à une API Gateway ?",
+      "options": [
+        "Calculer la marge d’un restaurant",
+        "Router une requête",
+        "Contrôler le jeton à l’entrée",
+        "Décider seule du remboursement"
+      ],
+      "correctAnswersIdx": [1, 2],
+      "explanation": "La passerelle traite les préoccupations transversales. Les services appliquent les décisions métier."
+    },
+    {
+      "text": "Une application ne reçoit que les mises à jour de position envoyées par le serveur via HTTP. Quel mécanisme unidirectionnel convient ?",
+      "options": [
+        "Un appel PUT du client pour chaque position",
+        "Server-Sent Events",
+        "Un échange bidirectionnel obligatoire via WebSocket"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "SSE maintient un flux du serveur vers le client."
+    },
+    {
+      "text": "Une API accepte seulement JSON. Le client envoie un corps XML avec Content-Type: application/xml. Quel statut convient ?",
+      "options": ["201", "415", "406"],
+      "correctAnswersIdx": [1],
+      "explanation": "415 concerne le format reçu. 406 concerne le format de réponse demandé."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles méthodes HTTP sont idempotentes par définition ?",
+      "options": ["DELETE", "PUT", "POST", "PATCH"],
+      "correctAnswersIdx": [0, 1],
+      "explanation": "Répéter le remplacement ou la suppression vise le même état final, même si les réponses diffèrent."
+    },
+    {
+      "text": "Le serveur crée une commande mais la réponse se perd. L’API conserve le résultat associé à chaque clé d’idempotence. Que faire ?",
+      "options": [
+        "Générer une nouvelle clé à chaque tentative",
+        "Modifier la quantité pour forcer une nouvelle création",
+        "Renvoyer la même demande avec la même clé"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La clé initiale permet de récupérer le résultat déjà enregistré."
+    },
+    {
+      "text": "Dans Spring MVC, où placer la règle interdisant de mélanger deux restaurants dans une commande ?",
+      "options": [
+        "Dans le filtre de logs",
+        "Dans le service métier ou son modèle de domaine",
+        "Dans le sérialiseur JSON"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La règle doit rester vraie quel que soit le point d’entrée."
+    },
+    {
+      "text": "Catalogue répond 200 avec available=false. Le plat doit être disponible. Quel statut renvoyer pour la commande invalide selon le contrat qui réserve 422 aux refus métier ?",
+      "options": ["503", "422", "201"],
+      "correctAnswersIdx": [1],
+      "explanation": "La réponse du Catalogue est exploitable. La disponibilité empêche de valider la ligne."
+    },
+    {
+      "text": "Une dépendance indispensable reste inaccessible après toutes les tentatives. Quelle réponse signale cette indisponibilité temporaire ?",
+      "options": ["204", "503", "404"],
+      "correctAnswersIdx": [1],
+      "explanation": "Le service ne peut actuellement terminer l’opération. Rien ne prouve que la ressource est absente."
+    },
+    {
+      "text": "Trois essais expirent chacun après 1 s de lecture. Les pauses successives sont 100 puis 200 ms. Connexion instantanée, sans aléa. Quelle durée totale ?",
+      "options": ["2,3 s", "3,6 s", "3,3 s"],
+      "correctAnswersIdx": [2],
+      "explanation": "Les trois attentes durent 3 s. Les deux pauses ajoutent 0,3 s."
+    },
+    {
+      "text": "Une estimation facultative échoue. La commande est sauvegardée et le contrat accepte une estimation nulle. Quelle réponse convient ?",
+      "options": [
+        "503 avec annulation obligatoire",
+        "201 avec estimation nulle",
+        "200 avec une estimation inventée"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le fallback préserve la création en omettant uniquement la donnée facultative."
+    },
+    {
+      "text": "Deux applications doivent chacune lire tous les événements Kafka d’un topic à une partition. Comment les configurer ?",
+      "options": [
+        "Un même groupe avec deux consommateurs actifs simultanément",
+        "Un même groupe et une clé aléatoire",
+        "Un groupe différent pour chaque application"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Chaque groupe suit sa propre position. Une partition ne sert qu’un lecteur à la fois dans un groupe standard."
+    },
+    {
+      "text": "[Plusieurs réponses] Deux événements distincts concernent la même commande. Quels choix préservent l’ordre par commande et permettent la déduplication ?",
+      "options": [
+        "Identifiant messageId propre à chaque événement",
+        "Clé de partition stable orderId",
+        "Choisir une partition aléatoire à chaque envoi",
+        "Dédupliquer uniquement par orderId"
+      ],
+      "correctAnswersIdx": [0, 1],
+      "explanation": "La clé regroupe les événements de commande. Le messageId distingue les faits et leurs reprises."
+    },
+    {
+      "text": "Un consommateur écrit des points puis tombe avant de valider son offset. Comment éviter un second crédit après reprise ?",
+      "options": [
+        "Garder uniquement une liste en mémoire",
+        "Changer le messageId à chaque relecture",
+        "Enregistrer le messageId unique et le crédit dans la même transaction"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La transaction rend le marqueur durable avec le crédit. Un rejeu reconnaît le message déjà traité."
+    },
+    {
+      "text": "Pydantic impose un entier supérieur ou égal à 1. FastAPI reçoit 0 avec son traitement de validation par défaut. Quel statut renvoie-t-il ?",
+      "options": ["404", "503", "422"],
+      "correctAnswersIdx": [2],
+      "explanation": "La requête échoue à la validation avant le calcul métier."
+    },
+    {
+      "text": "Un fournisseur remplace total par amount. L’ancien client exige total. Quel test révèle le problème même si le statut reste 200 ?",
+      "options": [
+        "Sonde de liveness",
+        "Test de contrat consommateur",
+        "Mesure du débit réseau"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le contrat vérifie les champs que le client utilise."
+    },
+    {
+      "text": "Un circuit exige quatre appels et s’ouvre dès 50 % d’échecs sur les quatre derniers. Résultats successifs : succès, échec, échec, succès. Quel état suit ?",
+      "options": ["CLOSED", "HALF_OPEN", "OPEN"],
+      "correctAnswersIdx": [2],
+      "explanation": "Le minimum est atteint et deux échecs sur quatre représentent exactement le seuil."
+    },
+    {
+      "text": "Une requête traverse quatre services. Quel signal indique combien de temps chacun a pris pour cette requête précise ?",
+      "options": [
+        "Le compteur global de ventes",
+        "La taille du fichier de configuration",
+        "Les spans d’une trace distribuée"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Chaque span mesure une opération du même parcours si le contexte est propagé."
+    }
+  ]
+}
