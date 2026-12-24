@@ -1,17 +1,79 @@
-# Droit des affaires marocain · Corrigé 2
+# Droit des affaires · Corrigé 2
 
-[Retour au sujet](practice-2-statement.md)
+## Cas pratique · Rif Services
 
-## Cas pratique
+### Cas 1
 
-1. **Non.** Le nantissement du fonds est une sûreté réelle sans dépossession. Rif Services peut continuer à exploiter le fonds qui garantit la dette.
-2. **Oui.** La cessation des paiements est l’impossibilité de faire face au passif exigible avec l’actif disponible. Les 40 000 DH mobilisables sont inférieurs aux 55 000 DH échus. Il manque 15 000 DH. Le véhicule est indisponible à temps et les 25 000 DH ne sont pas encore exigibles.
-3. **Non.** Le client invoque un manquement contractuel. La livraison tardive entraîne quatre jours de retard et cause les 1 600 DH de location prouvés. Le passant, tiers au contrat, invoque la responsabilité délictuelle. L’imprudence provoque le choc, qui endommage son vélo à hauteur de 900 DH.
+**Seule la SARL convient en l’état.**
+
+1. La société anonyme exige au moins cinq actionnaires et 300 000 DH hors appel public à l’épargne.
+2. Le capital suffit mais il manque une personne. Quatre associés et un capital librement fixé sont compatibles avec la SARL.
+
+### Cas 2
+
+**Un dol.**
+
+1. Le dol suppose une tromperie volontaire qui détermine le consentement.
+2. Le vendeur a falsifié une caractéristique décisive. Sans cette manœuvre, Rif n’aurait pas acheté.
+
+### Cas 3
+
+**Oui, les trois éléments sont documentés.**
+
+1. Il faut établir un manquement, un dommage certain et un lien causal.
+2. Mauvaise installation, facture de 8 000 DH et rapport reliant la fuite au défaut de pose établissent chacun un élément. La falsification du débit ne prouve pas la cause de la fuite.
+
+### Cas 4
+
+**Oui, le manque immédiat atteint 15 000 DH.**
+
+1. Comparer le passif exigible avec l’actif disponible à la même date.
+2. 75 000 DH sont dus et seuls 60 000 DH sont mobilisables. Le camion ne peut pas être vendu immédiatement.
+
+### Cas 5
+
+**Un possible abus de position dominante.**
+
+1. Il faut établir une puissance de marché et son exploitation abusive.
+2. L’absence d’alternative régionale indique un pouvoir de marché. La vente liée injustifiée fournit un indice d’abus. Aucun accord entre concurrents n’est décrit.
 
 ## Cinq questions de cours
 
-1. Consentement libre et éclairé, capacité, objet certain et licite, cause licite.
-2. SARL : 1 à 50 associés, capital librement fixé en parts sociales. SA : 5 actionnaires au moins, capital en actions de 300 000 DH minimum ou 3 millions avec appel public à l’épargne.
-3. Un accord sur un prix plancher entre concurrents relève du Conseil de la concurrence. Une victime de dénigrement demande réparation au tribunal et prouve faute, dommage et lien causal.
-4. Une prestation rémunérée sous subordination peut caractériser le contrat de travail. Examiner les instructions, le contrôle et le pouvoir de sanction effectifs.
-5. Vérifier la réalité et la gravité des faits. Contrôler séparément l’audition, le procès-verbal et la notification motivée.
+### Cours 1
+
+**Promesse de 200 000 DH et versement initial minimal de 50 000 DH.**
+
+1. Souscrire engage sur le montant entier. Libérer consiste à verser les fonds, au moins le quart au départ.
+2. Au minimum initial, il reste 150 000 DH à verser sous cinq ans en SARL ou trois ans en SA à compter de l’immatriculation.
+
+### Cours 2
+
+**La sûreté doit être indiquée dans l’acte.**
+
+1. Le fonds reste exploitable car le nantissement est sans dépossession.
+2. La vente ne supprime pas les droits de la banque. La publicité protège les créanciers.
+
+### Cours 3
+
+**Concertation restrictive ou exploitation abusive d’un pouvoir de marché.**
+
+1. Pour l’entente, montrer l’accord entre entreprises et la restriction, par exemple le partage des clients.
+2. Pour l’abus, délimiter le marché et établir domination puis abus. La puissance seule ne suffit pas.
+
+### Cours 4
+
+**Un mois et demi maximum, renouvelable une fois.**
+
+1. Vérifier la catégorie et la date d’embauche.
+2. Sans renouvellement établi, la période initiale expirée ne permet plus une rupture au titre de l’essai.
+
+### Cours 5
+
+**Examiner séparément les liens avec chaque victime.**
+
+1. Le manquement à une prestation due au client relève de la responsabilité contractuelle.
+2. Le visiteur sans lien contractuel invoque la responsabilité délictuelle. Dans les deux cas, établir faute, dommage et causalité.
+
+---
+
+<p align="center">Made with ❤️ by <a href="https://rabraghib.com/">Rabyâ RAGHIB</a></p>

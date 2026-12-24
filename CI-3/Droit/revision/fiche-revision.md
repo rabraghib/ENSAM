@@ -1,334 +1,189 @@
-# Droit des affaires marocain — Fiche de révision
-
-- **Épreuve** — Un cas pratique et cinq questions de cours.
-- **Barème** — Oui ou non sans justification vaut **0**.
-- **Réponse** — Utiliser les termes juridiques sans réciter les textes de loi.
-- **Chapitre 3 retiré** — Retenir la définition de la cessation des paiements et les trois éléments de responsabilité.
-  - La distinction entre les deux responsabilités et la liquidation restent des rappels de la séance de révision.
-  - Exclure la prévention interne et la propriété intellectuelle.
-
-## Méthode du cas pratique
-
-1. **Qualifier les faits utiles** et identifier les parties et leurs liens juridiques.
-2. **Énoncer la règle** et les conditions à vérifier.
-3. **Appliquer la règle** à un fait précis pour chaque condition.
-   - Si un élément décisif manque, indique ce qu’il faut vérifier.
-4. **Conclure** avec un oui ou un non argumenté et préciser la conséquence juridique.
-
-## Priorités de l’examen
-
-### Nantissement du fonds de commerce
-
-- Le **nantissement** est une **sûreté réelle sans dépossession**.
-  - Le fonds garantit la dette et le commerçant en conserve la possession et l’exploitation.
-- Le nantissement grève le fonds.
-  - Lors de sa cession, il doit figurer dans l’acte et la banque conserve ses droits sur le fonds.
-- **Exemple des travaux dirigés (TD).** Une startup garantit son crédit par son fonds.
-  - **Non**, le nantissement ne lui retire pas son fonds, puisque la sûreté permet de poursuivre l’exploitation.
-
-### Conditions de validité d’un contrat
-
-| Condition de droit commun         | À vérifier                                                                 |
-| --------------------------------- | -------------------------------------------------------------------------- |
-| **Consentement** libre et éclairé | Accord sans erreur déterminante, dol (tromperie) ni violence (contrainte). |
-| **Capacité** de contracter        | Aptitude juridique de chaque partie à conclure le contrat.                 |
-| **Objet** certain et licite       | Prestation identifiable ou déterminable et autorisée.                      |
-| **Cause** licite                  | Justification de l’engagement conforme au droit.                           |
-
-- Un contrat valablement formé oblige les parties.
-  - Un échange de courriels peut établir un accord sur la chose et le prix.
-- Examine séparément l’accord des parties, sa validité et la preuve disponible.
-  - Certains actes, comme la cession d’un fonds, exigent des formalités particulières.
-
-### Société à responsabilité limitée (SARL) et société anonyme (SA)
-
-| Critère       | SARL                                                     | SA                                                                                                                    |
-| ------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Membres       | **1 à 50 associés**                                      | **5 actionnaires au minimum**                                                                                         |
-| Capital       | **Librement fixé**, divisé en parts sociales             | **300 000 dirhams (DH)** au minimum, ou **3 000 000 DH** avec appel public à l’épargne, divisé en actions négociables |
-| Pertes        | À concurrence des apports                                | À concurrence des apports                                                                                             |
-| Direction     | Un ou plusieurs gérants                                  | Conseil d’administration ou directoire avec conseil de surveillance                                                   |
-| Choix typique | Petite ou moyenne entreprise, structure à gérance simple | Projet nécessitant des capitaux importants et une gouvernance structurée                                              |
-
-- **Exemple du cours.** Trois fondateurs avec 300 000 DH peuvent créer une SARL.
-  - Pour une SA sans appel public à l’épargne, ils atteignent le capital exigé mais il leur manque deux actionnaires.
-
-### Responsabilité civile contractuelle et délictuelle
-
-| Régime            | Conditions à examiner                                                                                                                                                                                                 |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Contractuelle** | Un **contrat valable** lie les parties et le dommage résulte d’un **manquement** à une obligation (retard, inexécution totale, partielle ou défectueuse). Il faut prouver le **dommage** et le **lien de causalité**. |
-| **Délictuelle**   | Le dommage invoqué ne relève pas de l’exécution d’une obligation contractuelle entre ces parties. Il faut établir une **faute** (dont imprudence ou négligence), un **dommage** et un **lien de causalité**.          |
-
-- Les **trois éléments** à énoncer sont **faute**, **dommage**, **lien de causalité**.
-  - En matière contractuelle, la faute correspond au manquement à une obligation du contrat.
-- **Dommage et causalité**
-  - Le dommage doit être certain, personnel et justifié.
-  - Le lien causal doit relier le comportement reproché au dommage de façon suffisamment directe.
-- **Deux victimes, deux régimes**
-  - **Exemple du cours.** Une usine qui reproche au fournisseur un capteur mal installé invoque le contrat.
-  - Un technicien blessé qui agit contre ce même fournisseur, avec lequel il n’a pas de contrat, relève en principe de la responsabilité délictuelle.
-
-### Cessation des paiements et liquidation judiciaire
-
-> **À connaître par cœur.** La cessation des paiements est l’impossibilité de faire face au **passif exigible** avec l’**actif disponible**.
-
-- **Passif exigible** = dettes arrivées à échéance, par exemple une facture échue ou des salaires dus.
-- **Actif disponible** = liquidités et sommes immédiatement mobilisables, par exemple le solde bancaire utilisable ou une créance immédiatement encaissable.
-- **Exemple du cours.** 25 000 DH disponibles face à 250 000 DH exigibles indiquent une cessation des paiements si aucun autre actif n’est immédiatement mobilisable.
-  - Des machines de valeur ne comptent pas comme liquidités par leur seule présence au bilan.
-- **Liquidation judiciaire (rappel).** Si la situation est irrémédiablement compromise, le tribunal peut ouvrir une liquidation.
-  - Les actifs sont réalisés et le produit est réparti selon les droits et le rang des créanciers.
-
-## C01 — Commerçant et actes de commerce
-
-### Identifier le commerçant
-
-- **Commerçant personne physique** = actes de commerce **habituels** exercés **en son nom et de façon indépendante**.
-  - Un acte isolé peut être commercial sans conférer le statut de commerçant.
-- **Société commerciale par la forme.** Une SARL, une SA, une société par actions simplifiée (SAS) ou une société en nom collectif (SNC) est commerciale par sa forme, même si son activité est civile.
-- **Obligations** = immatriculation au registre du commerce, comptabilité régulière (livre-journal, grand livre, inventaire annuel), compte bancaire dédié et obligations fiscales et sociales.
-  - L’absence d’immatriculation n’exonère pas le commerçant de ses obligations.
-
-### Types d’actes et régime applicable
-
-- **Acte par nature** = activité commerciale par son objet (achat pour revendre, transport, manufacture, opérations bancaires ou courtage).
-- **Par la forme** = commercialité liée à la forme de l’acte, comme pour la lettre de change.
-- **Mixte** = commercial d’un côté, civil de l’autre (vente par un professionnel à un particulier pour son usage personnel).
-
-#### Effets de la qualification
-
-| Critère                      | Commercial                                        | Civil                |
-| ---------------------------- | ------------------------------------------------- | -------------------- |
-| Preuve                       | Libre en principe (facture, courriel, témoignage) | Plus encadrée        |
-| Prescription de principe     | 5 ans                                             | 15 ans               |
-| Solidarité entre codébiteurs | Présumée                                          | En principe stipulée |
-| Juridiction selon le litige  | Tribunal de commerce                              | Juridiction civile   |
-
-### Composition et cession du fonds
-
-- **Fonds de commerce** = bien meuble incorporel organisé autour de la clientèle et de l’achalandage.
-  - Il regroupe notamment l’enseigne, le nom commercial, le droit au bail, le matériel et les marchandises.
-  - L’immeuble reste un bien distinct.
-- **Cession du fonds**
-  - Rédiger un acte écrit.
-  - Mentionner l’origine, les chiffres d’affaires, les résultats, les privilèges et les nantissements.
-  - Publier la cession pour permettre aux créanciers de faire opposition avant le versement du prix.
-  - La publicité protège les créanciers du vendeur.
-
-### Contrats commerciaux et clauses à contrôler
-
-| Contrat ou conditions générales          | Points de vigilance                                                                                                                                                       |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vente commerciale                        | Conformité, réception et réserves, transfert des risques, garantie.                                                                                                       |
-| Bail commercial                          | Destination des lieux, durée, renouvellement et éventuelle indemnité d’éviction. Vérifier si le bail relève du régime protecteur.                                         |
-| Distribution et agence                   | Le distributeur achète et revend en son nom. L’agent négocie et, selon son mandat, conclut au nom et pour le compte du fabricant. Vérifier exclusivité, durée et préavis. |
-| Sous-traitance                           | Cahier des charges, réception, responsabilités et confidentialité.                                                                                                        |
-| Conditions générales de vente ou d’achat | Vérifier leur acceptation, puis le prix, les délais, la responsabilité et les conditions de rupture.                                                                      |
-
-- **Clauses à relire**
-  - Paiement — prix, révision, devise, modalités et garanties.
-  - Exécution — délais, pénalités, réserve de propriété et confidentialité.
-  - Difficultés — force majeure, clause résolutoire, juridiction ou arbitrage.
-  - Compare les dates de paiement aux dates d’encaissement pour mesurer l’effet sur la trésorerie.
-
-### Moyens de paiement et de financement
-
-- **Fonctionnement de la lettre de change**
-  - **Lettre de change (traite).** Le tireur donne au tiré l’ordre de payer le bénéficiaire à l’échéance.
-  - L’**endossement** transmet le titre.
-  - L’**escompte** permet de recevoir les fonds par avance auprès d’une banque, frais déduits.
-- **Billet à ordre.** Le souscripteur promet au bénéficiaire de payer à l’échéance.
-- **Chèque.** Ordre de payer à vue, dont le paiement dépend de la provision disponible.
-
-## C02 — Création et fonctionnement d’une société
-
-### Conditions de constitution
-
-- Le contrat de société réunit les **conditions de droit commun** et des conditions propres à la société.
-  - Il repose sur des **apports**, le **partage du bénéfice et la contribution aux pertes**, et l’**affectio societatis** (volonté réelle de collaborer à un projet commun).
-  - La pluralité connaît des exceptions, dont la SARL à associé unique.
-- Une **clause léonine** attribue tous les bénéfices à un associé ou le dispense de toute contribution aux pertes.
-  - Elle est privée d’effet.
-- **Statuts et pacte**
-  - Les **statuts**, écrits et publics, fixent notamment la forme, la dénomination, le siège, l’objet, la durée, le capital et les règles de fonctionnement.
-  - Le **pacte d’associés**, privé, organise par exemple la sortie, le rachat de parts ou la résolution des blocages.
-- **Création**
-  - Certificat négatif (nom disponible).
-  - Statuts signés.
-  - Souscription du capital et libération des apports.
-  - Formalités fiscales et immatriculation.
-  - Publicité légale et démarches sociales.
-- **Effets de l’immatriculation**
-  - À l’**immatriculation**, la société acquiert la personnalité morale et son patrimoine propre.
-  - Avant cette date, les signataires s’engagent en principe personnellement, sous réserve d’une reprise régulière par la société immatriculée.
-
-### Responsabilité des associés
-
-- **Formes sociales**
-  - **Société en nom collectif (SNC).** Au moins deux associés commerçants, qui répondent indéfiniment et solidairement des dettes sociales.
-  - **Société par actions simplifiée (SAS).** Un ou plusieurs associés, capital libre, pertes limitées aux apports et organisation définie par les statuts.
-
-### Types d’apports et libération du capital
-
-- **Numéraire** — Somme d’argent.
-- **Nature** — Bien tel qu’un serveur, évalué en principe par un commissaire aux apports.
-- **Industrie** — Travail ou savoir-faire.
-- **Capital social** = numéraire + nature.
-- **Souscription et libération**
-  - **Souscription.** Le capital doit être intégralement souscrit.
-  - Le numéraire est libéré au moins au quart au départ, le solde sous cinq ans en SARL et sous trois ans en SA.
-  - En SARL, les apports en nature sont intégralement libérés à la constitution.
-- **Travail du fondateur.** Le travail futur ne forme pas le capital.
-  - En SARL, il ne donne en principe pas lieu à des parts d’industrie, avec une exception encadrée liée à l’exploitation d’un fonds de commerce ou d’une entreprise artisanale.
-
-### Pouvoirs du gérant et protection des tiers
-
-- **Tiers.** Le gérant représente la SARL, sous réserve des pouvoirs spécialement attribués aux associés.
-  - Un plafond fixé dans les statuts est inopposable aux tiers.
-  - Si l’acte dépasse l’**objet social**, la société reste engagée sauf si elle prouve que le tiers le savait ou ne pouvait l’ignorer.
-- **Associés.** Le gérant peut engager sa responsabilité interne en violant les statuts ou l’intérêt social.
-  - L’usage de mauvaise foi des biens de la société à des fins personnelles et contre son intérêt peut constituer un abus de biens sociaux.
-  - Un associé peut, sous conditions, exercer une action sociale au nom de la société.
-- **Exemple du TD** — Le gérant signe pour 1,2 million de DH malgré un plafond statutaire de 300 000 DH.
-  - **Envers le fournisseur** — La société reste en principe engagée.
-  - **Envers les associés** — Le gérant peut devoir répondre du dépassement.
-
-### Dettes, décisions et dissolution
-
-- **Dette et caution**
-  - **Dette et caution.** La SARL paie ses propres dettes.
-  - Un associé ou un gérant ayant donné une caution personnelle peut devoir payer la dette couverte par cette caution.
-- **Droits des associés.** Information, vote, dividende si la distribution est décidée et possible, recours contre certaines décisions ou fautes de gestion.
-  - En SARL, décisions ordinaires en principe à **plus de 50 %** au premier vote, modification des statuts en principe à **au moins 75 %** et minorité de blocage **au-delà de 25 %**.
-  - La cession à un tiers suppose l’agrément de la majorité des associés représentant au moins les trois quarts des parts.
-- **Fin de société.** Terme, extinction de l’objet, décision des associés ou décision judiciaire pour justes motifs (par exemple une mésentente paralysante) peuvent mener à la dissolution.
-  - En liquidation amiable, le liquidateur vend les actifs, paie les créanciers, puis répartit le solde éventuel entre les associés.
-  - La clôture mène à la radiation.
-
-## C04 — Droit de la concurrence
-
-### Types de pratiques et critères de qualification
-
-| Qualification                   | Ce qu’il faut établir                                                                                                               | Exemple                                                                                 |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| **Entente anticoncurrentielle** | Coordination expresse ou tacite ayant pour objet ou effet possible de fausser la concurrence.                                       | Prix minimum commun, partage de clientèle, soumissions concertées.                      |
-| **Abus de position dominante**  | Pouvoir de marché sur un marché pertinent **et** exploitation abusive de ce pouvoir.                                                | Vente liée imposée, refus de vente injustifié, conditions discriminatoires.             |
-| **Prix abusivement bas**        | Prix aux consommateurs abusivement inférieur aux coûts, avec objet ou effet possible d’éviction ou de blocage de l’accès au marché. | Vente à 300 DH pour un coût de 450 DH, accompagnée d’indices d’éviction.                |
-| **Concurrence déloyale**        | Procédé contraire aux usages honnêtes. Pour obtenir réparation, établir **faute, dommage et causalité**.                            | Confusion, dénigrement, détournement de clientèle par des moyens déloyaux, parasitisme. |
-
-### Marché pertinent, recours et preuves
-
-- **Établir la domination**
-  - Délimiter le marché pertinent par les produits substituables et la zone géographique.
-  - Examiner les parts de marché et les barrières à l’entrée.
-  - Comparer les alternatives des clients et les atouts techniques des entreprises.
-  - Une forte part de marché est un indice.
-- **Autorités compétentes**
-  - **Conseil de la concurrence** pour les pratiques anticoncurrentielles, avec injonctions ou sanctions.
-  - **Tribunal compétent** pour faire cesser la concurrence déloyale et demander des dommages-intérêts.
-- **Demande et défense**
-  - **Démarche.** Conserver les preuves datées, qualifier les faits, envisager une mise en demeure, puis choisir le recours.
-  - Pour se défendre, documenter ses décisions indépendantes et les justifications objectives de son comportement.
-
-### Validité de la clause de non-concurrence
-
-- **Non-concurrence et confidentialité**
-  - **Non-concurrence.** Vérifier la durée, la zone, l’activité, l’intérêt légitime protégé et la proportionnalité au regard du type de relation (salarié, associé, cession d’un fonds).
-  - La confidentialité protège les informations et peut continuer après le départ.
-  - Le salarié reste libre d’utiliser ses compétences générales.
-- **Exemple du TD.** Une clause de cinq ans, sur un territoire très large et couvrant tout un secteur, est probablement disproportionnée.
-  - Il faut relier la restriction à la clientèle ou à l’information que l’entreprise cherche à protéger.
-
-## C05 — Droit social marocain
-
-### Qualification du contrat et types de contrats
-
-- **Contrat de travail** = prestation + rémunération + **lien de subordination** (direction, contrôle et sanction).
-  - Les conditions réelles d’exécution déterminent la qualification.
-  - Le contrat ou la convention collective peut améliorer le minimum impératif.
-- **Types de contrats de travail**
-  - **Contrat à durée indéterminée (CDI)** pour un emploi durable.
-  - **Contrat à durée déterminée (CDD)** si motif autorisé (remplacement hors grève, surcroît temporaire, saison ou autre cas prévu).
-    - Sans motif valable, risque de requalification en CDI.
-  - Le **contrat pour un travail déterminé** s’achève avec la tâche.
-
-### Durée de la période d’essai
-
-- **Période d’essai en CDI.** Maximum de trois mois pour un cadre, un mois et demi pour un employé, quinze jours pour un ouvrier.
-  - Un seul renouvellement régulièrement convenu.
-  - Le diplôme ne suffit pas à classer un salarié comme cadre.
-- **Période d’essai en CDD.** Pour moins de six mois, un jour par semaine dans la limite de deux semaines.
-  - Pour plus de six mois, un mois au maximum.
-
-### Obligations, horaires et représentation
-
-- **Obligations et droits**
-  - **Obligations du salarié.** Le salarié doit travailler avec diligence, respecter les instructions licites, la sécurité et la confidentialité.
-  - Le salarié a droit notamment au salaire, au repos, aux congés, à la sécurité et à la dignité.
-- **Durée et majorations hors agriculture**
-  - **Durée normale.** La durée normale est de **44 h par semaine ou 2 288 h par an**.
-  - Heures supplémentaires majorées de **25 % de jour** et **50 % de nuit**, ou de **50 % et 100 %** le jour du repos hebdomadaire.
-- **Relations collectives**
-  - **Délégué du personnel.** Le délégué élu fait remonter les réclamations du personnel.
-  - Le syndicat défend les intérêts professionnels.
-  - La convention collective fixe des garanties négociées.
-
-### Types de rupture et procédure disciplinaire
-
-- **Gravité de la faute**
-  - **Faute non grave.** Sanctions graduées (avertissement, blâme, puis sanctions plus fortes).
-    - Si la gradation des sanctions est épuisée dans l’année, un licenciement est possible.
-  - **Faute grave.** Licenciement possible sans préavis ni indemnité de licenciement, à condition de prouver la faute et de suivre la procédure.
-- **Rupture.** Démission claire avec préavis, licenciement disciplinaire, licenciement économique ou assimilé selon sa procédure, arrivée du terme du CDD.
-  - En licenciement disciplinaire, vérifier séparément le **motif valable** et la **procédure**.
-- **Procédure disciplinaire de licenciement**
-  - Établir les faits.
-  - Entendre le salarié dans les huit jours de leur constat, avec le représentant choisi.
-  - Établir le procès-verbal.
-  - Notifier la décision motivée dans les 48 heures suivant la décision.
-  - Transmettre une copie à l’inspection du travail.
-
-### Préavis et sommes dues au départ
-
-**Préavis de référence selon l’ancienneté, sauf exception**
-
-| Ancienneté    | Cadre  | Employé ou ouvrier |
-| ------------- | ------ | ------------------ |
-| Moins de 1 an | 1 mois | 8 jours            |
-| De 1 à 5 ans  | 2 mois | 1 mois             |
-| Plus de 5 ans | 3 mois | 2 mois             |
-
-- **Sommes à vérifier en fin de contrat**
-  - Salaire dû et congés acquis non pris.
-  - Indemnité de préavis éventuelle.
-  - Indemnité de licenciement sous conditions, notamment six mois d’ancienneté en CDI.
-  - Dommages-intérêts en cas de licenciement abusif.
-  - La démission n’ouvre pas droit à l’indemnité de licenciement.
-
-### Protection sociale et accident du travail
-
-- **Protection sociale**
-  - **Affiliation.** L’employeur affilie, déclare et cotise auprès de la Caisse nationale de sécurité sociale (CNSS).
-  - L’Assurance maladie obligatoire (AMO) couvre les soins selon ses conditions.
-  - L’accident du travail relève d’un régime distinct d’indemnisation sans faute à prouver.
-- **Accident du travail**
-  - Sécuriser et secourir.
-  - Prévenir l’employeur le jour même ou sous 48 heures.
-  - Faire établir le certificat initial et relever les faits.
-  - Déclaration à l’assureur par l’employeur sous cinq jours en principe.
-  - Conserver les pièces.
-  - Vérifier la déclaration même si le salarié poursuit le travail.
-- **Exemple du TD.** Une absence injustifiée peut constituer une faute grave.
-  - **Non**, la gravité éventuelle des faits ne dispense pas l’employeur d’entendre le salarié avant de prononcer le licenciement.
-
-## Cinq questions pour s’entraîner
-
-1. Qu’est-ce qu’un nantissement du fonds de commerce et qui continue à l’exploiter ?
-2. Quelles conditions permettent de créer une SARL ou une SA et quels titres reçoit-on ?
-3. Quelles sont les quatre conditions de validité d’un contrat ?
-4. Comment distinguer les deux responsabilités civiles et quels éléments doit-on prouver ?
-5. Comment définir la cessation des paiements et dans quel cas le tribunal ouvre-t-il une liquidation judiciaire ?
+# Droit des affaires · Réussir l’écrit
+
+**5 questions de cours + 1 cas pratique.** Un oui ou un non sans argumentation vaut zéro. Employer les termes juridiques du cours. Aucun article à réciter.
+
+**Ordre de révision** — Apprendre la définition ci-dessous, répondre aux cinq questions sans regarder, puis refaire les cas de TD. Ces questions reprennent les priorités de la séance de révision. Le sujet exact reste inconnu.
+
+## 1 · Quand y a-t-il cessation des paiements ?
+
+> **À réciter** — La cessation des paiements est l’impossibilité de faire face au **passif exigible** avec l’**actif disponible**.
+
+| Terme            | Question à poser                      | À inclure                                                    | À écarter                                    |
+| ---------------- | ------------------------------------- | ------------------------------------------------------------ | -------------------------------------------- |
+| Passif exigible  | Que faut-il payer aujourd’hui ?       | Salaires dus, factures échues                                | Emprunt à rembourser le mois prochain        |
+| Actif disponible | Que peut-on mobiliser immédiatement ? | Caisse, banque utilisable, créance immédiatement encaissable | Machine dont la vente prendra plusieurs mois |
+
+**Cas** — L’entreprise doit 84 000 DH aujourd’hui. Elle a 35 000 DH en banque, 15 000 DH immédiatement encaissables et une machine de 100 000 DH sans acheteur.
+
+- **Calcul** — 35 000 + 15 000 = 50 000 DH disponibles. Il manque 34 000 DH.
+- **Réponse** — Oui, le passif exigible dépasse l’actif disponible. La machine ne permet pas de régler les dettes à l’échéance.
+- **Piège** — Une perte comptable seule ne prouve pas l’impossibilité de payer.
+
+## 2 · Comment établir une responsabilité civile ?
+
+**Trois éléments à démontrer ensemble** — Une faute, un dommage et un lien de causalité.
+
+| Élément   | Ce qu’il faut établir                       | Application à un capteur mal installé             |
+| --------- | ------------------------------------------- | ------------------------------------------------- |
+| Faute     | L’acte précis ou l’obligation inexécutée    | Le fournisseur a mal fixé le capteur.             |
+| Dommage   | Un préjudice certain, personnel et justifié | L’usine justifie des frais de réparation.         |
+| Causalité | En quoi la faute a provoqué ce préjudice    | Le rapport relie la panne à la mauvaise fixation. |
+
+```mermaid
+flowchart TD
+ A["Qui agit contre qui ?"] --> B{"Le dommage découle-t-il d’une obligation contractuelle entre eux ?"}
+ B -->|Oui| C["Responsabilité contractuelle"]
+ B -->|Non| D["Responsabilité délictuelle à examiner"]
+ C --> E["Faute ou manquement + dommage + lien causal"]
+ D --> E
+```
+
+**Rappel complémentaire · Même installation, deux victimes**
+
+- **L’usine cliente** agit contre son fournisseur pour mauvaise exécution du contrat. Le régime est contractuel.
+- **Un visiteur blessé** agit contre ce fournisseur sans être lié à lui par contrat. Le régime est en principe délictuel.
+- **Si la cause reste inconnue**, préciser quelle preuve manque. La seule succession des événements ne démontre pas la causalité.
+
+## 3 · Le nantissement prive-t-il le commerçant de son fonds ?
+
+> **Non.** Le nantissement est une **sûreté réelle sans dépossession**. Le fonds garantit le remboursement de la dette et le commerçant continue à l’exploiter.
+
+```mermaid
+flowchart LR
+ B["Banque"] -->|Crédit| C["Commerçant"]
+ C -->|Exploite| F["Fonds de commerce"]
+ F -->|Garantit la dette| B
+```
+
+**TD 1.2 · La startup veut vendre son fonds**
+
+- **Que vend-elle ?** La clientèle et les éléments cédés avec elle, notamment le nom commercial, le matériel et le droit au bail. L’immeuble reste distinct.
+- **La banque devient-elle propriétaire ?** Non. La sûreté lui confère une garantie sur le fonds.
+- **La vente efface-t-elle la garantie ?** Non. Signaler le nantissement dans l’acte. La banque conserve ses droits.
+- **Pourquoi publier la cession ?** Pour permettre aux créanciers de faire opposition avant le versement du prix.
+
+## 4 · Quelles sont les conditions de validité d’un contrat ?
+
+| Condition                         | Comment la vérifier ?                                                         |
+| --------------------------------- | ----------------------------------------------------------------------------- |
+| **Consentement libre et éclairé** | L’accord est-il affecté par une erreur déterminante, un dol ou une violence ? |
+| **Capacité**                      | Chaque partie a-t-elle l’aptitude juridique à s’engager ?                     |
+| **Objet certain et licite**       | La prestation est-elle identifiable ou déterminable et autorisée ?            |
+| **Cause licite**                  | La justification de l’engagement est-elle conforme au droit ?                 |
+
+**Trois vices du consentement à distinguer**
+
+- **Erreur** — Une partie se trompe sur un élément déterminant.
+- **Dol** — Une tromperie intentionnelle provoque son accord.
+- **Violence** — Une contrainte la pousse à accepter.
+
+**Cas** — Le vendeur falsifie volontairement les capacités d’une machine. L’acheteur établit qu’il n’aurait pas signé en connaissant ses performances réelles.
+
+- **Réponse** — Oui, le consentement peut être contesté pour dol. La fausse information était intentionnelle et déterminante dans la décision d’acheter.
+- **À distinguer** — Un courriel peut prouver l’accord sur la chose et le prix. Cette preuve ne garantit pas la validité du consentement. Certains actes exigent aussi des formalités particulières.
+
+## 5 · SARL ou SA, quelles conditions vérifier ?
+
+**SARL** signifie société à responsabilité limitée. **SA** signifie société anonyme.
+
+| Critère   | SARL                                   | SA                                                                |
+| --------- | -------------------------------------- | ----------------------------------------------------------------- |
+| Membres   | 1 à 50 associés                        | 5 actionnaires au minimum                                         |
+| Capital   | Librement fixé                         | 300 000 DH minimum, ou 3 000 000 DH avec appel public à l’épargne |
+| Titres    | Parts sociales                         | Actions négociables                                               |
+| Direction | Un ou plusieurs gérants                | Conseil d’administration ou directoire et conseil de surveillance |
+| Numéraire | Au moins ¼ au départ, solde sous 5 ans | Au moins ¼ au départ, solde sous 3 ans                            |
+| Pertes    | À concurrence des apports              | À concurrence des apports                                         |
+
+**Trois fondateurs disposent de 300 000 DH. Peuvent-ils créer une SA sans appel public à l’épargne ?**
+
+- **Non.** Le capital minimal est atteint, mais trois actionnaires ne suffisent pas. Il en manque deux.
+- Une SARL est envisageable au regard de ces deux critères.
+
+### Du projet à la société
+
+1. **Constituer** — Vérifier les conditions du contrat, les apports, la volonté de collaborer et le partage des résultats.
+2. **Souscrire** — S’engager à fournir un apport. **Libérer** signifie l’exécuter.
+3. **Immatriculer** — L’inscription au registre du commerce donne à la société sa personnalité morale.
+
+| Apport    | Ce qui est fourni                    | Effet sur le capital                                                  |
+| --------- | ------------------------------------ | --------------------------------------------------------------------- |
+| Numéraire | Argent                               | Entre dans le capital                                                 |
+| Nature    | Bien ou droit transférable et évalué | Entre dans le capital, intégralement libéré à la constitution en SARL |
+| Industrie | Travail ou savoir-faire              | Ne forme pas le capital                                               |
+
+**Libération du numéraire** — Pour 120 000 DH souscrits en argent, libérer au moins 30 000 DH au départ. Si seuls 30 000 DH sont versés, le solde de 90 000 DH est dû dans les cinq ans en SARL et trois ans en SA à compter de l’immatriculation.
+
+**TD 2.1 · Mehdi veut un tiers des parts** — Deux associés apportent chacun 40 000 DH. Le travail futur de Mehdi ne lui donne pas automatiquement un tiers du capital. S’il apporte plutôt un logiciel transféré à la société et évalué à 20 000 DH, il détient 20 000 / 100 000 = **20 %**.
+
+### Pouvoirs, dettes et votes
+
+- **Dette sociale** — La société répond de ses dettes. Une caution personnelle engage le signataire dans les limites de sa garantie.
+- **Vote ordinaire en SARL** — Plus de 50 % au premier vote en principe.
+- **Modification des statuts** — Au moins 75 % en principe. Avec exactement 25 % d’opposition, les autres peuvent encore réunir 75 %.
+
+## Cas pratique · Construire une réponse complète
+
+**TD 2.2** — Les statuts plafonnent les engagements du gérant à 300 000 DH sans autorisation. Il signe seul un contrat de 1,2 million de DH avec un fournisseur qui ignore ce plafond. La SARL est-elle engagée ?
+
+| Étape           | Proposition de rédaction                                                                                                         |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Qualifier       | Le gérant d’une SARL dépasse une limite statutaire interne en contractant avec un tiers.                                         |
+| Donner la règle | La limitation statutaire des pouvoirs du gérant est inopposable au tiers dans ce cas.                                            |
+| Appliquer       | Le fournisseur ignorait le plafond. L’absence d’autorisation concerne les rapports internes.                                     |
+| Conclure        | **Oui, la SARL est engagée envers le fournisseur.** Les associés peuvent séparément mettre en cause la responsabilité du gérant. |
+
+**Inopposable** signifie que la société ne peut pas utiliser cette clause contre le fournisseur pour échapper à son engagement.
+
+## Autres cas du TD · Reconnaître le problème
+
+### Concurrence · Deux raisonnements distincts
+
+| Question        | Entente anticoncurrentielle                                         | Abus de position dominante                                                |
+| --------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Qui agit ?      | Plusieurs entreprises se concertent.                                | Une entreprise exploite son pouvoir de marché.                            |
+| Que démontrer ? | Un accord ou une concertation qui restreint la concurrence.         | Une position dominante et un comportement abusif.                         |
+| Quels indices ? | Messages organisant une répartition des clients ou un prix minimal. | Peu de substituts, fortes barrières à l’entrée et vente liée injustifiée. |
+| Quel piège ?    | Des prix identiques ne prouvent pas à eux seuls un accord.          | Une part de marché élevée ne prouve pas à elle seule un abus.             |
+
+- **Marché pertinent** — Identifier les produits substituables et la zone géographique où les clients disposent d’alternatives.
+- **TD 4.1** — Deux concurrents décident de se réserver chacun une clientèle. Leur accord supprime la rivalité pour ces clients. Il s’agit d’une entente, même sans prix commun.
+- **Variante** — Un fournisseur dominant impose sans justification un second service pour accéder à une prestation indispensable. La vente liée peut caractériser un abus.
+- **Autorité à saisir** — Conseil de la concurrence.
+
+### Travail · Vérifier le motif et la procédure séparément
+
+- **Contrat de travail** — Prestation, rémunération et subordination. Chercher qui donne les ordres, contrôle et sanctionne.
+- **Employé en contrat à durée indéterminée (CDI)** — Un mois et demi d’essai initial au maximum, renouvelable une fois.
+- Contrôler la catégorie du salarié, la date d’entrée et la preuve du renouvellement avant de qualifier la rupture.
+
+**TD 5.1 · Imad** — Classé employé, il est écarté au bout de deux mois sans renouvellement de son essai. L’employeur invoque une clause de trois mois.
+
+- **Non**, il ne peut plus rompre le contrat au titre de l’essai. La période d’un mois et demi est expirée. La rupture relève du licenciement.
+
+**TD 5.2 · Karim** — Cinq jours consécutifs d’absence injustifiée. L’employeur le licencie immédiatement sans l’entendre.
+
+- **Sur le fond** — Oui, ces cinq jours peuvent caractériser une faute grave si l’employeur les prouve.
+- **Sur la forme** — Non, la procédure n’a pas été respectée. L’absence d’audition expose l’employeur à une contestation.
+- **Procédure disciplinaire**
+  1. Identifier et prouver les faits reprochés.
+  2. Entendre le salarié dans les huit jours du constat, avec le délégué des salariés ou le représentant syndical de son choix.
+  3. Dresser le procès-verbal de l’audition.
+  4. Notifier la décision écrite et motivée dans les 48 heures suivant la décision, contre reçu ou par recommandé avec accusé de réception.
+  5. Adresser une copie à l’inspection du travail.
+- **Effets** — Une faute grave établie peut priver le salarié du préavis et de l’indemnité de licenciement. Une faute non grave appelle des sanctions graduées.
+
+## Dernier entraînement · Masquer les réponses
+
+1. Réciter la définition de la cessation des paiements et expliquer chaque terme.
+2. Démontrer faute, dommage et causalité dans le cas du capteur.
+3. Expliquer pourquoi un fonds nanti reste exploitable.
+4. Donner les quatre conditions du contrat et distinguer erreur et dol.
+5. Comparer SARL et SA sur les membres, le capital, les titres et la direction.
+
+**TD 01 · Pages sujet → corrigé** — Nantissement 7 → 8 · Apports 10 → 11 · Gérant 12 → 13 · Entente 20 → 21 · Essai 25 → 26 · Licenciement 27 → 28.
+
+_Sources de cours : consignes de révision, supports C01 à C05 dans le périmètre indiqué et corrigés du TD de Me Houyam Chelaifa._
 
 ---
 

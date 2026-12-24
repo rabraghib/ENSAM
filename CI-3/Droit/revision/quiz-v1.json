@@ -1,6 +1,6 @@
 {
   "title": "Droit des affaires marocain · Révision complète",
-  "description": "Commerce, contrats, sociétés, responsabilité, cessation des paiements, concurrence et travail. Justifier chaque réponse.",
+  "description": "Cas de droit marocain et notions à justifier à l’écrit.",
   "questions": [
     {
       "text": "En droit marocain des entreprises en difficulté, quelle est la définition de la cessation des paiements ?",
@@ -59,96 +59,6 @@
       "explanation": "Le voisin est un tiers. Il doit établir la faute, son dommage et leur lien causal."
     },
     {
-      "text": "Au Maroc, Nora achète chaque semaine des accessoires pour les revendre à son compte. Elle a aussi un emploi salarié. Quelle qualification retenir pour son activité de revente ?",
-      "options": [
-        "Elle fait des actes civils parce que son emploi principal est salarié.",
-        "Elle fait des actes commerciaux isolés puisque les ventes sont séparées.",
-        "Elle exerce comme commerçante pour cette activité.",
-        "Elle devient commerçante seulement à partir de sa première embauche."
-      ],
-      "correctAnswersIdx": [2],
-      "explanation": "L’achat pour revendre est commercial par nature. Nora agit habituellement, de façon indépendante et pour son propre compte."
-    },
-    {
-      "text": "En droit commercial marocain, laquelle de ces opérations est un acte de commerce par nature ?",
-      "options": [
-        "Acheter un lot de vélos avec l’intention de le revendre.",
-        "Revendre un vélo acheté pour ses déplacements personnels.",
-        "Recevoir un vélo en cadeau et le donner à un proche.",
-        "Acheter un vélo pour le conserver et l’utiliser."
-      ],
-      "correctAnswersIdx": [0],
-      "explanation": "Lors d’un achat pour revendre, l’intention de revente existe dès l’acquisition. La revente ultérieure d’un bien personnel relève d’une autre logique."
-    },
-    {
-      "text": "Au Maroc, une société à responsabilité limitée (SARL) se limite à gérer son propre patrimoine immobilier, une activité civile. Qu’est-ce qui détermine la commercialité de la société ?",
-      "options": [
-        "L’existence d’une opération ponctuelle d’achat pour revendre.",
-        "Le caractère commercial du bail de son siège.",
-        "La qualification de commerçant de chacun de ses associés.",
-        "Sa forme sociale, indépendamment du caractère civil de son activité."
-      ],
-      "correctAnswersIdx": [3],
-      "explanation": "La société à responsabilité limitée (SARL) est commerciale par sa forme, quel que soit son objet."
-    },
-    {
-      "text": "Au Maroc, quelles obligations relèvent de l’exercice habituel d’une activité commerciale en nom propre ? (Plusieurs réponses possibles)",
-      "options": [
-        "S’immatriculer au registre du commerce.",
-        "Ouvrir un compte pour les besoins du commerce et respecter les obligations fiscales et sociales applicables.",
-        "Tenir une comptabilité régulière, avec un inventaire annuel.",
-        "Attendre de s’immatriculer avant de tenir une comptabilité.",
-        "Faire approuver ses comptes par une assemblée d’associés."
-      ],
-      "correctAnswersIdx": [0, 1, 2],
-      "explanation": "Le commerçant doit s’immatriculer, tenir une comptabilité régulière avec inventaire et ouvrir un compte pour les besoins de son commerce. Les obligations fiscales et sociales s’appliquent selon sa situation. L’exercice en nom propre ne suppose aucune assemblée d’associés."
-    },
-    {
-      "text": "Au Maroc, un magasin vend un ordinateur à une personne qui l’achète pour son usage privé. Comment qualifier la vente ?",
-      "options": [
-        "Acte commercial pour les deux parties parce qu’un magasin est vendeur.",
-        "Acte commercial par la forme pour les deux parties parce qu’une facture est remise.",
-        "Acte mixte, commercial pour le magasin et civil pour l’acheteur.",
-        "Acte civil pour les deux parties parce que le client est un particulier."
-      ],
-      "correctAnswersIdx": [2],
-      "explanation": "La vente relève de l’activité commerciale du magasin. Pour le particulier qui achète à titre privé, l’achat est civil."
-    },
-    {
-      "text": "Au Maroc, un fournisseur réclame à deux commerçants le règlement d’une même commande professionnelle confirmée par courriel. Aucune disposition particulière ni clause du contrat n’écarte les règles générales. Quelles affirmations sont exactes sur la preuve, la prescription et la solidarité ? (Plusieurs réponses possibles)",
-      "options": [
-        "Les deux commerçants sont présumés solidairement tenus si la dette est commune.",
-        "Un acte authentique est indispensable pour prouver cette commande.",
-        "L’obligation commerciale se prescrit en principe par cinq ans.",
-        "Le courriel peut servir de preuve en vertu de la liberté de la preuve commerciale.",
-        "Le délai civil de droit commun de quinze ans s’applique automatiquement."
-      ],
-      "correctAnswersIdx": [0, 2, 3],
-      "explanation": "Le fournisseur peut produire le courriel, la preuve commerciale étant en principe libre. Le délai de prescription de l’obligation commerciale est en principe de cinq ans. Comme les acheteurs sont codébiteurs de la même obligation commerciale, la solidarité est présumée."
-    },
-    {
-      "text": "[Plusieurs réponses] Au Maroc, deux particuliers doivent la même dette civile à un créancier. Sans régime spécial, quelles règles s’appliquent au litige ?",
-      "options": [
-        "Le litige relève de la juridiction civile compétente. La solidarité doit résulter du titre, de la loi ou de la nature de l’affaire.",
-        "Délai de principe de cinq ans et compétence automatique du tribunal de commerce.",
-        "Le délai de prescription de droit commun est de quinze ans et la preuve civile est soumise à des règles plus strictes que la preuve commerciale.",
-        "Solidarité présumée entre les débiteurs au seul motif qu’ils ont signé le même contrat."
-      ],
-      "correctAnswersIdx": [0, 2],
-      "explanation": "Le délai civil de droit commun est de quinze ans. La juridiction civile applique les règles de preuve civiles. Pour réclamer le tout à un seul codébiteur, le créancier doit pouvoir fonder la solidarité sur le titre, la loi ou la nature de l’affaire."
-    },
-    {
-      "text": "Au Maroc, un commerçant exploite son fonds de commerce dans une boutique louée. Quels éléments peuvent faire partie de ce fonds ? (Plusieurs réponses possibles)",
-      "options": [
-        "Le droit au bail et le nom commercial.",
-        "La propriété de l’immeuble appartenant au bailleur.",
-        "La clientèle et l’achalandage.",
-        "Le matériel utilisé et les marchandises."
-      ],
-      "correctAnswersIdx": [0, 2, 3],
-      "explanation": "La clientèle est au cœur du fonds, qui est un bien meuble incorporel. Le fonds peut regrouper du matériel, des marchandises et le droit d’occuper le local. L’immeuble est un bien distinct."
-    },
-    {
       "text": "Au Maroc, un commerçant vend son fonds déjà nanti. Quelle information doit apparaître dans l’acte pour éclairer l’acquéreur ?",
       "options": [
         "L’existence du nantissement",
@@ -170,63 +80,6 @@
       "explanation": "La falsification intentionnelle a conduit l’acheteur à donner son accord. Cette tromperie déterminante constitue un dol, qui est un vice du consentement."
     },
     {
-      "text": "En droit marocain, quelles associations entre contrats et points de vigilance sont exactes ? (Plusieurs réponses possibles)",
-      "options": [
-        "Conditions générales d’achat — applicables dès leur rédaction interne.",
-        "Vente de matériel — conformité, réception et transfert des risques.",
-        "Bail commercial — destination, renouvellement et éventuelle indemnité d’éviction.",
-        "Sous-traitance — cahier des charges, réception et responsabilités.",
-        "Agence — achat et revente en son nom, comme un distributeur."
-      ],
-      "correctAnswersIdx": [1, 2, 3],
-      "explanation": "En matière de vente, les spécifications, la réception et la répartition des risques doivent être claires. Pour la sous-traitance, il faut préciser le cahier des charges et les responsabilités. Le régime du bail détermine le renouvellement et l’éventuelle indemnité d’éviction. Les conditions générales doivent être acceptées. L’agent agit pour son mandant, tandis que le distributeur achète et revend en son nom."
-    },
-    {
-      "text": "Au Maroc, une vente de matériel prévoit que le vendeur reste propriétaire jusqu’au paiement complet. Quelle clause est utilisée ?",
-      "options": [
-        "Une clause de révision du prix.",
-        "Une clause de réserve de propriété.",
-        "Une clause d’arbitrage.",
-        "Une clause résolutoire."
-      ],
-      "correctAnswersIdx": [1],
-      "explanation": "La clause de réserve de propriété diffère le transfert de propriété jusqu’au paiement complet."
-    },
-    {
-      "text": "Une entreprise doit payer son fournisseur dans 15 jours et sera payée par son client dans 60 jours. Quelle vérification permet d’anticiper le risque immédiat ?",
-      "options": [
-        "Comparer les décaissements et encaissements pour vérifier si la trésorerie couvre le décalage.",
-        "Comparer uniquement le coût d’achat et le prix de revente pour calculer la marge.",
-        "Vérifier seulement si les deux contrats prévoient la même juridiction.",
-        "Retenir le délai de paiement le plus long comme échéance commune aux deux opérations."
-      ],
-      "correctAnswersIdx": [0],
-      "explanation": "L’entreprise finance ses dépenses avant de toucher le règlement du client. Même avec une marge positive, le décalage peut nécessiter des liquidités."
-    },
-    {
-      "text": "En droit commercial marocain, quelles affirmations sur les instruments de paiement et de crédit sont exactes ? (Plusieurs réponses possibles)",
-      "options": [
-        "Le billet à ordre contient la promesse du souscripteur de payer le bénéficiaire à l’échéance.",
-        "Le billet à ordre exige un tiré distinct du souscripteur.",
-        "Le chèque est payable à vue et son encaissement suppose une provision suffisante.",
-        "La lettre de change est un ordre donné par le tireur au tiré de payer le bénéficiaire à l’échéance.",
-        "Le chèque assure le paiement même si la provision est insuffisante."
-      ],
-      "correctAnswersIdx": [0, 2, 3],
-      "explanation": "La traite est un ordre adressé au tiré, le billet à ordre est une promesse du débiteur et le chèque est payable à vue lorsque la provision le permet."
-    },
-    {
-      "text": "Au Maroc, une entreprise détient une lettre de change payable dans deux mois. Elle veut pouvoir transmettre le titre à un fournisseur ou en obtenir une avance auprès d’une banque. Quelle opération correspond à chaque objectif ?",
-      "options": [
-        "Transmission du titre au fournisseur par escompte, avance bancaire par endossement.",
-        "Transmission du titre par réserve de propriété, avance par nantissement automatique du fonds.",
-        "Transmission du titre au fournisseur par endossement, avance bancaire par escompte.",
-        "Transmission et avance par émission d’un billet à ordre."
-      ],
-      "correctAnswersIdx": [2],
-      "explanation": "L’endossement permet de transmettre la traite. L’escompte permet d’obtenir son montant avant l’échéance auprès d’une banque, sous déduction des frais."
-    },
-    {
       "text": "En droit marocain, quels éléments permettent de reconnaître un contrat de société entre plusieurs associés ? (Plusieurs réponses possibles)",
       "options": [
         "Un nombre d’associés identique quelle que soit la forme de société choisie.",
@@ -237,17 +90,6 @@
       ],
       "correctAnswersIdx": [1, 2, 4],
       "explanation": "Les apports, le partage du résultat et l’affectio societatis caractérisent le contrat de société, qui répond aussi aux conditions de droit commun. Certaines formes admettent un associé unique."
-    },
-    {
-      "text": "Dans les statuts d’une société marocaine, une clause attribue tous les bénéfices à un seul associé. Comment qualifier cette clause ?",
-      "options": [
-        "Une clause valable dès lors que les associés l’ont approuvée.",
-        "Une clause léonine.",
-        "Une clause d’agrément qui règle l’admission d’un tiers.",
-        "Une clause de réserve qui fixe le bénéfice distribuable."
-      ],
-      "correctAnswersIdx": [1],
-      "explanation": "L’attribution de tous les bénéfices à un seul associé exclut les autres du partage des gains. La stipulation présente donc un caractère léonin."
     },
     {
       "text": "Au Maroc, 5 fondateurs créent une SA avec 350 000 DH. Les deux minimums légaux sont-ils atteints avec ou sans appel public à l’épargne ?",
@@ -261,17 +103,6 @@
       "explanation": "Cinq actionnaires atteignent l’effectif minimal. Hors appel public à l’épargne, 350 000 dirhams dépassent le minimum de 300 000. En cas d’appel public à l’épargne, le minimum est de 3 000 000."
     },
     {
-      "text": "Au Maroc, deux fondateurs aux apports modestes souhaitent constituer une société dirigée par un gérant, avec des pertes limitées aux apports. Quelle forme convient ?",
-      "options": [
-        "Une société en nom collectif (SNC).",
-        "Une SA avec appel public à l’épargne.",
-        "Une SARL.",
-        "Une SA sans appel public à l’épargne."
-      ],
-      "correctAnswersIdx": [2],
-      "explanation": "La SARL admet deux associés, un capital librement fixé et une gérance. Une SA exige au moins cinq actionnaires. En SNC, les associés répondent indéfiniment et solidairement des dettes sociales."
-    },
-    {
       "text": "En droit marocain, quelle combinaison associe correctement la société à responsabilité limitée (SARL) et la société anonyme (SA) à leurs organes de direction ?",
       "options": [
         "SARL — directoire obligatoire. SA — gérant assisté d’un pacte d’associés.",
@@ -281,50 +112,6 @@
       ],
       "correctAnswersIdx": [2],
       "explanation": "La SARL est dirigée par un ou plusieurs gérants. La SA peut adopter une structure à conseil d’administration ou une structure à directoire avec conseil de surveillance."
-    },
-    {
-      "text": "[Plusieurs réponses] Au Maroc, quels éléments vérifier ensemble pour apprécier la validité d’un contrat de droit commun ?",
-      "options": [
-        "Immatriculation obligatoire de chaque particulier comme commerçant",
-        "Consentement libre et éclairé",
-        "Capacité des parties",
-        "Objet certain et licite et cause licite"
-      ],
-      "correctAnswersIdx": [1, 2, 3],
-      "explanation": "Ces quatre conditions doivent être vérifiées séparément. La qualité de commerçant ne fait pas partie des conditions générales."
-    },
-    {
-      "text": "Au Maroc, où fixer l’objet social, le siège et le capital, et où garder confidentielles les conditions de sortie d’un associé ?",
-      "options": [
-        "Les premiers éléments relèvent du pacte privé et la sortie doit figurer dans un certificat négatif.",
-        "Le pacte remplace les statuts dès lors que les deux associés le signent.",
-        "Les statuts sont privés et le pacte règle publiquement l’identité de la société.",
-        "Les premiers éléments figurent dans les statuts et la sortie peut être organisée dans un pacte d’associés."
-      ],
-      "correctAnswersIdx": [3],
-      "explanation": "Les statuts, écrits et publics, fixent les caractéristiques et les règles de fonctionnement de la société. Le pacte privé peut organiser la sortie, le rachat de parts ou la gestion d’un blocage."
-    },
-    {
-      "text": "Au Maroc, une fondatrice signe sans condition un bail pour une société en formation. Après immatriculation, la société ne reprend pas le bail. Qui doit le loyer ?",
-      "options": [
-        "La société dès que ses statuts sont signés.",
-        "La fondatrice qui a signé avant l’immatriculation.",
-        "Le gérant nommé après l’immatriculation, à titre personnel.",
-        "Tous les futurs associés au seul motif qu’ils ont promis un apport."
-      ],
-      "correctAnswersIdx": [1],
-      "explanation": "La personnalité morale et le patrimoine propre naissent à l’immatriculation. La signataire reste en principe engagée si la société ne reprend pas régulièrement le bail."
-    },
-    {
-      "text": "Des fondateurs créent une société commerciale au Maroc. Quelle séquence place correctement le certificat négatif, les statuts, la souscription et la libération des apports, l’immatriculation et la publicité légale ?",
-      "options": [
-        "Certificat négatif → rédaction et signature des statuts → souscription et libération des apports → publicité légale → immatriculation.",
-        "Rédaction et signature des statuts → immatriculation → certificat négatif → souscription et libération des apports → publicité légale.",
-        "Certificat négatif → rédaction et signature des statuts → souscription et libération des apports → immatriculation → publicité légale.",
-        "Certificat négatif → immatriculation → rédaction et signature des statuts → souscription et libération des apports → publicité légale."
-      ],
-      "correctAnswersIdx": [2],
-      "explanation": "Le certificat négatif atteste la disponibilité de la dénomination. La préparation des statuts et les démarches liées aux apports précèdent l’immatriculation au registre du commerce. L’immatriculation donne la personnalité morale et précède la publicité légale."
     },
     {
       "text": "Au Maroc, les fondateurs d’une société à responsabilité limitée (SARL) apportent 200 000 dirhams en argent, un équipement évalué à 80 000 dirhams et du travail futur évalué à 30 000 dirhams. Quel est le montant du capital souscrit ?",
@@ -361,28 +148,6 @@
       "explanation": "Le gérant représente la société dans les rapports avec le fournisseur. Le plafond statutaire vaut dans les rapports internes. Son dépassement peut engager la responsabilité interne du gérant."
     },
     {
-      "text": "Au Maroc, le gérant d’une société à responsabilité limitée (SARL) conclut un contrat hors objet social. La société prouve que son cocontractant connaissait ce dépassement. Quelle conséquence peut-elle invoquer ?",
-      "options": [
-        "La société reste engagée dès lors que le gérant a signé au nom de la société.",
-        "Elle peut faire valoir le dépassement de l’objet social pour écarter son engagement.",
-        "Le cocontractant devient associé jusqu’à l’exécution du contrat.",
-        "Elle peut écarter son engagement seulement si un plafond chiffré figure également dans les statuts."
-      ],
-      "correctAnswersIdx": [1],
-      "explanation": "En cas d’acte hors objet social, la SARL reste normalement engagée. Elle peut toutefois opposer ce dépassement si elle prouve que le tiers le savait ou ne pouvait l’ignorer."
-    },
-    {
-      "text": "Au Maroc, le gérant d’une société à responsabilité limitée (SARL) détourne de mauvaise foi l’argent de la société pour financer un voyage personnel, au détriment de celle-ci. Quelles conséquences juridiques peuvent en découler ? (Plusieurs réponses possibles)",
-      "options": [
-        "Tout associé acquiert automatiquement une créance personnelle du montant détourné.",
-        "La dépense devient conforme à l’intérêt social dès que le gérant l’inscrit en comptabilité.",
-        "Les faits peuvent constituer un abus de biens sociaux.",
-        "Un associé peut, sous conditions, exercer une action sociale au nom de la société."
-      ],
-      "correctAnswersIdx": [2, 3],
-      "explanation": "L’usage de mauvaise foi des biens de la société à des fins personnelles et contre son intérêt caractérise le risque d’abus de biens sociaux. L’action sociale vise à obtenir réparation du préjudice subi par la société."
-    },
-    {
       "text": "Au Maroc, une SARL dispose de 52 % de voix favorables au premier vote ordinaire. La même majorité veut ensuite modifier les statuts. Que permettent les seuils de principe ?",
       "options": [
         "Adopter la décision ordinaire seulement",
@@ -391,18 +156,6 @@
       ],
       "correctAnswersIdx": [0],
       "explanation": "52 % dépasse la moitié mais reste inférieur au seuil de 75 % de la modification statutaire."
-    },
-    {
-      "text": "En droit marocain, quelles affirmations sur les droits des associés d’une société à responsabilité limitée (SARL), les dividendes et la cession de parts à un tiers sont exactes ? (Plusieurs réponses possibles)",
-      "options": [
-        "Un dividende suppose une distribution décidée et des sommes distribuables.",
-        "L’associé minoritaire ne vote pas lorsqu’une majorité des autres associés est déjà acquise.",
-        "Un associé acquiert automatiquement un dividende dès que l’exercice est bénéficiaire.",
-        "La cession de parts à un tiers suppose en principe l’agrément de la majorité des associés représentant au moins trois quarts des parts.",
-        "L’associé minoritaire conserve son droit à l’information et au vote."
-      ],
-      "correctAnswersIdx": [0, 3, 4],
-      "explanation": "L’information et le vote existent aussi pour les minoritaires. La distribution du bénéfice suppose une décision et des sommes distribuables. L’entrée d’un tiers par cession est soumise à une majorité en nombre et en parts."
     },
     {
       "text": "Au Maroc, une SARL ne paie ni son prêt ni sa facture de matériel. Son gérant a garanti personnellement le prêt seul. Que peut-on lui réclamer au titre de la caution ?",
@@ -444,17 +197,6 @@
       ],
       "correctAnswersIdx": [1],
       "explanation": "Le test porte sur la capacité de payer les dettes échues avec les moyens immédiatement disponibles."
-    },
-    {
-      "text": "Au Maroc, une entreprise est en cessation des paiements et sa situation est irrémédiablement compromise. Quelles affirmations décrivent la liquidation judiciaire ? (Plusieurs réponses possibles)",
-      "options": [
-        "Le tribunal peut ouvrir la liquidation judiciaire.",
-        "La seule cessation des paiements entraîne automatiquement la liquidation judiciaire.",
-        "Les actifs sont réalisés et leur produit est réparti selon le rang et les droits des créanciers.",
-        "Les associés reçoivent leur capital avant que les créanciers soient payés."
-      ],
-      "correctAnswersIdx": [0, 2],
-      "explanation": "La liquidation judiciaire est ouverte par le tribunal lorsque la situation est irrémédiablement compromise. Le produit des actifs va aux créanciers selon leurs droits et leur rang."
     },
     {
       "text": "En droit marocain, que doit établir une victime pour obtenir réparation sur le terrain de la responsabilité délictuelle fondée sur la faute ? (Plusieurs réponses possibles)",
@@ -507,192 +249,10 @@
         "Une entente entre concurrents sur les prix.",
         "Un abus de position dominante par vente liée.",
         "Une concurrence déloyale par dénigrement.",
-        "Un prix abusivement bas offert aux consommateurs."
+        "Un partage de clientèle entre fournisseurs."
       ],
       "correctAnswersIdx": [1],
       "explanation": "La puissance de marché doit être accompagnée d’un comportement abusif. La vente liée imposée sans justification peut constituer cet abus."
-    },
-    {
-      "text": "Au Maroc, un fabricant vend aux consommateurs un produit à 240 dirhams. Ses coûts de production, de transformation et de commercialisation s’élèvent à 370 dirhams par unité. Des éléments crédibles montrent que ce prix peut empêcher l’entrée d’un concurrent sur le marché. Quelle qualification faut-il examiner ?",
-      "options": [
-        "La concurrence déloyale par confusion entre les produits.",
-        "Le dénigrement du concurrent par allégations trompeuses.",
-        "La pratique de prix abusivement bas.",
-        "L’entente sur les prix entre entreprises concurrentes."
-      ],
-      "correctAnswersIdx": [2],
-      "explanation": "Les prix proposés aux consommateurs sont abusivement bas au regard des coûts et peuvent produire un effet d’éviction. La comparaison avec le seul prix du concurrent ne suffirait pas."
-    },
-    {
-      "text": "Au Maroc, une société diffuse de fausses accusations sur un concurrent. Celui-ci prouve qu’un acheteur a annulé une commande à cause de cette campagne. Quel raisonnement permet d’analyser sa demande de réparation ?",
-      "options": [
-        "Il faut prouver une position dominante pour agir en concurrence déloyale.",
-        "Le préjudice suffit à lui seul car la commande a été annulée.",
-        "Il s’agit d’une entente car deux concurrents apparaissent dans l’affaire.",
-        "Dénigrement, perte de la commande et lien entre la campagne et l’annulation peuvent fonder une action en concurrence déloyale."
-      ],
-      "correctAnswersIdx": [3],
-      "explanation": "L’allégation fausse peut être un dénigrement fautif. La commande annulée est le dommage et la raison donnée par l’acheteur peut établir le lien causal."
-    },
-    {
-      "text": "En droit marocain de la concurrence déloyale, dans quels cas les qualifications proposées sont-elles pertinentes ? (Plusieurs réponses possibles)",
-      "options": [
-        "Une présentation qui fait croire à une affiliation avec un concurrent peut créer une confusion.",
-        "Des manœuvres déloyales pour attirer les clients d’un concurrent peuvent constituer un détournement de clientèle.",
-        "Une critique technique fondée sur des faits vérifiables constitue automatiquement un dénigrement.",
-        "La simple perte d’un client prouve un détournement déloyal.",
-        "S’approprier la présentation et les codes d’un concurrent pour profiter de son travail peut relever du parasitisme."
-      ],
-      "correctAnswersIdx": [0, 1, 4],
-      "explanation": "La concurrence déloyale vise les procédés contraires aux usages honnêtes. Il faut établir un procédé précis, comme une confusion, des manœuvres de détournement ou un comportement parasitaire."
-    },
-    {
-      "text": "Au Maroc, deux concurrents fixent un prix minimum. Ailleurs, une victime de dénigrement réclame des dommages-intérêts. Qui sanctionne l’entente et qui indemnise la victime ?",
-      "options": [
-        "Conseil de la concurrence pour les deux, y compris pour indemniser le dommage individuel.",
-        "Tribunal compétent pour sanctionner l’entente et Conseil de la concurrence pour indemniser le dénigrement.",
-        "Conseil de la concurrence pour l’entente, tribunal compétent pour la réparation du dénigrement.",
-        "Conseil de la concurrence pour indemniser le dénigrement et inspection du travail pour sanctionner l’entente."
-      ],
-      "correctAnswersIdx": [2],
-      "explanation": "Le Conseil marocain de la concurrence peut sanctionner l’accord sur les prix entre concurrents. La demande de dommages-intérêts pour le préjudice individuel causé par le dénigrement relève du tribunal compétent."
-    },
-    {
-      "text": "Au Maroc, une entreprise soupçonne qu’un concurrent la dénigre auprès de ses clients. Quel ordre de démarches lui permet de préparer une éventuelle demande de cessation ou de réparation ?",
-      "options": [
-        "Se limiter à chiffrer le dommage et saisir le Conseil de la concurrence sans identifier le procédé.",
-        "Envoyer d’abord une demande de paiement, publier l’accusation, puis collecter les pièces.",
-        "Passer par une mise en demeure dans tous les cas, puis attendre un accord avant de conserver les preuves.",
-        "Conserver les preuves datées, qualifier les faits et le dommage, envisager une mise en demeure, puis choisir le recours adapté."
-      ],
-      "correctAnswersIdx": [3],
-      "explanation": "Il faut d’abord pouvoir prouver le comportement et le préjudice. La qualification oriente le choix du recours et la mise en demeure peut permettre d’obtenir la cessation des faits."
-    },
-    {
-      "text": "[Plusieurs réponses] Un salarié rejoint un concurrent. Sa clause interdit toute activité dans le secteur au Maroc pendant cinq ans. Que faut-il examiner pour juger la clause et la conduite du salarié ?",
-      "options": [
-        "La possibilité d’interdire toute utilisation des compétences générales tant que les informations de l’entreprise restent protégées.",
-        "La seule signature de la clause, qui suffit à établir qu’elle est proportionnée.",
-        "L’intérêt légitime protégé et la nature de la relation de travail.",
-        "La proportionnalité de la durée, de la zone et des activités interdites.",
-        "Le comportement réel du salarié, notamment l’usage de compétences générales ou la divulgation d’informations confidentielles."
-      ],
-      "correctAnswersIdx": [2, 3, 4],
-      "explanation": "La non-concurrence est appréciée selon ses limites et l’intérêt légitime qu’elle protège. Le salarié peut employer ses compétences générales tout en restant tenu par ses engagements de confidentialité applicables."
-    },
-    {
-      "text": "Au Maroc, un contrat présente Leïla comme indépendante. L’entreprise fixe pourtant ses horaires, contrôle son travail rémunéré et peut la sanctionner. Quelle qualification les conditions réelles peuvent-elles justifier ?",
-      "options": [
-        "Les conditions réelles peuvent caractériser un contrat de travail.",
-        "La qualification d’indépendante choisie par écrit règle la question.",
-        "Seule la durée de la relation permet de trancher.",
-        "La rémunération suffit à elle seule à établir un contrat de travail."
-      ],
-      "correctAnswersIdx": [0],
-      "explanation": "Le contrat de travail se reconnaît à la prestation, à la rémunération et au lien de subordination. Les pouvoirs de direction, de contrôle et de sanction révèlent ce lien, quel que soit l’intitulé du contrat."
-    },
-    {
-      "text": "Au Maroc, la convention collective applicable accorde un congé plus favorable que le minimum obligatoire. Le contrat prévoit une rémunération inférieure au minimum obligatoire, avec l’accord du salarié. Quelles affirmations sont exactes ? (Plusieurs réponses possibles)",
-      "options": [
-        "Le minimum applicable fixe aussi un plafond aux congés.",
-        "La garantie plus favorable de la convention peut s’appliquer.",
-        "Le contrat individuel permet toujours de descendre sous le minimum impératif.",
-        "L’accord du salarié ne permet pas d’écarter le minimum impératif à son désavantage."
-      ],
-      "correctAnswersIdx": [1, 3],
-      "explanation": "Le minimum impératif protège le salarié même s’il accepte une clause moins favorable. Une convention collective ou un contrat peut lui accorder une meilleure protection."
-    },
-    {
-      "text": "En droit du travail marocain, quelles situations peuvent justifier un contrat à durée déterminée (CDD) ? (Plusieurs réponses possibles)",
-      "options": [
-        "Embaucher pour une activité réellement saisonnière.",
-        "Remplacer temporairement une salariée dont le contrat est suspendu pour congé de maternité.",
-        "Faire face à une hausse temporaire des commandes.",
-        "Remplacer un salarié dont le contrat est suspendu du fait d’une grève.",
-        "Pourvoir un poste permanent au seul motif que le salarié signe le CDD."
-      ],
-      "correctAnswersIdx": [0, 1, 2],
-      "explanation": "Le remplacement d’un salarié dont le contrat est suspendu, hors grève, le surcroît temporaire et le travail saisonnier sont des motifs reconnus. La signature du contrat ne remplace pas le motif requis. En son absence, une requalification en contrat à durée indéterminée (CDI) est possible."
-    },
-    {
-      "text": "Au Maroc, une équipe est recrutée pour achever l’installation d’une ligne de production précisément définie. Quel type de contrat de travail prend normalement fin à l’achèvement de cette tâche ?",
-      "options": [
-        "Le contrat pour un travail déterminé.",
-        "Un contrat saisonnier dès lors que la mission dure moins d’un an.",
-        "Le contrat à durée indéterminée.",
-        "La période d’essai d’un contrat à durée indéterminée."
-      ],
-      "correctAnswersIdx": [0],
-      "explanation": "Le contrat pour un travail déterminé désigne une tâche précise et prend fin avec son achèvement."
-    },
-    {
-      "text": "En droit du travail marocain, quelles durées maximales de la période d’essai initiale sont exactes pour un contrat à durée indéterminée (CDI) ? (Plusieurs réponses possibles)",
-      "options": [
-        "Ouvrier — quinze jours.",
-        "Cadre ou assimilé — six mois initiaux, renouvelables une fois.",
-        "Employé — un mois et demi.",
-        "Salarié titulaire d’un diplôme d’ingénieur — trois mois quelle que soit sa classification.",
-        "Cadre ou assimilé — trois mois."
-      ],
-      "correctAnswersIdx": [0, 2, 4],
-      "explanation": "L’essai initial est limité à trois mois pour les cadres, un mois et demi pour les employés et quinze jours pour les ouvriers. Le renouvellement doit être régulièrement convenu et n’est possible qu’une fois. Le diplôme à lui seul ne fixe pas la catégorie."
-    },
-    {
-      "text": "Au Maroc, une entreprise recrute un salarié pour un contrat à durée déterminée (CDD) de quatre mois et prévoit un mois d’essai. Quelle durée maximale peut-elle fixer pour l’essai ?",
-      "options": [
-        "Trois mois si le salarié est classé comme cadre.",
-        "Un mois du seul fait que le contrat dépasse trois mois.",
-        "Un mois et demi si le salarié est classé comme employé.",
-        "Un jour par semaine de travail, dans la limite de deux semaines."
-      ],
-      "correctAnswersIdx": [3],
-      "explanation": "Quatre mois se situent en dessous du seuil de six mois pertinent pour la période d’essai. La durée est donc d’au plus un jour par semaine de travail, avec un plafond total de deux semaines. Le plafond d’un mois concerne les contrats à durée déterminée de plus de six mois."
-    },
-    {
-      "text": "En droit du travail marocain, quelles affirmations décrivent les droits et obligations du salarié et de l’employeur pendant l’exécution du contrat de travail ? (Plusieurs réponses possibles)",
-      "options": [
-        "Le pouvoir de direction permet d’ordonner la falsification d’un contrôle de sécurité.",
-        "Le salarié a droit notamment au salaire, au repos et à la protection de sa santé et de sa dignité.",
-        "L’employeur peut organiser, contrôler et sanctionner dans les limites du droit.",
-        "Le salarié respecte les instructions licites, les règles de sécurité et la confidentialité.",
-        "La rémunération est facultative pendant la période d’essai."
-      ],
-      "correctAnswersIdx": [1, 2, 3],
-      "explanation": "Les pouvoirs de direction et de sanction sont encadrés. Le salarié doit exécuter le travail avec diligence et respecter les instructions licites. Les protections s’appliquent dès l’essai."
-    },
-    {
-      "text": "Dans une entreprise non agricole au Maroc, quelle est la durée normale de travail et quels taux de majoration s’appliquent aux heures supplémentaires effectuées de jour ou de nuit un jour ordinaire, hors repos hebdomadaire ?",
-      "options": [
-        "44 heures par semaine ou 2 288 heures par an, avec 25 % de majoration de jour et 50 % de nuit hors repos hebdomadaire.",
-        "40 heures par semaine, avec 25 % de majoration de jour et 50 % de nuit.",
-        "44 heures par semaine ou 2 288 heures par an, avec 50 % de majoration de jour et 25 % de nuit.",
-        "44 heures par semaine, avec 25 % de majoration de jour comme de nuit."
-      ],
-      "correctAnswersIdx": [0],
-      "explanation": "Hors agriculture, la durée normale est de 44 heures par semaine ou de 2 288 heures par an. Pour les heures supplémentaires effectuées hors repos hebdomadaire, la majoration est de 25 % entre 6 h et 21 h et de 50 % entre 21 h et 6 h. Le jour du repos hebdomadaire, ces taux passent respectivement à 50 % et 100 %."
-    },
-    {
-      "text": "Dans les relations collectives de travail au Maroc, quelles associations entre acteurs, accords et rôles sont exactes ? (Plusieurs réponses possibles)",
-      "options": [
-        "Délégué des salariés — élu qui transmet les réclamations du personnel.",
-        "Délégué des salariés — représentant nommé par l’employeur pour sanctionner.",
-        "Convention collective — clause individuelle signée par un salarié seul.",
-        "Convention collective — accord négocié qui fixe des garanties applicables.",
-        "Syndicat — organisation qui défend les intérêts professionnels."
-      ],
-      "correctAnswersIdx": [0, 3, 4],
-      "explanation": "Le délégué est élu, le syndicat est une organisation de défense des intérêts professionnels et la convention collective est un accord négocié qui encadre les relations de travail."
-    },
-    {
-      "text": "Au Maroc, un salarié commet un retard ponctuel injustifié dont les effets sont limités. Quelle approche disciplinaire correspond à une faute non grave ?",
-      "options": [
-        "Appliquer une sanction proportionnée en suivant la gradation prévue.",
-        "Retenir que tout retard est juridiquement impossible à sanctionner.",
-        "Appliquer d’emblée la sanction la plus forte, même sans antécédent.",
-        "Licencier pour faute grave dès le premier retard, quelle qu’en soit la durée."
-      ],
-      "correctAnswersIdx": [0],
-      "explanation": "Pour une faute non grave, le régime prévoit une gradation des sanctions, en commençant par l’avertissement puis le blâme et, le cas échéant, des sanctions plus fortes. L’épuisement de la gradation dans l’année peut mener au licenciement."
     },
     {
       "text": "[Plusieurs réponses] Au Maroc, après une faute grave, quelles règles l’employeur doit-il respecter pour l’audition et la notification du licenciement disciplinaire ?",
@@ -706,58 +266,177 @@
       "explanation": "La faute grave peut avoir des effets sur le préavis et l’indemnité de licenciement. La procédure impose une audition dans les huit jours du constat, un procès-verbal et une notification motivée dans les 48 heures de la décision. Une copie de la décision est adressée à l’inspection du travail."
     },
     {
-      "text": "En droit du travail marocain, quelles associations entre le mode de rupture du contrat de travail et ses conséquences de principe sont exactes ? (Plusieurs réponses possibles)",
+      "text": "Une employée en CDI termine son deuxième mois sans renouvellement. Le contrat prévoit trois mois d’essai initial. Quel régime appliquer à une rupture par l’employeur ?",
       "options": [
-        "Licenciement économique — motif et procédure propres à ce type de licenciement.",
-        "Démission — volonté claire et respect du préavis applicable.",
-        "Démission — indemnité de licenciement due à partir de six mois d’ancienneté.",
-        "Fin normale du contrat à durée déterminée (CDD) — arrivée du terme prévu.",
-        "Licenciement disciplinaire — le seul fait d’envoyer une lettre rend le motif valable."
+        "Une rupture libre durant le troisième mois",
+        "Les règles du licenciement",
+        "Une prolongation automatique de l’essai"
       ],
-      "correctAnswersIdx": [0, 1, 3],
-      "explanation": "La démission suppose une volonté claire et le respect du préavis applicable. L’arrivée du terme marque la fin normale du contrat à durée déterminée. Le licenciement économique suit son propre régime. En cas de licenciement disciplinaire, le motif doit être établi."
-    },
-    {
-      "text": "Au Maroc, quel est le préavis réglementaire de référence d’un cadre qui démissionne d’un contrat à durée indéterminée après trois ans d’ancienneté ?",
-      "options": ["Un mois.", "Deux mois.", "Trois mois.", "Huit jours."],
       "correctAnswersIdx": [1],
-      "explanation": "Pour un cadre ayant entre un et cinq ans d’ancienneté, le préavis de référence est de deux mois. Pour la même tranche d’ancienneté, le repère est d’un mois pour un employé ou un ouvrier."
+      "explanation": "L’essai initial d’une employée est limité à un mois et demi. Sans renouvellement, il a expiré."
     },
     {
-      "text": "Au Maroc, quelles affirmations distinguent correctement les sommes qui peuvent être versées à la fin d’un contrat de travail salarié ? (Plusieurs réponses possibles)",
+      "text": "Un employé en CDI a terminé sa période initiale et un premier renouvellement régulier. Combien de renouvellements supplémentaires peut-on lui imposer ?",
       "options": [
-        "Les congés payés acquis et non pris peuvent donner lieu à une indemnité.",
-        "Des dommages-intérêts peuvent être dus en cas de licenciement abusif.",
-        "L’indemnité de licenciement est due en principe en cas de faute grave établie.",
-        "L’indemnité de préavis est identique à l’indemnité de licenciement.",
-        "Le salaire restant dû rémunère le travail déjà accompli."
+        "Un si la direction change",
+        "Deux avec une clause écrite",
+        "Aucun"
       ],
-      "correctAnswersIdx": [0, 1, 4],
-      "explanation": "Salaire, indemnité de congés, éventuelle indemnité de préavis, indemnité de licenciement et dommages-intérêts correspondent à des objets différents. L’indemnité de licenciement suppose des conditions propres, dont l’ancienneté requise en CDI, et n’est pas due en cas de faute grave."
+      "correctAnswersIdx": [2],
+      "explanation": "Un seul renouvellement est possible. Il a déjà eu lieu."
     },
     {
-      "text": "Au Maroc, un employeur du secteur privé embauche une salariée et s’interroge sur son affiliation à la sécurité sociale, la couverture de ses soins et les accidents du travail. Quelles affirmations sont exactes ? (Plusieurs réponses possibles)",
+      "text": "Une faute grave est prouvée par vidéo. Le salarié est licencié sans audition. Quelle conclusion tirer ?",
       "options": [
-        "L’employeur affilie, déclare et cotise auprès de la Caisse nationale de sécurité sociale (CNSS).",
-        "La couverture par l’assurance maladie dispense l’employeur de déclarer un accident du travail.",
-        "L’accident du travail relève d’un régime d’indemnisation propre qui n’exige pas que la salariée prouve une faute de l’employeur.",
-        "Le salarié assume à lui seul l’affiliation de l’entreprise et le paiement des cotisations.",
-        "L’Assurance maladie obligatoire (AMO) prend en charge les soins selon ses conditions."
+        "Le motif peut être établi mais la procédure reste irrégulière",
+        "La vidéo remplace le procès-verbal d’audition",
+        "Le défaut d’audition rend la vidéo forcément fausse"
       ],
-      "correctAnswersIdx": [0, 2, 4],
-      "explanation": "L’employeur accomplit les démarches de sécurité sociale auprès de la Caisse nationale de sécurité sociale. L’Assurance maladie obligatoire couvre les soins selon les droits de la salariée. Un accident du travail relève d’un dispositif propre de déclaration et de réparation sans preuve préalable d’une faute."
+      "correctAnswersIdx": [0],
+      "explanation": "La preuve des faits et le respect du droit de défense sont deux contrôles distincts."
     },
     {
-      "text": "Au Maroc, une technicienne se blesse sur une machine pendant le travail et reprend ensuite son poste. Quelles démarches restent pertinentes après cet accident du travail ? (Plusieurs réponses possibles)",
+      "text": "Quel événement fait courir le délai de huit jours pour entendre un salarié dans une procédure disciplinaire ?",
       "options": [
-        "L’employeur déclare l’accident à son assureur dans les cinq jours suivant l’accident, en principe.",
-        "Sécuriser et secourir, relever les faits et conserver le certificat médical initial.",
-        "Classer l’accident dès la reprise du travail sans vérifier les formalités.",
-        "Attendre que le salarié prouve une faute de l’employeur avant toute déclaration.",
-        "La victime informe l’employeur le jour de l’accident ou dans les 48 heures au plus tard, en principe."
+        "La signature de la décision de licenciement",
+        "La remise du procès-verbal",
+        "Le constat des faits reprochés"
       ],
-      "correctAnswersIdx": [0, 1, 4],
-      "explanation": "Il faut secourir la salariée, relever les faits et conserver le certificat médical initial. L’information de l’employeur et la déclaration auprès de l’assureur restent nécessaires même si la salariée reprend son poste. Les délais de principe sont de 48 heures pour avertir l’employeur et de cinq jours après l’accident pour déclarer celui-ci à l’assureur."
+      "correctAnswersIdx": [2],
+      "explanation": "L’audition suit le constat des faits et précède la décision."
+    },
+    {
+      "text": "Un employeur prend sa décision de licenciement après audition. Quel délai vise la notification motivée ?",
+      "options": [
+        "Huit jours après la notification orale",
+        "48 heures à compter de la décision",
+        "48 heures à compter de l’embauche"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le délai de notification court à partir de la décision. Le délai d’audition concerne une étape antérieure."
+    },
+    {
+      "text": "Deux garages pratiquent les mêmes tarifs. Aucun échange ni accord n’est établi. Que peut-on conclure ?",
+      "options": [
+        "Il faut encore établir la concertation",
+        "L’identité des prix suffit à prouver une entente",
+        "Chaque garage est nécessairement dominant"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le parallélisme des tarifs ne suffit pas à démontrer une coordination."
+    },
+    {
+      "text": "Deux concurrents se réservent chacun une liste de clients, sans fixer les prix. Quelle analyse retenir ?",
+      "options": [
+        "La liberté des tarifs rend le partage licite",
+        "Il faut prouver la domination de chaque concurrent",
+        "Le partage concerté des clients restreint la concurrence"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "L’accord limite la rivalité pour les clients attribués. Une entente peut porter sur autre chose que le prix."
+    },
+    {
+      "text": "Deux associés apportent chacun 40 000 DH. Un troisième transfère une machine évaluée à 20 000 DH et promet son travail. Les parts suivent le capital. Quelle est sa part ?",
+      "options": ["20 %", "Un tiers", "25 %"],
+      "correctAnswersIdx": [0],
+      "explanation": "La machine entre dans le capital, le travail futur en est exclu. Le rapport est de 20 000 sur 100 000 DH."
+    },
+    {
+      "text": "Une SARL a souscrit 120 000 DH en numéraire et versé le minimum initial. Quel solde reste à libérer et sous quel délai après immatriculation ?",
+      "options": [
+        "90 000 DH sous trois ans",
+        "90 000 DH sous cinq ans",
+        "30 000 DH sous cinq ans"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le quart initial vaut 30 000 DH. La SARL dispose de cinq ans pour verser le solde."
+    },
+    {
+      "text": "Une SA souscrit 400 000 DH en numéraire et libère 100 000 DH à la constitution. Que reste-t-il à verser ?",
+      "options": [
+        "100 000 DH sous trois ans après immatriculation",
+        "300 000 DH sous cinq ans après immatriculation",
+        "300 000 DH sous trois ans après immatriculation"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Les 100 000 DH libérés représentent le quart du capital. En SA, le délai pour le solde est de trois ans."
+    },
+    {
+      "text": "Un contrat décrit une prestation licite mais son engagement repose sur une finalité interdite. Quelle condition est en cause ?",
+      "options": [
+        "La cause licite",
+        "La capacité des parties",
+        "La détermination de la prestation"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La prestation est identifiable et licite. La justification de l’engagement pose ici problème."
+    },
+    {
+      "text": "Une entreprise perd une commande après un retard de livraison. Le client avait déjà annulé avant le retard. Que manque-t-il pour imputer cette perte au retard ?",
+      "options": [
+        "Un manquement au délai",
+        "Le lien de causalité",
+        "Une perte commerciale"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Une annulation antérieure au retard ne peut pas avoir été causée par celui-ci."
+    },
+    {
+      "text": "Comment déterminer si une entreprise est dominante dans une région ?",
+      "options": [
+        "Comparer uniquement son bénéfice annuel à celui des autres",
+        "Vérifier uniquement la taille de son personnel",
+        "Analyser les substituts, la zone, les parts de marché et les barrières à l’entrée"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le marché pertinent et les alternatives réelles permettent d’apprécier la puissance de marché. Il faut encore démontrer un abus."
+    },
+    {
+      "text": "Au Maroc, une personne capable accepte librement un contrat dont l’objet est interdit. Quelle condition manque ?",
+      "options": [
+        "La licéité de l’objet",
+        "La capacité",
+        "L’existence d’un consentement"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "L’accord des parties ne rend pas licite un objet interdit."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels apports composent le capital social dans la distinction étudiée en droit marocain ?",
+      "options": [
+        "Une simple promesse de trouver des clients",
+        "Un équipement apporté en propriété",
+        "Une somme d’argent",
+        "Le seul travail futur d’un associé"
+      ],
+      "correctAnswersIdx": [1, 2],
+      "explanation": "Le numéraire et la nature entrent dans le capital. L’industrie en est distincte."
+    },
+    {
+      "text": "Au Maroc, une dette arrive à échéance dans deux mois. Une machine ne peut pas être vendue aujourd’hui. Que retenir pour tester la cessation des paiements ce jour ?",
+      "options": [
+        "Écarter ces deux éléments du calcul immédiat",
+        "Ajouter la dette au passif exigible et la machine à l’actif disponible",
+        "Retenir seulement la machine comme liquidité"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La dette est future et la machine ne fournit aucune somme immédiatement mobilisable."
+    },
+    {
+      "text": "Au Maroc, la faute et la perte sont prouvées, mais une panne indépendante explique entièrement cette perte. Quel élément manque pour imputer le dommage à la faute ?",
+      "options": ["Le lien de causalité", "L’existence du dommage", "La faute"],
+      "correctAnswersIdx": [0],
+      "explanation": "La victime doit rattacher le préjudice invoqué au fait reproché."
+    },
+    {
+      "text": "Au Maroc, une société détient une part de marché élevée. Que faut-il encore caractériser pour retenir un abus de position dominante ?",
+      "options": [
+        "Le pouvoir de marché et son exploitation abusive",
+        "La seule ancienneté de l’entreprise",
+        "La seule taille de son effectif"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Une forte part de marché est un indice. Il faut établir la domination et le comportement abusif."
     }
   ]
 }

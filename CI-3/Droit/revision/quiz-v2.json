@@ -1,6 +1,6 @@
 {
   "title": "Droit des affaires marocain · Express",
-  "description": "30 mini-cas de droit marocain. Justifier chaque choix par la règle et les faits.",
+  "description": "Révision rapide des notions prioritaires en droit marocain.",
   "questions": [
     {
       "text": "Au Maroc, une libraire donne son fonds de commerce en garantie et continue à servir ses clients. Quelle sûreté reconnaît-on ?",
@@ -11,37 +11,6 @@
       ],
       "correctAnswersIdx": [1],
       "explanation": "Le nantissement garantit la créance sans déposséder la commerçante de son fonds."
-    },
-    {
-      "text": "[Plusieurs réponses] Un commerçant marocain exploite un magasin loué. Quels éléments peuvent appartenir à son fonds de commerce ?",
-      "options": [
-        "Les murs appartenant au bailleur",
-        "La clientèle",
-        "Le matériel commercial",
-        "Le droit au bail"
-      ],
-      "correctAnswersIdx": [1, 2, 3],
-      "explanation": "Le fonds regroupe des éléments mobiliers. La propriété de l’immeuble reste distincte."
-    },
-    {
-      "text": "Au Maroc, une personne achète chaque mois des vélos pour les revendre à son compte. Quels faits justifient la qualité de commerçant ?",
-      "options": [
-        "Achat pour revente habituel et indépendant",
-        "Achat isolé pour usage familial",
-        "Simple possession de vélos"
-      ],
-      "correctAnswersIdx": [0],
-      "explanation": "L’activité d’achat pour revente est exercée habituellement et de façon indépendante."
-    },
-    {
-      "text": "Au Maroc, un professionnel vend un réfrigérateur à un particulier pour son foyer. Comment qualifier l’acte ?",
-      "options": [
-        "Commercial pour les deux parties",
-        "Mixte",
-        "Civil pour les deux parties"
-      ],
-      "correctAnswersIdx": [1],
-      "explanation": "La vente est commerciale pour le professionnel et civile pour l’acheteur qui agit à titre privé."
     },
     {
       "text": "Au Maroc, une personne capable accepte librement un contrat dont l’objet est interdit. Quelle condition manque ?",
@@ -58,18 +27,6 @@
       "options": ["Le dol", "La violence", "L’incapacité"],
       "correctAnswersIdx": [0],
       "explanation": "La tromperie intentionnelle a déterminé l’accord de l’acheteur."
-    },
-    {
-      "text": "Au Maroc, un débiteur promet lui-même de payer 8 000 DH à une date fixée dans un effet de commerce. Quel titre exprime cette promesse ?",
-      "options": ["Lettre de change", "Billet à ordre", "Chèque"],
-      "correctAnswersIdx": [1],
-      "explanation": "Le billet porte une promesse du souscripteur. Les deux autres titres donnent un ordre de paiement."
-    },
-    {
-      "text": "Au Maroc, une banque avance la valeur d’un effet avant son échéance en retenant des frais. Quelle opération décrit-on ?",
-      "options": ["Nantissement du fonds", "Libération du capital", "Escompte"],
-      "correctAnswersIdx": [2],
-      "explanation": "L’escompte donne accès au montant avant l’échéance, après déduction des frais."
     },
     {
       "text": "Au Maroc, une personne veut créer seule une société à responsabilité limitée. Quelle forme répond à ce besoin ?",
@@ -162,22 +119,12 @@
     {
       "text": "Au Maroc, une société doit 90 000 DH aujourd’hui. Elle a 50 000 DH en banque et 40 000 DH encaissables immédiatement. Aucune autre dette n’est échue. Que conclure ?",
       "options": [
-        "Elle est en liquidation automatique",
+        "Elle manque encore de 40 000 DH",
         "Elle peut couvrir le passif exigible",
         "Elle est en cessation car la banque seule ne suffit pas"
       ],
       "correctAnswersIdx": [1],
       "explanation": "Les 90 000 DH immédiatement mobilisables couvrent exactement les 90 000 DH exigibles."
-    },
-    {
-      "text": "Au Maroc, une dette arrive à échéance dans deux mois. Une machine ne peut pas être vendue aujourd’hui. Que retenir pour tester la cessation des paiements ce jour ?",
-      "options": [
-        "Écarter ces deux éléments du calcul immédiat",
-        "Ajouter la dette au passif exigible et la machine à l’actif disponible",
-        "Retenir seulement la machine comme liquidité"
-      ],
-      "correctAnswersIdx": [0],
-      "explanation": "La dette est future et la machine ne fournit aucune somme immédiatement mobilisable."
     },
     {
       "text": "Au Maroc, une entreprise livre une machine non conforme à son acheteur. Un visiteur sans contrat est blessé par le même défaut. Quels régimes examiner respectivement ?",
@@ -216,53 +163,6 @@
       "explanation": "Une forte part de marché est un indice. Il faut établir la domination et le comportement abusif."
     },
     {
-      "text": "Au Maroc, un vendeur copie la présentation d’une boutique pour faire croire à une origine commune. Quelle forme de concurrence déloyale examiner ?",
-      "options": ["Le dénigrement", "La confusion", "Une entente de prix"],
-      "correctAnswersIdx": [1],
-      "explanation": "L’imitation crée un risque de confusion sur l’origine des produits."
-    },
-    {
-      "text": "[Plusieurs réponses] Au Maroc, quelles preuves faut-il réunir pour demander réparation après une campagne de dénigrement ?",
-      "options": [
-        "Le lien entre les propos et la perte",
-        "Une perte certaine",
-        "Les propos fautifs",
-        "La seule taille de l’entreprise rivale"
-      ],
-      "correctAnswersIdx": [0, 1, 2],
-      "explanation": "La réparation exige faute, dommage et causalité."
-    },
-    {
-      "text": "Au Maroc, un contrat dit « indépendant » impose des horaires, des contrôles et des sanctions en échange d’une rémunération pour un travail. Quel indice justifie une requalification ?",
-      "options": [
-        "Le seul titre du contrat",
-        "Le lien de subordination",
-        "L’absence de bureau personnel"
-      ],
-      "correctAnswersIdx": [1],
-      "explanation": "Le pouvoir de direction, de contrôle et de sanction révèle la subordination en plus du travail rémunéré."
-    },
-    {
-      "text": "Au Maroc, un employeur veut utiliser un CDD pour un poste permanent sans motif temporaire autorisé. Que faut-il vérifier en premier ?",
-      "options": [
-        "Le montant du premier salaire uniquement",
-        "La seule préférence de l’employeur",
-        "L’existence d’un motif légal de recours au CDD"
-      ],
-      "correctAnswersIdx": [2],
-      "explanation": "Le recours au contrat à durée déterminée suppose un motif admis."
-    },
-    {
-      "text": "Au Maroc, un cadre en CDI a déjà effectué une période d’essai de trois mois renouvelée une fois. Peut-on prévoir un troisième essai identique ?",
-      "options": [
-        "Non, un seul renouvellement est admis",
-        "Oui, à chaque changement de supérieur",
-        "Oui, sans limite si le poste est technique"
-      ],
-      "correctAnswersIdx": [0],
-      "explanation": "Pour un cadre en CDI, la période de trois mois peut être renouvelée une seule fois."
-    },
-    {
       "text": "[Plusieurs réponses] Au Maroc, l’employeur considère une faute comme grave. Quelles étapes restent à vérifier avant de conclure à un licenciement régulier ?",
       "options": [
         "L’audition du salarié",
@@ -274,14 +174,79 @@
       "explanation": "La gravité du motif et le respect de la procédure s’apprécient séparément."
     },
     {
-      "text": "Au Maroc, un salarié se blesse au travail. Quel enchaînement distingue les obligations des deux parties ?",
+      "text": "Une employée en CDI termine son deuxième mois sans renouvellement. Le contrat prévoit trois mois d’essai initial. Quel régime appliquer à une rupture par l’employeur ?",
       "options": [
-        "Le salarié doit attendre la fin des soins avant de signaler les faits",
-        "Seul un témoin peut informer l’employeur",
-        "Le salarié avertit l’employeur, qui déclare le sinistre à l’assureur"
+        "Une rupture libre durant le troisième mois",
+        "Les règles du licenciement",
+        "Une prolongation automatique de l’essai"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "L’essai initial d’une employée est limité à un mois et demi. Sans renouvellement, il a expiré."
+    },
+    {
+      "text": "Une faute grave est prouvée par vidéo. Le salarié est licencié sans audition. Quelle conclusion tirer ?",
+      "options": [
+        "Le motif peut être établi mais la procédure reste irrégulière",
+        "La vidéo remplace le procès-verbal d’audition",
+        "Le défaut d’audition rend la vidéo forcément fausse"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La preuve des faits et le respect du droit de défense sont deux contrôles distincts."
+    },
+    {
+      "text": "Deux concurrents se réservent chacun une liste de clients, sans fixer les prix. Quelle analyse retenir ?",
+      "options": [
+        "La liberté des tarifs rend le partage licite",
+        "Il faut prouver la domination de chaque concurrent",
+        "Le partage concerté des clients restreint la concurrence"
       ],
       "correctAnswersIdx": [2],
-      "explanation": "Après les secours, la victime informe l’employeur le jour même ou dans les 48 h. L’employeur déclare en principe le sinistre sous cinq jours."
+      "explanation": "L’accord limite la rivalité pour les clients attribués. Une entente peut porter sur autre chose que le prix."
+    },
+    {
+      "text": "Une SARL a souscrit 120 000 DH en numéraire et versé le minimum initial. Quel solde reste à libérer et sous quel délai après immatriculation ?",
+      "options": [
+        "90 000 DH sous trois ans",
+        "90 000 DH sous cinq ans",
+        "30 000 DH sous cinq ans"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le quart initial vaut 30 000 DH. La SARL dispose de cinq ans pour verser le solde."
+    },
+    {
+      "text": "En droit marocain, quelles sont les conditions générales de validité d’un contrat ? (Plusieurs réponses possibles)",
+      "options": [
+        "Un enregistrement préalable de tout contrat auprès d’une administration.",
+        "Un objet certain et licite.",
+        "Un consentement libre et éclairé.",
+        "Une cause licite.",
+        "La capacité de contracter."
+      ],
+      "correctAnswersIdx": [1, 2, 3, 4],
+      "explanation": "Le consentement, la capacité, l’objet certain et licite et la cause licite sont les quatre conditions de droit commun. Des formalités particulières peuvent s’ajouter selon le contrat."
+    },
+    {
+      "text": "En droit marocain, quelle combinaison associe correctement la société à responsabilité limitée (SARL) et la société anonyme (SA) à leurs organes de direction ?",
+      "options": [
+        "SARL — directoire obligatoire. SA — gérant assisté d’un pacte d’associés.",
+        "SARL — conseil d’administration obligatoire. SA — conseil de surveillance seul.",
+        "SARL — un ou plusieurs gérants. SA — conseil d’administration ou directoire avec conseil de surveillance.",
+        "SARL — conseil de surveillance obligatoire. SA — gérant unique."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La SARL est dirigée par un ou plusieurs gérants. La SA peut adopter une structure à conseil d’administration ou une structure à directoire avec conseil de surveillance."
+    },
+    {
+      "text": "En droit marocain, que doit établir une victime pour obtenir réparation sur le terrain de la responsabilité délictuelle fondée sur la faute ? (Plusieurs réponses possibles)",
+      "options": [
+        "Un accord préalable entre la victime et la personne mise en cause.",
+        "Un lien de causalité entre la faute et le dommage.",
+        "Un dommage certain et personnel, appuyé par des éléments de preuve.",
+        "Un avantage financier obtenu par la personne mise en cause.",
+        "Une faute imputable à la personne mise en cause."
+      ],
+      "correctAnswersIdx": [1, 2, 4],
+      "explanation": "La responsabilité civile délictuelle fondée sur la faute exige une faute, un dommage et un lien de causalité. La victime doit établir que le dommage qu’elle a personnellement subi découle de la faute reprochée."
     }
   ]
 }
