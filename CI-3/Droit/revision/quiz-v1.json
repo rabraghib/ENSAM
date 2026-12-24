@@ -1,6 +1,6 @@
 {
-  "title": "Droit des affaires marocain — Quiz de révision",
-  "description": "Commerçant et contrats, sociétés, responsabilité civile, cessation des paiements et liquidation, concurrence et droit social.",
+  "title": "Droit des affaires marocain · Révision complète",
+  "description": "Commerce, contrats, sociétés, responsabilité, cessation des paiements, concurrence et travail. Justifier chaque réponse.",
   "questions": [
     {
       "text": "En droit marocain des entreprises en difficulté, quelle est la définition de la cessation des paiements ?",
@@ -49,15 +49,14 @@
       "explanation": "La SARL compte de un à cinquante associés et son capital librement fixé est divisé en parts sociales. La SA compte au moins cinq actionnaires, avec un capital de 300 000 dirhams au minimum hors appel public à l’épargne et de 3 000 000 avec cet appel. Les pertes sont supportées à concurrence des apports dans les deux formes."
     },
     {
-      "text": "Au Maroc, une entreprise livre à son client professionnel une machine non conforme au contrat de vente. Un défaut de la machine blesse un visiteur qui n’a aucun contrat avec le vendeur. Comment qualifier les actions du client et du visiteur contre le vendeur ?",
+      "text": "Au Maroc, un fournisseur livre avec retard à son client. Un voisin sans contrat subit aussi un dommage causé par une faute du fournisseur. Sur quel fondement le voisin peut-il agir ?",
       "options": [
-        "Action contractuelle du client pour la non-conformité et action délictuelle du visiteur pour sa blessure.",
-        "Action délictuelle dans les deux cas, puisque les troubles ont la même origine matérielle.",
-        "Action contractuelle dans les deux cas, puisque la machine a été vendue par contrat.",
-        "Action délictuelle du client et action contractuelle du visiteur."
+        "La responsabilité délictuelle",
+        "La caution du client",
+        "Le contrat de vente dont il est automatiquement partie"
       ],
       "correctAnswersIdx": [0],
-      "explanation": "Le client invoque un manquement du vendeur à son contrat de vente. Le visiteur agit pour une blessure qui ne relève d’aucune obligation contractuelle entre lui et le vendeur."
+      "explanation": "Le voisin est un tiers. Il doit établir la faute, son dommage et leur lien causal."
     },
     {
       "text": "Au Maroc, Nora achète chaque semaine des accessoires pour les revendre à son compte. Elle a aussi un emploi salarié. Quelle qualification retenir pour son activité de revente ?",
@@ -128,7 +127,7 @@
       "explanation": "Le fournisseur peut produire le courriel, la preuve commerciale étant en principe libre. Le délai de prescription de l’obligation commerciale est en principe de cinq ans. Comme les acheteurs sont codébiteurs de la même obligation commerciale, la solidarité est présumée."
     },
     {
-      "text": "Au Maroc, un créancier réclame le paiement d’une même dette contractuelle à deux particuliers. L’obligation est civile pour tous, et aucun régime spécial ne s’applique. Quelles règles de principe gouvernent le litige ? (Plusieurs réponses possibles)",
+      "text": "[Plusieurs réponses] Au Maroc, deux particuliers doivent la même dette civile à un créancier. Sans régime spécial, quelles règles s’appliquent au litige ?",
       "options": [
         "Le litige relève de la juridiction civile compétente. La solidarité doit résulter du titre, de la loi ou de la nature de l’affaire.",
         "Délai de principe de cinq ans et compétence automatique du tribunal de commerce.",
@@ -150,15 +149,14 @@
       "explanation": "La clientèle est au cœur du fonds, qui est un bien meuble incorporel. Le fonds peut regrouper du matériel, des marchandises et le droit d’occuper le local. L’immeuble est un bien distinct."
     },
     {
-      "text": "Au Maroc, un commerçant vend un fonds de commerce déjà nanti au profit d’une banque. Quelles précautions correspondent à la cession du fonds ? (Plusieurs réponses possibles)",
+      "text": "Au Maroc, un commerçant vend son fonds déjà nanti. Quelle information doit apparaître dans l’acte pour éclairer l’acquéreur ?",
       "options": [
-        "Accomplir la publicité qui permet aux créanciers de faire opposition au paiement du prix.",
-        "Remplacer les mentions sur le fonds par un inventaire signé du matériel et des marchandises.",
-        "Considérer la garantie bancaire comme éteinte dès la signature de la vente.",
-        "Établir un acte écrit avec les mentions requises, dont le nantissement existant."
+        "L’existence du nantissement",
+        "Le transfert automatique de l’immeuble loué",
+        "La disparition automatique de la créance"
       ],
-      "correctAnswersIdx": [0, 3],
-      "explanation": "L’acte écrit comporte notamment l’état des privilèges et nantissements. La publicité protège les créanciers en leur ouvrant la possibilité de faire opposition avant le paiement du prix. La vente seule n’efface pas le nantissement."
+      "correctAnswersIdx": [0],
+      "explanation": "La garantie grève le fonds et doit être signalée à l’acquéreur."
     },
     {
       "text": "Au Maroc, un vendeur falsifie un certificat de conformité et l’acheteur prouve que ce document a déterminé son accord. Quel problème de validité apparaît ?",
@@ -252,7 +250,7 @@
       "explanation": "L’attribution de tous les bénéfices à un seul associé exclut les autres du partage des gains. La stipulation présente donc un caractère léonin."
     },
     {
-      "text": "Au Maroc, cinq fondateurs réunissent 350 000 dirhams pour créer une société anonyme (SA). Dans quels cas remplissent-ils à la fois le minimum de capital et le minimum d’actionnaires, selon que la société fait ou non appel public à l’épargne ?",
+      "text": "Au Maroc, 5 fondateurs créent une SA avec 350 000 DH. Les deux minimums légaux sont-ils atteints avec ou sans appel public à l’épargne ?",
       "options": [
         "Ils remplissent ces deux conditions même avec appel public à l’épargne.",
         "Ils ont assez de membres dans les deux cas, mais leur capital est insuffisant même sans appel public à l’épargne.",
@@ -285,18 +283,18 @@
       "explanation": "La SARL est dirigée par un ou plusieurs gérants. La SA peut adopter une structure à conseil d’administration ou une structure à directoire avec conseil de surveillance."
     },
     {
-      "text": "En droit marocain, quelles caractéristiques de la société par actions simplifiée (SAS) et de la société en nom collectif (SNC) sont exactes ? (Plusieurs réponses possibles)",
+      "text": "[Plusieurs réponses] Au Maroc, quels éléments vérifier ensemble pour apprécier la validité d’un contrat de droit commun ?",
       "options": [
-        "Dans une SNC, les associés répondent des dettes uniquement dans la limite de leurs apports.",
-        "Dans une SNC, les associés sont commerçants et répondent indéfiniment et solidairement des dettes sociales.",
-        "Une SAS peut compter un seul associé, limite les pertes aux apports et laisse une grande liberté d’organisation aux statuts.",
-        "La SAS exige cinq actionnaires et 300 000 dirhams de capital minimum."
+        "Immatriculation obligatoire de chaque particulier comme commerçant",
+        "Consentement libre et éclairé",
+        "Capacité des parties",
+        "Objet certain et licite et cause licite"
       ],
-      "correctAnswersIdx": [1, 2],
-      "explanation": "La SNC comporte au moins deux associés commerçants et engage leur responsabilité indéfinie et solidaire. La SAS admet un ou plusieurs associés, un capital libre et une organisation statutaire souple."
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "Ces quatre conditions doivent être vérifiées séparément. La qualité de commerçant ne fait pas partie des conditions générales."
     },
     {
-      "text": "Au Maroc, deux associés veulent fixer l’objet social, le siège et le capital de leur société, puis prévoir de façon confidentielle les modalités de sortie d’un associé. Dans quels documents peuvent-ils consigner ces éléments ?",
+      "text": "Au Maroc, où fixer l’objet social, le siège et le capital, et où garder confidentielles les conditions de sortie d’un associé ?",
       "options": [
         "Les premiers éléments relèvent du pacte privé et la sortie doit figurer dans un certificat négatif.",
         "Le pacte remplace les statuts dès lors que les deux associés le signent.",
@@ -307,7 +305,7 @@
       "explanation": "Les statuts, écrits et publics, fixent les caractéristiques et les règles de fonctionnement de la société. Le pacte privé peut organiser la sortie, le rachat de parts ou la gestion d’un blocage."
     },
     {
-      "text": "Au Maroc, une fondatrice signe un bail pour le compte d’une société en formation. Le bail ne prévoit aucune condition particulière et la société ne reprend pas l’engagement après son immatriculation. Qui répond en principe du loyer ?",
+      "text": "Au Maroc, une fondatrice signe sans condition un bail pour une société en formation. Après immatriculation, la société ne reprend pas le bail. Qui doit le loyer ?",
       "options": [
         "La société dès que ses statuts sont signés.",
         "La fondatrice qui a signé avant l’immatriculation.",
@@ -352,7 +350,7 @@
       "explanation": "Souscrire consiste à s’engager sur la totalité du capital. Libérer consiste à verser l’argent ou à apporter le bien. Le versement initial des apports en numéraire est d’au moins un quart, puis le solde est dû dans les cinq ans de l’immatriculation en SARL et dans les trois ans en SA. En SARL, les biens apportés sont intégralement libérés dès la constitution et sont en principe évalués par un commissaire aux apports."
     },
     {
-      "text": "Au Maroc, le gérant d’une société à responsabilité limitée (SARL) signe un achat qui entre dans l’objet social, mais dépasse le plafond d’achat des statuts. Le fournisseur ignorait ce plafond. Quelles conséquences sont possibles ? (Plusieurs réponses possibles)",
+      "text": "[Plusieurs réponses] Au Maroc, un gérant de SARL achète dans les limites de l’objet social mais dépasse le plafond des statuts. Le fournisseur ignore ce plafond. Quelles conséquences sont possibles ?",
       "options": [
         "Le fournisseur doit poursuivre le gérant à titre personnel pour obtenir le paiement.",
         "Le gérant peut engager sa responsabilité envers la société pour avoir enfreint les statuts.",
@@ -385,15 +383,14 @@
       "explanation": "L’usage de mauvaise foi des biens de la société à des fins personnelles et contre son intérêt caractérise le risque d’abus de biens sociaux. L’action sociale vise à obtenir réparation du préjudice subi par la société."
     },
     {
-      "text": "Au Maroc, une associée détient 26 % du capital d’une société à responsabilité limitée (SARL). Tous les autres associés votent ensemble en sens contraire. Quel effet son opposition peut-elle produire avec les majorités de principe ?",
+      "text": "Au Maroc, une SARL dispose de 52 % de voix favorables au premier vote ordinaire. La même majorité veut ensuite modifier les statuts. Que permettent les seuils de principe ?",
       "options": [
-        "Elle peut bloquer une modification des statuts qui exige au moins 75 % du capital.",
-        "Elle peut imposer une distribution de dividendes avec ses seuls votes.",
-        "Elle peut faire entrer un tiers par cession avec ses seuls votes.",
-        "Elle peut bloquer à elle seule une décision ordinaire soumise à plus de 50 % au premier vote."
+        "Adopter la décision ordinaire seulement",
+        "Adopter les deux décisions",
+        "Rejeter les deux décisions"
       ],
       "correctAnswersIdx": [0],
-      "explanation": "Les autres associés détiennent 74 % du capital. Ils peuvent donc adopter une décision ordinaire au premier vote, qui exige plus de la moitié, tandis qu’une modification soumise à la majorité de principe des trois quarts du capital est bloquée."
+      "explanation": "52 % dépasse la moitié mais reste inférieur au seuil de 75 % de la modification statutaire."
     },
     {
       "text": "En droit marocain, quelles affirmations sur les droits des associés d’une société à responsabilité limitée (SARL), les dividendes et la cession de parts à un tiers sont exactes ? (Plusieurs réponses possibles)",
@@ -408,7 +405,7 @@
       "explanation": "L’information et le vote existent aussi pour les minoritaires. La distribution du bénéfice suppose une décision et des sommes distribuables. L’entrée d’un tiers par cession est soumise à une majorité en nombre et en parts."
     },
     {
-      "text": "Au Maroc, une société à responsabilité limitée (SARL) ne règle plus un prêt bancaire ni une facture de matériel. Son gérant s’est porté caution personnelle du seul prêt. Quelle dette peut-on lui réclamer au titre de la caution ?",
+      "text": "Au Maroc, une SARL ne paie ni son prêt ni sa facture de matériel. Son gérant a garanti personnellement le prêt seul. Que peut-on lui réclamer au titre de la caution ?",
       "options": [
         "Le prêt et la facture, parce qu’il représente la SARL.",
         "La facture seulement, parce que le matériel est utilisé par la SARL.",
@@ -419,38 +416,34 @@
       "explanation": "La SARL reste débitrice de ses engagements. La caution personnelle oblige le gérant pour la dette garantie et dans les limites convenues. La facture ne bénéficie pas de cette caution."
     },
     {
-      "text": "En droit marocain, quels événements peuvent conduire à la dissolution d’une société ? (Plusieurs réponses possibles)",
+      "text": "Au Maroc, des associés veulent réunir 51 personnes dans une SARL. Quelle limite s’y oppose ?",
       "options": [
-        "L’expiration du terme fixé par les statuts ou l’extinction de l’objet social.",
-        "Toute année bénéficiaire où les associés décident de reporter la distribution de dividendes.",
-        "Une décision judiciaire pour justes motifs, par exemple une mésentente qui paralyse la société.",
-        "Toute mésentente temporaire, par elle-même et sans autre démarche.",
-        "Une décision des associés à la majorité requise."
-      ],
-      "correctAnswersIdx": [0, 2, 4],
-      "explanation": "Le terme ou l’extinction de l’objet peuvent mettre fin à la société. Les associés peuvent aussi décider la dissolution et le juge peut la prononcer pour justes motifs si, par exemple, le fonctionnement est paralysé."
-    },
-    {
-      "text": "Au Maroc, une société solvable est dissoute et entre en liquidation amiable. Dans quel ordre le liquidateur traite-t-il son patrimoine ?",
-      "options": [
-        "Vendre les actifs, payer les créanciers, répartir le solde éventuel, puis clôturer en vue de la radiation.",
-        "Faire radier la société, payer les associés, puis recenser les dettes.",
-        "Répartir tous les actifs entre associés en leur laissant les dettes à régler.",
-        "Verser les apports aux associés, vendre les actifs, puis payer les créanciers."
-      ],
-      "correctAnswersIdx": [0],
-      "explanation": "La dissolution ouvre la liquidation. Le liquidateur réalise les actifs et paie les créanciers avant de répartir le solde éventuel. La radiation intervient après la clôture."
-    },
-    {
-      "text": "Au Maroc, une entreprise a 40 000 dirhams en banque et peut encaisser immédiatement une créance de 15 000 dirhams. Elle doit 70 000 dirhams aujourd’hui et 35 000 dirhams le mois prochain. Sa machine de 180 000 dirhams ne peut pas être vendue à temps et elle ne dispose d’aucun autre moyen de paiement. Est-elle en cessation des paiements aujourd’hui ?",
-      "options": [
-        "L’actif disponible de 55 000 suffit parce que le passif exigible se limite aux 35 000 du mois prochain.",
-        "L’actif disponible de 55 000 est inférieur au passif exigible de 70 000. Il y a cessation des paiements.",
-        "L’actif disponible de 235 000 dépasse le passif exigible de 105 000. Il n’y a pas cessation des paiements.",
-        "L’actif disponible est de 40 000 et le passif exigible de 105 000. Il y a cessation des paiements."
+        "Un plafond de cinq associés",
+        "Le maximum de 50 associés",
+        "Un minimum de 100 associés"
       ],
       "correctAnswersIdx": [1],
-      "explanation": "Le solde bancaire et la créance immédiatement encaissable totalisent 55 000 dirhams d’actif disponible. Le passif exigible est de 70 000 dirhams. La machine est indisponible pour le paiement immédiat et la dette de 35 000 dirhams n’est pas encore échue. Il manque 15 000 dirhams pour payer les dettes exigibles."
+      "explanation": "La SARL peut réunir de 1 à 50 associés. Le seuil de cinq correspond au minimum de la SA."
+    },
+    {
+      "text": "Au Maroc, une entreprise conclut une vente licite avec une partie capable mais sous une menace déterminante. Quelle condition de validité est atteinte ?",
+      "options": [
+        "La détermination de l’objet",
+        "Le consentement libre",
+        "La capacité du vendeur"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La violence vicie le consentement même lorsque les parties sont capables."
+    },
+    {
+      "text": "Au Maroc, une entreprise très rentable doit 100 000 DH ce jour et ne peut mobiliser que 65 000 DH. Aucun autre financement immédiat. Quel raisonnement retenir ?",
+      "options": [
+        "La rentabilité annuelle exclut toujours la cessation",
+        "Le manque immédiat de 35 000 DH peut caractériser la cessation des paiements",
+        "Il faut attendre une perte comptable"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le test porte sur la capacité de payer les dettes échues avec les moyens immédiatement disponibles."
     },
     {
       "text": "Au Maroc, une entreprise est en cessation des paiements et sa situation est irrémédiablement compromise. Quelles affirmations décrivent la liquidation judiciaire ? (Plusieurs réponses possibles)",
@@ -476,15 +469,14 @@
       "explanation": "La responsabilité civile délictuelle fondée sur la faute exige une faute, un dommage et un lien de causalité. La victime doit établir que le dommage qu’elle a personnellement subi découle de la faute reprochée."
     },
     {
-      "text": "Au Maroc, un fournisseur livre deux jours après la date prévue au contrat. Son client justifie 700 dirhams de frais engagés pour maintenir une équipe disponible pendant ces deux jours et réclame aussi 40 000 dirhams de ventes espérées sans preuve. Quel poste est le mieux étayé pour demander réparation ?",
+      "text": "Au Maroc, un transporteur manque à son contrat de livraison. Son client prouve le retard mais ne démontre aucune perte. Que manque-t-il pour obtenir des dommages-intérêts au titre du préjudice allégué ?",
       "options": [
-        "Les 700 dirhams si les frais découlent directement du retard.",
-        "Les 40 000 dirhams parce que tout chiffre d’affaires prévisionnel constitue un dommage certain.",
-        "Aucune somme, car un retard ne constitue un manquement qu’en cas de livraison définitivement annulée.",
-        "Les deux sommes, car un retard oblige à payer toutes les pertes annoncées."
+        "Une nouvelle immatriculation",
+        "Un dommage certain démontré",
+        "Un contrat avec le juge"
       ],
-      "correctAnswersIdx": [0],
-      "explanation": "La date convenue permet de constater le manquement. Les frais de 700 dirhams sont justifiés et peuvent être indemnisés si leur lien direct avec les deux jours de retard est établi. Les ventes annoncées sont hypothétiques faute de preuve."
+      "correctAnswersIdx": [1],
+      "explanation": "La preuve du manquement ne suffit pas à établir un préjudice indemnisable."
     },
     {
       "text": "Au Maroc, deux fournisseurs concurrents conviennent par messagerie d’appliquer le même prix minimum à leurs prochaines ventes. Quelle qualification est la plus pertinente ?",
@@ -555,7 +547,7 @@
       "explanation": "La concurrence déloyale vise les procédés contraires aux usages honnêtes. Il faut établir un procédé précis, comme une confusion, des manœuvres de détournement ou un comportement parasitaire."
     },
     {
-      "text": "Au Maroc, deux fournisseurs concurrents s’accordent sur un prix minimum. Dans une autre affaire, une entreprise demande des dommages-intérêts pour le préjudice causé par les fausses accusations d’un concurrent. Quelle autorité peut sanctionner l’entente et quelle juridiction peut indemniser la victime du dénigrement ?",
+      "text": "Au Maroc, deux concurrents fixent un prix minimum. Ailleurs, une victime de dénigrement réclame des dommages-intérêts. Qui sanctionne l’entente et qui indemnise la victime ?",
       "options": [
         "Conseil de la concurrence pour les deux, y compris pour indemniser le dommage individuel.",
         "Tribunal compétent pour sanctionner l’entente et Conseil de la concurrence pour indemniser le dénigrement.",
@@ -577,7 +569,7 @@
       "explanation": "Il faut d’abord pouvoir prouver le comportement et le préjudice. La qualification oriente le choix du recours et la mise en demeure peut permettre d’obtenir la cessation des faits."
     },
     {
-      "text": "Au Maroc, un salarié quitte son employeur pour un concurrent. Sa clause lui interdit toute activité dans le secteur, partout au Maroc, pendant cinq ans. Quels éléments faut-il examiner pour apprécier la portée de la clause et ce qui peut être reproché au salarié ? (Plusieurs réponses possibles)",
+      "text": "[Plusieurs réponses] Un salarié rejoint un concurrent. Sa clause interdit toute activité dans le secteur au Maroc pendant cinq ans. Que faut-il examiner pour juger la clause et la conduite du salarié ?",
       "options": [
         "La possibilité d’interdire toute utilisation des compétences générales tant que les informations de l’entreprise restent protégées.",
         "La seule signature de la clause, qui suffit à établir qu’elle est proportionnée.",
@@ -703,7 +695,7 @@
       "explanation": "Pour une faute non grave, le régime prévoit une gradation des sanctions, en commençant par l’avertissement puis le blâme et, le cas échéant, des sanctions plus fortes. L’épuisement de la gradation dans l’année peut mener au licenciement."
     },
     {
-      "text": "Au Maroc, un employeur constate une faute grave et envisage de licencier le salarié pour ce motif. Quelles démarches doit-il respecter pour l’audition et la notification du licenciement disciplinaire ? (Plusieurs réponses possibles)",
+      "text": "[Plusieurs réponses] Au Maroc, après une faute grave, quelles règles l’employeur doit-il respecter pour l’audition et la notification du licenciement disciplinaire ?",
       "options": [
         "Entendre le salarié dans les huit jours du constat des faits, en présence du délégué des salariés ou du représentant syndical qu’il choisit, et dresser un procès-verbal.",
         "Notifier la décision dans les huit jours qui suivent la décision, par lettre recommandée avec accusé de réception.",

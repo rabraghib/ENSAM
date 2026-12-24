@@ -1,0 +1,287 @@
+{
+  "title": "Droit des affaires marocain · Express",
+  "description": "30 mini-cas de droit marocain. Justifier chaque choix par la règle et les faits.",
+  "questions": [
+    {
+      "text": "Au Maroc, une libraire donne son fonds de commerce en garantie et continue à servir ses clients. Quelle sûreté reconnaît-on ?",
+      "options": [
+        "Une cession de clientèle",
+        "Un nantissement du fonds",
+        "Une vente du fonds"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le nantissement garantit la créance sans déposséder la commerçante de son fonds."
+    },
+    {
+      "text": "[Plusieurs réponses] Un commerçant marocain exploite un magasin loué. Quels éléments peuvent appartenir à son fonds de commerce ?",
+      "options": [
+        "Les murs appartenant au bailleur",
+        "La clientèle",
+        "Le matériel commercial",
+        "Le droit au bail"
+      ],
+      "correctAnswersIdx": [1, 2, 3],
+      "explanation": "Le fonds regroupe des éléments mobiliers. La propriété de l’immeuble reste distincte."
+    },
+    {
+      "text": "Au Maroc, une personne achète chaque mois des vélos pour les revendre à son compte. Quels faits justifient la qualité de commerçant ?",
+      "options": [
+        "Achat pour revente habituel et indépendant",
+        "Achat isolé pour usage familial",
+        "Simple possession de vélos"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "L’activité d’achat pour revente est exercée habituellement et de façon indépendante."
+    },
+    {
+      "text": "Au Maroc, un professionnel vend un réfrigérateur à un particulier pour son foyer. Comment qualifier l’acte ?",
+      "options": [
+        "Commercial pour les deux parties",
+        "Mixte",
+        "Civil pour les deux parties"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La vente est commerciale pour le professionnel et civile pour l’acheteur qui agit à titre privé."
+    },
+    {
+      "text": "Au Maroc, une personne capable accepte librement un contrat dont l’objet est interdit. Quelle condition manque ?",
+      "options": [
+        "La licéité de l’objet",
+        "La capacité",
+        "L’existence d’un consentement"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "L’accord des parties ne rend pas licite un objet interdit."
+    },
+    {
+      "text": "Au Maroc, un vendeur cache volontairement un défaut décisif pour obtenir la signature. Quel vice du consentement examiner ?",
+      "options": ["Le dol", "La violence", "L’incapacité"],
+      "correctAnswersIdx": [0],
+      "explanation": "La tromperie intentionnelle a déterminé l’accord de l’acheteur."
+    },
+    {
+      "text": "Au Maroc, un débiteur promet lui-même de payer 8 000 DH à une date fixée dans un effet de commerce. Quel titre exprime cette promesse ?",
+      "options": ["Lettre de change", "Billet à ordre", "Chèque"],
+      "correctAnswersIdx": [1],
+      "explanation": "Le billet porte une promesse du souscripteur. Les deux autres titres donnent un ordre de paiement."
+    },
+    {
+      "text": "Au Maroc, une banque avance la valeur d’un effet avant son échéance en retenant des frais. Quelle opération décrit-on ?",
+      "options": ["Nantissement du fonds", "Libération du capital", "Escompte"],
+      "correctAnswersIdx": [2],
+      "explanation": "L’escompte donne accès au montant avant l’échéance, après déduction des frais."
+    },
+    {
+      "text": "Au Maroc, une personne veut créer seule une société à responsabilité limitée. Quelle forme répond à ce besoin ?",
+      "options": [
+        "SA avec appel public à l’épargne constituée seule",
+        "SARL à associé unique",
+        "SA constituée seule"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Une SARL peut avoir un seul associé. La SA exige au moins cinq actionnaires."
+    },
+    {
+      "text": "Au Maroc, quatre personnes disposent de 600 000 DH pour une SA sans appel public à l’épargne. Quelle condition fait défaut ?",
+      "options": [
+        "L’obligation de porter le capital à 3 millions dans ce cas",
+        "Le nombre minimal d’actionnaires",
+        "Le seuil de 300 000 DH"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le capital suffit pour cette SA, mais il manque un cinquième actionnaire."
+    },
+    {
+      "text": "Au Maroc, six fondateurs apportent 2 millions de DH pour une SA avec appel public à l’épargne. Quel constat est exact ?",
+      "options": [
+        "Il faut au moins sept actionnaires",
+        "Les deux seuils sont atteints",
+        "Le nombre suffit mais le capital est insuffisant"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le seuil enseigné est de cinq actionnaires et 3 millions de DH avec appel public à l’épargne."
+    },
+    {
+      "text": "[Plusieurs réponses] Quels apports composent le capital social dans la distinction étudiée en droit marocain ?",
+      "options": [
+        "Une simple promesse de trouver des clients",
+        "Un équipement apporté en propriété",
+        "Une somme d’argent",
+        "Le seul travail futur d’un associé"
+      ],
+      "correctAnswersIdx": [1, 2],
+      "explanation": "Le numéraire et la nature entrent dans le capital. L’industrie en est distincte."
+    },
+    {
+      "text": "Au Maroc, un associé promet 50 000 DH puis verse 20 000 DH. Quel montant est libéré ?",
+      "options": ["50 000 DH", "20 000 DH", "30 000 DH"],
+      "correctAnswersIdx": [1],
+      "explanation": "La souscription est l’engagement. La libération est l’apport effectivement réalisé."
+    },
+    {
+      "text": "Au Maroc, quel événement donne en principe à une SARL sa personnalité morale ?",
+      "options": [
+        "La première négociation entre associés",
+        "L’immatriculation au registre du commerce",
+        "Le choix du nom commercial"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "L’immatriculation donne à la société une existence juridique distincte des associés."
+    },
+    {
+      "text": "[Plusieurs réponses] Au Maroc, les statuts d’une SARL plafonnent les achats à 60 000 DH. Le gérant commande pour 70 000 DH dans l’objet social à un tiers ignorant le plafond. Quelles conséquences distinguer ?",
+      "options": [
+        "Le gérant peut répondre du dépassement envers les associés",
+        "Le fournisseur devient associé",
+        "La société peut être engagée envers le tiers",
+        "La commande est automatiquement inexistante"
+      ],
+      "correctAnswersIdx": [0, 2],
+      "explanation": "La restriction interne ne se confond pas avec les pouvoirs opposables au fournisseur."
+    },
+    {
+      "text": "Au Maroc, une modification des statuts de SARL exige au moins 75 % du capital. Un associé s’y oppose avec exactement 25 %. Tous les autres votent pour. Quel résultat ?",
+      "options": [
+        "Les 25 % bloquent à eux seuls",
+        "Le seuil est atteint",
+        "Il faut toujours l’unanimité"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Les voix favorables représentent exactement 75 %. Une minorité supérieure à 25 % aurait empêché ce seuil."
+    },
+    {
+      "text": "Au Maroc, quelle comparaison définit la cessation des paiements ?",
+      "options": [
+        "Bénéfice inférieur aux prévisions",
+        "Passif exigible supérieur à l’actif disponible sans autre moyen immédiat de paiement",
+        "Total des dettes supérieur au chiffre d’affaires annuel"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La cessation des paiements est l’impossibilité de faire face au passif exigible avec l’actif disponible."
+    },
+    {
+      "text": "Au Maroc, une société doit 90 000 DH aujourd’hui. Elle a 50 000 DH en banque et 40 000 DH encaissables immédiatement. Aucune autre dette n’est échue. Que conclure ?",
+      "options": [
+        "Elle est en liquidation automatique",
+        "Elle peut couvrir le passif exigible",
+        "Elle est en cessation car la banque seule ne suffit pas"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Les 90 000 DH immédiatement mobilisables couvrent exactement les 90 000 DH exigibles."
+    },
+    {
+      "text": "Au Maroc, une dette arrive à échéance dans deux mois. Une machine ne peut pas être vendue aujourd’hui. Que retenir pour tester la cessation des paiements ce jour ?",
+      "options": [
+        "Écarter ces deux éléments du calcul immédiat",
+        "Ajouter la dette au passif exigible et la machine à l’actif disponible",
+        "Retenir seulement la machine comme liquidité"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La dette est future et la machine ne fournit aucune somme immédiatement mobilisable."
+    },
+    {
+      "text": "Au Maroc, une entreprise livre une machine non conforme à son acheteur. Un visiteur sans contrat est blessé par le même défaut. Quels régimes examiner respectivement ?",
+      "options": [
+        "Délictuel pour les deux",
+        "Contractuel pour les deux",
+        "Contractuel pour l’acheteur, délictuel pour le visiteur"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "L’acheteur invoque l’inexécution du contrat. Le visiteur est un tiers."
+    },
+    {
+      "text": "Au Maroc, la faute et la perte sont prouvées, mais une panne indépendante explique entièrement cette perte. Quel élément manque pour imputer le dommage à la faute ?",
+      "options": ["Le lien de causalité", "L’existence du dommage", "La faute"],
+      "correctAnswersIdx": [0],
+      "explanation": "La victime doit rattacher le préjudice invoqué au fait reproché."
+    },
+    {
+      "text": "Au Maroc, des concurrents décident ensemble de ne jamais vendre sous 100 DH. Quelle pratique examiner ?",
+      "options": [
+        "Entente sur un prix plancher",
+        "Abus lié à une seule entreprise dominante",
+        "Simple parallélisme sans accord"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "L’accord entre concurrents restreint leur liberté de fixer les prix."
+    },
+    {
+      "text": "Au Maroc, une société détient une part de marché élevée. Que faut-il encore caractériser pour retenir un abus de position dominante ?",
+      "options": [
+        "Le pouvoir de marché et son exploitation abusive",
+        "La seule ancienneté de l’entreprise",
+        "La seule taille de son effectif"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Une forte part de marché est un indice. Il faut établir la domination et le comportement abusif."
+    },
+    {
+      "text": "Au Maroc, un vendeur copie la présentation d’une boutique pour faire croire à une origine commune. Quelle forme de concurrence déloyale examiner ?",
+      "options": ["Le dénigrement", "La confusion", "Une entente de prix"],
+      "correctAnswersIdx": [1],
+      "explanation": "L’imitation crée un risque de confusion sur l’origine des produits."
+    },
+    {
+      "text": "[Plusieurs réponses] Au Maroc, quelles preuves faut-il réunir pour demander réparation après une campagne de dénigrement ?",
+      "options": [
+        "Le lien entre les propos et la perte",
+        "Une perte certaine",
+        "Les propos fautifs",
+        "La seule taille de l’entreprise rivale"
+      ],
+      "correctAnswersIdx": [0, 1, 2],
+      "explanation": "La réparation exige faute, dommage et causalité."
+    },
+    {
+      "text": "Au Maroc, un contrat dit « indépendant » impose des horaires, des contrôles et des sanctions en échange d’une rémunération pour un travail. Quel indice justifie une requalification ?",
+      "options": [
+        "Le seul titre du contrat",
+        "Le lien de subordination",
+        "L’absence de bureau personnel"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le pouvoir de direction, de contrôle et de sanction révèle la subordination en plus du travail rémunéré."
+    },
+    {
+      "text": "Au Maroc, un employeur veut utiliser un CDD pour un poste permanent sans motif temporaire autorisé. Que faut-il vérifier en premier ?",
+      "options": [
+        "Le montant du premier salaire uniquement",
+        "La seule préférence de l’employeur",
+        "L’existence d’un motif légal de recours au CDD"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Le recours au contrat à durée déterminée suppose un motif admis."
+    },
+    {
+      "text": "Au Maroc, un cadre en CDI a déjà effectué une période d’essai de trois mois renouvelée une fois. Peut-on prévoir un troisième essai identique ?",
+      "options": [
+        "Non, un seul renouvellement est admis",
+        "Oui, à chaque changement de supérieur",
+        "Oui, sans limite si le poste est technique"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Pour un cadre en CDI, la période de trois mois peut être renouvelée une seule fois."
+    },
+    {
+      "text": "[Plusieurs réponses] Au Maroc, l’employeur considère une faute comme grave. Quelles étapes restent à vérifier avant de conclure à un licenciement régulier ?",
+      "options": [
+        "L’audition du salarié",
+        "L’accord de tous les clients",
+        "La rédaction du procès-verbal",
+        "La notification motivée"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "La gravité du motif et le respect de la procédure s’apprécient séparément."
+    },
+    {
+      "text": "Au Maroc, un salarié se blesse au travail. Quel enchaînement distingue les obligations des deux parties ?",
+      "options": [
+        "Le salarié doit attendre la fin des soins avant de signaler les faits",
+        "Seul un témoin peut informer l’employeur",
+        "Le salarié avertit l’employeur, qui déclare le sinistre à l’assureur"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Après les secours, la victime informe l’employeur le jour même ou dans les 48 h. L’employeur déclare en principe le sinistre sous cinq jours."
+    }
+  ]
+}
