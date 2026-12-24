@@ -6,6 +6,8 @@ Justifier chaque réponse. Employer les termes juridiques et citer le fait déci
 
 Quatre personnes disposent de 600 000 DH pour créer une société anonyme sans appel public à l’épargne. Elles envisagent aussi une société à responsabilité limitée (SARL).
 
+Avant l’immatriculation, Inès signe seule et sans condition un bail pour Rif en formation. Après l’immatriculation, Rif ne reprend pas cet engagement. Les fondateurs souhaitent aussi prévoir, entre eux, le prix de sortie d’un associé.
+
 Une fois constituée en SARL, Rif achète une pompe. Le vendeur a falsifié le débit annoncé, décisif pour l’achat. Il installe ensuite mal la pompe. Un rapport attribue une fuite à cette installation. Rif présente une facture de réparation de 8 000 DH.
 
 Rif doit aujourd’hui 75 000 DH. Elle dispose de 40 000 DH en banque et de 20 000 DH immédiatement encaissables. Son camion vaut 90 000 DH mais ne pourra être vendu que dans deux mois. Aucun autre moyen de paiement immédiat n’est disponible.
@@ -22,6 +24,19 @@ Les deux formes de société sont-elles possibles au regard des effectifs et du 
 Seule la société à responsabilité limitée (SARL) convient en l’état.
 
 [Correction détaillée](practice-2-solution.md#cas-1)
+
+</details>
+
+### Cas 1 bis
+
+Qui doit le loyer ? Où inscrire l’activité de Rif et dans quel document privé les signataires peuvent-ils organiser leur sortie ?
+
+<details>
+<summary>Voir correction</summary>
+
+Inès reste engagée. Les statuts précisent l’objet social. Un pacte d’associés peut organiser la sortie.
+
+[Correction détaillée](practice-2-solution.md#cas-1-bis)
 
 </details>
 

@@ -9,6 +9,15 @@
 1. La société anonyme exige au moins cinq actionnaires et 300 000 DH hors appel public à l’épargne.
 2. Le capital suffit mais il manque une personne. Quatre associés et un capital librement fixé sont compatibles avec la SARL.
 
+### Cas 1 bis
+
+**Inès reste personnellement engagée envers le bailleur.**
+
+1. La personnalité morale naît à l’immatriculation. Lors de la signature, Rif n’existait pas encore comme personne distincte.
+2. Inès a signé sans condition. En l’absence de reprise régulière du bail, l’immatriculation ultérieure ne suffit pas à transférer la dette.
+3. Les statuts indiquent l’objet social, c’est-à-dire l’activité déclarée de Rif.
+4. Les signataires peuvent fixer entre eux les modalités de sortie dans un pacte d’associés. Ce pacte ne transfère pas le bail.
+
 ### Cas 2
 
 **Un dol.**

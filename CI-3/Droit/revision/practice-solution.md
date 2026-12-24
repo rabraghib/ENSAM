@@ -6,8 +6,9 @@
 
 **Non, elle détient 20 %.**
 
-1. Le capital comprend les sommes et la machine transférée. La formation promise relève de l’industrie.
+1. Le capital comprend les sommes et la machine transférée. La formation promise relève de l’industrie. Aucun fonds de commerce ni aucune entreprise artisanale ne sont apportés ici.
 2. 20 000 / (80 000 + 20 000) = 20 %. Le nombre de fondateurs ne détermine pas la répartition.
+3. Le commissaire aux apports évalue en principe la machine afin de prévenir une surévaluation au détriment des créanciers.
 
 ### Cas 2
 
@@ -15,6 +16,8 @@
 
 1. Le plafond statutaire limite les pouvoirs du gérant dans les rapports internes.
 2. Le contrat relève de l’activité et le tiers ignorait le plafond. Le gérant peut devoir répondre du dépassement envers la société.
+3. Un associé peut demander sa révocation pour juste motif. Il faut justifier la gravité du manquement. Une action en réparation suppose aussi un préjudice causé par cette faute.
+4. La révocation met fin au mandat du gérant. Elle ne fait pas disparaître la commande conclue avec le fournisseur de bonne foi.
 
 ### Cas 3
 

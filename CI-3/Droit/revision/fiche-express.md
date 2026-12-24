@@ -37,9 +37,13 @@
 | Numéraire | ¼ minimum, solde sous 5 ans | ¼ minimum, solde sous 3 ans                                       |
 
 - **Pertes** — Limitées aux apports dans les deux formes. Vérifier toute caution personnelle.
-- **Capital** — Numéraire + nature. Industrie exclue. Souscrire = promettre. Libérer = réaliser.
-- **Immatriculation** — Acquisition de la personnalité morale.
-- **Gérant de SARL** — Plafond statutaire interne inopposable aux tiers. Responsabilité interne possible.
+- **Capital** — Souscrire = promettre. Libérer = exécuter. Calculer le quart initial sur le numéraire seul.
+- **Apport en nature** — Le commissaire aux apports évalue en principe le bien pour prévenir une surévaluation.
+- **Industrie** — Le travail futur seul ne donne pas de parts de capital dans le cas de Mehdi. Le C02, p. 13, signale un cas particulier lié au fonds de commerce ou à une entreprise artisanale.
+- **Immatriculation** — Naissance de la personne morale. Avant cette date, le signataire reste en principe engagé, sauf reprise régulière de l’acte.
+- **Statuts** — Organisation de la société et objet social (activité déclarée). **Pacte d’associés** — Accord privé entre signataires, par exemple sur le départ d’un associé.
+- **Gérant de SARL** — Plafond statutaire interne inopposable aux tiers. En interne, faute de gestion possible et demande de révocation pour juste motif.
+- **Dépassement de l’objet social** — Vérifier si la société prouve que le tiers connaissait ou ne pouvait ignorer le dépassement.
 - **Vote en SARL** — Ordinaire au premier vote > 50 %. Modification des statuts ≥ 75 % en principe.
 
 ### Fin de société · C02

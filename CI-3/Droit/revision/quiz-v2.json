@@ -59,7 +59,7 @@
       "explanation": "Le seuil enseigné est de cinq actionnaires et 3 millions de DH avec appel public à l’épargne."
     },
     {
-      "text": "[Plusieurs réponses] Quels apports composent le capital social dans la distinction étudiée en droit marocain ?",
+      "text": "[Plusieurs réponses] Une SARL est constituée sans apport de fonds de commerce ni d’entreprise artisanale. Quels apports entrent dans son capital ?",
       "options": [
         "Une simple promesse de trouver des clients",
         "Un équipement apporté en propriété",
@@ -67,7 +67,7 @@
         "Le seul travail futur d’un associé"
       ],
       "correctAnswersIdx": [1, 2],
-      "explanation": "Le numéraire et la nature entrent dans le capital. L’industrie en est distincte."
+      "explanation": "L’argent est un apport en numéraire et le matériel transféré est un apport en nature. Dans cette situation, le travail futur seul ne donne pas de parts de capital."
     },
     {
       "text": "Au Maroc, un associé promet 50 000 DH puis verse 20 000 DH. Quel montant est libéré ?",
@@ -267,6 +267,46 @@
       ],
       "correctAnswersIdx": [2],
       "explanation": "La radiation est la formalité de suppression au registre. La liquidation regroupe les opérations portant sur les biens et les dettes."
+    },
+    {
+      "text": "Avant l’immatriculation de sa SARL, Yasmine signe seule un bail sans condition. La société ne reprend jamais le bail. Qui reste engagé envers le bailleur ?",
+      "options": [
+        "Les associés à parts égales",
+        "Yasmine, qui a signé",
+        "La société dès son immatriculation"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La personnalité morale naît à l’immatriculation. Sans reprise régulière du bail, la signataire reste engagée."
+    },
+    {
+      "text": "Dans une SARL, quel document définit l’activité déclarée et quel accord privé peut régler la sortie d’un associé ?",
+      "options": [
+        "Le pacte définit l’objet social et le bail organise la sortie",
+        "Le registre fixe les deux sans accord des associés",
+        "Les statuts définissent l’objet social et un pacte peut organiser la sortie"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Les statuts organisent la société. Le pacte complète les règles entre ses signataires."
+    },
+    {
+      "text": "Un associé apporte une machine à une SARL. Quel est en principe le rôle du commissaire aux apports ?",
+      "options": [
+        "Évaluer le bien pour éviter une surévaluation",
+        "Fixer le salaire du gérant",
+        "Garantir les dettes futures de la société"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La machine est un apport en nature. Son évaluation protège notamment les créanciers contre un capital artificiellement gonflé."
+    },
+    {
+      "text": "Un gérant de SARL dépasse un plafond interne pour une commande conforme à l’objet social. Le fournisseur ignore la limite. Quel effet aurait la révocation du gérant sur cette commande ?",
+      "options": [
+        "Elle transfère la commande aux associés",
+        "Elle met fin au mandat sans annuler automatiquement la commande",
+        "Elle libère la société du paiement dès le vote"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La sanction interne du gérant ne supprime pas les droits du fournisseur de bonne foi."
     }
   ]
 }

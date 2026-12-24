@@ -12,12 +12,12 @@ Atlas et son concurrent conviennent par écrit de se réserver chacun une régio
 
 ### Cas 1
 
-Salma détient-elle un tiers du capital ?
+Salma détient-elle un tiers du capital ? Qui évalue en principe la machine et pourquoi ?
 
 <details>
 <summary>Voir correction</summary>
 
-Non, elle détient 20 %.
+Non, elle détient 20 %. Le commissaire aux apports vérifie en principe la valeur de la machine.
 
 [Correction détaillée](practice-solution.md#cas-1)
 
@@ -25,12 +25,12 @@ Non, elle détient 20 %.
 
 ### Cas 2
 
-La société peut-elle opposer le plafond au fournisseur ?
+La société peut-elle opposer le plafond au fournisseur ? Les associés peuvent-ils obtenir la révocation du gérant et faire annuler la commande pour ce seul motif ?
 
 <details>
 <summary>Voir correction</summary>
 
-Non, la société est engagée.
+La société reste engagée. Une révocation peut être demandée pour juste motif, sans annulation automatique du contrat.
 
 [Correction détaillée](practice-solution.md#cas-2)
 

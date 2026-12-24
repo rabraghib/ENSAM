@@ -402,7 +402,7 @@
       "explanation": "L’accord des parties ne rend pas licite un objet interdit."
     },
     {
-      "text": "[Plusieurs réponses] Quels apports composent le capital social dans la distinction étudiée en droit marocain ?",
+      "text": "[Plusieurs réponses] Une SARL est constituée sans apport de fonds de commerce ni d’entreprise artisanale. Quels apports entrent dans son capital ?",
       "options": [
         "Une simple promesse de trouver des clients",
         "Un équipement apporté en propriété",
@@ -410,7 +410,7 @@
         "Le seul travail futur d’un associé"
       ],
       "correctAnswersIdx": [1, 2],
-      "explanation": "Le numéraire et la nature entrent dans le capital. L’industrie en est distincte."
+      "explanation": "L’argent est un apport en numéraire et le matériel transféré est un apport en nature. Dans cette situation, le travail futur seul ne donne pas de parts de capital."
     },
     {
       "text": "Au Maroc, une dette arrive à échéance dans deux mois. Une machine ne peut pas être vendue aujourd’hui. Que retenir pour tester la cessation des paiements ce jour ?",
@@ -566,6 +566,83 @@
       ],
       "correctAnswersIdx": [0, 1, 4],
       "explanation": "Il faut secourir la salariée, relever les faits et conserver le certificat médical initial. L’information de l’employeur et la déclaration auprès de l’assureur restent nécessaires même si la salariée reprend son poste. Les délais de principe sont de 48 heures pour avertir l’employeur et de cinq jours après l’accident pour déclarer celui-ci à l’assureur."
+    },
+    {
+      "text": "Avant l’immatriculation de sa SARL, Yasmine signe seule un bail sans condition. La société ne reprend jamais le bail. Qui reste engagé envers le bailleur ?",
+      "options": [
+        "Les associés à parts égales",
+        "Yasmine, qui a signé",
+        "La société dès son immatriculation"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La personnalité morale naît à l’immatriculation. Sans reprise régulière du bail, la signataire reste engagée."
+    },
+    {
+      "text": "Dans une SARL, quel document définit l’activité déclarée et quel accord privé peut régler la sortie d’un associé ?",
+      "options": [
+        "Le pacte définit l’objet social et le bail organise la sortie",
+        "Le registre fixe les deux sans accord des associés",
+        "Les statuts définissent l’objet social et un pacte peut organiser la sortie"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "Les statuts organisent la société. Le pacte complète les règles entre ses signataires."
+    },
+    {
+      "text": "Un associé apporte une machine à une SARL. Quel est en principe le rôle du commissaire aux apports ?",
+      "options": [
+        "Évaluer le bien pour éviter une surévaluation",
+        "Fixer le salaire du gérant",
+        "Garantir les dettes futures de la société"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La machine est un apport en nature. Son évaluation protège notamment les créanciers contre un capital artificiellement gonflé."
+    },
+    {
+      "text": "Un gérant de SARL dépasse un plafond interne pour une commande conforme à l’objet social. Le fournisseur ignore la limite. Quel effet aurait la révocation du gérant sur cette commande ?",
+      "options": [
+        "Elle transfère la commande aux associés",
+        "Elle met fin au mandat sans annuler automatiquement la commande",
+        "Elle libère la société du paiement dès le vote"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La sanction interne du gérant ne supprime pas les droits du fournisseur de bonne foi."
+    },
+    {
+      "text": "Une SARL veut contester un acte étranger à son objet social signé par son gérant. Quel fait concernant le tiers importe particulièrement ?",
+      "options": [
+        "Il a payé par virement",
+        "Il a déjà conclu un autre contrat avec la société",
+        "Il connaissait ou ne pouvait ignorer le dépassement"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La société doit établir cette connaissance ou cette impossibilité de l’ignorer. Dépasser l’objet social ne suffit pas à lui seul."
+    },
+    {
+      "text": "Une SARL reçoit 100 000 DH souscrits en numéraire et un équipement de 40 000 DH intégralement transféré. Si seul le minimum en argent est versé, quelle valeur totale est libérée ?",
+      "options": ["65 000 DH", "35 000 DH", "25 000 DH"],
+      "correctAnswersIdx": [0],
+      "explanation": "Le quart de 100 000 DH vaut 25 000 DH. Ajouter la totalité du bien transféré donne 65 000 DH."
+    },
+    {
+      "text": "Dans une SA dotée d’un directoire et d’un conseil de surveillance, comment se répartissent leurs fonctions ?",
+      "options": [
+        "Le conseil conduit les opérations et le directoire surveille",
+        "Le directoire dirige et le conseil surveille sa gestion",
+        "Les deux organes se limitent à représenter les créanciers"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "Le directoire conduit la gestion. Le conseil de surveillance exerce le contrôle."
+    },
+    {
+      "text": "[Plusieurs réponses] Une associée minoritaire de SARL soupçonne une faute de gestion. Quels droits peut-elle invoquer selon les circonstances ?",
+      "options": [
+        "Obtenir des informations sur la gestion",
+        "Annuler seule un contrat conclu avec un tiers de bonne foi",
+        "Demander la révocation du gérant pour juste motif",
+        "Agir en responsabilité en démontrant faute, dommage et causalité"
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "Les droits de contrôle et les recours existent même sans majorité. Ils ne confèrent pas un pouvoir unilatéral d’annulation des contrats."
     }
   ]
 }
