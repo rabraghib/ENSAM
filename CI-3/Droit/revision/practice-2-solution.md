@@ -37,6 +37,14 @@
 1. Il faut établir une puissance de marché et son exploitation abusive.
 2. L’absence d’alternative régionale indique un pouvoir de marché. La vente liée injustifiée fournit un indice d’abus. Aucun accord entre concurrents n’est décrit.
 
+### Cas 6
+
+**Non. Les données de trésorerie ne prouvent ni dissolution ni radiation.**
+
+1. Le déficit immédiat de 15 000 DH établit ici la cessation des paiements. Il ne prouve aucune formalité de fin de société.
+2. La dissolution ouvre la liquidation au cours de laquelle les actifs sont réalisés et les dettes réglées avant tout partage éventuel.
+3. La radiation intervient à la clôture. Aucun fait de l’énoncé ne constate cette suppression du registre du commerce.
+
 ## Cinq questions de cours
 
 ### Cours 1

@@ -122,6 +122,19 @@ flowchart LR
 - **Vote ordinaire en SARL** — Plus de 50 % au premier vote en principe.
 - **Modification des statuts** — Au moins 75 % en principe. Avec exactement 25 % d’opposition, les autres peuvent encore réunir 75 %.
 
+### Dissolution, liquidation et radiation · C02, p. 25
+
+| Étape       | Ce qui change                                                                                      | Erreur à éviter                                        |
+| ----------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Dissolution | Le terme arrive, les associés décident la fin ou un juge la prononce. La liquidation s’ouvre.      | Croire que la société disparaît immédiatement.         |
+| Liquidation | Le liquidateur réalise les actifs, recouvre les créances et règle les dettes.                      | Partager les biens avant de payer les créanciers.      |
+| Radiation   | À la clôture de la liquidation, l’inscription de la société est supprimée du registre du commerce. | Confondre cette formalité avec le paiement des dettes. |
+
+- **Exemple du cours** — Avec 500 000 DH disponibles et 300 000 DH de dettes, le solde éventuel à répartir est de 200 000 DH. Le paiement des créanciers passe en premier.
+- **SA** — La personnalité morale subsiste pour les besoins de la liquidation jusqu’à sa clôture.
+- **AquaTech, TD p. 35** — La question 2 traite de dissolution et de liquidation. La question 3 demande séparément si la société peut payer ses dettes échues.
+- **À distinguer du C03** — Une société solvable peut être dissoute. En cas de cessation des paiements, le redressement judiciaire vise une entreprise encore redressable. La liquidation judiciaire correspond à une situation irrémédiablement compromise. Le vocal retire la partie sur ces procédures, mais maintient expressément la définition de la cessation des paiements.
+
 ## Cas pratique · Construire une réponse complète
 
 **TD 2.2** — Les statuts plafonnent les engagements du gérant à 300 000 DH sans autorisation. Il signe seul un contrat de 1,2 million de DH avec un fournisseur qui ignore ce plafond. La SARL est-elle engagée ?
@@ -173,13 +186,54 @@ flowchart LR
   5. Adresser une copie à l’inspection du travail.
 - **Effets** — Une faute grave établie peut priver le salarié du préavis et de l’indemnité de licenciement. Une faute non grave appelle des sanctions graduées.
 
+## Compléments du cours et des TD · Deuxième lecture
+
+Ces repères servent à traiter les cas transversaux. Les priorités annoncées restent en tête de fiche.
+
+### C01 · Activité commerciale et fonds
+
+- **TD 1.1** — Acheter pour revendre est commercial par nature. La répétition des opérations en son nom et de manière indépendante caractérise le commerçant. Une vente personnelle isolée ne suffit pas.
+- **Obligations** — Immatriculation, comptabilité régulière, compte bancaire dédié, obligations fiscales et sociales. L’absence d’inscription ne dispense pas des obligations.
+- **Acte mixte** — Commercial pour le vendeur professionnel, civil pour le particulier qui achète pour son usage.
+- **Cession du fonds** — Dans l’acte écrit, vérifier l’origine du fonds, les chiffres d’affaires et résultats, le prix, le bail et les sûretés. La publicité permet aux créanciers de faire opposition au paiement du prix.
+- **Paiement** — Le chèque est payable à vue. La lettre de change donne un ordre de payer, le billet à ordre contient une promesse. L’endossement transmet le titre. L’escompte permet une avance contre frais.
+
+### C02 · Minorité et blocage
+
+- **Associé minoritaire** — Il peut s’informer, voter et contester une décision irrégulière. Un dividende suppose une distribution décidée et possible.
+- **AquaTech** — Détenir 40 % permet de bloquer un vote nécessitant 75 %. Une mésentente ne suffit pas à elle seule pour obtenir la dissolution judiciaire. Rechercher une paralysie réelle.
+
+### C03 · Retard, preuve et responsabilité
+
+- **TD 3.1** — Un retard ordinaire du fournisseur reste un risque à anticiper. La force majeure suppose un événement extérieur, imprévisible et insurmontable.
+- **Retard imputable** — Sur 12 jours de retard dont 3 causés par le client et prouvés, retenir 9 jours. À 1 000 DH par jour, la pénalité calculée est de 9 000 DH si la clause est valable. Vérifier la mise en demeure et éviter de compter deux fois le même préjudice.
+- **TD 3.2** — Identifier le débiteur. Une caution personnelle ne couvre que la dette et les limites acceptées.
+- **SmartGrid** — Une attaque informatique ne prouve pas à elle seule la force majeure. Vérifier la sécurité des données, les sauvegardes, les obligations envers la Commission nationale de contrôle de la protection des données à caractère personnel et les preuves conservées.
+- **Responsabilité pénale** — Rechercher une infraction et son auteur. La réparation civile du préjudice répond à une question distincte.
+
+### C04 · Déloyauté et non-concurrence
+
+- **Concurrence déloyale** — Confusion, dénigrement ou parasitisme. Conserver les preuves et établir faute, préjudice et causalité pour demander réparation au tribunal.
+- **TD 4.2** — L’embauche par un concurrent ne suffit pas à prouver une faute. Rechercher le détournement d’informations confidentielles ou des procédés déloyaux.
+- **Clause de non-concurrence** — Vérifier l’intérêt légitime, la durée, la zone, l’activité et la proportionnalité. Dans AquaTech, dix ans sur tout le territoire dépassent potentiellement la protection de la clientèle cédée.
+
+### C05 · Protection du salarié
+
+- **Contrat de travail** — Prestation, salaire et subordination. Rechercher les pouvoirs de direction, de contrôle et de sanction même si le contrat utilise le mot « indépendant ».
+- **Durée déterminée** — Vérifier le motif temporaire autorisé, par exemple un remplacement ou une activité saisonnière.
+- **SmartGrid** — Refuser de retirer un dispositif de sécurité ne suffit pas à établir une insubordination fautive. Vérifier le motif et la procédure séparément.
+- **AquaTech** — Déclarer le salarié à la Caisse nationale de sécurité sociale et cotiser. Pour un accident du travail, secourir, conserver les preuves et faire établir le certificat initial.
+- **Accident** — Prévenir l’employeur le jour même ou sous 48 heures. L’employeur déclare en principe l’accident à l’assureur sous cinq jours.
+
+**Parcours du TD** — Mini-cas 1 à 5, p. 5–28. SmartGrid, p. 29–32. AquaTech, p. 33–36. Masquer la correction et justifier chaque conclusion.
+
 ## Dernier entraînement · Masquer les réponses
 
 1. Réciter la définition de la cessation des paiements et expliquer chaque terme.
 2. Démontrer faute, dommage et causalité dans le cas du capteur.
 3. Expliquer pourquoi un fonds nanti reste exploitable.
 4. Donner les quatre conditions du contrat et distinguer erreur et dol.
-5. Comparer SARL et SA sur les membres, le capital, les titres et la direction.
+5. Comparer SARL et SA, puis distinguer dissolution, liquidation et radiation.
 
 **TD 01 · Pages sujet → corrigé** — Nantissement 7 → 8 · Apports 10 → 11 · Gérant 12 → 13 · Entente 20 → 21 · Essai 25 → 26 · Licenciement 27 → 28.
 

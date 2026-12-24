@@ -247,6 +247,26 @@
       ],
       "correctAnswersIdx": [1, 2, 4],
       "explanation": "La responsabilité civile délictuelle fondée sur la faute exige une faute, un dommage et un lien de causalité. La victime doit établir que le dommage qu’elle a personnellement subi découle de la faute reprochée."
+    },
+    {
+      "text": "Après la dissolution d’une société solvable, le liquidateur a réalisé les actifs. Que doit-il faire avant de répartir le solde entre associés ?",
+      "options": [
+        "Radier immédiatement la société",
+        "Régler les dettes envers les créanciers",
+        "Rembourser les associés en priorité"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La dissolution ouvre la liquidation. Les créanciers sont payés avant tout partage du solde éventuel."
+    },
+    {
+      "text": "Quelle opération supprime l’inscription d’une société au registre du commerce à la clôture de sa liquidation ?",
+      "options": [
+        "La vente du dernier bien",
+        "La décision de dissolution",
+        "La radiation"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La radiation est la formalité de suppression au registre. La liquidation regroupe les opérations portant sur les biens et les dettes."
     }
   ]
 }

@@ -75,6 +75,19 @@ Non dans les deux cas.
 
 </details>
 
+### Cas 6
+
+Les associés décident ensuite de dissoudre Atlas, qui est solvable. Il reste 320 000 DH après la vente de tous les biens et 95 000 DH de dettes à régler. Aucun autre frais n’est dû. Peuvent-ils partager immédiatement les 320 000 DH ? Quand intervient la radiation ?
+
+<details>
+<summary>Voir correction</summary>
+
+Non. Le solde éventuel est de 225 000 DH. La radiation intervient à la clôture.
+
+[Correction détaillée](practice-solution.md#cas-6)
+
+</details>
+
 ## Cinq questions de cours
 
 ### Cours 1

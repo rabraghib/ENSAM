@@ -42,6 +42,14 @@
 - **Gérant de SARL** — Plafond statutaire interne inopposable aux tiers. Responsabilité interne possible.
 - **Vote en SARL** — Ordinaire au premier vote > 50 %. Modification des statuts ≥ 75 % en principe.
 
+### Fin de société · C02
+
+1. **Dissolution** — Ouvre la liquidation. La société ne disparaît pas immédiatement.
+2. **Liquidation** — Réaliser les actifs, payer les créanciers, puis partager le solde éventuel.
+3. **Radiation** — Supprimer l’inscription au registre du commerce à la clôture.
+
+Une société solvable peut être dissoute. Distinguer cette suite d’étapes des procédures judiciaires du C03.
+
 ## 4 · Reconnaître le cas pratique
 
 | Indice                                        | Qualification ou contrôle                                                                                                                                            |
@@ -52,6 +60,14 @@
 | Travail salarié                               | Prestation + rémunération + subordination.                                                                                                                           |
 | Employé en contrat à durée indéterminée (CDI) | Essai initial de 1 mois et demi maximum, renouvelable une fois. Vérifier la date et le renouvellement.                                                               |
 | Licenciement disciplinaire                    | Vérifier la faute puis la procédure. Même en cas de faute grave, audition sous 8 jours du constat, procès-verbal puis notification motivée sous 48 h après décision. |
+
+### Autres réflexes du TD
+
+- **Commerçant** — Activité commerciale habituelle, en son nom et indépendante.
+- **Force majeure** — Événement extérieur, imprévisible et insurmontable.
+- **Concurrence déloyale** — Confusion, dénigrement ou parasitisme. Prouver le dommage et sa cause.
+- **Non-concurrence** — Intérêt légitime, activité, durée, territoire et proportionnalité.
+- **Accident du travail** — Secours, certificat, preuves, déclaration et couverture sociale.
 
 ## 5 · Vérification avant de rendre
 

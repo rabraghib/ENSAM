@@ -437,6 +437,135 @@
       ],
       "correctAnswersIdx": [0],
       "explanation": "Une forte part de marché est un indice. Il faut établir la domination et le comportement abusif."
+    },
+    {
+      "text": "Après la dissolution d’une société solvable, le liquidateur a réalisé les actifs. Que doit-il faire avant de répartir le solde entre associés ?",
+      "options": [
+        "Radier immédiatement la société",
+        "Régler les dettes envers les créanciers",
+        "Rembourser les associés en priorité"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La dissolution ouvre la liquidation. Les créanciers sont payés avant tout partage du solde éventuel."
+    },
+    {
+      "text": "Quelle opération supprime l’inscription d’une société au registre du commerce à la clôture de sa liquidation ?",
+      "options": [
+        "La vente du dernier bien",
+        "La décision de dissolution",
+        "La radiation"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La radiation est la formalité de suppression au registre. La liquidation regroupe les opérations portant sur les biens et les dettes."
+    },
+    {
+      "text": "Des associés décident de dissoudre leur société alors qu’elle peut payer toutes ses dettes échues. Quelle conclusion est justifiée ?",
+      "options": [
+        "Une dissolution est possible même si la société est solvable",
+        "La décision établit une cessation des paiements",
+        "La décision vaut radiation immédiate"
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "La capacité de paiement se vérifie séparément. La dissolution peut résulter de la volonté des associés et ouvre la liquidation."
+    },
+    {
+      "text": "Une SA dissoute doit encore recouvrer une créance. Que devient sa personnalité morale ?",
+      "options": [
+        "Elle disparaît dès le vote de dissolution",
+        "Elle passe au liquidateur personnellement",
+        "Elle subsiste pour les besoins de la liquidation jusqu’à la clôture"
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La SA conserve sa personnalité pour terminer les opérations de liquidation, notamment le recouvrement de ses créances."
+    },
+    {
+      "text": "Un associé demande la dissolution judiciaire pour mésentente. Quel fait appuie le mieux sa demande ?",
+      "options": [
+        "Un désaccord ponctuel sur une dépense",
+        "Un conflit durable qui paralyse les décisions indispensables",
+        "Une préférence pour un autre fournisseur"
+      ],
+      "correctAnswersIdx": [1],
+      "explanation": "La paralysie du fonctionnement peut caractériser un juste motif. Un simple désaccord ne suffit pas."
+    },
+    {
+      "text": "Au Maroc, Nora achète chaque semaine des accessoires pour les revendre à son compte. Elle a aussi un emploi salarié. Quelle qualification retenir pour son activité de revente ?",
+      "options": [
+        "Elle fait des actes civils parce que son emploi principal est salarié.",
+        "Elle fait des actes commerciaux isolés puisque les ventes sont séparées.",
+        "Elle exerce comme commerçante pour cette activité.",
+        "Elle devient commerçante seulement à partir de sa première embauche."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "L’achat pour revendre est commercial par nature. Nora agit habituellement, de façon indépendante et pour son propre compte."
+    },
+    {
+      "text": "Au Maroc, un magasin vend un ordinateur à une personne qui l’achète pour son usage privé. Comment qualifier la vente ?",
+      "options": [
+        "Acte commercial pour les deux parties parce qu’un magasin est vendeur.",
+        "Acte commercial par la forme pour les deux parties parce qu’une facture est remise.",
+        "Acte mixte, commercial pour le magasin et civil pour l’acheteur.",
+        "Acte civil pour les deux parties parce que le client est un particulier."
+      ],
+      "correctAnswersIdx": [2],
+      "explanation": "La vente relève de l’activité commerciale du magasin. Pour le particulier qui achète à titre privé, l’achat est civil."
+    },
+    {
+      "text": "Au Maroc, un commerçant exploite son fonds de commerce dans une boutique louée. Quels éléments peuvent faire partie de ce fonds ? (Plusieurs réponses possibles)",
+      "options": [
+        "Le droit au bail et le nom commercial.",
+        "La propriété de l’immeuble appartenant au bailleur.",
+        "La clientèle et l’achalandage.",
+        "Le matériel utilisé et les marchandises."
+      ],
+      "correctAnswersIdx": [0, 2, 3],
+      "explanation": "La clientèle est au cœur du fonds, qui est un bien meuble incorporel. Le fonds peut regrouper du matériel, des marchandises et le droit d’occuper le local. L’immeuble est un bien distinct."
+    },
+    {
+      "text": "Au Maroc, une société diffuse de fausses accusations sur un concurrent. Celui-ci prouve qu’un acheteur a annulé une commande à cause de cette campagne. Quel raisonnement permet d’analyser sa demande de réparation ?",
+      "options": [
+        "Il faut prouver une position dominante pour agir en concurrence déloyale.",
+        "Le préjudice suffit à lui seul car la commande a été annulée.",
+        "Il s’agit d’une entente car deux concurrents apparaissent dans l’affaire.",
+        "Dénigrement, perte de la commande et lien entre la campagne et l’annulation peuvent fonder une action en concurrence déloyale."
+      ],
+      "correctAnswersIdx": [3],
+      "explanation": "L’allégation fausse peut être un dénigrement fautif. La commande annulée est le dommage et la raison donnée par l’acheteur peut établir le lien causal."
+    },
+    {
+      "text": "[Plusieurs réponses] Un salarié rejoint un concurrent. Sa clause interdit toute activité dans le secteur au Maroc pendant cinq ans. Que faut-il examiner pour juger la clause et la conduite du salarié ?",
+      "options": [
+        "La possibilité d’interdire toute utilisation des compétences générales tant que les informations de l’entreprise restent protégées.",
+        "La seule signature de la clause, qui suffit à établir qu’elle est proportionnée.",
+        "L’intérêt légitime protégé et la nature de la relation de travail.",
+        "La proportionnalité de la durée, de la zone et des activités interdites.",
+        "Le comportement réel du salarié, notamment l’usage de compétences générales ou la divulgation d’informations confidentielles."
+      ],
+      "correctAnswersIdx": [2, 3, 4],
+      "explanation": "La non-concurrence est appréciée selon ses limites et l’intérêt légitime qu’elle protège. Le salarié peut employer ses compétences générales tout en restant tenu par ses engagements de confidentialité applicables."
+    },
+    {
+      "text": "Au Maroc, un contrat présente Leïla comme indépendante. L’entreprise fixe pourtant ses horaires, contrôle son travail rémunéré et peut la sanctionner. Quelle qualification les conditions réelles peuvent-elles justifier ?",
+      "options": [
+        "Les conditions réelles peuvent caractériser un contrat de travail.",
+        "La qualification d’indépendante choisie par écrit règle la question.",
+        "Seule la durée de la relation permet de trancher.",
+        "La rémunération suffit à elle seule à établir un contrat de travail."
+      ],
+      "correctAnswersIdx": [0],
+      "explanation": "Le contrat de travail se reconnaît à la prestation, à la rémunération et au lien de subordination. Les pouvoirs de direction, de contrôle et de sanction révèlent ce lien, quel que soit l’intitulé du contrat."
+    },
+    {
+      "text": "Au Maroc, une technicienne se blesse sur une machine pendant le travail et reprend ensuite son poste. Quelles démarches restent pertinentes après cet accident du travail ? (Plusieurs réponses possibles)",
+      "options": [
+        "L’employeur déclare l’accident à son assureur dans les cinq jours suivant l’accident, en principe.",
+        "Sécuriser et secourir, relever les faits et conserver le certificat médical initial.",
+        "Classer l’accident dès la reprise du travail sans vérifier les formalités.",
+        "Attendre que le salarié prouve une faute de l’employeur avant toute déclaration.",
+        "La victime informe l’employeur le jour de l’accident ou dans les 48 heures au plus tard, en principe."
+      ],
+      "correctAnswersIdx": [0, 1, 4],
+      "explanation": "Il faut secourir la salariée, relever les faits et conserver le certificat médical initial. L’information de l’employeur et la déclaration auprès de l’assureur restent nécessaires même si la salariée reprend son poste. Les délais de principe sont de 48 heures pour avertir l’employeur et de cinq jours après l’accident pour déclarer celui-ci à l’assureur."
     }
   ]
 }

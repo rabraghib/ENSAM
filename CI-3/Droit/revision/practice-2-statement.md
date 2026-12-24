@@ -77,6 +77,19 @@ Un possible abus de position dominante.
 
 </details>
 
+### Cas 6
+
+Un associé de Rif estime que le manque de trésorerie suffit à prouver que la société est déjà dissoute et radiée. A-t-il raison ? Justifier en distinguant les étapes de la fin d’une société.
+
+<details>
+<summary>Voir correction</summary>
+
+Non. Les données de trésorerie ne prouvent ni dissolution ni radiation.
+
+[Correction détaillée](practice-2-solution.md#cas-6)
+
+</details>
+
 ## Cinq questions de cours
 
 ### Cours 1

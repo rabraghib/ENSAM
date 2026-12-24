@@ -37,6 +37,14 @@
 1. L’essai initial de l’employé en contrat à durée indéterminée est limité à un mois et demi. Une faute grave ne dispense pas de procédure.
 2. Après deux mois sans renouvellement, l’essai est terminé. L’absence peut constituer une faute grave si elle est prouvée, mais l’audition a été omise.
 
+### Cas 6
+
+**Non. Le solde éventuel est de 225 000 DH. La radiation intervient à la clôture.**
+
+1. La dissolution ouvre la liquidation. Elle ne supprime pas immédiatement la société du registre du commerce.
+2. Le liquidateur paie les créanciers avant les associés. Il reste 320 000 − 95 000 = 225 000 DH.
+3. À la clôture de la liquidation, la radiation supprime l’inscription au registre du commerce.
+
 ## Cinq questions de cours
 
 ### Cours 1
