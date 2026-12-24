@@ -86,10 +86,12 @@
 
 ### Cours 5
 
-**Examiner séparément les liens avec chaque victime.**
+**Le titre du contrat ne suffit pas.**
 
-1. Le manquement à une prestation due au client relève de la responsabilité contractuelle.
-2. Le visiteur sans lien contractuel invoque la responsabilité délictuelle. Dans les deux cas, établir faute, dommage et causalité.
+1. Identifier la prestation de travail et la rémunération.
+2. Rechercher qui impose les horaires, donne des ordres, contrôle et sanctionne.
+3. Un pouvoir effectif de direction, de contrôle et de sanction caractérise la subordination et oriente vers un contrat de travail.
+4. Un prestataire qui organise librement ses moyens sans ce pouvoir disciplinaire agit en principe comme indépendant.
 
 ---
 

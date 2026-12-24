@@ -1,36 +1,31 @@
-# Droit des affaires — Indications de l’examen
+# Droit des affaires · Indications de l’examen
 
-**1 cas pratique + 5 questions de cours** · Synthèse des consignes et des notes de séance
+**La liste du 22 novembre indiquait des priorités.** La professeure a précisé à Bouchra que toutes les notions abordées en cours et en TD restent au programme, sauf le chapitre C03 dont seuls deux points sont maintenus.
 
-- **Oui ou non sans justification = 0.** Employer les termes juridiques utiles, sans réciter les articles de loi.
-- S’appuyer en priorité sur les **cas du TD et leurs corrigés**. Qualifier les faits, donner la règle, l’appliquer et conclure.
+**Les cas de l’examen suivront de près la logique des TD.** Les exemples ci-dessous servent de repères et ne limitent pas le programme.
 
-## Priorités de révision
+## Programme
 
-Les indications de la professeure orientent les révisions. Un sujet absent de cette liste n’est pas automatiquement exclu.
+- **C01 · Droit commercial** — Commerçant, obligations, actes, fonds de commerce, cession, nantissement, validité des contrats, clauses et moyens de paiement.
+- **C02 · Sociétés** — Constitution, formes sociales, apports, direction, pouvoirs, droits des associés, conflits, dissolution, liquidation et radiation.
+- **C03 · Deux éléments uniquement**
+  - Définition de la cessation des paiements — impossibilité de faire face au passif exigible avec l’actif disponible.
+  - Trois éléments de la responsabilité civile — faute, dommage et lien de causalité.
+- **C04 · Concurrence** — Entente, abus de position dominante, concurrence déloyale, recours et non-concurrence.
+- **C05 · Droit social** — Contrat, essai, discipline, relations collectives, rupture, protection sociale et accidents du travail.
+- **C06 · Propriété intellectuelle** — Séance non dispensée, exclue par le rectificatif du 2 décembre.
 
-- **C01 — Droit commercial et contrats**
-  - Nantissement du fonds de commerce, garantie sans dépossession.
-  - Validité du contrat — capacité, consentement, objet et cause licite.
-- **C02 — Sociétés**
-  - Types d’apports et libération. Constitution et fonctionnement de la SARL et de la SA.
-  - **Distinguer dissolution, liquidation et radiation** (C02, p. 25 et 30, TD AquaTech, p. 35).
-- **C03 — Entreprises en difficulté et responsabilité civile**
-  - Définition de la cessation des paiements **par cœur**. Savoir l’appliquer.
-  - Faute, dommage, lien de causalité. Revoir aussi la distinction contractuelle / délictuelle évoquée en séance.
-- **C04 — Concurrence** · Ententes anticoncurrentielles et abus de position dominante.
-- **C05 — Droit social**
-  - Période d’essai — mémoriser la durée des employés uniquement.
-  - Procédure de licenciement obligatoire, même en cas de faute grave.
+**Attention à la liquidation** — La fin d’une société relève du C02. Les procédures judiciaires de traitement des difficultés relèvent du C03 retiré.
 
-## Précision sur la liquidation
+## Comment préparer l’écrit
 
-Le **22/11**, la professeure demande de distinguer liquidation et radiation. Le **30/11**, elle retire dans son vocal la partie « entreprises en difficulté », en maintenant la définition de la cessation des paiements et les trois éléments de responsabilité.
+- **Format indiqué en séance** — Un cas pratique et cinq questions de cours.
+- Justifier chaque réponse, même si la conclusion semble évidente. Un oui ou un non seul vaut zéro.
+- Qualifier les faits → donner la règle → l’appliquer à l’énoncé → conclure.
+- **TD corrigé** — p. 5–8, 10–13, 20–23 et 25–28, puis synthèses p. 29–36 dans le périmètre ci-dessus.
 
-**À retenir pour les révisions** — Le retrait vise les procédures du C03. Le vocal ne cite pas séparément le redressement ou la liquidation judiciaire. Il ne permet pas d’écarter la distinction liquidation / radiation étudiée en C02.
+**Consignes antérieures** — Le 22 novembre, la professeure dispensait de revoir la SNC et les prix abusivement bas et de mémoriser les durées d’essai des cadres et ouvriers. Sa réponse à Bouchra ne revient pas séparément sur ces trois consignes.
 
-## Exclusions et dispenses
+---
 
-- **Message du 22/11** — Pas besoin de revoir la SNC ni les pratiques de prix abusivement bas. Durées d’essai des cadres et ouvriers à ne pas mémoriser.
-- **Notes de séance** — Prévention interne écartée.
-- **Rectificatif du 02/12** — Le droit social (C05) reste au programme. La propriété intellectuelle (C06) est exclue.
+<p align="center">Made with ❤️ by <a href="https://rabraghib.com/">Rabyâ RAGHIB</a></p>

@@ -88,6 +88,19 @@ Non. Le solde éventuel est de 225 000 DH. La radiation intervient à la clôtur
 
 </details>
 
+### Cas 7
+
+Une ancienne salariée rejoint un concurrent. Celui-ci utilise un fichier confidentiel de clients qu’elle a emporté et se présente sous le nom « Atlas Froid Plus ». Des clients confondent les deux sociétés. Le recrutement suffit-il à prouver une faute ? Que doit conserver Atlas ?
+
+<details>
+<summary>Voir correction</summary>
+
+Le départ est libre en principe. Documenter l’utilisation du fichier et les confusions.
+
+[Correction détaillée](practice-solution.md#cas-7)
+
+</details>
+
 ## Cinq questions de cours
 
 ### Cours 1

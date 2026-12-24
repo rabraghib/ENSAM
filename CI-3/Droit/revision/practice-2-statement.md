@@ -161,12 +161,12 @@ Un mois et demi maximum, renouvelable une fois.
 
 ### Cours 5
 
-Comment qualifier la responsabilité envers un client et envers un visiteur blessé ?
+Comment distinguer un indépendant d’un salarié et quels faits vérifier si le contrat porte le titre « prestation de services » ?
 
 <details>
 <summary>Voir correction</summary>
 
-Examiner séparément les liens avec chaque victime.
+Rechercher un travail rémunéré et un lien de subordination dans les faits.
 
 [Correction détaillée](practice-2-solution.md#cours-5)
 

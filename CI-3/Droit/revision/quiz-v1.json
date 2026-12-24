@@ -49,14 +49,14 @@
       "explanation": "La SARL compte de un à cinquante associés et son capital librement fixé est divisé en parts sociales. La SA compte au moins cinq actionnaires, avec un capital de 300 000 dirhams au minimum hors appel public à l’épargne et de 3 000 000 avec cet appel. Les pertes sont supportées à concurrence des apports dans les deux formes."
     },
     {
-      "text": "Au Maroc, un fournisseur livre avec retard à son client. Un voisin sans contrat subit aussi un dommage causé par une faute du fournisseur. Sur quel fondement le voisin peut-il agir ?",
+      "text": "Un installateur fixe mal une pompe. Un rapport relie la fuite à ce défaut et la facture de réparation atteint 8 000 DH. Quel élément établit le lien de causalité ?",
       "options": [
-        "La responsabilité délictuelle",
-        "La caution du client",
-        "Le contrat de vente dont il est automatiquement partie"
+        "La facture qui chiffre la réparation",
+        "Le rapport qui explique pourquoi la pompe fuit",
+        "Le devis qui indique le prix de la pompe"
       ],
-      "correctAnswersIdx": [0],
-      "explanation": "Le voisin est un tiers. Il doit établir la faute, son dommage et leur lien causal."
+      "correctAnswersIdx": [1],
+      "explanation": "Le défaut de fixation constitue la faute. La facture chiffre le dommage. Le rapport relie cette faute au dommage."
     },
     {
       "text": "Au Maroc, un commerçant vend son fonds déjà nanti. Quelle information doit apparaître dans l’acte pour éclairer l’acquéreur ?",

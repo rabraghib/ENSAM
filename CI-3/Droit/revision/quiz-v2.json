@@ -127,14 +127,14 @@
       "explanation": "Les 90 000 DH immédiatement mobilisables couvrent exactement les 90 000 DH exigibles."
     },
     {
-      "text": "Au Maroc, une entreprise livre une machine non conforme à son acheteur. Un visiteur sans contrat est blessé par le même défaut. Quels régimes examiner respectivement ?",
+      "text": "Un installateur fixe mal une pompe. Un rapport relie la fuite à ce défaut et la facture de réparation atteint 8 000 DH. Quel élément établit le lien de causalité ?",
       "options": [
-        "Délictuel pour les deux",
-        "Contractuel pour les deux",
-        "Contractuel pour l’acheteur, délictuel pour le visiteur"
+        "La facture qui chiffre la réparation",
+        "Le rapport qui explique pourquoi la pompe fuit",
+        "Le devis qui indique le prix de la pompe"
       ],
-      "correctAnswersIdx": [2],
-      "explanation": "L’acheteur invoque l’inexécution du contrat. Le visiteur est un tiers."
+      "correctAnswersIdx": [1],
+      "explanation": "Le défaut de fixation constitue la faute. La facture chiffre le dommage. Le rapport relie cette faute au dommage."
     },
     {
       "text": "Au Maroc, la faute et la perte sont prouvées, mais une panne indépendante explique entièrement cette perte. Quel élément manque pour imputer le dommage à la faute ?",

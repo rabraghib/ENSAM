@@ -48,6 +48,15 @@
 2. Le liquidateur paie les créanciers avant les associés. Il reste 320 000 − 95 000 = 225 000 DH.
 3. À la clôture de la liquidation, la radiation supprime l’inscription au registre du commerce.
 
+### Cas 7
+
+**Distinguer le recrutement du procédé employé.**
+
+1. Le recrutement seul ne prouve aucune manœuvre déloyale.
+2. L’usage du fichier confidentiel et la confusion créée par le nom sont deux indices distincts.
+3. Conserver les journaux d’accès, les messages de clients, les captures datées et les commandes perdues.
+4. Relier chaque perte au procédé prouvé, demander sa cessation et, si nécessaire, saisir le juge.
+
 ## Cinq questions de cours
 
 ### Cours 1
