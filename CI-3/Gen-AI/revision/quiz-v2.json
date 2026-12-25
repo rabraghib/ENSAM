@@ -1,0 +1,377 @@
+{
+  "title": "IA générative · Express",
+  "description": "30 questions de révision sur les modèles génératifs, les Transformers et la recherche augmentée.",
+  "questions": [
+    {
+      "text": "Un filtre 3 × 3 de stride 2 est appliqué à une image 28 × 28 avec padding 1. Que change le passage de 8 à 16 filtres, toutes les autres dimensions restant identiques ?",
+      "options": [
+        "La sortie passe de 8 à 16 canaux en restant à 14 × 14",
+        "Chaque carte passe de 14 × 14 à 28 × 28",
+        "La taille spatiale et le nombre de canaux doublent"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Chaque filtre produit un canal. La taille spatiale dépend du noyau, du stride et du padding."
+    },
+    {
+      "text": "Pour une convolution transposée PyTorch de 8 vers 3 canaux, noyau 4 et un groupe, quelle forme prennent les poids ?",
+      "options": [
+        "8 × 4 × 4 × 3",
+        "8 × 3 × 4 × 4",
+        "3 × 8 × 4 × 4"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La transposée place les canaux entrants avant les sortants, contrairement à Conv2d."
+    },
+    {
+      "text": "Quel est le rôle des connexions entre niveaux homologues du U-Net ?",
+      "options": [
+        "Réintroduire des détails spatiaux de l’encodeur",
+        "Imposer une distribution normale au latent",
+        "Réduire chaque carte à un scalaire"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La concaténation transfère des détails locaux utiles à la reconstruction des contours."
+    },
+    {
+      "text": "Dans un VAE gaussien, une coordonnée a pour moyenne μ = 1 et pour logarithme de variance logvar = ln(9). Avec un bruit standardisé ε = −1, quelle valeur de z donne la reparamétrisation ?",
+      "options": [
+        "−2",
+        "4",
+        "−8"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "L’écart-type est exp(ln(9)/2) = 3, donc z = 1 − 3."
+    },
+    {
+      "text": "Un AE et un VAE reconstruisent les mêmes images avec une BCE. Le VAE ajoute une pénalité KL à sa perte. Quelle comparaison isole la qualité de reconstruction ?",
+      "options": [
+        "BCE AE contre BCE + KL VAE",
+        "KL du VAE contre MSE de l’AE",
+        "Même BCE par image sur le même test"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Une métrique et une réduction communes isolent la qualité de reconstruction."
+    },
+    {
+      "text": "Deux VAE ont la même erreur de reconstruction moyenne. Pour l’un, la KL est presque nulle et permuter les codes entre images ne change presque pas les sorties. Quel diagnostic est le mieux étayé ?",
+      "options": [
+        "Les codes séparent parfaitement les classes",
+        "Le décodeur exploite peu le code latent",
+        "Le prior est trop éloigné des distributions encodées"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Une KL faible indique des distributions proches du prior. L’insensibilité à la permutation renforce l’hypothèse de posterior collapse."
+    },
+    {
+      "text": "Dans un GAN classique, le discriminateur D estime la probabilité qu’un exemple soit réel. Réel et synthétique ont la même probabilité a priori. Si leurs densités vérifient p_r(x) = 3p_g(x) > 0, que vaut D optimal en x ?",
+      "options": [
+        "0,25",
+        "0,75",
+        "0,5"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le rapport p_r/(p_r + p_g) donne 3/4."
+    },
+    {
+      "text": "Dans un GAN PyTorch, fake = G(z) et la seule perte de G dépend du score renvoyé par D. Quelle opération coupe le chemin du gradient entre cette perte et G ?",
+      "options": [
+        "D(fake)",
+        "G.zero_grad() avant le passage avant",
+        "D(fake.detach())"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Le détachement coupe la dépendance de la perte aux paramètres de G."
+    },
+    {
+      "text": "Un GAN non conditionnel est entraîné sur les dix chiffres en proportions égales. Sur 10 000 bruits indépendants, il génère des images nettes représentant presque toutes un 3. Quel diagnostic privilégier ?",
+      "options": [
+        "Effondrement de modes",
+        "Sous-échantillonnage spatial obligatoire",
+        "Convergence prouvée par la netteté"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La netteté locale ne garantit aucune couverture des classes."
+    },
+    {
+      "text": "Pour calculer la pénalité WGAN-GP en PyTorch, pourquoi demander create_graph=True à torch.autograd.grad lors du calcul du gradient du critique par rapport à une entrée interpolée ?",
+      "options": [
+        "Pour détacher le critique du graphe",
+        "Pour rendre les étiquettes aléatoires",
+        "Pour différencier la norme du gradient par rapport aux poids du critique"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La mise à jour du critique exige une dérivation à travers le calcul du premier gradient."
+    },
+    {
+      "text": "On calcule l’Inception Score exp(Eₓ[KL(p(y∣x) ∥ p(y))]) avec un classifieur de dix chiffres, où p(y) est la moyenne des prédictions sur les images générées. Quand le score peut-il approcher 10 malgré une très faible diversité intra-classe ?",
+      "options": [
+        "Un prototype très reconnaissable par classe, classes équilibrées",
+        "Un même chiffre certain pour toutes les images",
+        "Des probabilités uniformes pour chaque image"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Un prototype reconnu avec certitude pour chaque classe et dix classes équiprobables donnent une divergence de ln(10) par image. Son exponentielle vaut 10, même si chaque prototype est répété."
+    },
+    {
+      "text": "Pourquoi peut-on entraîner un DDPM sans parcourir tous les pas pour chaque image ?",
+      "options": [
+        "Le même bruit doit obligatoirement être réutilisé à chaque transition",
+        "Les temps intermédiaires ne contribuent pas à la perte",
+        "La loi marginale permet un tirage direct au temps choisi"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La gaussienne cumulée utilise ᾱ_t et un seul tirage standard pour construire x_t."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles propriétés possède un échantillonneur DDIM déterministe (η = 0) construit à partir d’un modèle DDPM entraîné à prédire le bruit ?",
+      "options": [
+        "Il réutilise le prédicteur DDPM",
+        "Il autorise une grille de temps espacés",
+        "Il requiert un nouveau bruit indépendant à chaque pas",
+        "Il garantit une qualité identique pour tout nombre de pas"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1
+      ],
+      "explanation": "DDIM réutilise le bruit estimé par le réseau DDPM pour reconstruire une estimation de l’image propre puis la combiner au bruit au temps choisi. Cette opération autorise des sauts de temps sans nouveau tirage."
+    },
+    {
+      "text": "Un échantillonneur utilise f_w = f_vide + w(f_classe − f_vide). Chaque prédiction conditionnelle ou inconditionnelle requise compte pour une évaluation distincte du réseau. Le calcul élimine les termes de coefficient nul après simplification et ne réutilise rien entre les pas. Combien d’évaluations faut-il pour 30 pas à w = 4 puis 20 pas à w = 1 ?",
+      "options": [
+        "50 évaluations",
+        "100 évaluations",
+        "80 évaluations"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "À w = 4, la combinaison 4f_classe − 3f_vide requiert les deux prédictions. À w = 1, seule f_classe subsiste. Le total est 30 × 2 + 20 × 1 = 80."
+    },
+    {
+      "text": "On intègre une équation différentielle sur [0,1] avec quatre pas uniformes d’Euler explicite. Si la position actuelle vaut 2 et la vitesse actuelle 6, quelle est la position au pas suivant ?",
+      "options": [
+        "8",
+        "2,25",
+        "3,5"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "La durée du pas est 1/4 et la mise à jour ajoute 6/4."
+    },
+    {
+      "text": "À t = 0,02, quel facteur amplifie en valeur absolue l’erreur sur le bruit dans x₁ = (x_t − (1 − t)ε̂)/t ?",
+      "options": [
+        "50",
+        "49",
+        "0,98"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le coefficient du bruit a pour module 0,98/0,02, d’où l’intérêt de la vitesse près du départ."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles précautions permettent d’évaluer si l’ajout d’images synthétiques améliore la généralisation d’un classifieur sur des images réelles ?",
+      "options": [
+        "Comparer le gain à la variabilité entre graines",
+        "Garder un test réel intact",
+        "Assimiler grande distance et utilité",
+        "Retenir uniquement le meilleur essai"
+      ],
+      "correctAnswersIdx": [
+        0,
+        1
+      ],
+      "explanation": "L’évaluation sur réel mesure le transfert et les répétitions renseignent sur la robustesse du gain."
+    },
+    {
+      "text": "Quel vecteur distingue deux sens du même token « souris » dans une phrase ?",
+      "options": [
+        "Son identifiant fixe",
+        "Son one-hot isolé",
+        "Sa représentation après contextualisation"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "L’attention incorpore les autres tokens alors que l’entrée lexicale seule reste identique."
+    },
+    {
+      "text": "Pour prédire le prochain token en auto-attention causale, la requête à la position i peut lire sa propre position et le passé. Comment appliquer le masque aux scores des clés d’indice j ?",
+      "options": [
+        "À −∞ sur les scores j > i avant softmax",
+        "À −∞ sur les scores j ≤ i",
+        "À zéro sur les scores j > i avant softmax"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Une exponentielle de −∞ vaut zéro, alors qu’un score nul conserve une masse positive."
+    },
+    {
+      "text": "Un modèle autorégressif prédit le caractère suivant à chaque position. Pour la séquence « BONJ » et l’entrée « BON », quelle est la séquence cible ?",
+      "options": [
+        "BON",
+        "NJB",
+        "ONJ"
+      ],
+      "correctAnswersIdx": [
+        2
+      ],
+      "explanation": "Chaque position doit prédire le caractère immédiatement suivant, y compris J en dernière position."
+    },
+    {
+      "text": "Que fait une température positive très élevée sur des logits finis sans filtrage ?",
+      "options": [
+        "Elle sélectionne toujours le maximum",
+        "Elle rapproche la distribution de l’uniforme",
+        "Elle conserve les probabilités inchangées"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La division par une grande température rapproche les logits de zéro."
+    },
+    {
+      "text": "Deux préfixes de 100 caractères diffèrent uniquement au 20ᵉ caractère. On prédit le caractère suivant avec un bigramme de caractères et avec un Transformer causal utilisant un token par caractère et une fenêtre de 128 tokens. Quel modèle peut attribuer des distributions différentes aux deux préfixes en raison de cette différence ?",
+      "options": [
+        "Le Transformer uniquement",
+        "Le bigramme uniquement",
+        "Les deux modèles",
+        "Aucun des deux modèles"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le bigramme conditionne la prédiction sur le dernier caractère, identique ici. La position 20 reste dans la fenêtre du Transformer, qui peut utiliser cette information sans être obligé de le faire."
+    },
+    {
+      "text": "Un service réserve l’urgence haute aux situations pressantes et attribue l’urgence basse aux autres demandes. Pour une panne sans contrainte de temps, un modèle renvoie un JSON syntaxiquement valide avec les champs attendus et l’urgence haute. Quel critère échoue ?",
+      "options": [
+        "La validité syntaxique du JSON",
+        "L’exactitude de la décision métier",
+        "La présence des champs obligatoires"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La panne ne remplit pas la condition d’urgence haute. La réponse respecte le format demandé mais enfreint la règle de classement."
+    },
+    {
+      "text": "[Plusieurs réponses] Quelles associations sont pertinentes pour la recherche documentaire ?",
+      "options": [
+        "TF-IDF garantit le rapprochement des synonymes sans mot commun",
+        "Le dense conserve nécessairement chaque chiffre d’un code",
+        "Recherche dense pour une paraphrase",
+        "TF-IDF pour un identifiant rare"
+      ],
+      "correctAnswersIdx": [
+        2,
+        3
+      ],
+      "explanation": "La fréquence inverse valorise les mots distinctifs et les représentations denses peuvent rapprocher le sens."
+    },
+    {
+      "text": "Pour 20 requêtes, chacune associée à un unique document pertinent, le moteur retrouve ce document parmi ses trois premiers résultats dans 15 cas. Quel est le rappel moyen à 3 ?",
+      "options": [
+        "25 %",
+        "75 %",
+        "5 %"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Chaque question compte au plus une fois, soit 15/20."
+    },
+    {
+      "text": "Dans une recherche dense qui compare le vecteur d’une question aux vecteurs de passages pour en extraire les textes, quelle analogie peut-on faire avec les requêtes Q, les clés K et les valeurs V de l’attention ?",
+      "options": [
+        "Question comme Q, vecteurs indexés comme K, textes comme V",
+        "Question comme V, textes comme Q, rang comme K",
+        "Top-k et softmax pondéré sont identiques"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "La correspondance requête-clés sélectionne du contenu, mais le RAG extrait des passages discrets."
+    },
+    {
+      "text": "[Plusieurs réponses] Un Transformer possède quatre projections d’attention distinctes, nommées q_proj, k_proj, v_proj et o_proj. On souhaite adapter uniquement les requêtes et les valeurs avec LoRA classique, en ne sauvegardant que les petits facteurs entraînés pour chaque tâche. Quelles opérations faut-il effectuer ?",
+      "options": [
+        "Installer les adaptateurs sur k_proj et o_proj uniquement",
+        "Geler les paramètres du modèle de base",
+        "Ajouter des branches de faible rang entraînables à q_proj et v_proj",
+        "Entraîner aussi les matrices d’origine de q_proj et v_proj"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2
+      ],
+      "explanation": "LoRA conserve les poids de base et apprend les facteurs de faible rang ajoutés aux deux projections visées. Ici, ces projections sont q_proj et v_proj. Les clés et la projection de sortie restent inchangées."
+    },
+    {
+      "text": "[Plusieurs réponses] Après l’entraînement d’un adaptateur sur des exemples issus de gabarits, comment évaluer à la fois la généralisation à de nouvelles formulations et le risque de régression sur d’autres tâches ?",
+      "options": [
+        "Mesurer seulement la taille du fichier",
+        "Comparer les performances générales avec et sans adaptateur",
+        "Tester des formulations inédites",
+        "Évaluer exclusivement sur les exemples répétés du train"
+      ],
+      "correctAnswersIdx": [
+        1,
+        2
+      ],
+      "explanation": "Les reformulations testent le transfert et les questions générales révèlent une éventuelle régression."
+    },
+    {
+      "text": "Quelle MSE par composante attend-on si le réseau prédit zéro pour un bruit normal standard ?",
+      "options": [
+        "1",
+        "0,5",
+        "0"
+      ],
+      "correctAnswersIdx": [
+        0
+      ],
+      "explanation": "Le second moment du bruit centré de variance 1 est 1."
+    },
+    {
+      "text": "Dans un GAN, D(x) estime la probabilité que x soit réel. Quelle perte non saturante le générateur G minimise-t-il sur les bruits z ?",
+      "options": [
+        "−E log(1 − D(G(z)))",
+        "−E log D(G(z))",
+        "E log D(G(z))"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "La cible réelle donne un fort signal au générateur lorsque D reconnaît facilement les faux."
+    }
+  ]
+}

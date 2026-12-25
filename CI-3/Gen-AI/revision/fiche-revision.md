@@ -6,7 +6,30 @@
 
 - Pour une question expérimentale, donne le constat mesuré, explique le mécanisme, puis indique une limite ou un contrôle à réaliser.
 
+## Choisir le modèle · Une ligne par mécanisme
+
+| Modèle                               | Entrée pendant la génération | Ce que le réseau apprend            |
+| ------------------------------------ | ---------------------------- | ----------------------------------- |
+| Autoencoder (AE)                     | Code issu d’une image        | Reconstruire cette image            |
+| Variational Autoencoder (VAE)        | Code tiré du prior           | Décoder un espace latent régularisé |
+| Generative Adversarial Network (GAN) | Bruit et classe éventuelle   | Tromper un discriminateur           |
+| Diffusion                            | Bruit initial                | Retirer progressivement le bruit    |
+| Flow Matching                        | Point de départ bruité       | Prédire une vitesse de transport    |
+| Transformer autorégressif            | Préfixe de tokens            | Prédire le token suivant            |
+
 ## 1 · Autoencodeurs et espace latent — C01 et TP 01
+
+### Convolution, latent space et loss
+
+| Question                           | Réponse courte                                                         |
+| ---------------------------------- | ---------------------------------------------------------------------- |
+| Pourquoi 27 et 28 donnent-ils 14 ? | Le stride 2 suivi de l’arrondi efface la distinction                   |
+| Que fait output_padding = 1 ?      | Sélectionne la taille 28 sans récupérer les valeurs perdues            |
+| Transpose ou inverse ?             | L’adjointe vérifie le produit scalaire ⟨Ax,y⟩ = ⟨x,Aᵀy⟩                |
+| Pourquoi un damier ?               | Recouvrement inégal des contributions transposées                      |
+| Pourquoi un AE interpole mal ?     | Les régions entre codes appris peuvent rester vides                    |
+| Pourquoi un VAE peut être flou ?   | La reconstruction peut moyenner des solutions plausibles               |
+| Pourquoi reparameterize ?          | Isoler le bruit pour dériver par rapport à la moyenne et à la variance |
 
 ### Calculer les formes avant de coder
 
@@ -80,6 +103,13 @@ $$
 
 ## 2 · Réseaux antagonistes génératifs — C02 et TP 02
 
+- **Gradient flow**
+  - D apprend réel → 1 et faux → 0, puis G vise 1 pour les faux.
+  - `BCEWithLogitsLoss` attend les logits bruts sans sigmoid préalable.
+  - Étape D → `fake.detach()` bloque le gradient vers G.
+  - Étape G → recalculer D(fake) après la mise à jour de D et conserver le chemin vers G.
+  - Pour « 2026 », les deux 2 doivent coïncider à bruit et conditions identiques en mode déterministe.
+
 - Un Generative Adversarial Network (GAN) apprend implicitement une distribution en opposant un générateur $G(z)$ à un discriminateur $D(x)$.
 
 $$
@@ -136,6 +166,16 @@ $$
 | Fréchet Inception Distance (FID)                                          | Plus basse si moyennes et covariances des caractéristiques réelles et générées sont proches | Dépend de l’extracteur, du domaine et de l’effectif |
 
 ## 3 · Diffusion et flow matching — TP 03
+
+### Noise prediction vs velocity prediction
+
+| Repère          | Diffusion               | Flow Matching sur segment |
+| --------------- | ----------------------- | ------------------------- |
+| Temps 0         | Image propre            | Bruit                     |
+| Temps final     | Bruit approximatif      | Image                     |
+| Cible du réseau | Bruit ajouté ε          | Image − bruit             |
+| Génération      | Temps décroissant       | Temps croissant           |
+| Réduire les pas | DDIM sur grille réduite | Euler avec plus grand pas |
 
 ### Diffusion probabiliste (DDPM, Denoising Diffusion Probabilistic Model)
 
@@ -228,9 +268,31 @@ $$
 
 ## 4 · Transformers et grands modèles de langage (LLM) — TP 04
 
+### Transformer shapes
+
+| Objet      | Forme par tête | Rôle                           |
+| ---------- | -------------- | ------------------------------ |
+| Query Q    | T × dₖ         | Ce que cherche chaque token    |
+| Key K      | T × dₖ         | Ce que chaque token propose    |
+| Value V    | T × dᵥ         | Information transmise          |
+| Scores QKᵀ | T × T          | Compatibilités entre positions |
+| Sortie     | T × dᵥ         | Somme pondérée des valeurs     |
+
+- **Causal mask · Avant softmax**
+
+```text
+       A    B    C
+A      0   −∞   −∞
+B      0    0   −∞
+C      0    0    0
+```
+
+- **Fuite de cible** — Sans masque, la position A voit déjà le B qu’elle doit prédire.
+- **Coût** — 128 → 256 tokens donne 16 384 → 65 536 scores par tête.
+
 ### Du texte à l’attention
 
-- Dans un réseau récurrent (RNN), les produits successifs de dérivées peuvent réduire le gradient à $10^{-20}$ sur 100 pas, rendant l’apprentissage de cette dépendance très faible.
+- Dans un réseau récurrent (RNN), les produits successifs de dérivées peuvent réduire le gradient à $10^{-20}$ sur 100 pas.
 - Les portes d’un Long Short-Term Memory (LSTM) aident à conserver l’état tout en gardant une dépendance séquentielle.
 - L’attention relie deux positions autorisées en une couche et parallélise l’entraînement sur processeur graphique, mais sa matrice croît en $T^2$.
 - Un échec du LSTM à budget fixé justifie de tester plus d’itérations avant de conclure sur sa capacité.
@@ -263,7 +325,10 @@ $$
 5. À l’inférence, sélectionner les derniers logits, choisir un token, l’ajouter et recommencer en respectant la fenêtre de contexte.
 
 - LayerNorm normalise les composantes de chaque token et les résidus fournissent un chemin direct au gradient.
-- L’attention mélange les positions avec environ $4d^2$ poids contre $8d^2$ pour le réseau feed-forward (FFN) $d→4d→d$ avec activation GELU, soit environ un tiers et deux tiers hors biais et normalisations.
+- **Paramètres par bloc, hors biais et normalisations**
+  - Attention → environ $4d^2$ poids pour les projections.
+  - Feed-forward network (FFN) → environ $8d^2$ poids pour $d→4d→d$ avec activation GELU.
+  - Répartition → un tiers pour l’attention, deux tiers pour le FFN.
 - Le bigramme ne lit qu’un caractère contre jusqu’à 128 pour le mini-GPT, ce qui permet de mieux apprendre orthographe, style et dépendances.
 - Comparer les pertes de validation à tokenisation identique, et suspecter un surapprentissage si la validation remonte pendant que la perte train baisse.
 
@@ -280,6 +345,18 @@ $$
 - Tous les patchs bruités sont disponibles simultanément pour prédire le bruit, donc aucun masque causal n’est nécessaire.
 
 ## 5 · Adapter un LLM — TP 05
+
+### Prompting, retrieval et fine-tuning
+
+| Symptôme                             | Action                        | Vérification                             |
+| ------------------------------------ | ----------------------------- | ---------------------------------------- |
+| Réponse mal formatée                 | Prompt avec exemples          | Valider la syntaxe et le fond séparément |
+| Fait absent du contexte              | Inspecter le retrieval        | Source attendue dans le top k ?          |
+| Bonne source, mauvaise réponse       | Contraindre la génération     | Exiger preuve, citation ou abstention    |
+| Référence produit exacte             | Recherche lexicale            | Le code précis ressort-il ?              |
+| Reformulation sémantique             | Embeddings et recherche dense | Tester plusieurs paraphrases             |
+| Style stable sur de nombreux tickets | Supervised Fine-Tuning (SFT)  | Mesurer sur tickets jamais vus           |
+| Stock actuel ou calcul               | Appeler un outil              | Vérifier le résultat retourné            |
 
 ### Zéphyr — choisir une méthode pour un service de support fictif
 
@@ -335,9 +412,22 @@ $$
 - Le Supervised Fine-Tuning (SFT) applique le gabarit de chat et marque les labels du prompt par `-100` pour limiter la perte à la réponse tout en conservant le contexte.
 - Mesurer avant et après le taux de JSON valide et l’exactitude conjointe catégorie-urgence, puis tester hors gabarits et sur une question générale.
 - LoRA protège les poids initiaux et permet de désactiver l’adaptateur, mais les performances générales peuvent baisser lorsqu’il est actif.
-- L’apprentissage par renforcement avec retour humain (RLHF) utilise un modèle de récompense, tandis que Direct Preference Optimization (DPO) exploite directement les paires préférée/rejetée.
+- **Préférences humaines**
+  - Reinforcement Learning from Human Feedback (RLHF) → modèle de récompense.
+  - Direct Preference Optimization (DPO) → paires préférée / rejetée.
 
-**Limite du support** · Le TP 05 annonce les agents et le Model Context Protocol (MCP), mais le fichier fourni s’arrête aux questions sur le fine-tuning et ne contient pas l’atelier MCP.
+**Agents** — Le TP 05 annonce le Model Context Protocol (MCP), mais le notebook fourni s’arrête au fine-tuning.
+
+## Calculs flash · Vérifier sans notebook
+
+| Données                                        | Calcul              | Conclusion                                  |
+| ---------------------------------------------- | ------------------- | ------------------------------------------- |
+| VAE · μ = 1, variance = 1                      | (1 + 1 − 1 − 0) / 2 | KL = 0,5 par dimension                      |
+| GAN · 8 amas attendus, 2 occupés               | 2 / 8               | 25 % de couverture malgré des images nettes |
+| Guidance · score libre 2, conditionné 5, w = 4 | 2 + 4 × (5 − 2)     | 14, extrapolation                           |
+| Euler · x = 1, vitesse = −2, Δt = 0,25         | 1 − 0,5             | x suivant = 0,5                             |
+| Attention · 8 têtes, 128 tokens                | 8 × 128²            | 131 072 scores par exemple et par couche    |
+| LoRA · rang 8, matrice 512 × 512               | 8 × (512 + 512)     | 8 192 poids entraînables                    |
 
 ---
 

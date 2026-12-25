@@ -1,18 +1,18 @@
 {
   "title": "IA générative · QCM de révision",
-  "description": "Autoencodeurs, GAN, diffusion, flow matching, Transformers et adaptation des LLM. Une seule réponse sauf mention contraire.",
+  "description": "AE et VAE, GAN, diffusion, flow matching, Transformers, RAG et LoRA. Calculs et interprétation des expériences.",
   "questions": [
     {
-      "text": "Quelle tâche correspond à une segmentation sémantique ?",
+      "text": "Un filtre 3 × 3 de stride 2 est appliqué à une image 28 × 28 avec padding 1. Que change le passage de 8 à 16 filtres, toutes les autres dimensions restant identiques ?",
       "options": [
-        "Produire un seul label par image",
-        "Échantillonner un vecteur gaussien",
-        "Attribuer une classe à chaque pixel"
+        "La sortie passe de 8 à 16 canaux en restant à 14 × 14",
+        "Chaque carte passe de 14 × 14 à 28 × 28",
+        "La taille spatiale et le nombre de canaux doublent"
       ],
       "correctAnswersIdx": [
-        2
+        0
       ],
-      "explanation": "La sortie conserve une décision spatiale pour chaque pixel."
+      "explanation": "Chaque filtre produit un canal. La taille spatiale dépend du noyau, du stride et du padding."
     },
     {
       "text": "Pour une convolution de dilatation 1 sur un axe de 32 pixels, quel triplet (taille du noyau, pas, padding de chaque côté) donne une sortie de 16 pixels ?",
@@ -237,54 +237,52 @@
       "explanation": "Les corruptions communes permettent une comparaison appariée et la validation préserve le test."
     },
     {
-      "text": "Quel type de bruit d’image est classiquement modélisé par une perturbation multiplicative de l’intensité du pixel ?",
+      "text": "On double la dimension latente d’un autoencodeur et on change aussi la variance du bruit d’entrée. Comment isoler l’effet de la dimension sur le débruitage ?",
       "options": [
-        "Speckle",
-        "Sel et poivre",
-        "Gaussien additif"
-      ],
-      "correctAnswersIdx": [
-        0
-      ],
-      "explanation": "Le speckle peut se modéliser par une intensité observée x(1 + ε). L’amplitude de la perturbation dépend donc de x."
-    },
-    {
-      "text": "Un classifieur Keras doit extraire séparément des caractéristiques d’une image bruitée et de sa version débruitée, puis les utiliser ensemble pour prédire une classe. Quelle architecture convient ?",
-      "options": [
-        "Chaîne séquentielle ne recevant que la reconstruction",
-        "Deux classifieurs indépendants sans mise en commun des sorties",
-        "Graphe fonctionnel concaténant les caractéristiques des deux branches"
-      ],
-      "correctAnswersIdx": [
-        2
-      ],
-      "explanation": "L’API fonctionnelle permet de relier deux branches à une tête de classification commune en concaténant leurs caractéristiques."
-    },
-    {
-      "text": "[Plusieurs réponses] Dans Keras 3, comment intégrer une perte de VAE combinant reconstruction et divergence KL tout en conservant la boucle d’entraînement standard de fit ?",
-      "options": [
-        "Appeler add_loss dans la méthode call d’une couche",
-        "Redéfinir compute_loss dans une sous-classe de Model",
-        "Calculer la KL uniquement dans un callback après chaque époque",
-        "Enregistrer la KL comme simple métrique sans l’inclure dans la perte"
-      ],
-      "correctAnswersIdx": [
-        0,
-        1
-      ],
-      "explanation": "Une couche peut enregistrer la perte via add_loss pendant le passage avant. Un modèle personnalisé peut aussi calculer la perte totale dans compute_loss."
-    },
-    {
-      "text": "Pour visualiser un code latent à trois composantes, on applique un softmax puis on utilise les trois poids comme coordonnées barycentriques dans un triangle équilatéral. Que signifie un point très proche d’un sommet ?",
-      "options": [
-        "Les trois composantes ont des poids presque égaux",
-        "Une composante latente domine après softmax",
-        "Deux composantes se partagent presque toute la masse à parts égales"
+        "Garder des niveaux de bruit différents et comparer uniquement les pertes finales",
+        "Comparer les dimensions sur les mêmes entrées bruitées, mêmes cibles et même budget",
+        "Comparer la meilleure image de chaque modèle"
       ],
       "correctAnswersIdx": [
         1
       ],
-      "explanation": "Au voisinage d’un sommet, le poids barycentrique associé est proche de 1. Les deux autres poids sont donc faibles."
+      "explanation": "Contrôler le bruit, le protocole et les données évite d’attribuer à la dimension un effet dû à la difficulté."
+    },
+    {
+      "text": "Deux VAE ont la même erreur de reconstruction moyenne. Pour l’un, la KL est presque nulle et permuter les codes entre images ne change presque pas les sorties. Quel diagnostic est le mieux étayé ?",
+      "options": [
+        "Les codes séparent parfaitement les classes",
+        "Le décodeur exploite peu le code latent",
+        "Le prior est trop éloigné des distributions encodées"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Une KL faible indique des distributions proches du prior. L’insensibilité à la permutation renforce l’hypothèse de posterior collapse."
+    },
+    {
+      "text": "Un GAN conditionnel déterministe génère 2, 0, 2, 6 avec le même bruit et le même modèle en mode évaluation. Que doit-on constater pour les deux positions étiquetées 2 ?",
+      "options": [
+        "Les deux images diffèrent nécessairement car les positions changent",
+        "Les sorties coïncident puisque les deux entrées sont identiques",
+        "Le second 2 doit ressembler davantage au 6"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Le générateur reçoit uniquement le bruit et la classe. Fixer le bruit permet d’isoler l’effet du changement de classe."
+    },
+    {
+      "text": "Un modèle prédit le token suivant à partir de séquences entières. Sans masque causal, la perte d’entraînement chute mais la génération reste mauvaise. Quelle expérience teste directement une fuite de cible ?",
+      "options": [
+        "Augmenter la température uniquement à l’inférence",
+        "Masquer les positions futures avant softmax et réentraîner à données identiques",
+        "Doubler le vocabulaire sans modifier l’attention"
+      ],
+      "correctAnswersIdx": [
+        1
+      ],
+      "explanation": "Sans masque, une position peut lire le token suivant pendant l’entraînement. Celui-ci est absent lors de la génération."
     },
     {
       "text": "Pourquoi un GAN est-il qualifié d’implicite ?",
