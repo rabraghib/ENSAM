@@ -4,3 +4,28 @@ __pycache__/
 /src/*/data/
 /src/*/results/
 /dist/
+/genai-guide/
+
+# GenLab runtime files
+/src/Mini-Project/checkpoints/
+/src/Mini-Project/outputs/
+/src/Mini-Project/logs/*
+!/src/Mini-Project/logs/demo.json
+
+# Python files written by the notebook
+/src/Mini-Project/demo_server.py
+/src/Mini-Project/src/__init__.py
+/src/Mini-Project/src/generators.py
+/src/Mini-Project/src/genlab_server.py
+/src/Mini-Project/src/genlab_tools.py
+/src/Mini-Project/src/recherche.py
+
+# LaTeX build files (keep main.pdf and the figures)
+/src/Mini-Project/report/build/
+/src/Mini-Project/report/*.aux
+/src/Mini-Project/report/*.log
+/src/Mini-Project/report/*.out
+/src/Mini-Project/report/*.toc
+/src/Mini-Project/report/*.fls
+/src/Mini-Project/report/*.fdb_latexmk
+/src/Mini-Project/report/*.synctex.gz
