@@ -13,12 +13,12 @@ Semester 9 labs and revision notes for the **IAGI** program at **ENSAM Casablanc
 
 ## Projects
 
-| Project                                                          | Description                                                                              |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [ASL-Vision](https://github.com/rabraghib/ASL-Vision)            | Real-time ASL recognition with OpenCV and MediaPipe, in collaboration with Ilyass MAJOUG |
-| [GenLab Santé](Gen-AI/src/Mini-Project/)                         | Medical image generation, in collaboration with Hiba HANI                                |
-| [GraphQL Video Service](https://github.com/rabraghib/S9-GraphQL) | System Design lab 2                                                                      |
-| [DevOps Labs](https://github.com/rabraghib/S9-DevOps-TPs)        | GitHub Actions workflows and deployments                                                 |
+| Project                                                          | Description                                                                                   |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| [ASL-Vision](https://github.com/rabraghib/ASL-Vision)            | Real-time ASL recognition with OpenCV and MediaPipe, in collaboration with Ilyass MAJOUG      |
+| [GenLab Santé](Gen-AI/src/Mini-Project/)                         | Medical image generation with cVAE, cDCGAN and flow matching, in collaboration with Hiba HANI |
+| [GraphQL Video Service](https://github.com/rabraghib/S9-GraphQL) | System Design lab 2                                                                           |
+| [DevOps Labs](https://github.com/rabraghib/S9-DevOps-TPs)        | GitHub Actions workflows and deployments                                                      |
 
 ---
 

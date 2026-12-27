@@ -1,0 +1,369 @@
+% Compilation dans ce dossier : latexmk -pdf main.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[hmargin=2.3cm,top=2.3cm,bottom=2.3cm,headheight=14pt]{geometry}
+\usepackage{float,graphicx,booktabs,tabularx,amsmath}
+\usepackage{fancyhdr,microtype,enumitem}
+\usepackage{listings,tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mini-Projet IA Générative -- GenLab Santé},pdfauthor={Rabyâ RAGHIB et Hiba HANI}}
+\graphicspath{{figures/}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Mini-Projet IA Générative}
+\fancyhead[R]{GenLab Santé}
+\fancyfoot[C]{\thepage}
+\setlist[itemize]{label=\textemdash,nosep,leftmargin=2.8em,topsep=4pt}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\intextsep}{11pt}
+\renewcommand{\arraystretch}{1.07}
+\newenvironment{tableau}{\par\vspace{5pt}\noindent\begin{minipage}{\linewidth}\centering\small}{\end{minipage}\par\vspace{5pt}}
+\setlength{\abovecaptionskip}{5pt}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\rubrique}[1]{\section*{#1}\phantomsection\addcontentsline{toc}{section}{#1}}
+\newtcolorbox{reponse}[1]{colframe=blue!55!black,colback=blue!3!white,
+  title={#1},fonttitle=\bfseries,boxrule=0.9pt,arc=2pt,
+  top=4pt,bottom=4pt,left=8pt,right=8pt,before skip=10pt,after skip=7pt}
+\lstset{basicstyle=\small\ttfamily,backgroundcolor=\color{black!3},
+  frame=single,rulecolor=\color{black!25},framesep=4pt,columns=fullflexible,
+  literate={é}{{\'e}}1 {è}{{\`e}}1,keepspaces=true,showstringspaces=false,breaklines=true,
+  keywordstyle=\color{blue!55!black}\bfseries,stringstyle=\color{red!75!black}}
+\raggedbottom
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{4.1cm}
+{\Huge\bfseries Mini-Projet IA Générative\par}
+\vspace{0.55cm}
+{\LARGE GenLab Santé\par}
+\vspace{0.3cm}
+{\large Génération d'images médicales avec un agent et MCP\par}
+\vspace{2.8cm}
+\begin{tabular}{@{}ll@{}}
+  \textbf{Binôme :} & \textbf{Rabyâ RAGHIB}\\
+                   & \textbf{Hiba HANI}\\[10pt]
+  \textbf{Filière :} & CI-3 / IAGI
+\end{tabular}
+\vfill
+{\large Année universitaire 2026-2027\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+\bigskip
+\rubrique{Introduction}
+
+\og Génère 8 coupes de foie avec le modèle le plus fidèle.\fg{}
+Pour traiter cette demande, il faut d'abord savoir quel modèle respecte le mieux la classe demandée. On doit ensuite lui passer le bon label et vérifier que le nombre d'images est autorisé.
+
+Nous avons réalisé ce travail en trois étapes.
+\begin{itemize}
+  \item Entraîner un cVAE, un cDCGAN et un modèle de Flow Matching sur les mêmes coupes, puis comparer leurs résultats.
+  \item Traduire les commandes en appels d'outils et retrouver les informations utiles dans la documentation.
+  \item Relier l'agent au serveur MCP pour qu'il consulte les résultats et rédige un rapport.
+\end{itemize}
+
+Le critère de choix a son importance. À 4 pas, le Flow Matching obtient la meilleure fidélité de classe. À 20 pas, il produit des images plus variées et obtient le plus faible mini-FID. On revient sur cette différence dans la comparaison des modèles.
+
+Les images de GenLab sont destinées au TP. Elles n'ont aucune valeur clinique.
+
+\clearpage
+\section{Données et protocole d'évaluation}
+
+\subsection{Préparation d'OrganAMNIST}
+Les coupes sont en niveaux de gris et de taille $28\times28$. Nous avons normalisé les pixels dans $[-1,1]$ et conservé les trois ensembles fournis avec OrganAMNIST (MedMNIST v2, licence CC BY 4.0).
+
+\begin{tableau}
+\begin{tabular}{lrl}
+\toprule
+Ensemble & Nombre d'images & Utilisation\\
+\midrule
+Entraînement & 34\,561 & Apprentissage du juge et des générateurs\\
+Validation & 6\,491 & 1\,000 images tirées pour mesurer la nouveauté\\
+Test & 17\,778 & Précision du juge et référence du mini-FID\\
+\bottomrule
+\end{tabular}
+\end{tableau}
+
+Le découpage officiel évite de retrouver des coupes voisines du même scanner dans le train et le test. Les 11 classes sont déséquilibrées. On compte 6\,164 images de foie contre 1\,357 du fémur droit. On évite le retournement horizontal, car un rein gauche peut alors ressembler à un rein droit tout en gardant son ancienne étiquette.
+
+\subsection{Vérification du juge}
+Après quatre époques, notre CNN atteint \textbf{85,31\,\%} sur le test. La matrice de confusion montre qu'il classe 299 reins gauches comme des rates et 200 reins droits comme des reins gauches.
+
+\begin{tableau}
+\begin{tabular}{lrrr}
+\toprule
+Lot de 2\,200 images & Mini-FID & Fidélité & Netteté\\
+\midrule
+Images réelles du train & 64,04 & 97,18\,\% & 0,360\\
+Mêmes images après floutage & 1\,415,54 & 56,45\,\% & 0,093\\
+\bottomrule
+\end{tabular}
+\end{tableau}
+
+Le flou suffit à faire chuter la fidélité. Le mini-FID dépend des caractéristiques du juge et du lot tiré. Un autre tirage peut donner un mini-FID inférieur à 64,04.
+
+\section{Génération conditionnelle}
+\subsection{Autoencodeur variationnel conditionnel}
+Deux convolutions de stride 2 ramènent l'image de $28\times28$ à $7\times7$. L'encodeur calcule une moyenne et une log-variance pour chacune des 32 composantes du code latent. Le décodeur reçoit le code et la classe. Nous avons entraîné le cVAE pendant 15 époques avec $\beta=1$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.72\linewidth]{cvae.png}
+\caption{Test réel, reconstruction et trois tirages du cVAE (\og généré par IA\fg{}).}
+\end{figure}
+
+Les zones sombres des poumons restent visibles après reconstruction. En revanche, on perd une grande partie des détails du pancréas.
+
+\clearpage
+\subsection{GAN convolutif conditionnel}
+Le générateur reçoit un bruit de dimension 64 et la classe demandée. Le discriminateur reçoit aussi la classe. Après 20 époques, les pertes oscillent et les tirages d'une même classe varient. On ne voit pas d'effondrement complet des modes sur cette grille.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.79\linewidth]{cdcgan.png}
+\caption{Quatre tirages par classe avec le cDCGAN (\og généré par IA\fg{}).}
+\end{figure}
+
+\subsection{Flow Matching}
+Nous avons choisi le Flow Matching pour faire varier le nombre de pas sans réentraîner le réseau. On part d'un bruit $x_0$ et d'une image $x_1$. Au temps $t$, le réseau reçoit $x_t=(1-t)x_0+tx_1$, le temps et la classe. Il apprend à prédire la vitesse $x_1-x_0$.
+
+Après 15 époques, on génère les images par la méthode d'Euler. À chaque étape, on ajoute la vitesse prédite divisée par le nombre de pas. Les deux essais partent du même bruit.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.84\linewidth]{flow.png}
+\caption{Flow Matching à 4 et 20 pas, sans guidage supplémentaire (\og généré par IA\fg{}).}
+\end{figure}
+
+\subsection{Comparaison des résultats}
+Nous avons généré \textbf{2\,200 images par configuration}, soit 200 par classe. On mesure le temps moyen par image sur des lots de 100 après échauffement du GPU, hors évaluation. NFE désigne le nombre d'évaluations du réseau.
+
+\begin{tableau}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Modèle & Mini-FID & Fidélité & Netteté & Nouveauté & Diversité & NFE & ms/image\\
+\midrule
+cVAE & 1\,279,11 & 62,95\,\% & 0,112 & 0,756 & 12,71 & 1 & 0,0046\\
+cDCGAN & 249,91 & 70,55\,\% & 0,429 & 1,065 & 17,81 & 1 & 0,0052\\
+FM, 4 pas & 609,70 & \textbf{84,45\,\%} & 0,224 & 0,816 & 12,83 & 4 & 0,2601\\
+FM, 20 pas & \textbf{151,85} & 81,09\,\% & 0,350 & 1,025 & 17,96 & 20 & 1,2991\\
+\bottomrule
+\end{tabular}
+\end{tableau}
+
+Le mini-FID compare la moyenne et la covariance des caractéristiques des images générées à celles du test. La fidélité mesure la proportion d'images classées dans la catégorie demandée. De 4 à 20 pas, les images se rapprochent du test selon le mini-FID. Le juge reconnaît pourtant moins souvent la classe demandée.
+
+\clearpage
+\begin{reponse}{Quel modèle choisir pour les 8 coupes de foie ?}
+La demande porte sur la fidélité. On choisit donc le Flow Matching à 4 pas. Les 84,45\,\% sont une moyenne sur les 11 classes. On ne peut pas en déduire le taux de réussite sur le foie seul.
+\end{reponse}
+
+La netteté du GAN vaut 0,429 contre 0,360 pour les images réelles. Cet indicateur mesure les variations locales d'intensité. Le grain visible sur la figure~2 augmente aussi la réponse du Laplacien. Une valeur élevée ne garantit donc pas des contours précis. De même, le juge peut reconnaître une classe grâce à sa texture sans vérifier la forme de l'organe.
+
+Le score de nouveauté compare les distances au plus proche voisin du train pour 1\,000 images générées et 1\,000 images de validation. Une moyenne proche de 1 peut masquer des copies isolées. La diversité mesure la distance moyenne entre deux images de la même classe. Elle vaut 19,08 sur les images réelles, contre 17,96 pour le Flow Matching à 20 pas.
+
+\section{Interprétation des commandes}
+\subsection{Du texte à la commande structurée}
+
+Pour la demande \og Génère 5 images de foie avec le GAN\fg{}, on attend la séquence suivante.
+\begin{lstlisting}
+generate model=gan label=foie n=5
+\end{lstlisting}
+
+Nous avons entraîné les trois modèles sur les mêmes 20\,000 commandes simples. Nous gardons les poids qui minimisent la perte sur les 399 commandes de validation. Au test, chaque modèle réutilise ses propres prédictions.
+
+\begin{itemize}
+  \item \textbf{LSTM simple.} Le décodeur reçoit l'état final de l'encodeur.
+  \item \textbf{LSTM avec attention de Bahdanau.} Le décodeur peut relire les mots utiles à chaque étape, par exemple \og gauche\fg{} pour préciser le côté du rein.
+  \item \textbf{Transformer.} On ajoute la position aux embeddings. Le décodeur consulte la sortie de l'encodeur et un masque causal l'empêche de lire les tokens futurs.
+\end{itemize}
+
+\subsection{Résultats sur les commandes inédites}
+Une réponse est correcte si l'action et tous ses arguments correspondent à la commande attendue. Le temps est mesuré par commande, en batch et hors tokenisation.
+
+\begin{tableau}
+\begin{tabular}{lrrrr}
+\toprule
+Modèle & Même style (407) & Paraphrases (1\,000) & Deux actions (1\,000) & Temps (ms)\\
+\midrule
+LSTM & 100\,\% & 9,8\,\% & 0\,\% & 0,203\\
+LSTM avec attention & 100\,\% & \textbf{30,0\,\%} & 0\,\% & 0,187\\
+Transformer & 100\,\% & 6,8\,\% & 0\,\% & 0,341\\
+\bottomrule
+\end{tabular}
+\end{tableau}
+
+\noindent Exemple sur une formulation absente du train, avec le Transformer.
+\begin{lstlisting}
+DDIM : produis-moi 4 échantillons de poumon gauche sur 5 étapes
+Attendu : generate model=ddim label=poumon_g n=4 steps=5
+Obtenu  : generate model=ddim label=poumon_g n=16 steps=5
+\end{lstlisting}
+Le modèle retrouve l'organe, le côté et le nombre de pas, mais il demande 16 images au lieu de 4.
+
+\begin{reponse}{Pourquoi les trois modèles échouent-ils sur deux actions ?}
+Le train contient uniquement des commandes simples. Le séparateur \code{;} entre deux actions n'apparaît même pas dans le vocabulaire cible. On ne peut donc pas attribuer cet échec à la seule longueur de la commande.
+\end{reponse}
+
+\clearpage
+\section{Prompt Engineering et RAG}
+\subsection{Traduction en JSON avec Qwen}
+Nous avons testé \code{Qwen2.5-0.5B-Instruct} sur six demandes. On attend une liste JSON sans texte autour, ou une liste vide si la demande sort du périmètre.
+
+\begin{tableau}
+\begin{tabular}{lrrrr}
+\toprule
+Prompt & JSON valide & Bon outil & Bons arguments & Appel exact\\
+\midrule
+Sans exemple & 0/6 & 0/6 & 0/6 & 0/6\\
+Avec deux exemples & 5/6 & 4/6 & 4/6 & 4/6\\
+\bottomrule
+\end{tabular}
+\end{tableau}
+
+Les scores portent sur les réponses brutes. Sans exemple, Qwen ajoute souvent des balises Markdown. Avec deux exemples, il traduit correctement la séquence du foie à la rate. Il ajoute pourtant un rein droit à la demande de rein gauche. Pour la réservation d'un train, il invente un appel de métrique. Le filtre renvoie une liste vide car la commande ne cite aucun modèle.
+
+\subsection{Recherche dans la documentation et le carnet}
+On découpe les 11 fiches et les résultats du carnet en segments de 65 mots au plus, avec un chevauchement de 15 mots. TF-IDF compare des groupes de 3 à 5 caractères et renvoie les trois extraits les plus proches de la question.
+
+Sur 14 questions, la bonne source arrive 10 fois en tête et \textbf{13 fois dans les trois premiers résultats}. Le terme \og animation\fg{} ne suffit pas à retrouver la fiche des séquences.
+
+\begin{tableau}
+\begin{tabular}{lll}
+\toprule
+Question & Sans contexte & Avec le RAG\\
+\midrule
+Maximum par requête & 2 images & 16 images\\
+Nombre de pas de DDIM & Je ne sais pas & De 5 à 100 pas\\
+Mini-FID du GAN & Je ne sais pas & 249,9103\\
+Mesure de la netteté & Indices inventés & \og Nettoyeur de l'image\fg{}\\
+Prix de GenLab & Je ne sais pas & Je ne sais pas\\
+\bottomrule
+\end{tabular}
+\end{tableau}
+
+\begin{reponse}{Le RAG garantit-il une réponse correcte ?}
+Non. Pour la netteté, le deuxième extrait donne la moyenne des valeurs absolues du Laplacien. Qwen répond pourtant \og Nettoyeur de l'image\fg{}. Quand on lui demande si une image synthétique peut être présentée comme un vrai examen médical, il répond \og Je ne sais pas\fg{} alors que la première fiche l'interdit.
+\end{reponse}
+
+Qwen oublie aussi les citations. Le rapport reprend donc la source renvoyée par l'outil. Une règle se met à jour dans la fiche et l'index. LoRA pourrait servir à apprendre le format des appels. Nous n'avons pas entraîné d'adaptateur.
+
+\section{Boucle de l'agent}
+L'agent fonctionne en cinq étapes au maximum. Comme Qwen ne respecte pas toujours le format JSON, le programme construit les appels possibles à partir de la demande et des résultats déjà obtenus. Qwen choisit le numéro le plus probable parmi ces appels ou 0 pour terminer.
+
+Le programme vérifie les arguments, exécute l'outil et renvoie l'observation au modèle. Les formulations acceptées restent limitées. Par exemple, pour générer un lot, il faut écrire le nombre en chiffres.
+
+Sur les six essais, l'agent retrouve la fidélité du GAN et le quota journalier. Il combine aussi deux outils pour lire le mini-FID du VAE et chercher le quota. Il refuse le diagnostic, signale que les séquences sont indisponibles et transmet la demande de 100 images à l'outil qui la bloque.
+
+\clearpage
+\subsection{Outils et garde-fous}
+Les appels directs et MCP passent par les mêmes fonctions de \code{src/genlab_tools.py}.
+
+\begin{tableau}
+\begin{tabularx}{.97\linewidth}{llX}
+\toprule
+Outil & Rôle & Contrôle\\
+\midrule
+\code{generate_images} & Générer un lot & Modèle, classe, paramètres et quotas\\
+\code{get_metric} & Lire une mesure & Modèle et métrique connus\\
+\code{search_docs} & Lire deux extraits & Texte traité comme une donnée\\
+\code{write_report} & Écrire un rapport & Fichier \code{.md} dans \code{reports/} uniquement\\
+\bottomrule
+\end{tabularx}
+\end{tableau}
+
+\begin{reponse}{Que se passe-t-il si l'agent demande 100 images ?}
+Le serveur vérifie d'abord le modèle puis la taille du lot. L'appel dépasse 16 images, donc le serveur renvoie \code{E_PARAM}. Nous avons répété directement l'appel via MCP et obtenu le même refus.
+\end{reponse}
+
+Pour un lot valide, le compteur SQLite vérifie d'abord le quota de 200 images par jour (\code{E_QUOTA}). Au-delà de 64 images cumulées pour la même tâche, l'outil bloque la suite et demande une confirmation humaine (\code{E_CONFIRM}).
+
+\section{Serveur MCP et intégration}
+\subsection{Vérification des appels}
+Le client du SDK MCP 2.3.0 lance \code{src/genlab_server.py} via \code{stdio}. Pour générer un lot, le serveur recharge les poids et passe le modèle en mode évaluation.
+
+Les ressources \code{genlab://results} et \code{genlab://docs} donnent accès au carnet et aux 11 fiches. Le client découvre les outils et leurs paramètres sans importer les fonctions du serveur. Ce découplage permet de réutiliser le serveur dans une autre application.
+
+\begin{tableau}
+\begin{tabular}{lll}
+\toprule
+Test & Attendu & Obtenu\\
+\midrule
+Découverte & 4 outils & 4 outils\\
+Fidélité du GAN & 70,55\,\% en Python & 70,55\,\% via MCP\\
+Demande avec DDPM & Modèle indisponible & \code{E_MODEL}\\
+Lecture de \code{genlab://results} & Carnet du notebook & Contenu identique\\
+Flow Matching à 4 pas & 2 images de rate & 2 images enregistrées\\
+Flow Matching à 50 pas & 2 images de foie & 2 images, 50 pas appliqués\\
+\bottomrule
+\end{tabular}
+\end{tableau}
+
+\subsection{Scénario final}
+Pour le compromis qualité/coût, on retrouve trois appels dans \code{logs/demo.json}.
+
+\begin{enumerate}
+  \item \code{search_docs} retrouve la fiche qui interdit d'utiliser les images pour établir un diagnostic.
+  \item \code{get_metric} lit les sept mesures des quatre configurations.
+  \item \code{write_report} enregistre le tableau, le choix et la précaution dans \code{reports/demo.md}.
+\end{enumerate}
+
+Nous fixons le seuil à 110\,\% du meilleur mini-FID et retenons le modèle le plus rapide sous ce seuil. Cette marge est un choix du binôme. Seul le \textbf{Flow Matching à 20 pas} passe le seuil de $151{,}85\times1{,}10\simeq167{,}04$.
+
+Pour la demande de l'introduction, la fidélité prime. L'agent a choisi le \textbf{Flow Matching à 4 pas}, généré 8 coupes de foie et écrit \code{reports/lot.md}.
+
+\clearpage
+\rubrique{Conclusion}
+Passer de 4 à 20 pas réduit le mini-FID de 609,70 à 151,85 et augmente la diversité de 12,83 à 17,96. En contrepartie, on multiplie le temps de génération par cinq et on perd 3,36 points de fidélité. C'est ce qui explique les réponses différentes à la demande initiale et au scénario final.
+
+Le mini-FID du GAN a varié entre deux entraînements. Comme le juge est aussi réentraîné, il faudrait le fixer et répéter chaque essai avec plusieurs graines pour isoler cette variation. Il faudrait aussi examiner les voisins les plus proches des images générées pour repérer d'éventuelles copies.
+
+Pour les commandes, nous ajouterions des paraphrases et des demandes doubles au train. Pour le RAG, nous vérifierions séparément la présence du bon extrait et la réponse du LLM.
+
+\appendix
+\section{Annexes}
+\subsection{Courbes d'entraînement}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.325\linewidth]{perte-cvae.png}\hfill
+\includegraphics[width=.325\linewidth]{perte-cdcgan.png}\hfill
+\includegraphics[width=.325\linewidth]{perte-flow.png}
+\caption{Évolution des pertes du cVAE, du cDCGAN et du Flow Matching. Les fonctions de perte diffèrent, leurs valeurs ne sont pas directement comparables.}
+\end{figure}
+
+\subsection{Répartition du travail}
+\begin{tableau}
+\begin{tabularx}{.96\linewidth}{lX}
+\toprule
+Membre & Travail\\
+\midrule
+Rabyâ RAGHIB & Préparation des images, entraînement du juge, cVAE, cDCGAN, Flow Matching et comparaison des générateurs.\\
+Hiba HANI & Jeu de commandes, LSTM, attention, Transformer, essais de prompts et recherche documentaire.\\
+En commun & Agent, serveur MCP, tests de sécurité, intégration et rédaction du rapport.\\
+\bottomrule
+\end{tabularx}
+\end{tableau}
+
+\subsection{Reproduction des résultats}
+Nous avons utilisé Python 3.14.7, PyTorch 2.10.0 avec CUDA 12.8 et MedMNIST 3.0.2 sur une NVIDIA RTX 4050 Laptop de 6 Go. Qwen est chargé en FP32.
+\begin{enumerate}
+  \item Ouvrir \texttt{GenLab\_RAGHIB\_Rabyâ\_HANI\_Hiba.ipynb} dans Jupyter avec PyTorch. Se placer dans le dossier du notebook.
+  \item Exécuter la cellule d'installation. Redémarrer le noyau si nécessaire, puis lancer toutes les cellules dans l'ordre. Le premier lancement télécharge OrganAMNIST et Qwen.
+  \item Vérifier les poids dans \code{checkpoints/}, les mesures dans \code{results/metrics.json} et la trace dans \code{logs/demo.json}. Le notebook crée les modules et lance le serveur local.
+\end{enumerate}
+
+\subsection{Utilisation de l'IA}
+Une IA nous a aidés à coder, à tester le notebook et à rédiger ce rapport.
+
+\end{document}
+
